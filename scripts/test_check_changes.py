@@ -65,6 +65,46 @@ class Events(unittest.TestCase):
         self.assertEqual(check_changes.protected_events(PROTECTED.replace("on:", '"on":')), ["pull_request_target"])
 
 
+def agent(tools):
+    return "---\nname: helper\ndescription: Helps.\n" + tools + "---\n\n# Helper\n\ntools: Edit\n"
+
+
+class Agents(unittest.TestCase):
+    def tools(self, front):
+        return check_changes.agent_tools(agent(front))
+
+    def test_tools_on_1_line_or_in_a_block_list_are_read(self):
+        self.assertEqual(self.tools("tools: Read, Grep, Glob\n"), ["Read", "Grep", "Glob"])
+        self.assertEqual(self.tools("tools:\n  - Read\n\n  - Write\nmodel: opus\n"), ["Read", "Write"])
+        self.assertEqual(check_changes.agent_tools(agent("tools: Read\n").replace("\n", "\r\n")), ["Read"])
+
+    def test_missing_tools_or_front_matter_gives_none(self):
+        self.assertIsNone(self.tools(""))
+        self.assertIsNone(check_changes.agent_tools("# Helper\n\ntools: Read\n"))
+        self.assertIsNone(check_changes.agent_tools("---\ntools: Read\n"))
+        self.assertIsNone(check_changes.agent_tools(" ---\ntools: Read\n---\n"))
+        self.assertEqual(self.tools("tools:\n"), [])
+
+    def test_duplicate_unknown_or_unspaced_key_gives_none(self):
+        for front in ["tools: Read\ntools: Edit\n", "tools:Read\n", "allowedTools: Edit\ntools: Read\n",
+                      "hooks: x\ntools: Read\n", '"tools": Bash\n', "!!str tools: Bash\n", "? tools\n: Bash\n",
+                      "&a tools: Bash\n"]:
+            with self.subTest(front=front):
+                self.assertIsNone(self.tools(front))
+
+    def test_value_that_yaml_can_read_another_way_gives_none(self):
+        for front in ["tools: [Read, Edit]\n", "tools: Read,\n  Edit\n", "tools: |\n  Edit\n", "tools: 'Read'\n",
+                      'description: "a\ntools: Read"\n!!str tools: Bash\n', "tools:\n  - Read\n  Edit\n",
+                      "description: a\u2028tools: Read\n", "\ufefftools: Read\n", "tools: &a Read\n", "tools: *a\n",
+                      'description: "a\\"\ntools: Read\nmodel: opus"\n', "description: it's\ntools: Read\n"]:
+            with self.subTest(front=front):
+                self.assertIsNone(self.tools(front))
+
+    def test_quoted_description_passes(self):
+        self.assertEqual(self.tools('description: "Helps, with a: colon."\ntools: Read\n'), ["Read"])
+        self.assertEqual(check_changes.tool_problems("agents/a.md", agent("tools: Read, Glob\n")), [])
+
+
 class Script(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -113,6 +153,28 @@ class Script(unittest.TestCase):
         for path in ["scripts/check.py", ".github/workflows/ci.yml", "hooks/guard.py", "reviewers/a.md",
                      ".claude/settings.json"]:
             self.assertIn("::warning file={0},".format(path), result.stdout)
+
+    def test_subagent_with_read_only_tools_passes_with_a_warning(self):
+        self.write("agents/helper.md", agent("tools: Read, Grep, Glob, WebFetch, WebSearch\n"))
+        self.commit("agent")
+        result = self.run_script()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("::warning file=agents/helper.md,", result.stdout)
+
+    def test_subagent_with_a_tool_that_writes_or_no_tools_fails(self):
+        for tools, expected in [("tools: Read, Edit\n", "has the tool 'Edit'"), ("tools:\n  - Bash\n", "'Bash'"),
+                                ("", "has no readable tools field"), ("tools:\n", "has no readable tools field")]:
+            with self.subTest(tools=tools):
+                self.write("agents/helper.md", agent(tools))
+                self.commit("agent " + tools)
+                result = self.run_script()
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(expected, result.stdout)
+
+    def test_other_files_in_agents_are_not_subagents(self):
+        self.write("agents/README.txt", "tools: Edit\n")
+        self.commit("readme")
+        self.assertEqual(self.run_script().returncode, 0)
 
     def test_deleted_check_file_gets_a_warning(self):
         self.git("rm", "-q", "scripts/check.py")

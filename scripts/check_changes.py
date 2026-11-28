@@ -4,7 +4,13 @@ import re
 import subprocess
 import sys
 
-CHECK_PATHS = (".github/workflows/", "scripts/", "hooks/", "reviewers/")
+CHECK_PATHS = (".github/workflows/", "scripts/", "hooks/", "reviewers/", "agents/")
+AGENTS = "agents/"
+READ_ONLY_TOOLS = ("Read", "Grep", "Glob", "WebFetch", "WebSearch")
+AGENT_KEYS = ("name", "description", "tools", "model", "color", "effort")
+FRONT_MATTER = "---"
+FRONT_KEY = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*):(?: (.*))?$")
+LIST_ITEM = re.compile(r"^ +- ([A-Za-z]+)$")
 CHECK_FILES = (".claude/settings.json",)
 WORKFLOWS = ".github/workflows/"
 PROTECTED_WORKFLOW = ".github/workflows/protected-checks.yml"
@@ -73,8 +79,64 @@ def protected_events(text):
     return events
 
 
-def findings(head):
+def agent_files(head):
+    output = git("ls-tree", "-r", "-z", "--name-only", head, "--", AGENTS)
+    return [path for path in output.split("\0") if path.endswith(".md")]
+
+
+def plain_value(value):
+    if not value:
+        return True
+    if value[0] in "'\"":
+        return len(value) > 1 and value[-1] == value[0] and value[0] not in value[1:-1] and "\\" not in value
+    return value[0] not in "|>&*!%@`{[]#?-," and "'" not in value and '"' not in value
+
+
+def agent_tools(text):
+    if any(char in text for char in "\u2028\u2029\u0085\ufeff"):
+        return None
+    lines = [line[:-1] if line.endswith("\r") else line for line in text.split("\n")]
+    if not lines or lines[0] != FRONT_MATTER or FRONT_MATTER not in lines[1:]:
+        return None
+    tools, in_list = None, False
+    for line in lines[1:lines.index(FRONT_MATTER, 1)]:
+        if not line.strip():
+            continue
+        item = LIST_ITEM.match(line)
+        if in_list and item:
+            tools.append(item.group(1))
+            continue
+        match = FRONT_KEY.match(line)
+        if not match or match.group(1) not in AGENT_KEYS or not plain_value((match.group(2) or "").strip()):
+            return None
+        in_list = False
+        if match.group(1) == "tools":
+            value = (match.group(2) or "").strip()
+            if tools is not None or value.startswith(("'", '"')):
+                return None
+            tools = [tool.strip() for tool in value.split(",")] if value else []
+            in_list = not value
+    return tools
+
+
+def tool_problems(path, text):
+    tools = agent_tools(text)
+    if not tools:
+        return ["{0} has no readable tools field, so the subagent can get each tool, also tools that write".format(
+            path)]
+    return ["{0} has the tool {1!r}, which is not a read-only tool: {2}".format(path, tool, ", ".join(READ_ONLY_TOOLS))
+            for tool in tools if tool not in READ_ONLY_TOOLS]
+
+
+def agent_findings(head):
     problems = []
+    for path in agent_files(head):
+        problems += tool_problems(path, git("show", "{0}:{1}".format(head, path)))
+    return problems
+
+
+def findings(head):
+    problems = agent_findings(head)
     for path in workflow_files(head):
         text = git("show", "{0}:{1}".format(head, path))
         if path == PROTECTED_WORKFLOW:
@@ -106,11 +168,11 @@ def main(argv=None):
     for problem in problems:
         print("::error title=Protected check::" + escape_data(problem))
     if problems:
-        print("Check changes fails: a workflow of this PR can report the result of a protected check.",
-              file=sys.stderr)
+        print("Check changes fails: a workflow of this PR can report the result of a protected check, or a "
+              "subagent has a tool that can write.", file=sys.stderr)
         return 1
-    print("Check changes passes: {0} changed check files, and no workflow uses a protected job name.".format(
-        len(changed)))
+    print("Check changes passes: {0} changed check files, no workflow uses a protected job name, and each "
+          "subagent has only read-only tools.".format(len(changed)))
     return 0
 
 
