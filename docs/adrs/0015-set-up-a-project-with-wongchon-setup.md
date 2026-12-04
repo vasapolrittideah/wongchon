@@ -1,6 +1,6 @@
 # ADR-0015: Set up a project with /wongchon:setup
 
-Status: `Accepted`
+Status: Superseded by [ADR-0043](0043-write-the-project-files-and-checks-workflow-in-setup.md)
 
 Spec: None
 

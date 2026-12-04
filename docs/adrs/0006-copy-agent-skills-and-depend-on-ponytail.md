@@ -1,6 +1,6 @@
 # ADR-0006: Copy and rewrite the skills of agent-skills, and depend on ponytail
 
-Status: `Accepted`
+Status: Superseded by [ADR-0040](0040-list-ponytail-in-the-marketplace-of-wongchon.md)
 
 Spec: None
 
