@@ -2,7 +2,7 @@
 
 Author: Vasapol Rittideah
 
-Status: `Draft`
+Status: `Approved`
 
 ## Problem
 
@@ -12,7 +12,7 @@ This change is the last change of phase 5 of the [Roadmap](../../ROADMAP.md#phas
 
 ## Outcome
 
-- The plugin installs from the marketplace of this repository into another project, and the `ponytail` plugin that it depends on is installed with it.
+- The plugin installs from the marketplace of this repository into another project. The `ponytail` plugin that it depends on is installed without a separate install command.
 - A person runs the setup command 1 time in a project. The command opens a PR with the configuration of the project, `AGENTS.md`, and the labels of the project.
 - The checks of the plugin run in the CI of the project, and the stage skills and hooks work there.
 - This repository keeps running its own stages, hooks, review roles, and checks after the files move into the plugin.
@@ -24,7 +24,7 @@ This change is the last change of phase 5 of the [Roadmap](../../ROADMAP.md#phas
 
 ## Success criteria
 
-- S1: The maintainer installs the plugin from the marketplace of this repository in a new TypeScript repository with no code, and `ponytail` is installed with it without a separate install command of the maintainer.
+- S1: The maintainer installs the plugin from the marketplace of this repository in a new TypeScript repository with no code. After `/wongchon:setup`, `ponytail` is installed there without a separate install command of the maintainer.
 - S2: In that repository, `/wongchon:setup` opens a PR with the configuration of the project, `AGENTS.md` with its `CLAUDE.md` link, and the labels. On that PR, the `PR metadata` job, the `Stage gate` job, and the check of new code comments run and pass.
 - S3: In that repository, each stage skill loads and opens the conventions that it links, and the Git guard and the review guard block the commands that they block in this repository.
 - S4: This repository runs its stages, hooks, review roles, and checks from the plugin files, and each existing test passes.
