@@ -6,7 +6,7 @@ Status: `Draft`
 
 ## Problem
 
-Nobody can install `wongchon` in another project yet. Its skills, hooks, scripts, review roles, subagents, and conventions are at the root of this repository. The plugin has no manifest and no marketplace entry, and a project has no command that sets it up. Each copied skill and review role keeps its own copy of the license of its source. The checks that earlier decisions promise do not exist yet: Vale, markdownlint, the check of new code comments, the validation of the plugin, the check of standard library imports, the check of third-party records, and the check of stage skill names. This repository also has no `ARCHITECTURE.md`.
+Nobody can install `wongchon` in another project yet. Its skills, hooks, scripts, review roles, subagents, and conventions are at the root of this repository. The plugin has no manifest and no marketplace entry, and a project has no command that sets it up. Each copied skill and review role keeps its own copy of the license of its source. The checks that earlier decisions promise do not exist yet: Vale, markdownlint, the check of new code comments, the validation of the plugin, the check of standard library imports, the check of third-party records, and the check of stage skill names. This repository also has no `ARCHITECTURE.md`. The review guard blocks `gh pr create` for a PR whose title has a path or a command in backticks, although the commit message conventions require such titles. The PRs of this change need them.
 
 This change is the last change of phase 5 of the [Roadmap](../../ROADMAP.md#phases). The verify phase needs a plugin that installs in a project of another stack, because its evals run there.
 
@@ -20,6 +20,7 @@ This change is the last change of phase 5 of the [Roadmap](../../ROADMAP.md#phas
 - The plugin has the other 4 skills of the build phase.
 - The CI of this repository checks prose, Markdown, new code comments, the plugin, and the rules that earlier decisions promise.
 - `ARCHITECTURE.md` states the parts of the plugin, the reasons, and the rules.
+- The agent opens a PR whose title has code in backticks, when the PR text has the approval stamp of the writing reviewer.
 
 ## Success criteria
 
@@ -31,6 +32,7 @@ This change is the last change of phase 5 of the [Roadmap](../../ROADMAP.md#phas
 - S6: Each third-party source has exactly 1 license file, no skill or review role has its own copy, and each copied skill, the 4 new skills included, has its record.
 - S7: `ARCHITECTURE.md` states the parts of the plugin, how they connect, the reasons, and the rules, and each rule names its check.
 - S8: Each commit scope of a stage in the configuration of this repository lists the paths of its files.
+- S9: The review guard allows `gh pr create` and `gh pr edit` with backticks inside a quoted title, when the PR text has the approval stamp of the writing reviewer. It still blocks a command substitution outside quotes.
 
 ## Affected users and systems
 
@@ -54,7 +56,7 @@ This change is the last change of phase 5 of the [Roadmap](../../ROADMAP.md#phas
 - A link from this repository to the TypeScript repository as a Git submodule, which the verify phase decides
 - Vale and markdownlint in the projects that install the plugin, which come after version 1
 - The ruleset of the TypeScript repository
-- The follow-up Issues that the triage of this change left to wait: #68, #81 to #87, #89, #93 to #95, and #100
+- The follow-up Issues that the triage of this change left to wait: #68, #81 to #87, #89, and #93 to #95
 
 ## Open questions
 
@@ -76,3 +78,4 @@ The design stage decides these questions:
 | Does the change split into 2 changes? | No. It stays 1 change, as the roadmap states, with about 12 Issues. |
 | Does the CI of the project run the checks of the plugin in this change? | Yes. A hook only finds mistakes, and the CI enforces the gates, so the PR of the setup command shows the jobs of the plugin and they pass. |
 | Which new checks run in a project that installs the plugin? | `PR metadata`, `Stage gate`, and the check of new code comments run in each project. Vale and markdownlint run only in this repository until after version 1. The validation of the plugin and the checks of imports, third-party records, stage skill names, and changed check files run only in this repository, because they check the plugin. The ruleset of `main` of this repository requires each of them. |
+| Does #100 join the change? | Yes. The PR titles that the build stage of this change opens name paths and commands in backticks, as the commit message conventions state. The review guard blocks such a title. The fix comes before the first PR that needs it. |
