@@ -1,6 +1,6 @@
 # ADR-0021: Isolate each review role with safe mode and read-only tools
 
-Status: `Accepted`
+Status: Superseded by [ADR-0042](0042-read-role-files-from-the-installed-plugin-in-a-project.md)
 
 Spec: [`docs/specs/plugin-review-gate.md`](../specs/plugin-review-gate.md)
 

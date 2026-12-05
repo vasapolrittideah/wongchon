@@ -61,7 +61,7 @@ Each decision of this project that rejects options is an architecture decision r
 | Scope of version 1 | Version 1 covers the intent, design, build, and verify stages in greenfield projects. | [ADR-0003](docs/adrs/0003-cover-4-stages-in-greenfield-projects.md) |
 | Stage names | The stages are `intent`, `design`, `build`, `verify`, `deploy`, and `maintain`. | [ADR-0004](docs/adrs/0004-name-the-stages.md) |
 | Scripts and hooks | Scripts and hooks use Python 3.9 or later with the standard library only. | [ADR-0005](docs/adrs/0005-write-scripts-and-hooks-in-python.md) |
-| Skills | The project copies and rewrites the skills of agent-skills, and the plugin depends on `ponytail`. | [ADR-0006](docs/adrs/0006-copy-agent-skills-and-depend-on-ponytail.md) |
+| Skills | The project copies and rewrites the skills of agent-skills, and the plugin depends on `ponytail`, which the marketplace of this repository lists at a pinned commit. | [ADR-0040](docs/adrs/0040-list-ponytail-in-the-marketplace-of-wongchon.md) |
 | Prose checks | Prose is written with `simple-english` and `humanizer` and checked with Vale and a writing reviewer. | [ADR-0007](docs/adrs/0007-check-prose-with-skills-vale-and-a-reviewer.md) |
 | Code comments | Code has no comments by default, except the comments that a tool reads. | [ADR-0008](docs/adrs/0008-write-no-code-comments-by-default.md) |
 | Git guardrails | The `hooks/git_guard.py` hook blocks the commands that only the maintainer runs. | [ADR-0009](docs/adrs/0009-block-maintainer-commands-with-a-git-guard.md) |
@@ -70,13 +70,13 @@ Each decision of this project that rejects options is an architecture decision r
 | Stage artifacts | Each kind of stage artifact has its own folder, such as `docs/specs/`, and all files of 1 change share its name. | [ADR-0012](docs/adrs/0012-keep-1-folder-for-each-kind-of-artifact.md) |
 | Decision records | The design stage records each decision that rejects options in an ADR, which the merge of its PR accepts. | [ADR-0013](docs/adrs/0013-record-decisions-in-adrs.md) |
 | Small changes | A change of 1 PR that changes no ADR, `ARCHITECTURE.md`, or `CONSTRAINTS.md` starts at the build stage. | [ADR-0014](docs/adrs/0014-start-small-changes-at-the-build-stage.md) |
-| Setup command | A project runs `/wongchon:setup` 1 time to write `.wongchon/config.json` and `AGENTS.md` and to create the labels. | [ADR-0015](docs/adrs/0015-set-up-a-project-with-wongchon-setup.md) |
+| Setup command | A project runs `/wongchon:setup` 1 time to write its configuration, `AGENTS.md`, deny rules, checks workflow, and PR template, and to create the labels. | [ADR-0043](docs/adrs/0043-write-the-project-files-and-checks-workflow-in-setup.md) |
 | Stage gate | A `Stage gate` CI job fails while an intent, a spec, or a plan of the PR is not `Approved`. | [ADR-0016](docs/adrs/0016-block-unapproved-artifacts-with-a-stage-gate.md) |
 | Plugin layout | The plugin lives in `plugin/`, and the marketplace at the root points to it. | [ADR-0017](docs/adrs/0017-keep-the-plugin-in-a-plugin-folder.md) |
 | Stage skill names | Each stage skill has the name of its stage, such as `/wongchon:verify`. | [ADR-0018](docs/adrs/0018-name-each-skill-after-its-stage.md) |
 | Change names | Each change has the name `<scope>-<capability>`, such as `design-specs-and-adrs`. | [ADR-0019](docs/adrs/0019-name-each-change-after-its-scope-and-capability.md) |
 | Changes of this repository | From phase 3, each phase of this roadmap is 1 change or more, with its own intent, spec, plan, and evidence. | [ADR-0020](docs/adrs/0020-split-version-1-into-1-change-for-each-phase.md) |
-| Review isolation | Each review role runs with `--safe-mode`, read-only tools, and its role file from the default branch. | [ADR-0021](docs/adrs/0021-isolate-each-review-role-with-safe-mode.md) |
+| Review isolation | Each review role runs with `--safe-mode` and read-only tools, with its role file from the default branch in this repository and from the installed plugin in a project. | [ADR-0042](docs/adrs/0042-read-role-files-from-the-installed-plugin-in-a-project.md) |
 | Approval stamps | Approval stamps live in the Git common directory, keyed by tree hash or PR text hash. | [ADR-0022](docs/adrs/0022-store-approval-stamps-in-the-git-common-dir.md) |
 | Review role paths | Fixed path rules of the framework choose the review roles of each commit. | [ADR-0023](docs/adrs/0023-choose-review-roles-from-fixed-paths.md) |
 | Review verdict | The review script decides the verdict from structured findings, without a second pass. | [ADR-0024](docs/adrs/0024-decide-the-verdict-from-structured-findings.md) |
@@ -93,6 +93,14 @@ Each decision of this project that rejects options is an architecture decision r
 | Subagent tools | `Check changes` checks the tools of each subagent against an allowlist. | [ADR-0035](docs/adrs/0035-check-the-tools-of-subagents-with-an-allowlist.md) |
 | Later review rounds | A later review round gets the diff since the last round, and a new problem outside that diff is a `Nit`, except a bug that loses data, opens a security hole, or crashes the program. | [ADR-0036](docs/adrs/0036-show-a-review-role-the-changes-since-its-last-round.md) |
 | Writing review of artifacts | The writing reviewer applies the convention of each artifact that it reviews. | [ADR-0037](docs/adrs/0037-make-the-writing-reviewer-apply-the-convention-of-each-artifact.md) |
+| Conventions in the plugin | The conventions move into `plugin/conventions/`, and the move updates the links of accepted artifacts. | [ADR-0039](docs/adrs/0039-move-the-conventions-into-the-plugin.md) |
+| Plugin files of this repository | This repository loads its plugin files in place, through links and its settings. | [ADR-0041](docs/adrs/0041-load-the-plugin-files-of-this-repository-in-place.md) |
+| Checks of a project | A project runs the checks of the plugin through a reusable workflow at a pinned commit. | [ADR-0044](docs/adrs/0044-run-the-checks-of-a-project-in-a-reusable-workflow.md) |
+| Code comment check | A script finds new code comments by the extension of each file, with a list of allowed directives. | [ADR-0045](docs/adrs/0045-check-new-code-comments-by-file-extension.md) |
+| Checks of this repository | Vale, markdownlint, and the plugin check run as protected jobs of this repository only. | [ADR-0046](docs/adrs/0046-run-the-checks-of-this-repository-as-protected-jobs.md) |
+| License files | The plugin keeps 1 license file for each source. | [ADR-0047](docs/adrs/0047-keep-1-license-file-for-each-source.md) |
+| Plugin records check | A rule of the plugin check covers the third-party records, the license files, and the skill names. | [ADR-0048](docs/adrs/0048-check-the-records-licenses-and-skill-names-together.md) |
+| Markdown linter | `markdownlint-cli2` checks the Markdown of this repository. | [ADR-0049](docs/adrs/0049-check-markdown-with-markdownlint-cli2.md) |
 
 ## Phases
 
