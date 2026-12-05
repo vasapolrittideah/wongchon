@@ -2,7 +2,7 @@
 
 Author: Vasapol Rittideah
 
-Status: `Approved`
+Status: `Draft`
 
 Intent: [`docs/intents/plugin-skeleton-and-setup.md`](../intents/plugin-skeleton-and-setup.md)
 
@@ -18,19 +18,19 @@ The skills, subagents, hooks, scripts, review roles, and conventions are at the 
 | --- | --- | --- | --- |
 | R1 | Given a new repository without `ponytail`, when the maintainer adds the marketplace of this repository and installs `wongchon`, then Claude Code installs `ponytail` from the same marketplace and both plugins load. | S1 | Manual check in the TypeScript repository |
 | R2 | Given that repository, when the maintainer runs `/wongchon:setup` and answers its questions, then it opens 1 PR with the files of the Setup skill part and creates the labels. | S2 | Manual check in the TypeScript repository |
-| R3 | Given the PR of the setup, when CI runs, then the `PR metadata`, `Stage gate`, and `Code comments` jobs run from the pinned commit of this repository and pass. | S2 | Manual check of the CI run |
+| R3 | Given the first PR in that repository after the PR of the setup merges, when CI runs, then the `PR metadata`, `Stage gate`, and `Code comments` jobs run from the pinned commit of this repository and pass. | S2 | Manual check of the CI run |
 | R4 | Given that repository, when the agent runs each stage skill, then the skill reads each convention that it links. | S3 | Manual check in the TypeScript repository |
 | R5 | Given that repository, when the agent runs a command that the Git guard or the review guard blocks in this repository, then the hook of the plugin blocks it. | S3 | Manual check in the TypeScript repository |
 | R6 | Given a review script outside the repository under review, when it runs a role, then it reads the role file next to the script. Given a review script inside that repository, then it reads the role file from the default branch. | S3, S4 | Unit test |
 | R7 | Given each relative link in a Markdown file under `plugin/`, when the plugin check runs, then it fails on a link whose target is missing or outside `plugin/`. | S3, S4 | Unit test |
 | R8 | Given this repository after the move, when the agent runs a stage skill, a hook, a review role, or a check, then it runs the files under `plugin/`, and each existing test passes. | S4 | Unit test and CI |
-| R9 | Given the existing protected jobs and the commands that the Git guard and the review guard block, when this change merges, then each job keeps its name and result, and each guard blocks the same commands. | S4 | Unit test and CI |
+| R9 | Given the existing protected jobs and the commands that the Git guard and the review guard block, when this change merges, then each job keeps its job name and its result, and each guard blocks the same commands. | S4 | Unit test and CI |
 | R10 | Given an added line of a code file with a comment that the Code comments check part does not allow, or with `TODO`, `FIXME`, `HACK`, or `shortcut:`, when the `Code comments` job runs, then it fails and names the file and the line. An allowed directive passes. | S2, S5 | Unit test |
 | R11 | Given a Markdown file that breaks a rule of the Vale style or of the markdownlint configuration, when the `Prose` or `Markdown` job runs, then the job fails. | S5 | CI run on test files |
 | R12 | Given a script or a hook under `plugin/` that imports a module outside the standard library and outside `plugin/`, when the plugin check runs, then it fails and names the file and the module. | S5 | Unit test |
 | R13 | Given a skill folder that has no row in `THIRD_PARTY.md` and whose name is not a stage name, `plan`, or `setup`, or given a row without its license file, a license file without a row, or a `LICENSE` file under `skills/` or `reviewers/`, when the plugin check runs, then it fails and names the case. | S5, S6 | Unit test |
 | R14 | Given a manifest or a marketplace that `claude plugin validate` rejects, when the `Plugin` job runs, then the job fails. | S5 | CI run |
-| R15 | Given each new job of R10 to R14, when it passed on `main` once, then the ruleset of `main` requires it. | S5 | Manual check by the maintainer |
+| R15 | Given each new job of R10 to R14, and each check that the Project checks workflow part renames, when that job or check passed on `main` once, then the ruleset of `main` requires it. | S5 | Manual check by the maintainer |
 | R16 | Given the 4 skills of the Copied skills part, when they are in `plugin/skills/`, then each has a row in `THIRD_PARTY.md` with its changes. | S6 | Unit test of R13 and the review of the PR |
 | R17 | Given `ARCHITECTURE.md`, when the artifact reviewer reviews it, then it follows the architecture convention, and each rule names its check. | S7 | Manual check by the artifact reviewer |
 | R18 | Given `.wongchon/config.json`, when this change merges, then each stage scope has the paths of the Commit scopes part. | S8 | Manual check |
@@ -70,7 +70,7 @@ It also creates the `type:*` labels, `breaking`, and 1 `area:<scope>` label for 
 
 ### Project checks workflow
 
-`.github/workflows/project-checks.yml` is a reusable workflow with the jobs `PR metadata`, `Stage gate`, and `Code comments`, as [ADR-0044](../adrs/0044-run-the-checks-of-a-project-in-a-reusable-workflow.md) states. Each job checks out the repository of the caller at its default branch, fetches the head of the PR as data, and checks out this repository at `job.workflow_sha` to run the scripts. The protected checks workflow of this repository calls it with `./`, and keeps `Check changes` and the jobs of the Repository checks part.
+`.github/workflows/project-checks.yml` is a reusable workflow with the jobs `PR metadata`, `Stage gate`, and `Code comments`, as [ADR-0050](../adrs/0050-run-the-checks-of-a-project-in-a-reusable-workflow-after-setup.md) states. Each job checks out the repository of the caller at its default branch, fetches the head of the PR as data, and checks out this repository at `job.workflow_sha` to run the scripts. The protected checks workflow of this repository calls it with `./` from the job `Project checks`, and keeps `Check changes` and the jobs of the Repository checks part. The checks of the called jobs are named `Project checks / PR metadata`, `Project checks / Stage gate`, and `Project checks / Code comments`, and each job keeps its job name.
 
 ### Code comments check
 
@@ -139,7 +139,7 @@ The other scopes move their paths under `plugin/`, and `plugin` also covers `.cl
 | This repository loads its plugin files in place, through links and its settings. | [ADR-0041](../adrs/0041-load-the-plugin-files-of-this-repository-in-place.md) |
 | The review script reads a role file from the default branch only when the plugin is in the repository under review. | [ADR-0042](../adrs/0042-read-role-files-from-the-installed-plugin-in-a-project.md) |
 | `/wongchon:setup` writes the project files, the deny rules, the checks workflow, and the PR template. | [ADR-0043](../adrs/0043-write-the-project-files-and-checks-workflow-in-setup.md) |
-| A project runs the checks of the plugin through a reusable workflow at a pinned commit. | [ADR-0044](../adrs/0044-run-the-checks-of-a-project-in-a-reusable-workflow.md) |
+| A project runs the checks of the plugin through a reusable workflow at a pinned commit. | [ADR-0050](../adrs/0050-run-the-checks-of-a-project-in-a-reusable-workflow-after-setup.md) |
 | A script finds new code comments by the extension of each file, with a list of allowed directives. | [ADR-0045](../adrs/0045-check-new-code-comments-by-file-extension.md) |
 | Vale, markdownlint, and the plugin check run as protected jobs of this repository only. | [ADR-0046](../adrs/0046-run-the-checks-of-this-repository-as-protected-jobs.md) |
 | The plugin keeps 1 license file for each source. | [ADR-0047](../adrs/0047-keep-1-license-file-for-each-source.md) |
@@ -152,6 +152,7 @@ The other scopes move their paths under `plugin/`, and `plugin` also covers `.cl
 | --- | --- |
 | The heuristic of the comment check can miss or misread a comment outside Python, such as `//` in a regular expression. | The maintainer accepts it. A false result becomes a follow-up Issue. |
 | S9 allows backticks inside a quoted title, but the shell runs a backtick inside double quotes as a command substitution. | Only a single-quoted title passes, as R19 states. |
+| GitHub puts the name of the calling job before the name of each called job in the check name. So the checks `PR metadata` and `Stage gate` of this repository get the names that the Project checks workflow part states. | The maintainer accepts it. After the first PR that calls the workflow merges, the maintainer changes the required checks of the ruleset to the new names. |
 | Vale and markdownlint do not run on the machine of the agent, so a problem shows only in CI. | The maintainer accepts it. The `build` skill marks a PR ready only after CI passes. |
 
 ## Assumptions and open questions
@@ -166,7 +167,7 @@ The other scopes move their paths under `plugin/`, and `plugin` also covers `.cl
 | --- | --- |
 | Does a link with `${CLAUDE_PLUGIN_ROOT}` in a skill open a convention outside the folder of the skill? | Claude Code replaces the variable in the body of a skill with the path of the installed plugin, so the link opens a file under `plugin/`. R4 proves it in the TypeScript repository. |
 | Does Claude Code install `ponytail` from another marketplace as a dependency, or does the setup command install it? | Neither. The marketplace of this repository lists `ponytail`, so the install of `wongchon` installs it, as ADR-0040 states. |
-| How does the CI of a project run the checks of the plugin at the installed version? | Through the reusable workflow of this repository at the commit of the installed plugin, as ADR-0044 states. |
+| How does the CI of a project run the checks of the plugin at the installed version? | Through the reusable workflow of this repository at the commit of the installed plugin, as ADR-0050 states. |
 | How does this repository use its own plugin files after the move? | In place, through `.claude/` links and settings, as ADR-0041 states. |
 
 ## Answers

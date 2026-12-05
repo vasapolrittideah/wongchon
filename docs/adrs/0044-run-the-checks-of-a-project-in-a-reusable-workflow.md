@@ -1,6 +1,6 @@
 # ADR-0044: Run the checks of a project in a reusable workflow
 
-Status: `Accepted`
+Status: Superseded by [ADR-0050](0050-run-the-checks-of-a-project-in-a-reusable-workflow-after-setup.md)
 
 Spec: [`docs/specs/plugin-skeleton-and-setup.md`](../specs/plugin-skeleton-and-setup.md)
 

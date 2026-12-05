@@ -95,7 +95,7 @@ Each decision of this project that rejects options is an architecture decision r
 | Writing review of artifacts | The writing reviewer applies the convention of each artifact that it reviews. | [ADR-0037](docs/adrs/0037-make-the-writing-reviewer-apply-the-convention-of-each-artifact.md) |
 | Conventions in the plugin | The conventions move into `plugin/conventions/`, and the move updates the links of accepted artifacts. | [ADR-0039](docs/adrs/0039-move-the-conventions-into-the-plugin.md) |
 | Plugin files of this repository | This repository loads its plugin files in place, through links and its settings. | [ADR-0041](docs/adrs/0041-load-the-plugin-files-of-this-repository-in-place.md) |
-| Checks of a project | A project runs the checks of the plugin through a reusable workflow at a pinned commit. | [ADR-0044](docs/adrs/0044-run-the-checks-of-a-project-in-a-reusable-workflow.md) |
+| Checks of a project | A project runs the checks of the plugin through a reusable workflow at a pinned commit. | [ADR-0050](docs/adrs/0050-run-the-checks-of-a-project-in-a-reusable-workflow-after-setup.md) |
 | Code comment check | A script finds new code comments by the extension of each file, with a list of allowed directives. | [ADR-0045](docs/adrs/0045-check-new-code-comments-by-file-extension.md) |
 | Checks of this repository | Vale, markdownlint, and the plugin check run as protected jobs of this repository only. | [ADR-0046](docs/adrs/0046-run-the-checks-of-this-repository-as-protected-jobs.md) |
 | License files | The plugin keeps 1 license file for each source. | [ADR-0047](docs/adrs/0047-keep-1-license-file-for-each-source.md) |

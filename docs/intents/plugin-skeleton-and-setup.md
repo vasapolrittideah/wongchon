@@ -2,7 +2,7 @@
 
 Author: Vasapol Rittideah
 
-Status: `Approved`
+Status: `Draft`
 
 ## Problem
 
@@ -25,7 +25,7 @@ This change is the last change of phase 5 of the [Roadmap](../../ROADMAP.md#phas
 ## Success criteria
 
 - S1: The maintainer installs the plugin from the marketplace of this repository in a new TypeScript repository with no code. After `/wongchon:setup`, `ponytail` is installed there without a separate install command of the maintainer.
-- S2: In that repository, `/wongchon:setup` opens a PR with the configuration of the project, `AGENTS.md` with its `CLAUDE.md` link, and the labels. On that PR, the `PR metadata` job, the `Stage gate` job, and the check of new code comments run and pass.
+- S2: In that repository, `/wongchon:setup` opens a PR with the configuration of the project, `AGENTS.md` with its `CLAUDE.md` link, and the labels. On the first PR after the setup PR merges, the `PR metadata` job, the `Stage gate` job, and the check of new code comments run and pass.
 - S3: In that repository, each stage skill loads and opens the conventions that it links, and the Git guard and the review guard block the commands that they block in this repository.
 - S4: This repository runs its stages, hooks, review roles, and checks from the plugin files, and each existing test passes.
 - S5: In this repository, a PR that breaks the rule of one of these checks fails it, and the ruleset of `main` requires each check. The checks are Vale, markdownlint, the check of new code comments, the validation of the plugin, the check of standard library imports, the check of third-party records and license files, and the check of stage skill names.
@@ -76,6 +76,6 @@ The design stage decides these questions:
 | Is the sample project of the verify phase the same repository, and where is it? | It is a separate GitHub repository, because the setup command must open a PR and create labels in it. This change only links it. The verify phase decides whether it becomes a Git submodule in `examples/`, because a submodule adds steps to each worktree and to CI, and only the evals need a pinned commit. |
 | Which stack does the sample project use, and who creates it? | TypeScript, which differs from Go and from the Python of the plugin scripts. The maintainer creates the repository. |
 | Does the change split into 2 changes? | No. It stays 1 change, as the roadmap states, with about 12 Issues. |
-| Does the CI of the project run the checks of the plugin in this change? | Yes. A hook only finds mistakes, and the CI enforces the gates, so the PR of the setup command shows the jobs of the plugin and they pass. |
+| Does the CI of the project run the checks of the plugin in this change? | Yes. A hook only finds mistakes, and the CI enforces the gates. So the first PR after the PR of the setup command shows the jobs of the plugin, and they pass. The jobs do not run on the PR of the setup command, because a `pull_request_target` workflow runs only from the default branch. |
 | Which new checks run in a project that installs the plugin? | `PR metadata`, `Stage gate`, and the check of new code comments run in each project. Vale and markdownlint run only in this repository until after version 1. The validation of the plugin and the checks of imports, third-party records, stage skill names, and changed check files run only in this repository, because they check the plugin. The ruleset of `main` of this repository requires each of them. |
 | Does #100 join the change? | Yes. The PR titles that the build stage of this change opens name paths and commands in backticks, as the commit message conventions state. The review guard blocks such a title. The fix comes before the first PR that needs it. |
