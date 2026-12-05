@@ -2,7 +2,7 @@
 
 Author: Vasapol Rittideah
 
-Status: `Draft`
+Status: `Approved`
 
 Intent: [`docs/intents/plugin-skeleton-and-setup.md`](../intents/plugin-skeleton-and-setup.md)
 
