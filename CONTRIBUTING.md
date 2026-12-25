@@ -11,7 +11,7 @@ Read the file for the work you are about to do.
 | Work | Rules |
 |---|---|
 | Opening or splitting an issue | [conventions/issues.md](conventions/issues.md) |
-| Adding a label | [conventions/labels.md](conventions/labels.md) |
+| Adding or deleting a label, or closing an issue without doing the work | [conventions/labels.md](conventions/labels.md) |
 | Creating, naming, splitting or updating a branch | [conventions/branches.md](conventions/branches.md) |
 | Writing a commit | [conventions/commits.md](conventions/commits.md) |
 | Opening a pull request, or having it reviewed | [conventions/pull-requests.md](conventions/pull-requests.md) |

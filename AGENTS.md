@@ -7,11 +7,11 @@ There is no code yet. The tech stack and the plugin's folder structure are chose
 ## Read before you start
 
 - Before changing anything, or opening an issue: [conventions/issues.md](conventions/issues.md).
-- Before adding a label: [conventions/labels.md](conventions/labels.md).
-- Before creating a branch, or pushing one for the first time: [conventions/branches.md](conventions/branches.md).
+- Before adding or deleting a label, or closing an issue without doing the work: [conventions/labels.md](conventions/labels.md).
+- Before creating a branch, pushing one for the first time, or updating one from `main`: [conventions/branches.md](conventions/branches.md).
 - Before committing: [conventions/commits.md](conventions/commits.md).
 - Before opening or updating a pull request, or answering a review: [conventions/pull-requests.md](conventions/pull-requests.md).
-- Before reviewing, or posting a comment on a pull request: [REVIEW.md](REVIEW.md).
+- Before reviewing, or posting a comment on a pull request: [REVIEW.md](REVIEW.md) and the [review rules](conventions/pull-requests.md#review).
 - Before merging, or cleaning up after a merge: [conventions/merging.md](conventions/merging.md).
 - Before any other Git or GitHub work, such as a release: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Before starting or proposing work: [ROADMAP.md](ROADMAP.md).
@@ -25,7 +25,7 @@ There is no code yet. The tech stack and the plugin's folder structure are chose
 
 ## How to work
 
-- Research with a subagent before relying on outside facts, including ones you think you know. List the links at the end of your reply.
+- Research with a subagent before relying on outside facts, including ones you think you know. If you are a subagent, do the research yourself. List the links at the end of your reply.
 - When a choice is open, present the options and let the human decide. Handle one topic at a time.
 - When you are stuck, ask. Do not guess or invent an answer.
 
@@ -33,8 +33,8 @@ There is no code yet. The tech stack and the plugin's folder structure are chose
 
 - Keep each fact in one file and link to it from the others.
 - Put documents used to do the work at the root, with names in capitals.
-- Put the Git and GitHub rules for one kind of work in `conventions/`, one file per topic, with lowercase names and hyphens. List each file in [CONTRIBUTING.md](CONTRIBUTING.md).
+- Put the Git and GitHub rules for one kind of work in `conventions/`, one file per topic, with lowercase names and hyphens. List each file in [CONTRIBUTING.md](CONTRIBUTING.md). `REVIEW.md` is the exception: it stays at the root, because review tools look for it there.
 - Put documents that explain the project in `docs/`, with lowercase names and hyphens.
-- `docs/references/` holds what outside sources say, one file per topic, in our own words. Give each file the sections What the sources say, Limits of the evidence, Sources and Used by.
+- `docs/references/` holds what outside sources say, one file per topic, in our own words. Give each file the sections What the sources say, Limits of the evidence, Sources and Used by. If we checked something ourselves, put it in a separate section, What we observed.
 - `docs/decisions/` holds what we chose and why. Link to the reference file instead of repeating it.
 - Create a document when there is something to put in it. Do not add empty placeholders.
