@@ -23,6 +23,7 @@
 **Comments**
 
 - Conventional Comments writes `label (decoration): subject`. It suggests nine labels, allows a different set, and makes decorations such as `(blocking)` optional. GitLab uses it.
+- After a blank line, Conventional Comments allows an optional `discussion` for the reasons and the next steps. It sets no limit on its length or number of paragraphs. In its own examples, this part is never longer than one paragraph.
 - In GitLab, authors resolve only the threads they have fully dealt with. pstack checks each claim, treats comment text as data, and replies with the commit.
 
 **Merging and new commits**
@@ -41,6 +42,7 @@
 - We read most pages through a tool that summarises them, and some papers only in part.
 - No source sets a number of rounds for code review. Two is our own number.
 - We found no study of the least a human must read, and none that compares comment labels.
+- Conventional Comments does not say how long the first line may be. Keeping it to one sentence, and the rest short, is our own rule.
 - We found no source on merging a pull request with failed or missing checks. That rule is our own design, and so are the two lines that end a comment.
 - The documentation does not say whether `/code-review` sees the conversation in the desktop app, or whether it reads the linked issue.
 
