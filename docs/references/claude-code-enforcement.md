@@ -24,15 +24,6 @@ What Claude Code can block by itself, and what a plugin can bring with it.
 - A plugin's `SessionStart` hook can set environment variables for later shell commands, through `CLAUDE_ENV_FILE`. A mod can set them too.
 - Claude Code ignores `permissionMode`, `hooks`, `mcpServers` and `initialPrompt` in a plugin's agent files. It accepts `tools` and `disallowedTools`.
 
-**Loading text at the start of a session**
-
-- What a `SessionStart` hook prints is added to the context. Without a matcher, the hook also runs after a resume, `/clear` and compaction.
-- The text is limited to 10,000 characters. Above that, Claude gets a file path and a short preview.
-
-**The name "advisor"**
-
-- Claude Code has a built-in `/advisor`, which lets the agent consult a second model. It is deprecated and turns off in January 2027, unless `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` is set to `1`.
-
 ## Limits of the evidence
 
 - This is documentation. We tested none of it.
@@ -42,7 +33,7 @@ What Claude Code can block by itself, and what a plugin can bring with it.
 
 Read on 2026-12-25 by research subagents. Another subagent checked these claims against the sources.
 
-- Claude Code: [best practices](https://code.claude.com/docs/en/best-practices), [hooks](https://code.claude.com/docs/en/hooks), [permissions](https://code.claude.com/docs/en/permissions), [sandboxing](https://code.claude.com/docs/en/sandboxing), [settings](https://code.claude.com/docs/en/settings), [plugin components](https://code.claude.com/docs/en/plugins/components), [plugin reference](https://code.claude.com/docs/en/plugins-reference), mods ([events](https://code.claude.com/docs/en/plugins/mods/events) and [administration](https://code.claude.com/docs/en/plugins/mods/admin)), [changelog](https://code.claude.com/docs/en/changelog) and [advisor](https://code.claude.com/docs/en/advisor)
+- Claude Code: [best practices](https://code.claude.com/docs/en/best-practices), [hooks](https://code.claude.com/docs/en/hooks), [permissions](https://code.claude.com/docs/en/permissions), [sandboxing](https://code.claude.com/docs/en/sandboxing), [settings](https://code.claude.com/docs/en/settings), [plugin components](https://code.claude.com/docs/en/plugins/components), [plugin reference](https://code.claude.com/docs/en/plugins-reference), mods ([events](https://code.claude.com/docs/en/plugins/mods/events) and [administration](https://code.claude.com/docs/en/plugins/mods/admin)) and [changelog](https://code.claude.com/docs/en/changelog)
 - Anthropic: [the AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
 
 ## Used by
