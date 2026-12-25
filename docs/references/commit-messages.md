@@ -1,0 +1,88 @@
+# Commit messages
+
+## What the sources say
+
+**Conventional Commits 1.0.0**
+
+- It requires a type, a colon and a description. The scope, body and footers are optional.
+- It fixes the meaning of `feat` and `fix` only. Other types are allowed and have no effect on the version number.
+- A breaking change is marked with `!` or a `BREAKING CHANGE` footer. `!` alone is enough.
+- With squash merging, commits on a branch do not have to follow the format.
+- When a commit fits several types, it advises splitting the commit.
+
+**Types**
+
+| List | Types |
+|---|---|
+| commitlint's default | `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test` |
+| Angular | `build`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `test` |
+
+- commitlint describes `chore` as other changes that do not touch source or test files. Angular has no `chore`.
+- Angular uses a fixed list of scopes.
+
+**Subject**
+
+| Source | Length | Style |
+|---|---|---|
+| Git | 50 characters, as advice | Imperative, lowercase after a prefix, no full stop |
+| Chris Beams | Aim for 50, at most 72 | Imperative, capitalised, no full stop |
+| Linux kernel | At most 70 to 75 | Prefix names the part of the system |
+| Angular | No limit found | Imperative, lowercase, no full stop |
+| commitlint's default | At most 100 | Rejects a capital first letter and a full stop |
+
+- Chris Beams wrote in 2014 that GitHub cuts subjects longer than 72 characters. We did not find this in GitHub's documentation.
+
+**Body**
+
+- Git, the Linux kernel, Google and Chris Beams ask for the problem or the reason. Angular requires a body for every type except `docs`.
+- We found no standard for the body of a checkpoint commit made by an agent. agent-skills asks for the reason. aider writes only a subject.
+- Tools that track remaining work keep it in a file or the pull request, not in ordinary commit bodies.
+
+**When to commit**
+
+- agent-skills commits when tests pass and otherwise goes back. aider commits after every edit.
+- pstack allows one unfinished commit when work pauses. It starts with `wip:` and says if the code is broken.
+
+**Issue numbers**
+
+- `Closes #42` in a pull request description links the issue and closes it on merge. In a commit message it closes the issue but does not show the pull request as linked.
+
+**Tools that read commits**
+
+- release-please and semantic-release work out versions from commits. release-please reads `!` in the subject. The default preset of semantic-release does not.
+- changesets and GitHub's automatic release notes do not need a commit format.
+
+**Research**
+
+- Of 1,597 messages in five Java projects, about 44% lacked what was changed or why.
+- In a study of Conventional Commits, 30 of 52 problems collected from GitHub and Stack Overflow were about choosing the type. `chore` was criticised as too broad.
+- The median Claude Code message had 73 words, against 10 for humans in the same repositories.
+
+**Criticism**
+
+- Sumner Evans argues that the part of the system matters more than the type, and that changelogs and commit logs have different readers.
+
+## Limits of the evidence
+
+- We found no study that tests whether Conventional Commits improves messages, review or maintenance.
+- We found no study that measures whether reviewers read individual commits or their bodies.
+- The 52 problems show what people ask about, not how often users have trouble.
+- That semantic-release's default preset ignores `!` comes from reading its source and testing its pattern, not from running the tool.
+- Our scopes, the limit of three sentences and the rule that matches issue types to commit types are our own design.
+
+## Sources
+
+Read on 2026-12-25 by research subagents.
+
+- Format: [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), [commitlint's default rules](https://github.com/conventional-changelog/commitlint/blob/master/@commitlint/config-conventional/src/index.ts) and [Angular](https://github.com/angular/angular/blob/main/contributing-docs/commit-message-guidelines.md)
+- General advice: [git commit](https://git-scm.com/docs/git-commit#_discussion), [Git's own project](https://git-scm.com/docs/SubmittingPatches), [Chris Beams](https://cbea.ms/git-commit/), [Linux kernel](https://docs.kernel.org/process/submitting-patches.html) and [Google](https://google.github.io/eng-practices/review/developer/cl-descriptions.html)
+- Agents: [agent-skills](https://github.com/addyosmani/agent-skills/blob/main/skills/git-workflow-and-versioning/SKILL.md), [pstack on pausing](https://github.com/cursor/plugins/blob/main/harness/pstack/claude-code/skills/poteto-mode/playbooks/pause-safely.md), [aider](https://aider.chat/docs/git.html), [superpowers](https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md) and [Anthropic on long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+- Issue numbers: [linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
+- Release tools: [release-please](https://github.com/googleapis/release-please), [semantic-release](https://github.com/semantic-release/semantic-release), [its default parser](https://github.com/conventional-changelog/conventional-changelog/blob/master/packages/conventional-changelog-angular/src/parser.js), [changesets](https://github.com/changesets/changesets/blob/maintenance/v2/docs/detailed-explanation.md) and [GitHub release notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes)
+- Research: [message quality](https://arxiv.org/abs/2202.02974), [choosing a type](https://0x404.github.io/assets/pdf/conventional_commit.pdf) and [length of agents' messages](https://arxiv.org/abs/2610.36229)
+- Criticism: [Sumner Evans](https://sumnerevans.com/posts/software-engineering/stop-using-conventional-commits/)
+
+## Used by
+
+- The commit rules in [conventions/commits.md](../../conventions/commits.md)
+- The notes for steps 1.4, 1.6, 4.4 and 5.3 in [ROADMAP.md](../../ROADMAP.md)

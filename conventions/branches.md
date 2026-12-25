@@ -1,0 +1,53 @@
+# Branches
+
+We use trunk-based development with short-lived branches.
+
+- `main` is the only permanent branch. All work reaches it through a pull request.
+- Start every work branch from `main`, never from another work branch. Only a [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from a tag.
+- Use one branch for one task, worked on by one agent.
+- Merge a work branch within **two days** of creating it, including review time. If the work will not fit, split it into smaller tasks.
+- Keep at most **three work branches** open in the repository at once.
+
+**Why:** small changes are easier to review and tend to conflict less. The two limits are starting values that the trial project will test.
+
+## Updating from `main`
+
+Update a branch only when it has a conflict or needs new code from `main`. Every update after a review needs a new approval.
+
+- **After the first push,** use a merge commit. Never rebase, because that rewrites commits others have seen:
+
+  ```bash
+  gh pr update-branch 57
+  ```
+
+- **With a conflict,** merge `main` in your local copy instead, then fix and check the result before pushing.
+- **Before the first push,** you may rebase.
+- Keep the merge message that Git writes. It never reaches `main`, so it does not follow our commit format.
+
+## Names
+
+Name a work branch `prefix/issue-number-short-description`, such as `feat/42-reset-password-link`. This follows the Conventional Branch format.
+
+The prefix comes from the [issue type](issues.md#type):
+
+| Issue type | Prefix |
+|---|---|
+| `Feature` | `feat/` |
+| `Bug` | `fix/`, whether or not the bug is urgent |
+| `Task` | `chore/` |
+
+- Use only these three prefixes, in this short form.
+- Use only lowercase letters, digits and single hyphens after the prefix. A dot is allowed inside a version number.
+- If the work [does not need an issue](issues.md#when-an-issue-is-required), use `chore/` and leave the number out: `chore/correct-readme-typos`.
+
+### Names made by tools
+
+Some tools name the branch themselves, such as `worktree-<name>` or `claude/<name>`. An agent must rename such a branch before its first push:
+
+```bash
+git branch -m feat/42-reset-password-link
+```
+
+Bots such as Renovate, and cloud agents that push by themselves, may keep their own names.
+
+**Why:** the prefix and number show what a branch is for and which issue explains it. One prefix for each issue type leaves nothing to decide.
