@@ -2,7 +2,7 @@
 
 This is a living plan. When work on one step shows that something is missing or in the wrong place, propose the change, say why, and update this file once it is agreed.
 
-**Current step:** 1.5
+**Current step:** 1.6
 
 Phase, step, stage and other terms are defined in the [glossary](GLOSSARY.md).
 
@@ -24,7 +24,7 @@ These rules come first because all later work depends on them.
 | 1.2 | Issues and labels | Issue rules in [issues.md](conventions/issues.md), including issue types, issue templates, and label rules in [labels.md](conventions/labels.md) | Done |
 | 1.3 | Branch names and commit messages | Branch naming rules in [branches.md](conventions/branches.md), commit message format in [commits.md](conventions/commits.md), and the setting that controls the squash commit message in [merging.md](conventions/merging.md) | Done |
 | 1.4 | Pull requests and review | Pull request and review rules that also work for one person in [pull-requests.md](conventions/pull-requests.md), review criteria in [REVIEW.md](REVIEW.md), and who may merge in [merging.md](conventions/merging.md) | Done |
-| 1.5 | Milestones and projects | How both are used without repeating the status kept in this file | Not started |
+| 1.5 | Milestones and projects | Milestone rules in [milestones.md](conventions/milestones.md). Rules for issue status, choosing the next issue, the board and other trackers in [issues.md](conventions/issues.md), without GitHub Projects and without repeating the status kept in this file | Done |
 | 1.6 | Tools and common commands | Linters and formatters chosen for Markdown and configuration files; mise, lefthook, betterleaks and Renovate set up | Not started |
 | 1.7 | GitHub settings | Minimum repository settings, with alternatives where a GitHub plan lacks a feature | Not started |
 
@@ -96,6 +96,7 @@ Create each document when its condition is met, not before.
 | [conventions/commits.md](conventions/commits.md) | The commit message format is agreed | Created in Step 1.3 |
 | [conventions/pull-requests.md](conventions/pull-requests.md) | The pull request format is agreed | Created in Step 1.4 |
 | [REVIEW.md](REVIEW.md) | The first rule that applies only to review is agreed | Created in Step 1.4 |
+| [conventions/milestones.md](conventions/milestones.md) | The milestone rules are agreed | Created in Step 1.5 |
 | `docs/decisions/` | The first decision meets the test for a decision record above | Step 2.2 at the latest |
 | `CONSTRAINTS.md` | We decide to use it, and there is code to measure | After Step 4.5 |
 | `ARCHITECTURE.md` | There is a system structure to describe | After Step 5.3 |
@@ -104,7 +105,6 @@ Create each document when its condition is met, not before.
 
 ## Notes for later steps
 
-- **1.5:** decide how to show priority and status. Compare GitHub's own issue fields and statuses with labels and project fields before adding a label group.
 - **1.6:** if a tool checks commit messages, set it to our types, scopes and 72 characters. It must also check pull request titles, and accept `wip` only in checkpoint commits. Make Renovate's pull request titles follow the format too.
 - **1.6:** once the tools and CI are chosen, decide whether to add a `ci` commit type and a `tools` scope. Until then, use `chore` without a scope, or `chore(conventions)` for a check that enforces a Git or GitHub rule.
 - **1.6:** decide whether branches made by bots, such as Renovate, count towards the two-day and three-branch limits in [conventions/branches.md](conventions/branches.md).
@@ -120,12 +120,15 @@ Create each document when its condition is met, not before.
 - **2.2:** when deciding how far to rely on agent-skills, include its `constraint-driven-development` skill. Choose the format for decision records and write the first one here, unless an earlier step already needed one.
 - **2.2:** the maintainer has used agent-skills in other projects. Its stages and content worked well. It recommends some Git and review rules but does not fix them, so each project still had to settle its own. Weigh this when choosing between depending on it, adapting it and writing our own, and check where its advice conflicts with our rules, such as on [squash merging](docs/references/merge-methods.md).
 - **2.3:** turn [why Wongchon exists](README.md#why-it-exists) and [which projects it fits](README.md#which-projects-it-fits) into principles. Decide whether adopters may adjust anything, such as the 400 changed lines at which a pull request is split or explained, or nothing at all.
-- **3.2:** decide whether a label should mark an issue as ready for an agent to start, together with the points where a human must approve.
+- **3.2:** decide how to mark an issue as ready for an agent to start, together with the points where a human must approve. Compare a label with GitHub's issue statuses `Draft` and `Todo`, which [have no meaning here yet](conventions/issues.md#status).
 - **3.2:** replace the fixed list of changes that need every line read, in [REVIEW.md](REVIEW.md#read-every-line), with the risk levels chosen here.
 - **4.1:** choose the format and location of `intent.md`, then remove the exception for large work from [conventions/issues.md](conventions/issues.md#large-work). How it relates to issues is settled in the same section.
 - **4.3:** define the quality bar: thresholds, values that must not get worse, how exceptions are recorded, and a rule against weakening a check to make it pass.
 - **4.4:** when choosing a release tool, check that it reads `!` in the subject, because commits on `main` have no body. By default, semantic-release does not.
 - **4.4:** pull requests have no labels, but GitHub's automatic release notes group only by pull request labels. Prefer a tool that reads the commit type. If a label is needed, let a tool set it from the pull request title.
+- **4.4:** when choosing a release tool, consider letting it or a workflow close the [milestone](conventions/milestones.md#at-a-release), which the agent does by hand until then.
+- **4.4:** a release tool that works out the version from commits can choose a different number from the milestone's title. Decide which one leads. The title follows the Git tag, so deciding whether tags start with `v` settles both.
+- **4.5:** setup must include the [board](conventions/issues.md#board), which a person creates on the website. Check first whether GitHub has added a way to do it with the API. Issue statuses and boards are still in public preview, so check that they work as our rules say.
 - **4.5:** choose where an adopter's quality bar lives: a `CONSTRAINTS.md` file at the root or the tools' own configuration. This repository does not have that file, because there is no code to measure yet. Keep that exact name if we reuse the sample check from agent-skills, because it silently skips any other.
 - **4.5:** an adopter's account may have renamed or removed the issue types `Bug`, `Feature` and `Task`. Templates then lose the type without a warning, and `gh issue create --type` fails after it has created the issue. Setup must check for all three first, such as with `gh api repos/OWNER/REPO/issue-types`.
 - **4.5:** for an existing project whose [process differs](README.md#which-projects-it-fits), decide how setup finds the rules that differ and shows them before changing anything, and what happens to issues, commits and open pull requests made before the change.
