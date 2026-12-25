@@ -84,7 +84,9 @@ An agent reviews first, then a human. The human's decision to merge is the appro
 ### The agent's review
 
 - Start an agent that has not seen the author's conversation. It may read the issue, the pull request and the whole repository, but must not edit files.
-- The author agent checks that each finding is real before fixing it.
+- Post every finding on the pull request, as the reviewer wrote it. The author agent must not leave one out or reword it.
+- The author agent checks that each finding is real before fixing it. If it is not, the author agent replies with the reason.
+- If there are no findings, post one comment on the main page: `No problems found. Reviewed at <commit>.`
 - Stop after two rounds. The second looks only at what was fixed. A human decides what is left.
 - Skip this review only when the change leaves meaning and behaviour the same.
 
