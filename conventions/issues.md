@@ -38,6 +38,14 @@ Do not add, rename or delete a type. Types are managed for a whole account, so a
 - Make the work clear, and leave only one way to read it. This matters more than keeping the title short.
 - Do not add a prefix such as `[Bug]`. The [issue type](#type) already shows it.
 
+Before creating an issue, read its title alone, as it appears in a list. Fix the title if:
+
+- it needs the chat, the parent issue or the roadmap to make sense, such as `Run the checks` when nothing says which checks
+- it sounds like a single action, but the work sets up something that keeps running, such as `Scan for secrets`
+- it leaves out a main part of the acceptance criteria
+
+An agent also shows the human the exact titles in chat, not a translation or a summary, and waits for a yes before it creates the issues.
+
 ## Content
 
 Start from a template. Each one explains its own sections.
