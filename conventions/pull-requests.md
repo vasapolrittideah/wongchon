@@ -38,7 +38,9 @@ Write one bullet for each check. Start it with a result, and put problems first:
 - PASSED: requested a reset link; the email appeared in the local mail viewer.
 ```
 
-Write only results you saw, never ones you expect. A command that prints a message such as `No tests yet` has checked nothing, so never count it as `PASSED`. Do not use checkboxes, use an emoji in place of the word, or paste output from CI.
+Write only results you saw, never ones you expect. Do not use checkboxes, use an emoji in place of the word, or paste output from CI.
+
+A command that prints a message such as `No tests yet` has checked nothing, so never count it as `PASSED`. Write `NOT TESTED` if it should have checked something in this change, such as new code in a project that has no tests yet. Otherwise leave it out.
 
 ### Creating it with `gh`
 
