@@ -2,7 +2,7 @@
 
 This is a living plan. When work on one step shows that something is missing or in the wrong place, propose the change, say why, and update this file once it is agreed.
 
-**Current step:** 1.4
+**Current step:** 1.5
 
 Phase, step, stage and other terms are defined in the [glossary](GLOSSARY.md).
 
@@ -23,7 +23,7 @@ These rules come first because all later work depends on them.
 | 1.1 | Branch strategy, merging and the first documents | [Branch](conventions/branches.md) and [merge](conventions/merging.md) rules, the first set of documents, and the document layout in [AGENTS.md](AGENTS.md) | Done |
 | 1.2 | Issues and labels | Issue rules in [issues.md](conventions/issues.md), including issue types, issue templates, and label rules in [labels.md](conventions/labels.md) | Done |
 | 1.3 | Branch names and commit messages | Branch naming rules in [branches.md](conventions/branches.md), commit message format in [commits.md](conventions/commits.md), and the setting that controls the squash commit message in [merging.md](conventions/merging.md) | Done |
-| 1.4 | Pull requests and review | Pull request and review rules that also work for one person in [pull-requests.md](conventions/pull-requests.md), review criteria in [REVIEW.md](REVIEW.md), and who may merge in [merging.md](conventions/merging.md) | In progress |
+| 1.4 | Pull requests and review | Pull request and review rules that also work for one person in [pull-requests.md](conventions/pull-requests.md), review criteria in [REVIEW.md](REVIEW.md), and who may merge in [merging.md](conventions/merging.md) | Done |
 | 1.5 | Milestones and projects | How both are used without repeating the status kept in this file | Not started |
 | 1.6 | Tools and common commands | Linters and formatters chosen for Markdown and configuration files; mise, lefthook, betterleaks and Renovate set up | Not started |
 | 1.7 | GitHub settings | Minimum repository settings, with alternatives where a GitHub plan lacks a feature | Not started |
@@ -104,11 +104,11 @@ Create each document when its condition is met, not before.
 
 ## Notes for later steps
 
-- **1.4:** publish the first documents in groups, one pull request at a time. The last group is `AGENTS.md` and `CLAUDE.md`. After it is merged, one more pull request closes this step: it removes the starting note from [conventions/issues.md](conventions/issues.md), marks Step 1.4 as done and updates the current step above. That pull request does not need an issue. Every change after it does.
 - **1.5:** decide how to show priority and status. Compare GitHub's own issue fields and statuses with labels and project fields before adding a label group.
 - **1.6:** if a tool checks commit messages, set it to our types, scopes and 72 characters. It must also check pull request titles, and accept `wip` only in checkpoint commits. Make Renovate's pull request titles follow the format too.
 - **1.6:** once the tools and CI are chosen, decide whether to add a `ci` commit type and a `tools` scope. Until then, use `chore` without a scope, or `chore(conventions)` for a check that enforces a Git or GitHub rule.
 - **1.6:** decide whether branches made by bots, such as Renovate, count towards the two-day and three-branch limits in [conventions/branches.md](conventions/branches.md).
+- **1.6:** Claude Code has an `attribution` setting for the text it adds to commits and pull requests. Test whether setting it in this repository makes agents write [our co-author line](conventions/commits.md#co-author-line) and [closing line](CONTRIBUTING.md#text-written-by-an-agent) without being told, and whether its `sessionUrl` part keeps session links out. See [commit-messages.md](docs/references/commit-messages.md).
 - **1.7:** the squash message settings in [conventions/merging.md](conventions/merging.md) were applied early, in Step 1.3. Include them in the minimum settings.
 - **1.7:** allow squash merge only, because merge commits and rebase merges are still allowed. Turn on `delete_branch_on_merge`, so that a merge on the website also deletes the remote branch.
 - **1.7:** consider a separate GitHub account or app for the agent as an optional setup. The human could then approve on GitHub, because authors cannot approve their own pull requests. Compare the settings for required approvals, old approvals and unresolved comments too.
@@ -119,12 +119,13 @@ Create each document when its condition is met, not before.
 - **2.2:** when deciding how far to rely on agent-skills, include its `constraint-driven-development` skill. Choose the format for decision records and write the first one here, unless an earlier step already needed one.
 - **3.2:** decide whether a label should mark an issue as ready for an agent to start, together with the points where a human must approve.
 - **3.2:** replace the fixed list of changes that need every line read, in [REVIEW.md](REVIEW.md#read-every-line), with the risk levels chosen here.
-- **4.1:** choose the format and location of `intent.md`. How it relates to issues is settled in [conventions/issues.md](conventions/issues.md).
+- **4.1:** choose the format and location of `intent.md`, then remove the exception for large work from [conventions/issues.md](conventions/issues.md#large-work). How it relates to issues is settled in the same section.
 - **4.3:** define the quality bar: thresholds, values that must not get worse, how exceptions are recorded, and a rule against weakening a check to make it pass.
 - **4.4:** when choosing a release tool, check that it reads `!` in the subject, because commits on `main` have no body. By default, semantic-release does not.
 - **4.4:** pull requests have no labels, but GitHub's automatic release notes group only by pull request labels. Prefer a tool that reads the commit type. If a label is needed, let a tool set it from the pull request title.
 - **4.5:** choose where an adopter's quality bar lives: a `CONSTRAINTS.md` file at the root or the tools' own configuration. This repository does not have that file, because there is no code to measure yet. Keep that exact name if we reuse the sample check from agent-skills, because it silently skips any other.
 - **4.5:** an adopter's account may have renamed or removed the issue types `Bug`, `Feature` and `Task`. Templates then lose the type without a warning, and `gh issue create --type` fails after it has created the issue. Setup must check for all three first, such as with `gh api repos/OWNER/REPO/issue-types`.
+- **5.1:** a cloud session hosted by Anthropic ignores the plugin marketplaces that a repository lists in its settings, according to [the documentation](docs/references/cloud-sessions.md). Find out how an adopter who works in the cloud can get the Wongchon plugin.
 - **5.3:** a pull request is reviewed first by an agent that has not seen the author's conversation. Until the plugin exists, start an ordinary subagent for this. When the folder structure is known, plan a reviewer file in the plugin's `agents/` folder that can read but not edit.
 - **5.3:** block an agent from merging a pull request that a human has not approved. Until then, only the written rule in [conventions/merging.md](conventions/merging.md#who-merges) prevents it.
 - **5.3:** match each part of the quality bar to a hook or CI check that really blocks.

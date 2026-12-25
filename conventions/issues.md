@@ -4,8 +4,6 @@ An issue describes one piece of work: why it is needed, and how we will know it 
 
 ## When an issue is required
 
-This rule starts when Step 1.4 of the [roadmap](../ROADMAP.md) is done, after all of the first documents are published. Work before then does not need an issue.
-
 Open an issue before starting any change. There are only two exceptions:
 
 - Fixing typos, broken links or formatting, when the meaning and behaviour stay the same.
@@ -52,6 +50,8 @@ Start from a template. Each one explains its own sections.
 Work that needs several pull requests gets a parent issue with sub-issues, one level deep. The parent states the overall goal and has no branch or pull request of its own.
 
 Large work also gets an `intent.md`, which holds what is wanted and why. The parent issue sums it up briefly and links to it. Smaller work does not need one, because the Context section does that job.
+
+**Until Step 4.1 of the [roadmap](../ROADMAP.md) is done, large work does not need an `intent.md`,** because its format is not chosen yet. Write what is wanted and why in the Context section of the parent issue, then go straight to splitting the work into sub-issues.
 
 1. Open the parent issue, and a first sub-issue for writing `intent.md`.
 2. When `intent.md` is merged, split the rest of the work into sub-issues.
