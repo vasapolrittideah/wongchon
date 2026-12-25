@@ -33,9 +33,14 @@
 
 - gemini-cli closes pull requests that have no issue. goose makes exceptions for dependency updates, releases and urgent security fixes. BMAD accepts small fixes without one.
 
+## What we observed
+
+On 2026-12-26 we reviewed the titles of issues #15 to #22 in this repository, which an agent had written from a plan in the chat. We renamed all eight. Some needed the plan to make sense, such as `Run the checks in GitHub Actions`. Others sounded like a single action although the work sets up something lasting, such as `Scan for secrets with betterleaks`. One, `Check the format of Markdown and configuration files`, left out that the work also finds other mistakes. The agent had read the title rule, but nothing told it to check the result.
+
 ## Limits of the evidence
 
 - The vendors' advice for agents comes without data.
+- Our own observation covers eight titles by one agent. The check for unclear titles comes from it, and we have not tested whether the check helps.
 - The Copilot study shows correlation only, covers one agent, and used a language model to score the issues.
 - Studies of whether templates speed up fixing issues disagree. We read only the abstract of one of them.
 - Rules on when an issue is required mostly manage outside contributors. We found nothing about a small team's own work.
