@@ -104,7 +104,7 @@ Create each document when its condition is met, not before.
 
 ## Notes for later steps
 
-- **1.4:** publish the first documents in groups, one pull request at a time. After the last group, every change needs an issue, so remove the starting note from [conventions/issues.md](conventions/issues.md) and mark this step as done.
+- **1.4:** publish the first documents in groups, one pull request at a time. The last group is `AGENTS.md` and `CLAUDE.md`. After it is merged, one more pull request closes this step: it removes the starting note from [conventions/issues.md](conventions/issues.md), marks Step 1.4 as done and updates the current step above. That pull request does not need an issue. Every change after it does.
 - **1.5:** decide how to show priority and status. Compare GitHub's own issue fields and statuses with labels and project fields before adding a label group.
 - **1.6:** if a tool checks commit messages, set it to our types, scopes and 72 characters. It must also check pull request titles, and accept `wip` only in checkpoint commits. Make Renovate's pull request titles follow the format too.
 - **1.6:** once the tools and CI are chosen, decide whether to add a `ci` commit type and a `tools` scope. Until then, use `chore` without a scope, or `chore(conventions)` for a check that enforces a Git or GitHub rule.
@@ -112,8 +112,8 @@ Create each document when its condition is met, not before.
 - **1.7:** the squash message settings in [conventions/merging.md](conventions/merging.md) were applied early, in Step 1.3. Include them in the minimum settings.
 - **1.7:** allow squash merge only, because merge commits and rebase merges are still allowed. Turn on `delete_branch_on_merge`, so that a merge on the website also deletes the remote branch.
 - **1.7:** consider a separate GitHub account or app for the agent as an optional setup. The human could then approve on GitHub, because authors cannot approve their own pull requests. Compare the settings for required approvals, old approvals and unresolved comments too.
-- **1.7:** posts from a cloud session show "with Claude" next to the person's name, because they go through the Claude app on GitHub. Posts made with `gh` on a computer do not, and we found no supported way to change that. When comparing a separate app for the agent, include which name and logo it would show.
-- **1.7:** Claude Code's documentation says that `gh pr` and `gh issue` do not work in cloud sessions, and that `gh api` does. Our rules use the first two. Test this, then decide how the rules support people who work in the cloud.
+- **1.7:** posts from a cloud session show "with Claude" next to the person's name, because they go through the Claude app on GitHub. Posts made with `gh` on a computer do not, and we found no supported way to change that. When comparing a separate app for the agent, include which name and logo it would show. See [cloud-sessions.md](docs/references/cloud-sessions.md).
+- **1.7:** `gh pr` and `gh issue` do not work in cloud sessions, according to [the documentation](docs/references/cloud-sessions.md), but `gh api` does. Our rules use the first two. Test this, then decide how the rules support people who work in the cloud.
 - **1.7:** test that a free private repository can allow squash merge only. We have one report that it can.
 - **2.2:** when deciding how far to rely on agent-skills, include its `constraint-driven-development` skill. Choose the format for decision records and write the first one here, unless an earlier step already needed one.
 - **3.2:** decide whether a label should mark an issue as ready for an agent to start, together with the points where a human must approve.

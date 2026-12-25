@@ -13,4 +13,4 @@ Add a term when its meaning is agreed and people could misread it. Say what the 
 | **Quality bar** | The measurable minimum that work must meet before it ships. | Do not say "constraints", except in the file name `CONSTRAINTS.md`. |
 | **Session** | One conversation with an AI agent, such as a Claude Code session. | Not a step. |
 | **Stage** | One of the six parts of the development cycle: Plan, Design, Build, Test, Deploy and Maintain. | Not a phase. |
-| **Step** | A numbered unit of work in the roadmap, such as Step 1.2. One step may take several sessions. | Not a session. |
+| **Step** | A numbered unit of work in the roadmap, such as Step 1.2. One step may take several sessions. | Not a session. In a list of instructions, "step 1" with a small letter keeps its ordinary meaning. |

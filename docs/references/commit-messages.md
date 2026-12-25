@@ -85,4 +85,4 @@ Read on 2026-12-25 by research subagents.
 ## Used by
 
 - The commit rules in [conventions/commits.md](../../conventions/commits.md)
-- The notes for steps 1.4, 1.6, 4.4 and 5.3 in [ROADMAP.md](../../ROADMAP.md)
+- The notes for steps 1.6, 4.4 and 5.3 in [ROADMAP.md](../../ROADMAP.md)
