@@ -29,7 +29,7 @@ How others take an agent through one task, and what is known about using several
 
 - Anthropic describes an advisor as a stronger model that guides the agent doing the work. It uses no tools and writes nothing for the person.
 - Anthropic reports that Sonnet with Opus 4.6 as its advisor scored 2.7 percentage points higher than Sonnet alone on a coding benchmark, SWE-bench Multilingual, at 11.9% lower cost per task.
-- Claude Code has this built in as `/advisor`. It is deprecated and turns off in January 2027, unless `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` is set to `1`. The documentation says that Claude Code now works best without it, and recommends one strong model instead.
+- Claude Code has this built in as `/advisor`. It is deprecated and turns off in January 2027, unless `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` is set to `1`. The documentation says that Claude Code is now tuned to run without it, and recommends one strong model instead.
 
 **Notes and failed attempts**
 
