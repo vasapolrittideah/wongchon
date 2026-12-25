@@ -27,6 +27,7 @@ There is no code yet. The tech stack and the plugin's folder structure are chose
 ## How to work
 
 - Research with a subagent before relying on outside facts, including ones you think you know. If you are a subagent, do the research yourself. List the links at the end of your reply.
+- Search however you like, but base each claim on the original source: official documentation, source code, a specification or the study itself. Use a blog post for its author's own experience, not as proof of a general fact. Open the page before citing it, and say so when the evidence is weak.
 - When a choice is open, present the options and let the human decide. Handle one topic at a time.
 - When you are stuck, ask. Do not guess or invent an answer.
 
