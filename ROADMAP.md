@@ -25,7 +25,7 @@ These rules come first because all later work depends on them.
 | 1.3 | Branch names and commit messages | Branch naming rules in [branches.md](conventions/branches.md), commit message format in [commits.md](conventions/commits.md), and the setting that controls the squash commit message in [merging.md](conventions/merging.md) | Done |
 | 1.4 | Pull requests and review | Pull request and review rules that also work for one person in [pull-requests.md](conventions/pull-requests.md), review criteria in [REVIEW.md](REVIEW.md), and who may merge in [merging.md](conventions/merging.md) | Done |
 | 1.5 | Milestones and projects | Milestone rules in [milestones.md](conventions/milestones.md). Rules for issue status, choosing the next issue, the board and other trackers in [issues.md](conventions/issues.md), without GitHub Projects and without repeating the status kept in this file | Done |
-| 1.6 | Tools and common commands | Linters and formatters chosen for Markdown and configuration files; mise, lefthook, betterleaks and Renovate set up | Not started |
+| 1.6 | Tools and common commands | Linters and formatters chosen for Markdown and configuration files; [common commands](COMMANDS.md), mise, lefthook, betterleaks and Renovate set up | In progress |
 | 1.7 | GitHub settings | Minimum repository settings, with alternatives where a GitHub plan lacks a feature | Not started |
 
 ## Phase 2: Foundation
@@ -98,6 +98,7 @@ Create each document when its condition is met, not before.
 | [conventions/pull-requests.md](conventions/pull-requests.md) | The pull request format is agreed | Created in Step 1.4 |
 | [REVIEW.md](REVIEW.md) | The first rule that applies only to review is agreed | Created in Step 1.4 |
 | [conventions/milestones.md](conventions/milestones.md) | The milestone rules are agreed | Created in Step 1.5 |
+| [COMMANDS.md](COMMANDS.md) | The common commands are agreed | Created in Step 1.6 |
 | `docs/decisions/` | The first decision meets the test for a decision record above | Step 2.2 at the latest |
 | `CONSTRAINTS.md` | We decide to use it, and there is code to measure | After Step 4.5 |
 | `ARCHITECTURE.md` | There is a system structure to describe | After Step 5.3 |

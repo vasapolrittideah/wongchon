@@ -14,6 +14,7 @@ There is no code yet. The tech stack and the plugin's folder structure are chose
 - Before opening or updating a pull request, or answering a review: [conventions/pull-requests.md](conventions/pull-requests.md).
 - Before reviewing, or posting a comment on a pull request: [REVIEW.md](REVIEW.md) and the [review rules](conventions/pull-requests.md#review).
 - Before merging, or cleaning up after a merge: [conventions/merging.md](conventions/merging.md).
+- Before setting up a clone, or adding or changing a command: [COMMANDS.md](COMMANDS.md).
 - Before any other Git or GitHub work, such as a release: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Before starting or proposing work: [ROADMAP.md](ROADMAP.md).
 - Before naming something or writing a document: [GLOSSARY.md](GLOSSARY.md).
@@ -29,6 +30,7 @@ There is no code yet. The tech stack and the plugin's folder structure are chose
 - Research with a subagent before relying on outside facts, including ones you think you know. If you are a subagent, do the research yourself. List the links at the end of your reply.
 - Search however you like, but base each claim on the original source: official documentation, source code, a specification or the study itself. Use a blog post for its author's own experience, not as proof of a general fact. Open the page before citing it, and say so when the evidence is weak.
 - When a choice is open, present the options and let the human decide. Handle one topic at a time.
+- Run `mise run check` before opening or updating a pull request.
 - When you are stuck, ask. Do not guess or invent an answer.
 
 ## Documents

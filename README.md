@@ -34,6 +34,7 @@ Wongchon will be tested on a trial project before any real project depends on it
 |---|---|
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Where to find the Git and GitHub rules, and which are still open |
 | [conventions/](conventions/) | Git and GitHub rules, one file per topic |
+| [COMMANDS.md](COMMANDS.md) | How to set up a clone, and the commands every project has |
 | [AGENTS.md](AGENTS.md) | Instructions for AI agents working in this repository |
 | [ROADMAP.md](ROADMAP.md) | Phases, steps and current status |
 | [GLOSSARY.md](GLOSSARY.md) | Words with a fixed meaning in this project |

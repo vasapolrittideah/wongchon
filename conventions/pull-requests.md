@@ -38,7 +38,7 @@ Write one bullet for each check. Start it with a result, and put problems first:
 - PASSED: requested a reset link; the email appeared in the local mail viewer.
 ```
 
-Write only results you saw, never ones you expect. Do not use checkboxes, use an emoji in place of the word, or paste output from CI.
+Write only results you saw, never ones you expect. A command that prints a message such as `No tests yet` has checked nothing, so never count it as `PASSED`. Do not use checkboxes, use an emoji in place of the word, or paste output from CI.
 
 ### Creating it with `gh`
 
@@ -74,7 +74,7 @@ The agent that wrote the change checks that:
 
 1. Every acceptance criterion in the issue is met. If one cannot be met, stop and ask the human. Then change the issue, or move that part to a new one, before asking for review.
 2. It has read the whole diff, and nothing in it is unrelated.
-3. CI passes, if there is CI.
+3. `mise run check` passes, and so does CI, if there is CI.
 4. The title and description are complete and match the final code.
 5. Work that a `wip:` commit left open is finished.
 
