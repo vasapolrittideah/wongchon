@@ -62,6 +62,13 @@
 
 - Sumner Evans argues that the part of the system matters more than the type, and that changelogs and commit logs have different readers.
 
+**Text that Claude Code adds**
+
+- By default, Claude Code ends a commit with a co-author line that names the model, and a pull request description with a line that says it was generated with Claude Code.
+- The settings `attribution.commit` and `attribution.pr` replace these texts. They can be set in any settings file, including the one in a repository.
+- The page we read names no such setting for issues or comments.
+- Claude Code tells the agent that a person's own instructions, such as a `CLAUDE.md`, come before these texts, unless an organisation's managed settings set them.
+
 ## Limits of the evidence
 
 - We found no study that tests whether Conventional Commits improves messages, review or maintenance.
@@ -69,6 +76,7 @@
 - The 52 problems show what people ask about, not how often users have trouble.
 - That semantic-release's default preset ignores `!` comes from reading its source and testing its pattern, not from running the tool.
 - Our scopes, the limit of three sentences and the rule that matches issue types to commit types are our own design.
+- We have not tested the `attribution` settings.
 
 ## Sources
 
@@ -80,6 +88,7 @@ Read on 2026-12-25 by research subagents.
 - Issue numbers: [linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
 - Release tools: [release-please](https://github.com/googleapis/release-please), [semantic-release](https://github.com/semantic-release/semantic-release), [its default parser](https://github.com/conventional-changelog/conventional-changelog/blob/master/packages/conventional-changelog-angular/src/parser.js), [changesets](https://github.com/changesets/changesets/blob/maintenance/v2/docs/detailed-explanation.md) and [GitHub release notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes)
 - Research: [message quality](https://arxiv.org/abs/2202.02974), [choosing a type](https://0x404.github.io/assets/pdf/conventional_commit.pdf) and [length of agents' messages](https://arxiv.org/abs/2610.36229)
+- Text that Claude Code adds: [its settings reference](https://code.claude.com/docs/en/settings-reference#attribution)
 - Criticism: [Sumner Evans](https://sumnerevans.com/posts/software-engineering/stop-using-conventional-commits/)
 
 ## Used by
