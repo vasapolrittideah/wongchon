@@ -100,7 +100,7 @@ Create each document when its condition is met, not before.
 | `CONSTRAINTS.md` | We decide to use it, and there is code to measure | After Step 4.5 |
 | `ARCHITECTURE.md` | There is a system structure to describe | After Step 5.3 |
 | `docs/installation.md` | There is a plugin to install | Phase 7 |
-| `SECURITY.md` | Before Wongchon is opened to the public | Not set |
+| `SECURITY.md` | The first version that people can install is about to be released | Phase 7 |
 
 ## Notes for later steps
 
@@ -114,6 +114,7 @@ Create each document when its condition is met, not before.
 - **1.7:** consider a separate GitHub account or app for the agent as an optional setup. The human could then approve on GitHub, because authors cannot approve their own pull requests. Compare the settings for required approvals, old approvals and unresolved comments too.
 - **1.7:** posts from a cloud session show "with Claude" next to the person's name, because they go through the Claude app on GitHub. Posts made with `gh` on a computer do not, and we found no supported way to change that. When comparing a separate app for the agent, include which name and logo it would show. See [cloud-sessions.md](docs/references/cloud-sessions.md).
 - **1.7:** `gh pr` and `gh issue` do not work in cloud sessions, according to [the documentation](docs/references/cloud-sessions.md), but `gh api` does. Our rules use the first two. Test this, then decide how the rules support people who work in the cloud.
+- **1.7:** decide whether to turn on GitHub's private vulnerability reporting, which is off in this repository. It gives people a private way to report a security problem before `SECURITY.md` exists.
 - **1.7:** test that a free private repository can allow squash merge only. We have one report that it can.
 - **2.2:** when deciding how far to rely on agent-skills, include its `constraint-driven-development` skill. Choose the format for decision records and write the first one here, unless an earlier step already needed one.
 - **3.2:** decide whether a label should mark an issue as ready for an agent to start, together with the points where a human must approve.
