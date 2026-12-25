@@ -81,10 +81,10 @@ GitHub gives every new issue a status and changes most of them by itself. The ag
 | `In review` | GitHub | A pull request that is ready for review and says `Closes #42` is opened |
 | `Done`, `Not planned`, `Duplicate` | GitHub | The issue is closed, depending on the reason |
 
-1. **Before the first change,** read the status of the issue. Set `In progress` only if it is `Backlog` or `Todo`, or if an old issue has no status:
+1. **Before the first change,** read the status of the issue. Set `In progress` only if it is `Backlog` or `Todo`, or if an old issue that is still open has no status:
 
    ```bash
-   gh api 'repos/{owner}/{repo}/issues/42' --jq .status.name
+   gh api 'repos/{owner}/{repo}/issues/42' --jq '[.state, .status.name] | @tsv'
    gh api -X PATCH 'repos/{owner}/{repo}/issues/42' -f status="In progress"
    ```
 
