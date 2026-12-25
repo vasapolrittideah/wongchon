@@ -1,0 +1,71 @@
+# Agent workflow
+
+How others take an agent through one task, and what is known about using several agents, notes and improvement loops. See the [glossary](../../GLOSSARY.md) for what "agent workflow" means here.
+
+## What the sources say
+
+**Steps for one task**
+
+- agent-skills works through one task in this order: read the acceptance criteria, load the context, write a failing test, write the least code that passes, run all tests, build, commit, then mark the task as done.
+- Its automatic mode asks for one approval at the start. After that it stops only for a failure it cannot fix, something unclear or a risky step.
+- pstack's order for a feature is to trace the existing code, design, check whether to split the work, delegate the code, verify, make small commits, challenge a design that is in dispute, and open a pull request. The lead agent keeps the design and the review.
+- Anthropic's setup for long-running agents starts every session by reading the progress notes and the Git log and running a basic test. The session then does one feature, commits and updates the notes.
+
+**Checking and stopping**
+
+- Claude Code's best practices advise giving the agent a check with a clear result, such as a test, and asking for the command and its output as evidence.
+- Anthropic found that agents tend to praise their own work. A separate, sceptical evaluator helped, but it took several rounds of tuning. The two agents agreed on what "done" means before any code was written.
+- Anthropic advises stop conditions, such as a maximum number of rounds.
+- Claude Code's `/goal` keeps a session working until a small model judges that a condition is met or impossible. It also ends on an error that the person must fix, and pauses after several turns without any tool use. The small model runs no tools and sees only what the conversation shows.
+
+**One agent or several**
+
+- Anthropic advises the simplest solution that works, and testing each part of a setup again when a new model arrives.
+- It reports that, in its own data, multi-agent systems use about 15 times the tokens of a chat. It also says that most coding work has fewer parts that can run in parallel than research has.
+- In a controlled comparison from December 2026, an optimised single agent matched or beat every multi-agent setup on the newest models tested, usually at a lower cost.
+- In a study of parallel subagents for coding from November 2026, they scored 1 to 5 points higher at up to 3.8 times the cost on tasks drawn at random. At equal cost, a single agent matched or beat them on those tasks. The gain was larger on hard tasks, but the authors say that it shrinks with newer models. In runs extended for many hours on three hard tasks, subagents ended clearly higher at equal cost on only one. They helped when a single agent stopped checking too early or a long session stalled.
+
+**An agent that only advises**
+
+- Anthropic describes an advisor as a stronger model that guides the agent doing the work. It uses no tools and writes nothing for the person.
+- Anthropic reports that Sonnet with Opus 4.6 as its advisor scored 2.7 percentage points higher than Sonnet alone on a coding benchmark, SWE-bench Multilingual, at 11.9% lower cost per task.
+- Claude Code has this built in as `/advisor`. It is deprecated and turns off in January 2027, unless `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` is set to `1`. The documentation says that Claude Code is now tuned to run without it, and recommends one strong model instead.
+
+**Notes and failed attempts**
+
+- Anthropic describes a `NOTES.md` file outside the context window as a memory that costs little to keep.
+- The AI-native SDLC playbook updates `plan.md` when the work departs from it. We found no record of failed attempts in the playbook.
+- agent-skills records failed attempts only for performance work: the idea, the result, the verdict and the reason, in the pull request or in `PERF.md`.
+- pstack has a decision log that only grows and is not committed by default.
+- In one test, notes that included failures moved the share of solved tasks from 53% to 54.4%. In another, a full memory system beat the baseline on every benchmark. Only storing the records, without the rest of the system, raised the score on one benchmark and lowered it on another.
+- In the same second study, 57% of the eligible records linked to a file later saw that file change, so old notes can go out of date.
+- After Claude Code compacts a conversation, it reads the `CLAUDE.md` at the project root again. Instructions given only in the conversation can be lost.
+- What a `SessionStart` hook prints is added to the context. Without a matcher, the hook also runs after a resume, `/clear` and compaction. The text is limited to 10,000 characters. Above that, Claude gets a file path and a short preview.
+
+**Improvement loops with a number as the goal**
+
+- pstack's Hillclimb playbook uses one metric and a fixed way of measuring it. It makes one change at a time, keeps or reverts it, and stops on a set condition after a minimum number of attempts. Every attempt is logged, and the log is read before the next one.
+- agent-skills reverts a performance change that makes no difference.
+
+## Limits of the evidence
+
+- The first ideas came from the maintainer's notes on a talk. We did not find the original, so nothing here relies on it.
+- Advice from Anthropic, agent-skills and pstack is experience, not a measured comparison.
+- The studies are on arXiv, and we did not confirm that any was peer reviewed. Most comparisons in the study of parallel subagents had only one to three runs, on projects built from nothing.
+- Both studies of notes test the authors' own tool. The first ran the same tasks a second time, which favours notes.
+- We found no study of notes kept by hand.
+- The result for the advisor is Anthropic's own test on older models, averaged over five trials of 300 problems. We found no independent test, and none of an advisor that reads the project's notes.
+
+## Sources
+
+Read on 2026-12-25 and 2026-12-26 by research subagents. Another subagent checked these claims against the sources.
+
+- Anthropic: [building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps), [the multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [context engineering for agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [the advisor strategy](https://claude.com/blog/the-advisor-strategy) and [the AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
+- Claude Code: [best practices](https://code.claude.com/docs/en/best-practices), [`/goal`](https://code.claude.com/docs/en/goal), [memory](https://code.claude.com/docs/en/memory), [hooks](https://code.claude.com/docs/en/hooks) and [advisor](https://code.claude.com/docs/en/advisor)
+- agent-skills: [the build command](https://github.com/addyosmani/agent-skills/blob/main/.claude/commands/build.md) and [performance optimization](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/SKILL.md)
+- pstack: [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [Hillclimb](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md) and [the decision log](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md)
+- Research: [single agent against multi-agent](https://arxiv.org/abs/2612.28759), [parallel subagents for coding](https://arxiv.org/abs/2611.33893), [Confucius](https://arxiv.org/abs/2512.10398) and [MemTrace](https://arxiv.org/abs/2610.04838), the two studies of notes
+
+## Used by
+
+- Step 3.3 and the notes for steps 3.3 and 4.3 in [ROADMAP.md](../../ROADMAP.md)
