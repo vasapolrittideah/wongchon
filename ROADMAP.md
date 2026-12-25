@@ -42,7 +42,8 @@ These rules come first because all later work depends on them.
 |---|---|---|---|
 | 3.1 | Stages | The playbook's six stages adapted to solo developers and small teams, with handoffs | Not started |
 | 3.2 | Human checkpoints | Where a human must decide, based on risk level | Not started |
-| 3.3 | Sample task | One task walked through the whole cycle on paper | Not started |
+| 3.3 | Agent workflow | The steps an agent follows for one issue, from start to finish, including when it stops and asks | Not started |
+| 3.4 | Sample task | One task walked through the whole cycle on paper | Not started |
 
 ## Phase 4: Standards for each stage
 
@@ -122,7 +123,13 @@ Create each document when its condition is met, not before.
 - **2.3:** turn [why Wongchon exists](README.md#why-it-exists) and [which projects it fits](README.md#which-projects-it-fits) into principles. Decide whether adopters may adjust anything, such as the 400 changed lines at which a pull request is split or explained, or nothing at all.
 - **3.2:** decide how to mark an issue as ready for an agent to start, together with the points where a human must approve. Compare a label with GitHub's issue statuses `Draft` and `Todo`, which [have no use here yet](conventions/issues.md#status).
 - **3.2:** replace the fixed list of changes that need every line read, in [REVIEW.md](REVIEW.md#read-every-line), with the risk levels chosen here.
+- **3.3:** the Git and GitHub rules cover the start and the end of a task. Decide what happens in between: how the agent studies the issue and the code, when it writes a plan, and how it checks its work. Use the checkpoints from Step 3.2 to decide when a human approves the plan. See [agent-workflow.md](docs/references/agent-workflow.md).
+- **3.3:** decide when an agent stops trying and asks. Compare a number of failed attempts, a time limit and no progress on a measured result.
+- **3.3:** decide whether to record attempts that failed, and where. Compare a note for each issue, the pull request and one permanent file such as `NOTES.md`, which can go out of date and repeat the pull request or a decision record. Decide too how lasting lessons move into the documents.
+- **3.3:** decide when an agent uses subagents. Compare one main agent for each issue, with subagents only for research and checking, with several agents that build in parallel. We found no evidence for or against an agent that only advises.
 - **4.1:** choose the format and location of `intent.md`, then remove the exception for large work from [conventions/issues.md](conventions/issues.md#large-work). How it relates to issues is settled in the same section.
+- **4.2:** decide whether an agent may first build a quick prototype to show that an idea works, and what happens to that code afterwards.
+- **4.3:** decide whether work with a number as its goal, such as making something faster, gets a loop of its own: measure, change one thing, then keep or revert it. It would need a target, a fixed way of measuring and a stop condition. See [agent-workflow.md](docs/references/agent-workflow.md).
 - **4.3:** define the quality bar: thresholds, values that must not get worse, how exceptions are recorded, and a rule against weakening a check to make it pass.
 - **4.4:** when choosing a release tool, check that it reads `!` in the subject, because commits on `main` have no body. By default, semantic-release does not.
 - **4.4:** pull requests have no labels, but GitHub's automatic release notes group only by pull request labels. Prefer a tool that reads the commit type. If a label is needed, let a tool set it from the pull request title.
@@ -133,6 +140,8 @@ Create each document when its condition is met, not before.
 - **4.5:** an adopter's account may have renamed or removed the issue types `Bug`, `Feature` and `Task`. Templates then lose the type without a warning, and `gh issue create --type` fails after it has created the issue. Setup must check for all three first, such as with `gh api repos/OWNER/REPO/issue-types`.
 - **4.5:** for an existing project whose [process differs](README.md#which-projects-it-fits), decide how setup finds the rules that differ and shows them before changing anything, and what happens to issues, commits and open pull requests made before the change.
 - **5.1:** a cloud session hosted by Anthropic ignores the plugin marketplaces that a repository lists in its settings, according to [the documentation](docs/references/cloud-sessions.md). Find out how an adopter who works in the cloud can get the Wongchon plugin.
+- **5.1:** test whether a plugin can bring permission deny rules, such as in its `settings.json`, because the documentation does not say. Find out too when a mod can approve a call that a hook or a deny rule blocked. See [claude-code-enforcement.md](docs/references/claude-code-enforcement.md).
+- **5.3:** decide which rules have no exceptions and need a hook that blocks. A deny rule for a Bash command only matches its text, so [it does not stop every way to run the program](docs/references/claude-code-enforcement.md).
 - **5.3:** a pull request is reviewed first by an agent that has not seen the author's conversation. Until the plugin exists, start an ordinary subagent for this. When the folder structure is known, plan a reviewer file in the plugin's `agents/` folder that can read but not edit.
 - **5.3:** block an agent from merging a pull request that a human has not approved. Until then, only the written rule in [conventions/merging.md](conventions/merging.md#who-merges) prevents it.
 - **5.3:** match each part of the quality bar to a hook or CI check that really blocks.
@@ -140,3 +149,4 @@ Create each document when its condition is met, not before.
 - **5.3:** a check on branch names must allow the names that bots and cloud agents make. GitHub's own rule for name patterns needs an Enterprise plan.
 - **5.3:** a `CLAUDE.md` at a plugin's root fails `claude plugin validate --strict`. If this repository's root becomes the plugin's root, move the file or put the plugin in a subfolder.
 - **6.2:** test our starting values: two days per branch, three open branches, 400 changed lines per pull request and two rounds of agent review.
+- **Phase 8:** consider an agent that runs without a person watching, sorts new bugs, tries to fix them and opens a pull request for a human to review, or hands the bug over when it cannot. It would need a sandbox and a time limit.

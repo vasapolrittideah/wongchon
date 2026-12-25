@@ -7,6 +7,7 @@ Add a term when its meaning is agreed and people could misread it. Say what the 
 | Term | Meaning | Watch out for |
 |---|---|---|
 | **Adopter** | A person, team or project that uses Wongchon. | Do not say "user", which could also mean someone who uses the adopter's product. |
+| **Agent workflow** | The steps an agent follows to take one issue from start to finish. One run covers one issue. | Not one workflow for each stage: a single run can pass through several. Not a GitHub Actions workflow. |
 | **Board** | The one [shared view](conventions/issues.md#board) on a repository's Issues page that shows open issues by status. | Not a GitHub Project, which we do not use. |
 | **Checkpoint commit** | A [commit](conventions/commits.md) on a work branch that records one piece of progress. | Not the squash commit, which is the single commit that reaches `main`. |
 | **Issue status** | How far an issue has come, such as `Backlog` or `In progress`. It is [GitHub's own field](conventions/issues.md#status). | Not the status of a step in the [roadmap](ROADMAP.md), such as Done. |
