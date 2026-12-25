@@ -30,7 +30,15 @@ Read every changed line when the change touches:
 
 ## Comments
 
-Start every review comment with a label and say whether it blocks the merge: `issue (blocking): the reset link never expires. Set it to expire after one hour.`
+Start every review comment with a label and say whether it blocks the merge. Then state the whole problem, question or suggestion in one sentence.
+
+Put the evidence, the reason or the fix below it, after a blank line, in a few short sentences. Leave this part out when the first line says it all.
+
+```markdown
+issue (blocking): the reset link never expires.
+
+The link is saved without an end date, so anyone who finds an old email can still change the password. Set it to expire after one hour.
+```
 
 | Label | Use it for | Can it block? |
 |---|---|---|
