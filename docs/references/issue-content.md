@@ -1,4 +1,4 @@
-# Issues
+# Issue content
 
 ## What the sources say
 

@@ -37,5 +37,6 @@ There is no code yet. The tech stack and the plugin's folder structure are chose
 - Put the Git and GitHub rules for one kind of work in `conventions/`, one file per topic, with lowercase names and hyphens. List each file in [CONTRIBUTING.md](CONTRIBUTING.md). `REVIEW.md` is the exception: it stays at the root, because review tools look for it there.
 - Put documents that explain the project in `docs/`, with lowercase names and hyphens.
 - `docs/references/` holds what outside sources say, one file per topic, in our own words. Give each file the sections What the sources say, Limits of the evidence, Sources and Used by. If we checked something ourselves, say so: a short result can stay next to the fact it confirms, and a longer one goes in a separate section, What we observed.
+- Name a file in `docs/references/` after everything it covers, and nothing more. Use the plain subject, such as `labels.md`, only when one file covers the whole subject. When a subject is split, name every file `subject-aspect.md`, such as `issue-status.md`, and keep no file with the plain name.
 - `docs/decisions/` holds what we chose and why. Link to the reference file instead of repeating it.
 - Create a document when there is something to put in it. Do not add empty placeholders.
