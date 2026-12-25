@@ -118,11 +118,13 @@ Reply to every comment before resolving it: fixed, with the commit; not fixed, w
 
 ### New commits after a review
 
+This applies once the human has started reviewing. Fixes made before that belong to the [two rounds](#the-agents-review) of the agent's review.
+
 New commits cancel the earlier approval. Look only at what changed since the last review:
 
 1. The agent says in chat what changed since the commit the human last saw, with a link that shows only that part.
 2. It repeats the checks that are affected, then updates the description.
-3. The reviewing agent looks again only if the change goes beyond what was asked, or touches something that needs [every line read](../REVIEW.md#read-every-line). This does not count towards the two rounds.
+3. The reviewing agent looks once more only if the change goes beyond what was asked, or touches something that needs [every line read](../REVIEW.md#read-every-line). This look does not count towards the two rounds. A human decides what is left after it.
 4. After [updating the branch from `main`](branches.md#updating-from-main), wait for CI. If there was a conflict, review the resolved parts as new code.
 5. If it is no longer the same work, review the whole pull request again or move the new part to its own issue.
 

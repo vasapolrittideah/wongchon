@@ -3,10 +3,10 @@
 We use trunk-based development with short-lived branches.
 
 - `main` is the only permanent branch. All work reaches it through a pull request.
-- Start every branch from `main`, never from another work branch.
+- Start every work branch from `main`, never from another work branch. Only a [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from a tag.
 - Use one branch for one task, worked on by one agent.
-- Merge a branch within **two days** of creating it, including review time. If the work will not fit, split it into smaller tasks.
-- Keep at most **three branches** open in the repository at once.
+- Merge a work branch within **two days** of creating it, including review time. If the work will not fit, split it into smaller tasks.
+- Keep at most **three work branches** open in the repository at once.
 
 **Why:** small changes are easier to review and tend to conflict less. The two limits are starting values that the trial project will test.
 

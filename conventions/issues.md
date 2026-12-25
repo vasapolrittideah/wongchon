@@ -4,7 +4,7 @@ An issue describes one piece of work: why it is needed, and how we will know it 
 
 ## When an issue is required
 
-This rule starts once the first set of documents is published in Step 1.4 of the [roadmap](../ROADMAP.md). Work before then does not need an issue.
+This rule starts when Step 1.4 of the [roadmap](../ROADMAP.md) is done, after all of the first documents are published. Work before then does not need an issue.
 
 Open an issue before starting any change. There are only two exceptions:
 

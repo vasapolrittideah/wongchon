@@ -33,15 +33,16 @@ If the pull request was closed without merging, delete nothing and ask.
 
 **An agent never merges without a clear yes from a human in chat.** If there is any doubt, it asks.
 
-1. Sum up the pull request in chat: the link and title, Risks, every `FAILED` and `NOT TESTED` line, and open comments. Then ask whether to merge it.
-2. Wait for the answer. A yes covers one pull request in its current state. "OK" or "carry on" counts only as the answer to that question.
-3. Merge the exact commit that the human approved. This also deletes the local and remote branches:
+1. Check that the local branch has nothing that was not pushed, as in step 1 above. `gh` deletes the branch without checking this.
+2. Sum up the pull request in chat: the link and title, the last commit, Risks, every `FAILED` and `NOT TESTED` line, and open comments. Then ask whether to merge it.
+3. Wait for the answer. A yes covers one pull request in its current state. "OK" or "carry on" counts only as the answer to that question.
+4. Merge the commit named in that summary. Do not look it up again, because it may have changed. This also deletes the remote and local branches:
 
    ```bash
    gh pr merge 57 --squash --delete-branch --match-head-commit <commit>
    ```
 
-If there are new commits, ask again. Never use `--admin` or `--auto`.
+If the branch is open in a worktree, `gh` may keep the local branch and print how to delete it. If there are new commits, ask again. Never use `--admin` or `--auto`.
 
 ## The commit on `main`
 
