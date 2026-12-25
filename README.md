@@ -4,6 +4,17 @@ Wongchon sets the rules and practices for building software with AI agents. Agen
 
 *Wongchon* (read *wong-chon*) is a Thai word. Here it means a cycle: something that comes back around, as software work does after each release.
 
+## Why it exists
+
+Good tools for building software with agents already exist, but they can leave the process open. Every new project then has to settle the same questions again: how to merge, how to write commits, issues and pull requests, and whether a second agent reviews the work.
+
+Wongchon settles these questions once. It gives one decided rule instead of a list of options, so it leaves little freedom on purpose.
+
+## Which projects it fits
+
+- **New projects** are the best fit, because they have no process to replace.
+- **Existing projects** can use it too. If your process differs from Wongchon's, there are two choices: change to Wongchon's rules, or do not use Wongchon. It does not support a mix of the two.
+
 ## Status
 
 Wongchon is at the design stage. There is nothing to install yet. The rules are being agreed one topic at a time, and the [roadmap](ROADMAP.md) shows what is settled and what comes next.
