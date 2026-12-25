@@ -16,8 +16,8 @@ How agents choose sources when they research, and what others tell them about it
 - Anthropic says that the path of research cannot be fixed in advance, and prefers good heuristics to rigid rules. Vague instructions also failed: subagents misread the task or repeated each other's searches.
 - Its advice on prompts warns against both extremes, brittle fixed logic and vague guidance.
 - OpenAI's guide for GPT-5.5 advises against step-by-step instructions unless the exact path matters, but does ask for rules on evidence.
-- In a test on checking political claims, agents limited to Wikipedia scored about 10 points lower than one that searched the open web.
-- In a test of shopping agents, a general instruction against a preference for some shops changed almost nothing. A specific one reduced it.
+- In a test on checking political claims, four systems limited to Wikipedia scored 6 to 11 points lower than one that searched the open web. The authors call them substantially worse.
+- In a test of shopping agents, saying that the shop has no relation to the price changed almost nothing. Saying that the less preferred shop is usually cheap reduced the preference. The authors note that this counteracts the preference and does not remove its cause.
 
 **What published prompts and skills say**
 
@@ -32,7 +32,7 @@ They disagree about blogs: Anthropic counts some personal blogs as authoritative
 
 - We found no test that compares guidance on sources with no guidance, and none about software engineering decisions.
 - That guidance on sources helped is one company's experience, given without numbers. The prompts, skills and guides are advice without published results.
-- In the Wikipedia test the ranges of the scores overlap. It used GPT-3.5, and a hard limit rather than a preference.
+- In the Wikipedia test, the range of the open web score overlaps with two of the four Wikipedia systems. A third does not overlap, and the fourth has no range. The test used GPT-3.5, and a hard limit rather than a preference.
 - The shopping test is about a preference for shops, not about the quality of sources.
 - We read only the abstracts of the study of web pages and the audit of citations, and parts of the other two papers.
 - We found no measurement of how often agents cite outdated pages.
