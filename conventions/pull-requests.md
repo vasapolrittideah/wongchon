@@ -69,7 +69,7 @@ Open a pull request when the work is finished, ready for review. Use a draft onl
 
 The agent that wrote the change checks that:
 
-1. The acceptance criteria are met, or the description says what is missing.
+1. Every acceptance criterion in the issue is met. If one cannot be met, stop and ask the human. Then change the issue, or move that part to a new one, before asking for review.
 2. It has read the whole diff, and nothing in it is unrelated.
 3. CI passes, if there is CI.
 4. The title and description are complete and match the final code.
