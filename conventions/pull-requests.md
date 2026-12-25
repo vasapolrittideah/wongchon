@@ -48,6 +48,8 @@ Write only results you saw, never ones you expect. Do not use checkboxes, use an
 gh pr create --title "feat: add a password reset link" --body-file pr.md
 ```
 
+Then check the [status of the issue](issues.md#status).
+
 ## Size
 
 Keep one purpose in each pull request, within the [branch time limit](branches.md).

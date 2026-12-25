@@ -11,6 +11,12 @@ Open an issue before starting any change. There are only two exceptions:
 
 When unsure, open an issue.
 
+## Where work is tracked
+
+- Track all work that changes the repository in GitHub Issues, and nowhere else.
+- Other tools, such as Jira or ClickUp, may hold work outside the repository. Never sync them with GitHub Issues. When something in them becomes work in the repository, open an issue for it.
+- Do not use GitHub Projects. The [board](#board) gives the overview.
+
 ## Type
 
 Give every issue one of GitHub's issue types.
@@ -62,6 +68,55 @@ Large work also gets an `intent.md`, which holds what is wanted and why. The par
 
 Record it with GitHub's **Blocked by** relationship. Do not only mention it in the text.
 
+## Status
+
+GitHub gives every new issue a status and changes most of them by itself. The agent sets `In progress` when it starts:
+
+| Status | Set by | When |
+|---|---|---|
+| `Backlog` | GitHub | The issue is opened or reopened |
+| `Todo` | GitHub | A person is assigned. Treat it as not started |
+| `In progress` | The agent | Before the first change |
+| `In progress` | GitHub | A draft pull request is linked, or the last ready one is closed without merging or becomes a draft |
+| `In review` | GitHub | A pull request that is ready for review and says `Closes #42` is opened |
+| `Done`, `Not planned`, `Duplicate` | GitHub | The issue is closed, depending on the reason |
+
+1. **Before the first change,** read the status of the issue. Set `In progress` only if it is `Backlog` or `Todo`, or if an old issue that is still open has no status:
+
+   ```bash
+   gh api 'repos/{owner}/{repo}/issues/42' --jq '[.state, .status.name] | @tsv'
+   gh api -X PATCH 'repos/{owner}/{repo}/issues/42' -f status="In progress"
+   ```
+
+   For any other status, ask the human first. `In progress` can mean that someone else is working on it, and `In review` that it already has a pull request. Setting a status on a closed issue would reopen it.
+2. **After opening a pull request that is ready for review,** or marking a draft as ready, check that the status is `In review`. GitHub can take a few seconds to change it. If it has not changed by then, set it the same way. While the pull request is a draft, leave the issue `In progress`.
+3. **If the work stops** and nobody is continuing it, set the status back to `Backlog`.
+
+Read the status from the issue itself, as above. Search can be a little behind.
+
+Do not set `Draft` or `Todo` yourself, because we have not given them a use yet. Never set `Done` by hand, because that closes the issue.
+
+## Choosing the next issue
+
+Issues have no priority. Do not set GitHub's Priority field or add a label for it.
+
+If the human has not said what comes next, propose the issue with the lowest number that is in the [milestone](milestones.md) of the next version, is not blocked and has not been started. If there is no milestone, choose from all open issues in the same way. Skip parent issues, because the work is in their sub-issues. Work that the [roadmap](../ROADMAP.md) lists still follows the order of its steps.
+
+For urgent work, the human says so in chat. An urgent fix to a released version gets a [milestone](milestones.md) of its own, such as `v1.2.1`.
+
+## Board
+
+Every repository has one board: a shared view on its Issues page that shows the open issues by status. A person creates it once on the website, because we found no way to do it with `gh` or the API.
+
+| Setting | Value |
+|---|---|
+| Name | `Board` |
+| Filter | `is:issue is:open` |
+| Layout | Board, with a column for each status |
+| Hidden column | Done |
+
+Nobody adds issues to it. It shows every issue that matches the filter. Do not put `status:` in the filter, because people who are not signed in may then see an empty board.
+
 ## Creating an issue with `gh`
 
 `gh issue create` does not read the templates when you pass a body. Copy the sections from the template into a file, fill them in, and pass that file with an [issue type](#type):
@@ -74,4 +129,4 @@ Leave out `--parent` and `--blocked-by` when they do not apply. When an agent wr
 
 If the command fails, check whether the issue exists before running it again. `gh` creates the issue first, then sets its type and links, so a second run can create a duplicate.
 
-**Why:** one issue for each pull request keeps a clear path from a commit back to the reason for it. Clear criteria tell an agent when to stop and a reviewer what to check. GitHub allows only one type for each issue, so an issue cannot be marked as two sorts of work.
+**Why:** one issue for each pull request keeps a clear path from a commit back to the reason for it. Clear criteria tell an agent when to stop and a reviewer what to check. GitHub allows only one type for each issue, so an issue cannot be marked as two sorts of work. The status shows the one thing GitHub cannot see by itself, which is work that has started but has no pull request yet. The board shows the issues directly, while a GitHub Project must first be set up to add them and follow their status. A second tracker would be another record to keep correct. Priority is left out because the milestone and Blocked by already say most of what comes next.
