@@ -1,0 +1,26 @@
+# The commands every project has. COMMANDS.md says what each one does.
+min_version = "2026.12.17"
+
+[tasks.setup]
+description = "Prepare a fresh clone"
+run = "mise install"
+
+[tasks.format]
+description = "Fix the format of files"
+run = "echo No formatter yet"
+
+[tasks."format:check"]
+description = "Report format problems without changing files"
+run = "echo No format check yet"
+
+[tasks.lint]
+description = "Report mistakes without changing files"
+run = "echo No linter yet"
+
+[tasks.test]
+description = "Run the tests"
+run = "echo No tests yet"
+
+[tasks.check]
+description = "Run every check"
+depends = ["format:check", "lint", "test"]
