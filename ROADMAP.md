@@ -25,7 +25,7 @@ These rules come first because all later work depends on them.
 | 1.3 | Branch names and commit messages | Branch naming rules in [branches.md](conventions/branches.md), commit message format in [commits.md](conventions/commits.md), and the setting that controls the squash commit message in [merging.md](conventions/merging.md) | Done |
 | 1.4 | Pull requests and review | Pull request and review rules that also work for one person in [pull-requests.md](conventions/pull-requests.md), review criteria in [REVIEW.md](REVIEW.md), and who may merge in [merging.md](conventions/merging.md) | In progress |
 | 1.5 | Milestones and projects | How both are used without repeating the status kept in this file | Not started |
-| 1.6 | Tools and common commands | Linters and formatters chosen; mise, lefthook, betterleaks and Renovate set up | Not started |
+| 1.6 | Tools and common commands | Linters and formatters chosen for Markdown and configuration files; mise, lefthook, betterleaks and Renovate set up | Not started |
 | 1.7 | GitHub settings | Minimum repository settings, with alternatives where a GitHub plan lacks a feature | Not started |
 
 ## Phase 2: Foundation
@@ -63,7 +63,7 @@ Wongchon fixes only where its own files go. The agent proposes a code structure 
 |---|---|---|---|
 | 5.1 | Claude Code plugins | What a plugin can and cannot enforce | Not started |
 | 5.2 | GitHub Actions and checks | What automated checks can enforce | Not started |
-| 5.3 | Rules and mechanisms | Each rule matched to a mechanism and a check point, then Wongchon's tech stack and full folder structure | Not started |
+| 5.3 | Rules and mechanisms | Each rule matched to a mechanism and a check point, then Wongchon's tech stack, the linters and formatters for its code, and the full folder structure | Not started |
 
 ## Phase 6: Trial design
 
