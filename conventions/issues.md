@@ -70,28 +70,31 @@ Record it with GitHub's **Blocked by** relationship. Do not only mention it in t
 
 ## Status
 
-Every issue has GitHub's own status. The agent sets `In progress`, and GitHub normally sets the others:
+GitHub gives every new issue a status and changes most of them by itself. The agent sets `In progress` when it starts:
 
 | Status | Set by | When |
 |---|---|---|
-| `Backlog` | GitHub | The issue is opened |
+| `Backlog` | GitHub | The issue is opened or reopened |
+| `Todo` | GitHub | A person is assigned. Treat it as not started |
 | `In progress` | The agent | Before the first change |
+| `In progress` | GitHub | A draft pull request is linked, or the last ready one is closed without merging or becomes a draft |
 | `In review` | GitHub | A pull request that is ready for review and says `Closes #42` is opened |
 | `Done`, `Not planned`, `Duplicate` | GitHub | The issue is closed, depending on the reason |
 
-1. **Before the first change,** read the status of the issue. If it is already `In progress`, ask the human before taking it, because someone else may be working on it. Otherwise set it:
+1. **Before the first change,** read the status of the issue. Set `In progress` only if it is `Backlog` or `Todo`, or if an old issue has no status:
 
    ```bash
    gh api 'repos/{owner}/{repo}/issues/42' --jq .status.name
    gh api -X PATCH 'repos/{owner}/{repo}/issues/42' -f status="In progress"
    ```
 
-2. **After opening the pull request,** check that the status is `In review`. GitHub can take a few seconds to change it. If it has not changed by then, set it the same way.
+   For any other status, ask the human first. `In progress` can mean that someone else is working on it, and `In review` that it already has a pull request. Setting a status on a closed issue would reopen it.
+2. **After opening a pull request that is ready for review,** or marking a draft as ready, check that the status is `In review`. GitHub can take a few seconds to change it. If it has not changed by then, set it the same way. While the pull request is a draft, leave the issue `In progress`.
 3. **If the work stops** and nobody is continuing it, set the status back to `Backlog`.
 
 Read the status from the issue itself, as above. Search can be a little behind.
 
-`Draft` and `Todo` have no meaning here yet, so do not use them. Never set `Done` by hand, because that closes the issue.
+Do not set `Draft` or `Todo` yourself, because we have not given them a use yet. Never set `Done` by hand, because that closes the issue.
 
 ## Choosing the next issue
 
