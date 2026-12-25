@@ -1,0 +1,133 @@
+# Roadmap
+
+This is a living plan. When work on one step shows that something is missing or in the wrong place, propose the change, say why, and update this file once it is agreed.
+
+**Current step:** 1.4
+
+Phase, step, stage and other terms are defined in the [glossary](GLOSSARY.md).
+
+Each step covers its topics one at a time: research, compare the options, let the human decide, then move on. Before a step ends:
+
+- Summarise what was agreed, and add any new term to the [glossary](GLOSSARY.md).
+- Record the research in [docs/references/](docs/references/).
+- Write a decision record in `docs/decisions/` if the decision is hard to reverse, would puzzle someone who does not know the background, and involved a real trade-off.
+
+Status is one of **Done**, **In progress** or **Not started**.
+
+## Phase 1: Git and GitHub
+
+These rules come first because all later work depends on them.
+
+| Step | Topic | Expected outcome | Status |
+|---|---|---|---|
+| 1.1 | Branch strategy, merging and the first documents | [Branch](conventions/branches.md) and [merge](conventions/merging.md) rules, the first set of documents, and the document layout in [AGENTS.md](AGENTS.md) | Done |
+| 1.2 | Issues and labels | Issue rules in [issues.md](conventions/issues.md), including issue types, issue templates, and label rules in [labels.md](conventions/labels.md) | Done |
+| 1.3 | Branch names and commit messages | Branch naming rules in [branches.md](conventions/branches.md), commit message format in [commits.md](conventions/commits.md), and the setting that controls the squash commit message in [merging.md](conventions/merging.md) | Done |
+| 1.4 | Pull requests and review | Pull request and review rules that also work for one person in [pull-requests.md](conventions/pull-requests.md), review criteria in [REVIEW.md](REVIEW.md), and who may merge in [merging.md](conventions/merging.md) | In progress |
+| 1.5 | Milestones and projects | How both are used without repeating the status kept in this file | Not started |
+| 1.6 | Tools and common commands | Linters and formatters chosen; mise, lefthook, betterleaks and Renovate set up | Not started |
+| 1.7 | GitHub settings | Minimum repository settings, with alternatives where a GitHub plan lacks a feature | Not started |
+
+## Phase 2: Foundation
+
+| Step | Topic | Expected outcome | Status |
+|---|---|---|---|
+| 2.1 | Source articles | Both founding articles read in full | Not started |
+| 2.2 | Similar tools | A decision to depend on agent-skills, adapt parts of it, or write our own, with a decision record | Not started |
+| 2.3 | Principles and scope | Written principles and limits for Wongchon | Not started |
+
+## Phase 3: The cycle
+
+| Step | Topic | Expected outcome | Status |
+|---|---|---|---|
+| 3.1 | Stages | The playbook's six stages adapted to solo developers and small teams, with handoffs | Not started |
+| 3.2 | Human checkpoints | Where a human must decide, based on risk level | Not started |
+| 3.3 | Sample task | One task walked through the whole cycle on paper | Not started |
+
+## Phase 4: Standards for each stage
+
+| Step | Topic | Expected outcome | Status |
+|---|---|---|---|
+| 4.1 | Plan and Design | Formats for intent and spec. A new project states its tech stack and intended structure before Build | Not started |
+| 4.2 | Build | Rules for plans, worktrees and correcting repeated mistakes | Not started |
+| 4.3 | Test | What counts as evidence, a definition of done, a measurable quality bar, and the common commands every project needs | Not started |
+| 4.4 | Deploy and Maintain | Versioning, releases, and how production signals become new work | Not started |
+| 4.5 | Documents for adopters | Which documents Wongchon sets up in a project, and where its own files go | Not started |
+| 4.6 | Review of phase 1 | Git and GitHub rules updated to match the later decisions | Not started |
+
+Wongchon fixes only where its own files go. The agent proposes a code structure that follows the conventions of the project's stack, and a human approves it before Build.
+
+## Phase 5: Enforcement
+
+| Step | Topic | Expected outcome | Status |
+|---|---|---|---|
+| 5.1 | Claude Code plugins | What a plugin can and cannot enforce | Not started |
+| 5.2 | GitHub Actions and checks | What automated checks can enforce | Not started |
+| 5.3 | Rules and mechanisms | Each rule matched to a mechanism and a check point, then Wongchon's tech stack and full folder structure | Not started |
+
+## Phase 6: Trial design
+
+| Step | Topic | Expected outcome | Status |
+|---|---|---|---|
+| 6.1 | Trial project | A project chosen for the trial | Not started |
+| 6.2 | Metrics | What to measure and what counts as a pass | Not started |
+
+## Phases 7 to 9
+
+These phases are split into steps when we reach them.
+
+| Phase | Goal | Status |
+|---|---|---|
+| 7 | Build v0.1, covering Plan to pull request, write guides for adopters such as `docs/installation.md`, and run the trial | Not started |
+| 8 | Close the cycle with Deploy and Maintain, then use Wongchon in real projects | Not started |
+| 9 | Support other agents and platforms | Not started |
+
+## Documents created when needed
+
+Create each document when its condition is met, not before.
+
+| Document | Create it when | Expected |
+|---|---|---|
+| [GLOSSARY.md](GLOSSARY.md) | The meaning of the first ambiguous term is agreed | Created in Step 1.1 |
+| [conventions/branches.md](conventions/branches.md) | The branch rules are agreed | Created in Step 1.2 from the Step 1.1 rules |
+| [conventions/merging.md](conventions/merging.md) | The merge rules are agreed | Created in Step 1.2 from the Step 1.1 rules |
+| [conventions/issues.md](conventions/issues.md) | The issue format is agreed | Created in Step 1.2 |
+| [conventions/labels.md](conventions/labels.md) | The label rules are agreed | Created in Step 1.2 |
+| [conventions/commits.md](conventions/commits.md) | The commit message format is agreed | Created in Step 1.3 |
+| [conventions/pull-requests.md](conventions/pull-requests.md) | The pull request format is agreed | Created in Step 1.4 |
+| [REVIEW.md](REVIEW.md) | The first rule that applies only to review is agreed | Created in Step 1.4 |
+| `docs/decisions/` | The first decision meets the test for a decision record above | Step 2.2 at the latest |
+| `CONSTRAINTS.md` | We decide to use it, and there is code to measure | After Step 4.5 |
+| `ARCHITECTURE.md` | There is a system structure to describe | After Step 5.3 |
+| `docs/installation.md` | There is a plugin to install | Phase 7 |
+| `SECURITY.md` | Before Wongchon is opened to the public | Not set |
+
+## Notes for later steps
+
+- **1.4:** publish the first documents in groups, one pull request at a time. After the last group, every change needs an issue, so remove the starting note from [conventions/issues.md](conventions/issues.md) and mark this step as done.
+- **1.5:** decide how to show priority and status. Compare GitHub's own issue fields and statuses with labels and project fields before adding a label group.
+- **1.6:** if a tool checks commit messages, set it to our types, scopes and 72 characters. It must also check pull request titles, and accept `wip` only in checkpoint commits. Make Renovate's pull request titles follow the format too.
+- **1.6:** once the tools and CI are chosen, decide whether to add a `ci` commit type and a `tools` scope. Until then, use `chore` without a scope, or `chore(conventions)` for a check that enforces a Git or GitHub rule.
+- **1.6:** decide whether branches made by bots, such as Renovate, count towards the two-day and three-branch limits in [conventions/branches.md](conventions/branches.md).
+- **1.7:** the squash message settings in [conventions/merging.md](conventions/merging.md) were applied early, in Step 1.3. Include them in the minimum settings.
+- **1.7:** allow squash merge only, because merge commits and rebase merges are still allowed. Turn on `delete_branch_on_merge`, so that a merge on the website also deletes the remote branch.
+- **1.7:** consider a separate GitHub account or app for the agent as an optional setup. The human could then approve on GitHub, because authors cannot approve their own pull requests. Compare the settings for required approvals, old approvals and unresolved comments too.
+- **1.7:** posts from a cloud session show "with Claude" next to the person's name, because they go through the Claude app on GitHub. Posts made with `gh` on a computer do not, and we found no supported way to change that. When comparing a separate app for the agent, include which name and logo it would show.
+- **1.7:** Claude Code's documentation says that `gh pr` and `gh issue` do not work in cloud sessions, and that `gh api` does. Our rules use the first two. Test this, then decide how the rules support people who work in the cloud.
+- **1.7:** test that a free private repository can allow squash merge only. We have one report that it can.
+- **2.2:** when deciding how far to rely on agent-skills, include its `constraint-driven-development` skill. Choose the format for decision records and write the first one here, unless an earlier step already needed one.
+- **3.2:** decide whether a label should mark an issue as ready for an agent to start, together with the points where a human must approve.
+- **3.2:** replace the fixed list of changes that need every line read, in [REVIEW.md](REVIEW.md#read-every-line), with the risk levels chosen here.
+- **4.1:** choose the format and location of `intent.md`. How it relates to issues is settled in [conventions/issues.md](conventions/issues.md).
+- **4.3:** define the quality bar: thresholds, values that must not get worse, how exceptions are recorded, and a rule against weakening a check to make it pass.
+- **4.4:** when choosing a release tool, check that it reads `!` in the subject, because commits on `main` have no body. By default, semantic-release does not.
+- **4.4:** pull requests have no labels, but GitHub's automatic release notes group only by pull request labels. Prefer a tool that reads the commit type. If a label is needed, let a tool set it from the pull request title.
+- **4.5:** choose where an adopter's quality bar lives: a `CONSTRAINTS.md` file at the root or the tools' own configuration. This repository does not have that file, because there is no code to measure yet. Keep that exact name if we reuse the sample check from agent-skills, because it silently skips any other.
+- **4.5:** an adopter's account may have renamed or removed the issue types `Bug`, `Feature` and `Task`. Templates then lose the type without a warning, and `gh issue create --type` fails after it has created the issue. Setup must check for all three first, such as with `gh api repos/OWNER/REPO/issue-types`.
+- **5.3:** a pull request is reviewed first by an agent that has not seen the author's conversation. Until the plugin exists, start an ordinary subagent for this. When the folder structure is known, plan a reviewer file in the plugin's `agents/` folder that can read but not edit.
+- **5.3:** block an agent from merging a pull request that a human has not approved. Until then, only the written rule in [conventions/merging.md](conventions/merging.md#who-merges) prevents it.
+- **5.3:** match each part of the quality bar to a hook or CI check that really blocks.
+- **5.3:** once the folder structure is known, decide whether to add an `area/` label group, and add commit scopes for the parts of the code. Use the same names for both. If this or an earlier step adds the first label, keep the definitions in a file and add a command that applies them with `gh label create --force` and never deletes.
+- **5.3:** a check on branch names must allow the names that bots and cloud agents make. GitHub's own rule for name patterns needs an Enterprise plan.
+- **5.3:** a `CLAUDE.md` at a plugin's root fails `claude plugin validate --strict`. If this repository's root becomes the plugin's root, move the file or put the plugin in a subfolder.
+- **6.2:** test our starting values: two days per branch, three open branches, 400 changed lines per pull request and two rounds of agent review.
