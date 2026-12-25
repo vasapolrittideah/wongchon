@@ -7,6 +7,7 @@ There is no code yet. The tech stack and the plugin's folder structure are chose
 ## Read before you start
 
 - Before changing anything, or opening an issue: [conventions/issues.md](conventions/issues.md).
+- Before creating or changing a milestone, adding an issue to one, or releasing a version: [conventions/milestones.md](conventions/milestones.md).
 - Before adding or deleting a label, or closing an issue without doing the work: [conventions/labels.md](conventions/labels.md).
 - Before creating a branch, pushing one for the first time, or updating one from `main`: [conventions/branches.md](conventions/branches.md).
 - Before committing: [conventions/commits.md](conventions/commits.md).

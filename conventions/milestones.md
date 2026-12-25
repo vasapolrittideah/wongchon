@@ -1,0 +1,63 @@
+# Milestones
+
+A milestone shows which issues go into one version, and how many of them are left.
+
+- Every version that is planned for release has exactly one milestone.
+- Do not use a milestone for anything else, such as a phase, a theme or a backlog.
+
+A project that has no version planned has no milestones.
+
+## Format
+
+| Field | What to write | Example |
+|---|---|---|
+| Title | Exactly the same text as the version's Git tag | `v1.2.0` |
+| Description | One plain sentence with the goal: what people can do, or what is better, once the version is out | `Customers can reset their own password.` |
+| Due date | Nothing | |
+
+- If a version only fixes bugs, name the version it fixes: `Bug fixes for v1.2.0.`
+- If the version number changes, rename the milestone. Do not make a new one.
+- Do not put a status, a date, a list of issues or a changelog in the description. Do not use Markdown in it, because the list of milestones shows it as raw text.
+
+## What goes in it
+
+Add an issue when it is chosen for that version, and only if it has a pull request of its own:
+
+- **Small work:** the issue.
+- **[Large work](issues.md#large-work):** each sub-issue, never the parent. The sub-issues can then go into different versions.
+- **Pull requests:** never. GitHub counts a pull request as a separate item, so the work would count twice.
+
+```bash
+gh issue edit 42 --milestone "v1.2.0"
+```
+
+## At a release
+
+1. **Before the release,** move every issue that is still open to the milestone of the next version. Create that milestone if it does not exist. The agent lists these issues when it asks a human to approve the release. If one of them must be finished first, the release waits.
+2. **After the version is published,** the agent closes the milestone straight away. The approval of the release covers this, so it does not ask again.
+
+## Commands
+
+`gh` has no command for milestones, so use the API. Titles must be unique, and closed milestones seem to count too, so look at all of them first:
+
+```bash
+gh api --paginate 'repos/{owner}/{repo}/milestones?state=all' --jq '.[] | [.number, .state, .title] | @tsv'
+```
+
+Create one:
+
+```bash
+gh api 'repos/{owner}/{repo}/milestones' -f title="v1.2.0" -f description="Customers can reset their own password."
+```
+
+Close one, using the number from the list and not the title:
+
+```bash
+gh api -X PATCH 'repos/{owner}/{repo}/milestones/3' -f state=closed
+```
+
+To rename one, send `-f title="v2.0.0"` instead of the state.
+
+When you list the issues of a milestone, type its whole title. `gh issue list --milestone` shows an empty list for a title that does not exist, which looks as if no work is left.
+
+**Why:** one meaning for every milestone lets anyone see what a version still needs, without repeating the status in a roadmap. Small teams release when the work is ready, so a due date would mostly be wrong. The goal is the one thing that the issues themselves do not say, and it helps to decide whether a new issue belongs in the version.

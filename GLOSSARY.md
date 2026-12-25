@@ -7,7 +7,9 @@ Add a term when its meaning is agreed and people could misread it. Say what the 
 | Term | Meaning | Watch out for |
 |---|---|---|
 | **Adopter** | A person, team or project that uses Wongchon. | Do not say "user", which could also mean someone who uses the adopter's product. |
+| **Board** | The one [shared view](conventions/issues.md#board) on a repository's Issues page that shows open issues by status. | Not a GitHub Project, which we do not use. |
 | **Checkpoint commit** | A [commit](conventions/commits.md) on a work branch that records one piece of progress. | Not the squash commit, which is the single commit that reaches `main`. |
+| **Issue status** | How far an issue has come, such as `Backlog` or `In progress`. It is [GitHub's own field](conventions/issues.md#status). | Not the status of a step in the [roadmap](ROADMAP.md), such as Done. |
 | **Issue type** | What sort of work an issue is: `Bug`, `Feature` or `Task`. It is [GitHub's own field](conventions/issues.md#type), not a label. | Not the commit type, such as `feat` or `docs`. Do not say "type" alone where either could be meant. |
 | **Phase** | A numbered group of steps in the [roadmap](ROADMAP.md), such as Phase 1. | Not a stage. |
 | **Quality bar** | The measurable minimum that work must meet before it ships. | Do not say "constraints", except in the file name `CONSTRAINTS.md`. |
