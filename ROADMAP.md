@@ -119,7 +119,7 @@ Create each document when its condition is met, not before.
 - **2.2:** when deciding how far to rely on agent-skills, include its `constraint-driven-development` skill. Choose the format for decision records and write the first one here, unless an earlier step already needed one.
 - **3.2:** decide whether a label should mark an issue as ready for an agent to start, together with the points where a human must approve.
 - **3.2:** replace the fixed list of changes that need every line read, in [REVIEW.md](REVIEW.md#read-every-line), with the risk levels chosen here.
-- **4.1:** choose the format and location of `intent.md`. How it relates to issues is settled in [conventions/issues.md](conventions/issues.md).
+- **4.1:** choose the format and location of `intent.md`, then remove the exception for large work from [conventions/issues.md](conventions/issues.md#large-work). How it relates to issues is settled in the same section.
 - **4.3:** define the quality bar: thresholds, values that must not get worse, how exceptions are recorded, and a rule against weakening a check to make it pass.
 - **4.4:** when choosing a release tool, check that it reads `!` in the subject, because commits on `main` have no body. By default, semantic-release does not.
 - **4.4:** pull requests have no labels, but GitHub's automatic release notes group only by pull request labels. Prefer a tool that reads the commit type. If a label is needed, let a tool set it from the pull request title.
