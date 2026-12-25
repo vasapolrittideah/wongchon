@@ -70,7 +70,7 @@ Record it with GitHub's **Blocked by** relationship. Do not only mention it in t
 gh issue create --title "Let customers set a new password from a reset link" --body-file issue.md --type Feature --parent 40 --blocked-by 42
 ```
 
-Leave out `--parent` and `--blocked-by` when they do not apply.
+Leave out `--parent` and `--blocked-by` when they do not apply. When an agent writes the issue, add the [closing line](../CONTRIBUTING.md#text-written-by-an-agent) at the end of the file.
 
 If the command fails, check whether the issue exists before running it again. `gh` creates the issue first, then sets its type and links, so a second run can create a duplicate.
 
