@@ -66,6 +66,7 @@
 
 - By default, Claude Code ends a commit with a co-author line that names the model, and a pull request description with a line that says it was generated with Claude Code.
 - The settings `attribution.commit` and `attribution.pr` replace these texts. They can be set in any settings file, including the one in a repository.
+- In a cloud or Remote Control session, it also adds a link to the session: a `Claude-Session` trailer on commits and an address in pull request descriptions. This is on by default, and `attribution.sessionUrl` set to `false` turns it off.
 - The page we read names no such setting for issues or comments.
 - Claude Code tells the agent that a person's own instructions, such as a `CLAUDE.md`, come before these texts, unless an organisation's managed settings set them.
 
