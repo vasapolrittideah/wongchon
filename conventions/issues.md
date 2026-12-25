@@ -86,7 +86,7 @@ Every issue has GitHub's own status. The agent sets `In progress`, and GitHub no
    gh api -X PATCH 'repos/{owner}/{repo}/issues/42' -f status="In progress"
    ```
 
-2. **After opening the pull request,** check that the status is `In review`. If it is not, set it the same way.
+2. **After opening the pull request,** check that the status is `In review`. GitHub can take a few seconds to change it. If it has not changed by then, set it the same way.
 3. **If the work stops** and nobody is continuing it, set the status back to `Backlog`.
 
 Read the status from the issue itself, as above. Search can be a little behind.

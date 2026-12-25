@@ -41,6 +41,7 @@ On 25 December 2026, with [issue 9](https://github.com/vasapolrittideah/wongchon
 - The new issue started as `Backlog`.
 - `gh api -X PATCH` with `status="In progress"` worked, and the issue returned the new status straight away.
 - A search for `status:"In progress"` did not find the issue seconds later. It did when we repeated it shortly after.
+- Opening [pull request 10](https://github.com/vasapolrittideah/wongchon/pull/10) with `Closes #9`, using `gh` on a computer, moved the issue to `In review` without our help. The first check still showed `In progress`, and the next one a few seconds later showed `In review`.
 
 ## Limits of the evidence
 
