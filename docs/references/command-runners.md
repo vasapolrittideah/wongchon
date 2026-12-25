@@ -28,7 +28,7 @@ The options compared were mise, just, Task and Make. mise also pins the versions
 
 - `mise run` loads the project's tools by itself, so a shell needs no setup beyond finding `mise` on the `PATH`. A Git hook started from a graphical app may not have that `PATH`.
 - Tasks in `depends` run at the same time, in no fixed order. A failing one stops the run.
-- A `mise.toml` with only a minimum version, plain tool versions and tasks needs no trust prompt. Adding `[settings]` or `[env]` does.
+- A `mise.toml` with only a minimum version, plain tool versions and tasks needs no trust. With `[settings]` or `[env]`, commands such as `mise tasks` stop until the project is trusted, but `mise run` and `mise install` trust it by themselves.
 
 **Lock file**
 

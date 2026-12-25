@@ -20,7 +20,7 @@ Every project has the same six commands, whatever its language. People, agents, 
    mise run setup
    ```
 
-If you already have mise, any way of installing it is fine as long as its version is accepted. On Windows, follow [mise's own instructions](https://mise.jdx.dev/installing-mise.html). We have not tested these commands there.
+If you already have mise, any way of installing it is fine as long as its version is accepted. On Windows, follow [mise's own instructions](https://mise.jdx.dev/installing-mise.html). We have tested the commands in this file only on a Mac, not on Linux or Windows.
 
 ## The commands
 
@@ -33,7 +33,6 @@ If you already have mise, any way of installing it is fine as long as its versio
 | `mise run test` | Runs the tests | No |
 | `mise run check` | Runs `format:check`, `lint` and `test` | No |
 
-- Run `mise run check` before opening or updating a pull request.
 - Write `mise run lint`, not `mise lint`. A later version of mise could add a command of its own with the same name.
 - Do not rename a command or leave one out. A project may add others.
 - A command must fail when it finds a problem, so that agents, hooks and CI can stop.
