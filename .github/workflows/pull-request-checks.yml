@@ -30,4 +30,4 @@ jobs:
         if: ${{ !cancelled() }}  # Report a wrong title even if the step above failed
         env:
           TITLE: ${{ github.event.pull_request.title }}
-        run: bash scripts/check-subject.sh title "$TITLE"
+        run: mise exec -- python scripts/check_subject.py title "$TITLE"

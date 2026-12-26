@@ -1,2 +1,4 @@
 # Copies of this repository that Claude Code makes for other sessions
 .claude/worktrees/
+# Compiled Python files
+__pycache__/

@@ -54,6 +54,7 @@ A new project still has all six commands. One with nothing to run prints a messa
 | YAML, including the block at the top of a Markdown file | [ryl](https://github.com/owenlamont/ryl) | [.ryl.toml](.ryl.toml) |
 | GitHub Actions workflows: does it work? | [arbitre](https://github.com/jdx/arbitre) | [.github/arbitre.yaml](.github/arbitre.yaml) |
 | GitHub Actions workflows: is it safe? | [zizmor](https://github.com/zizmorcore/zizmor) | None |
+| Python | [Ruff](https://github.com/astral-sh/ruff) | [ruff.toml](ruff.toml) |
 | `lefthook.toml` | [lefthook](https://github.com/evilmartians/lefthook), besides tombi | None |
 
 - `lint` also finds links to a file or heading in this repository that does not exist. It always reads the whole repository, because a link can break when another file changes.
@@ -62,10 +63,21 @@ A new project still has all six commands. One with nothing to run prints a messa
 - `format`, `format:check` and `lint` need a network connection. tombi downloads the lists of allowed settings and keeps them for a day. Without them the commands fail instead of skipping the check.
 - `lint` misses some mistakes in a workflow, so check these by eye: a misspelled input of an action that arbitre does not know, such as `jdx/mise-action`, and a version in a comment that does not match the commit ID beside it.
 - `lint` does not check the shell commands in a workflow beyond their syntax. Keep them to a single command, such as `mise run check`. Before writing longer ones, pin shellcheck in `mise.toml` and change `--shellcheck=` in the `lint` command to `--shellcheck=shellcheck`. The empty value turns it off.
-- No tool checks the scripts in `scripts/` for mistakes. `test` runs their tests instead.
 - A Mac with an Intel chip is not supported, because ryl has no version for it.
 
 `mise.toml` pins the exact version of each tool, and `mise.lock` records a checksum for each system. After changing a version, run `mise lock` and commit both files.
+
+## Scripts
+
+Write a command that fits on one line in `mise.toml`. Write anything longer as a Python script in `scripts/`, with its tests beside it in `test_<name>.py`. `mise run test` finds them.
+
+- Use only what comes with Python, so that a script needs no packages.
+- Python and Ruff are pinned in `mise.toml`. Start a script through mise, such as `mise exec -- python scripts/check_subject.py title 'docs: add a rule'`, so that it does not run with another version from your computer.
+- Do not write scripts in Bash.
+
+This is about the scripts of this repository. The language of the Claude Code plugin is not chosen yet.
+
+**Why:** our first script was in Bash. It counted Thai text wrongly when the computer's language settings were not UTF-8, let two scopes through, and had a test that sometimes crashed. Python needed no extra work for these cases, and mise gives everyone the same version. The cost is a larger download, and about 0.02 seconds more for each commit. See [script-languages.md](docs/references/script-languages.md).
 
 ## Git hooks
 
@@ -73,7 +85,7 @@ A new project still has all six commands. One with nothing to run prints a messa
 
 | When | What runs | If it fails |
 |---|---|---|
-| Before a commit is saved | [scripts/check-subject.sh](scripts/check-subject.sh) checks the message against the [subject rules](conventions/commits.md#subject) | There is no commit. Fix the message and commit again |
+| Before a commit is saved | [scripts/check_subject.py](scripts/check_subject.py) checks the message against the [subject rules](conventions/commits.md#subject) | There is no commit. Fix the message and commit again |
 | Before a push | `mise run check` | Nothing is pushed. Fix the problem, commit and push again |
 
 - No hook checks files before a commit, so work can be saved while a check still fails.
