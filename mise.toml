@@ -1,21 +1,25 @@
 # The commands every project has. COMMANDS.md says what each one does.
 min_version = "2026.12.17"
 
+[tools]
+rumdl = "0.4.4"  # Never go lower: older versions can delete files outside the repository
+tombi = "1.12.6"
+
 [tasks.setup]
 description = "Prepare a fresh clone"
 run = "mise install"
 
 [tasks.format]
 description = "Fix the format of files"
-run = "echo No formatter yet"
+run = ["rumdl fmt .", "tombi format ."]
 
 [tasks."format:check"]
 description = "Report format problems without changing files"
-run = "echo No format check yet"
+run = ["rumdl fmt --check .", "tombi format --check ."]
 
 [tasks.lint]
 description = "Report mistakes without changing files"
-run = "echo No linter yet"
+run = ["rumdl check --deny-config-warnings .", "tombi lint --error-on-warnings ."]
 
 [tasks.test]
 description = "Run the tests"

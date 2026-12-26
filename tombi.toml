@@ -1,0 +1,2 @@
+# Settings for the TOML files. This file also stops tombi from using a person's own settings.
+toml-version = "v1.0.0"

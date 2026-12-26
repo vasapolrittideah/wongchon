@@ -1,0 +1,25 @@
+# Rules for the Markdown files. COMMANDS.md says which commands use them.
+cache = false
+
+disable = [
+  "MD013",  # Long lines are fine, because each paragraph is one line
+  "MD036",  # A line in bold can act as a small heading
+]
+
+# `format` must not hide these mistakes. `lint` reports them.
+unfixable = [
+  "MD001",  # Skipped heading level
+  "MD025",  # Second main heading in one file
+  "MD040",  # Code block without a language
+  "MD056",  # Table row with a missing or extra cell
+]
+
+[per-file-ignores]
+# These files do not start with a heading, because of how they are used
+".github/ISSUE_TEMPLATE/*.md" = ["MD041"]
+".github/pull_request_template.md" = ["MD041"]
+"CLAUDE.md" = ["MD041"]
+
+[MD076]
+# A list item that holds a code block needs blank lines around it
+allow-loose-continuation = true

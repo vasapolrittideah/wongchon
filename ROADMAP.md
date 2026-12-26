@@ -107,6 +107,7 @@ Create each document when its condition is met, not before.
 
 ## Notes for later steps
 
+- **1.6:** choose a linter and formatter for YAML when the first YAML file is added, and for JSON in the same way. Compare ryl, which also checks the YAML block at the top of the issue templates, with Biome, which also covers JSON. See [formatters-and-linters-configuration.md](docs/references/formatters-and-linters-configuration.md).
 - **1.6:** if a tool checks commit messages, set it to our types, scopes and 72 characters. It must also check pull request titles, and accept `wip` only in checkpoint commits. Make Renovate's pull request titles follow the format too.
 - **1.6:** once the tools and CI are chosen, decide whether to add a `ci` commit type and a `tools` scope. Until then, use `chore` without a scope, or `chore(conventions)` for a check that enforces a Git or GitHub rule.
 - **1.6:** decide whether branches made by bots, such as Renovate, count towards the two-day and three-branch limits in [conventions/branches.md](conventions/branches.md).

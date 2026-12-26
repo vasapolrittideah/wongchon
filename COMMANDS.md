@@ -40,10 +40,25 @@ If you already have mise, any way of installing it is fine as long as its versio
 
 ### When there is nothing to run yet
 
-A new project still has all six commands. One with nothing to run prints a message, such as `No tests yet`, and passes.
+A new project still has all six commands. One with nothing to run prints a message, such as `No tests yet`, and passes. Here, that is only `test`.
 
 - When the first test exists, replace the message with the real command. From then on, it must fail if it finds no tests. The same goes for the other commands.
 - The message shows that nothing was checked. See [Verification](conventions/pull-requests.md#verification) for how to report it.
+
+## Tools for each kind of file
+
+| Files | Tool | Settings |
+|---|---|---|
+| Markdown | [rumdl](https://github.com/rvben/rumdl) | [.rumdl.toml](.rumdl.toml) |
+| TOML | [tombi](https://github.com/tombi-toml/tombi) | [tombi.toml](tombi.toml) |
+
+- `lint` also finds links to a file or heading in this repository that does not exist. It always reads the whole repository, because a link can break when another file changes.
+- `format` can change more than spacing. For example, it renumbers lists and repairs a link whose brackets are swapped, so read what it changed before you commit.
+- `format` leaves four mistakes for you to fix, because its own fix could hide a real problem: a skipped heading level, a second main heading, a code block without a language, and a table row with a missing or extra cell. `lint` reports them.
+- `format`, `format:check` and `lint` need a network connection. tombi downloads the lists of allowed settings and keeps them for a day. Without them the commands fail instead of skipping the check.
+- Nothing checks YAML yet, including the block at the top of the issue templates. Check it by eye.
+
+`mise.toml` pins the exact version of each tool, and `mise.lock` records a checksum for each system. After changing a version, run `mise lock` and commit both files.
 
 ## The version of mise
 
