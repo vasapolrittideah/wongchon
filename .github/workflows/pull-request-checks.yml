@@ -20,12 +20,17 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
+          fetch-depth: 0  # The scan for secrets reads every commit of the pull request
           persist-credentials: false
       - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28  # v5.7.0
         with:
           version: 2026.12.17  # Keep the same as `min_version` in mise.toml
           cache: false  # mise does not compare cached tools with mise.lock
       - run: mise run check
+      # GitHub checks out a trial merge. Its first parent is `main`, so this range is the pull request
+      - name: Scan the commits of the pull request for secrets
+        if: ${{ !cancelled() }}
+        run: mise exec -- python scripts/scan_secrets.py history HEAD^1..HEAD
       - name: Check the title of the pull request
         if: ${{ !cancelled() }}  # Report a wrong title even if the step above failed
         env:
