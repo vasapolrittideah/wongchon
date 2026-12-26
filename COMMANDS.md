@@ -86,20 +86,21 @@ This is about the scripts of this repository. The language of the Claude Code pl
 | When | What runs | If it fails |
 |---|---|---|
 | Before a commit is saved | [scripts/check_subject.py](scripts/check_subject.py) checks the message against the [subject rules](conventions/commits.md#subject) | There is no commit. Fix the message and commit again |
+| Before a commit is saved | [scripts/scan_secrets.py](scripts/scan_secrets.py) looks for passwords and keys in the staged changes and the message, with [betterleaks](https://github.com/betterleaks/betterleaks) | There is no commit. Follow [conventions/secrets.md](conventions/secrets.md#when-the-scan-finds-something) |
 | Before a push | `mise run check` | Nothing is pushed. Fix the problem, commit and push again |
 
-- No hook checks files before a commit, so work can be saved while a check still fails.
+- Before a commit, a hook looks only for secrets in files, so work can be saved while `mise run check` still fails.
 - The check before a push reads the files in the folder, including changes that are not committed. The result on GitHub is the one that counts.
 - The check before a push does not run when the last commit is marked [`wip:`](conventions/commits.md#unfinished-work), so unfinished work can be pushed.
 - Do not skip a hook with `--no-verify` or `LEFTHOOK=0`. If a hook is wrong, fix the hook.
 - After a change to `lefthook.toml` that adds a hook or changes how lefthook starts, run `mise run setup` again.
 - A branch from before the hooks existed may not be able to commit, because its `mise.toml` does not have lefthook. [Update it from `main`](conventions/branches.md#updating-from-main).
 
-**Why:** a hook reports a mistake before anyone else sees it, but anyone can skip it, so GitHub checks the files and the title again. The full check runs before a push and not before each commit, because lefthook hides changes that are not staged while it checks a commit, and [can delete a stash of another worktree](https://github.com/evilmartians/lefthook/issues/1619).
+**Why:** a hook reports a mistake before anyone else sees it, but anyone can skip it, so GitHub checks the files and the title again. The full check runs before a push and not before each commit, because lefthook hides changes that are not staged while it checks a commit, and [can delete a stash of another worktree](https://github.com/evilmartians/lefthook/issues/1619). It does this only in the `pre-commit` hook, so both checks before a commit use `commit-msg`. Secrets cannot wait for the push, because removing one from a saved commit means changing that commit.
 
 ## In GitHub Actions
 
-The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, and checks the title with the same script as the Git hook. It runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) stops a merge until this check passes.
+The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, and checks the title and looks for secrets with the same scripts as the Git hook. The scan for secrets reads every commit of the pull request, not only the result. The workflow runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) stops a merge until this check passes.
 
 If the check fails because tombi could not download its lists, run it again with `gh run rerun <run-id> --failed`.
 

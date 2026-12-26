@@ -2,7 +2,7 @@
 
 These are the Git and GitHub rules for this repository. They apply equally to humans and AI agents.
 
-So far, GitHub enforces only the [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) and the format of pull request titles, and a [Git hook](COMMANDS.md#git-hooks) checks commit messages. Follow the other rules by hand. Enforcement is planned in the [roadmap](ROADMAP.md).
+So far, GitHub enforces only the [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) and the format of pull request titles, and [Git hooks](COMMANDS.md#git-hooks) check commit messages. A scan for [secrets](conventions/secrets.md) runs in both places. Follow the other rules by hand. Enforcement is planned in the [roadmap](ROADMAP.md).
 
 ## Conventions
 
@@ -18,6 +18,7 @@ Read the file for the work you are about to do.
 | Opening a pull request, or having it reviewed | [conventions/pull-requests.md](conventions/pull-requests.md) |
 | Reviewing a pull request | [REVIEW.md](REVIEW.md) |
 | Merging a pull request | [conventions/merging.md](conventions/merging.md) |
+| Handling a password or key that the scan found, or a false alarm | [conventions/secrets.md](conventions/secrets.md) |
 
 ## Text written by an agent
 

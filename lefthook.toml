@@ -8,6 +8,11 @@ lefthook = "PATH=$PATH:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin mise ex
 name = "commit message"
 run = "python scripts/check_subject.py commit {1}"
 
+# Not in `pre-commit`, where lefthook hides changes that are not staged and can delete a stash
+[[commit-msg.jobs]]
+name = "secrets"
+run = "python scripts/scan_secrets.py commit {1}"
+
 [pre-push]
 # Unfinished work can be pushed while it still fails the checks
 skip = [{ run = "git log -1 --format=%s | grep -q '^wip:'" }]
