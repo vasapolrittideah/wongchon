@@ -1,5 +1,7 @@
 # Task trackers outside GitHub
 
+What Jira, ClickUp and Linear offer that GitHub Issues does not, how they connect to GitHub, and when a team may need one.
+
 ## What the sources say
 
 **What they add**

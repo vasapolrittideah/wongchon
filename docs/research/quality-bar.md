@@ -1,6 +1,6 @@
 # Quality bar
 
-See the [glossary](../../GLOSSARY.md) for what "quality bar" means.
+How the agent-skills plugin writes a project's quality bar in a file called `CONSTRAINTS.md`, and the problems reported with checking it. See the [glossary](../../GLOSSARY.md) for what "quality bar" means.
 
 ## What the sources say
 

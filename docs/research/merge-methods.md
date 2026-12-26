@@ -1,5 +1,7 @@
 # Merge methods
 
+How squash, merge commits and rebase differ, what a squash commit message contains, and how to update a branch from `main`.
+
 ## What the sources say
 
 | | Squash | Merge commit | Rebase and merge |

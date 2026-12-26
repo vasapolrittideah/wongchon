@@ -1,5 +1,7 @@
 # Project documents
 
+Where a project keeps documents such as `AGENTS.md`, the README, a glossary and an architecture file, how it names them, and what is known about how agents read them.
+
 ## What the sources say
 
 **Location**

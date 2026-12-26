@@ -40,7 +40,7 @@ Tested on 2026-12-26 with tombi 1.12.6, rumdl 0.4.4 and mise 2026.12.17, on one 
 
 Tested on the same day and computer with ryl 0.31.0:
 
-- **Mistakes:** it found broken YAML and a repeated key at the top of an issue template, and a value such as `yes` that some programs read as true. The [checkers for workflows](workflow-checkers.md) found none of these in a template.
+- **Mistakes:** it found broken YAML and a repeated key at the top of an issue template, and a value such as `yes` that some programs read as true. The [checkers for workflows](github-actions-workflow-checkers.md) found none of these in a template.
 - **Settings:** it fails for a misspelled rule or section in its own settings file.
 - **Existing files:** it changed none of our Markdown files. It ignored `.claude/worktrees/`, as the other tools do.
 - **Lock file:** `mise lock` recorded six systems. The one missing is a Mac with an Intel chip.

@@ -1,5 +1,7 @@
 # Commit messages
 
+What a commit message should contain: the Conventional Commits format, types, the length and style of the subject, and the body. It also covers when to commit, the tools that read commits, and the text that Claude Code adds.
+
 ## What the sources say
 
 **Conventional Commits 1.0.0**

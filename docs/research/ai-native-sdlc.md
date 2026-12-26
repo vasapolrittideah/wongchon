@@ -1,5 +1,7 @@
 # AI-native software development lifecycle
 
+What Anthropic's two articles on building software with agents advise: the six stages, the file that each stage hands over, and who decides.
+
 ## What the sources say
 
 Wongchon is founded on two articles from Anthropic.

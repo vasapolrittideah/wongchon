@@ -1,5 +1,7 @@
 # Pull request size and drafts
 
+How large a pull request should be, according to guides, tools and studies, and how draft pull requests work on GitHub.
+
 ## What the sources say
 
 **Size**

@@ -1,4 +1,4 @@
-# Similar tools
+# agent-skills and similar tools
 
 What agent-skills and BMAD-METHOD cover, what they leave open and the problems reported about agent-skills. Both are open source and work with Claude Code. A short part covers a critique of three spec-driven tools.
 

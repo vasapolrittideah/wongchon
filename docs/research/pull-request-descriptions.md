@@ -1,5 +1,7 @@
 # Pull request descriptions
 
+Which sections a pull request description has, how to name risks and report the results of checks, and what studies found about descriptions.
+
 ## What the sources say
 
 **Sections**

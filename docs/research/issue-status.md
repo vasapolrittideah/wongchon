@@ -1,5 +1,7 @@
 # Issue status
 
+How GitHub's issue statuses work, when GitHub changes one by itself, and how others mark work as started.
+
 ## What the sources say
 
 **GitHub's issue statuses**

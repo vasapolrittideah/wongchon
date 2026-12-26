@@ -1,5 +1,7 @@
 # Milestones
 
+What a GitHub milestone holds, what projects use milestones for, and how they handle titles, descriptions, due dates and closing.
+
 ## What the sources say
 
 **What a milestone holds**
