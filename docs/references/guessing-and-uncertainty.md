@@ -27,7 +27,7 @@ Why a model guesses when it does not know something, and what helps it say so.
 - Both companies describe their own models, and Anthropic's advice comes without numbers.
 - OpenAI's example compares only two models on one test of short factual questions. They differ in more than how often they decline.
 - We found no test of a written rule like ours, in `AGENTS.md` or a similar file, and none about software work.
-- A source does not prevent a mistake. In [our test of repeated reviews](code-review.md#what-we-observed), two agents said that a wrong statement was correct.
+- A source does not prevent a mistake. In [our test of repeated reviews](code-review.md#what-we-observed), two agents said that a wrong statement about a tool was correct. Both reported that they had checked it against the tool's documentation and source.
 - We read OpenAI's article, not the paper behind it. We read Anthropic's summaries of its tests, not the full reports.
 
 ## Sources
