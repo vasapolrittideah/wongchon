@@ -54,9 +54,13 @@ class SubjectTest(unittest.TestCase):
         )
 
     def test_type(self):
+        for type_ in ("feat", "fix", "docs", "refactor", "test", "revert", "chore"):
+            self.assert_ok(f"{type_}: add a rule")
         self.assert_problem("is not a type", "ci: add a workflow", "Docs: add a rule")
 
     def test_scope(self):
+        for scope in ("conventions", "agents", "roadmap"):
+            self.assert_ok(f"docs({scope}): add a rule")
         self.assert_problem(
             "is not a scope",
             "chore(tools): update a tool",
@@ -74,7 +78,7 @@ class SubjectTest(unittest.TestCase):
         self.assert_problem(
             "issue number", "docs: add a rule (#19)", "docs: add `a` rule for #19 and `b`"
         )
-        self.assert_ok("fix: use `#1a1a1a` for the text")
+        self.assert_ok("fix: use `#1a1a1a` for the text", "docs: explain #๑๒")
 
     def test_every_problem_is_reported(self):
         for text in ("is not a type", "lowercase", "full stop"):
@@ -126,7 +130,10 @@ class CommandTest(unittest.TestCase):
         for subject in (
             "Merge branch 'main' into chore/19-x",
             "Merge remote-tracking branch 'origin/main' into chore/19-x",
+            "Merge tag 'v1.0.0' into chore/19-x",
             "fixup! docs: add a rule",
+            "squash! docs: add a rule",
+            "amend! docs: add a rule",
         ):
             with self.subTest(subject=subject):
                 self.assert_passes(self.run_commit(subject))

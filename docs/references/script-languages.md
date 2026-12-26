@@ -22,7 +22,7 @@ Which language suits the small scripts that check a repository, in a Git hook an
 
 **Research**
 
-- In AutoCodeBench (2025), Claude Opus 4 solved 76% of the TypeScript problems at the first try, 68% for shell, 57% for Python and 53% for Go. Each language had different problems, so this is not a ranking.
+- In AutoCodeBench (2025, table 4), Claude Opus 4 with reasoning solved 52% of the shell problems at the first try, 47% for TypeScript, 40% for Python and 37% for Go. In a smaller selection of the same problems, TypeScript came before shell. Each language had different problems, so this is not a ranking.
 - A study of more than a million Bash scripts (2023) says that they often contain errors, somewhat more so when they are longer.
 
 ## What we observed
@@ -44,7 +44,7 @@ On 2026-12-26 we wrote the same check of a commit message in three languages and
 
 - We found no study that compares how reliably AI models or people review these languages, or how many errors shell scripts have compared with others.
 - AutoCodeBench tested older models. We read only the abstract of the study of Bash scripts.
-- The number of lines favours Python and TypeScript, because we wrote those versions after the Bash one had shown every problem.
+- The number of lines favours Python and TypeScript, because we wrote those versions after the Bash one had shown every problem. They were trial versions. The Python script that we kept has 114 lines, about as many as the Bash one.
 - That Node.js, Bun and Go are missing on Windows is our conclusion. We found no official statement.
 - We ran nothing on Windows.
 

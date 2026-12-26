@@ -72,7 +72,7 @@ def find_problems(kind: str, subject: str, next_line: str = "") -> list[str]:
 
     if subject.rstrip().endswith("."):
         problems.append("Remove the full stop at the end.")
-    if re.search(r"#\d", re.sub(r"`[^`]*`", "", subject)):
+    if re.search(r"#[0-9]", re.sub(r"`[^`]*`", "", subject)):
         problems.append(
             "Remove the issue number. Put `Closes #42` in the pull request description instead."
         )
