@@ -54,6 +54,19 @@ Start from a template. Each one explains its own sections.
 - [Bug report](../.github/ISSUE_TEMPLATE/1-bug-report.md): something does not work as agreed.
 - [Work item](../.github/ISSUE_TEMPLATE/2-work-item.md): any other work.
 
+### Sources
+
+End an issue with a Sources section only when it relies on facts from outside the repository. Otherwise, leave the section out.
+
+- Write a list with one source on each line: the name of the source as a link, a colon, then what the issue uses it for.
+- Add the date when the content depends on time, such as a post or an article.
+- Add a limit when there is one, such as figures that a company reports about itself.
+- List only sources that support a statement in the issue. The full research belongs in [docs/references/](../docs/references/).
+
+```markdown
+- [Claude Code: costs](https://code.claude.com/docs/en/costs): what the conversation history costs on each request
+```
+
 ## Size
 
 - One issue leads to one pull request.
@@ -138,4 +151,4 @@ Leave out `--parent` and `--blocked-by` when they do not apply. When an agent wr
 
 If the command fails, check whether the issue exists before running it again. `gh` creates the issue first, then sets its type and links, so a second run can create a duplicate.
 
-**Why:** one issue for each pull request keeps a clear path from a commit back to the reason for it. Clear criteria tell an agent when to stop and a reviewer what to check. GitHub allows only one type for each issue, so an issue cannot be marked as two sorts of work. The status shows the one thing GitHub cannot see by itself, which is work that has started but has no pull request yet. The board shows the issues directly, while a GitHub Project must first be set up to add them and follow their status. A second tracker would be another record to keep correct. Priority is left out because the milestone and Blocked by already say most of what comes next.
+**Why:** one issue for each pull request keeps a clear path from a commit back to the reason for it. Clear criteria tell an agent when to stop and a reviewer what to check. Saying what each source is used for lets a reader check one statement without opening every link. GitHub allows only one type for each issue, so an issue cannot be marked as two sorts of work. The status shows the one thing GitHub cannot see by itself, which is work that has started but has no pull request yet. The board shows the issues directly, while a GitHub Project must first be set up to add them and follow their status. A second tracker would be another record to keep correct. Priority is left out because the milestone and Blocked by already say most of what comes next.
