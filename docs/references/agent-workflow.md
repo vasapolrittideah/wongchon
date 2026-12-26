@@ -1,6 +1,6 @@
 # Agent workflow
 
-How others take an agent through one task, and what is known about using several agents, notes and improvement loops. See the [glossary](../../GLOSSARY.md) for what "agent workflow" means here.
+How others take an agent through one task, and what is known about using several agents, sessions, notes and improvement loops. See the [glossary](../../GLOSSARY.md) for what "agent workflow" means here.
 
 ## What the sources say
 
@@ -31,6 +31,15 @@ How others take an agent through one task, and what is known about using several
 - Anthropic reports that Sonnet with Opus 4.6 as its advisor scored 2.7 percentage points higher than Sonnet alone on a coding benchmark, SWE-bench Multilingual, at 11.9% lower cost per task.
 - Claude Code has this built in as `/advisor`. It is deprecated and turns off in January 2027, unless `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` is set to `1`. The documentation says that Claude Code is now tuned to run without it, and recommends one strong model instead.
 
+**When to start a new session**
+
+- Claude Code sends the whole conversation with every request. Its documentation gives the example of a session with three unrelated tasks, which reads all three again on every turn of the fourth. The history costs less while it is cached, and the full price once the cache expires.
+- The documentation advises running `/clear` between unrelated tasks, because a focused context gives better answers and costs less. It also says that running out of context is now rare, because most current models have a window of 1 million tokens.
+- It advises `/clear` and a better prompt after two failed corrections of the same problem, and a fresh session to build from a finished spec.
+- Anthropic says that models recall information less accurately as the context grows. The effect is stronger in some models than in others, but appears in all of them.
+- A new session does not see the earlier conversation. Claude Code loads `CLAUDE.md` and its own saved memory again when a session starts and after `/clear`.
+- Two other sources size a task by what fits in one session or context window. See [issue-content.md](issue-content.md).
+
 **Notes and failed attempts**
 
 - Anthropic describes a `NOTES.md` file outside the context window as a memory that costs little to keep.
@@ -54,14 +63,16 @@ How others take an agent through one task, and what is known about using several
 - The studies are on arXiv, and we did not confirm that any was peer reviewed. Most comparisons in the study of parallel subagents had only one to three runs, on projects built from nothing.
 - Both studies of notes test the authors' own tool. The first ran the same tasks a second time, which favours notes.
 - We found no study of notes kept by hand.
+- None of the pages we read about sessions says to use one session for each issue. They separate unrelated tasks, and do not say when related issues should share a session.
+- The advice on sessions comes from Anthropic and gives no measured comparison. We did not measure the tokens that each choice uses.
 - The result for the advisor is Anthropic's own test on older models, averaged over five trials of 300 problems. We found no independent test, and none of an advisor that reads the project's notes.
 
 ## Sources
 
-Read on 2026-12-25 and 2026-12-26 by research subagents. Another subagent checked these claims against the sources.
+Read on 2026-12-25 and 2026-12-26 by research subagents. Another subagent checked these claims against the sources, except those on when to start a new session. The agent that wrote that part checked them against the text of the original pages.
 
 - Anthropic: [building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps), [the multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [context engineering for agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [the advisor strategy](https://claude.com/blog/the-advisor-strategy) and [the AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
-- Claude Code: [best practices](https://code.claude.com/docs/en/best-practices), [`/goal`](https://code.claude.com/docs/en/goal), [memory](https://code.claude.com/docs/en/memory), [hooks](https://code.claude.com/docs/en/hooks) and [advisor](https://code.claude.com/docs/en/advisor)
+- Claude Code: [best practices](https://code.claude.com/docs/en/best-practices), [`/goal`](https://code.claude.com/docs/en/goal), [memory](https://code.claude.com/docs/en/memory), [hooks](https://code.claude.com/docs/en/hooks), [context window](https://code.claude.com/docs/en/context-window), [costs](https://code.claude.com/docs/en/costs), [prompt caching](https://code.claude.com/docs/en/prompt-caching) and [advisor](https://code.claude.com/docs/en/advisor)
 - agent-skills: [the build command](https://github.com/addyosmani/agent-skills/blob/main/.claude/commands/build.md) and [performance optimization](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/SKILL.md)
 - pstack: [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [Hillclimb](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md) and [the decision log](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md)
 - Research: [single agent against multi-agent](https://arxiv.org/abs/2612.28759), [parallel subagents for coding](https://arxiv.org/abs/2611.33893), [Confucius](https://arxiv.org/abs/2512.10398) and [MemTrace](https://arxiv.org/abs/2610.04838), the two studies of notes
