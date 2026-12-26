@@ -2,7 +2,7 @@
 
 Whether rules, skills and fixed workflows still help an agent as models get stronger, and which kinds help or get in the way.
 
-In short, it depends on the kind of rule. Advice on how to work is the most likely to become unnecessary. Facts and agreements that a model cannot guess still help. A rule that tells an agent to stop needs a control outside the agent.
+In short, it depends on the kind of rule. Advice on how to work is the most likely to become unnecessary. Facts and agreements that a model cannot guess still help. In one study of older models, agents ignored rules that told them to stop, so such a rule may need a control outside the agent.
 
 ## What the sources say
 
@@ -11,7 +11,7 @@ In short, it depends on the kind of rule. Advice on how to work is the most like
 - Anthropic says that skills written for earlier models are often too prescriptive for Claude Fable 5 and can make its output worse.
 - It removed over 80% of Claude Code's system prompt for models such as Opus 5 and Fable 5, and reports no measurable loss in its coding evaluations.
 - Freehand is a minimal setup that leaves the way of working to the model. With GPT-6-astra, Opus 5.5 and Gemini 4 Carbon it beat each vendor's own tool in all 11 comparisons, by 5.1 points on average and at 45% lower cost.
-- With three weaker models the order was reversed. Sonnet 5.5 scored 6.7 points higher in Claude Code than in Freehand.
+- With three weaker models the order was reversed. This was tested on only one of the five benchmarks, Terminal-Bench 4, where Sonnet 5.5 scored 6.7 points higher in Claude Code than in Freehand.
 - In a study of machine learning tasks, elaborate setups had no advantage over one session of a simple coding agent with the same strong model.
 - Context files such as `AGENTS.md` [brought no general gain in success](project-documents.md#what-the-sources-say). In that study, files written by a model changed success by -0.5% and -2% on two benchmarks and raised the cost by 20% and 23%. Files written by developers changed it by +2.4%, at up to 19% more cost. None of the changes in success was statistically significant.
 - In a test of 98 public skills for software work, 92 had no detectable effect. The average result went from 76.6% to 76.9%.
@@ -36,12 +36,13 @@ In short, it depends on the kind of rule. Advice on how to work is the most like
 - Exact steps where an operation is fragile or must always be done the same way, and freedom where many ways work. Anthropic also advises giving one default instead of many options.
 - Limits on the result, with freedom inside them. OpenAI's team describes enforcing boundaries with linters and tests while leaving the implementation to the agent.
 - Short, focused text. Compact and standard skills gained 19.0 and 21.5 points, and the longest ones 0.7.
-- Direct wording. Opus 5 followed a direct rule 78.0% of the time and the same rule written as "if you" 64.2%. Sonnet 5 followed the direct rule 71.6% of the time, and only 17.3% when it was written as a prohibition.
+- Direct wording. Opus 5 followed a direct rule 78.0% of the time and the same rule written as "if you" 64.2%.
+- The weaker model depended more on the wording. Sonnet 5 followed the direct rule 71.6% of the time, 49.4% when a reason was added and 17.3% when it was written as a prohibition. For Opus 5 the figures were 78.0%, 77.2% and 70.7%, and these differences were not significant.
 
 **Kinds of rules that tend to get in the way**
 
 - Emphasis such as capitals or "IMPORTANT". Claude Code's documentation says that current models then apply the rule too widely.
-- Absolute rules and old warnings that pile up. Fable 5.2 treats "never" as absolute and can ask for approvals that nobody needs. Anthropic advises giving such a rule its scope and reason, and keeping a confirmation for risky actions.
+- Absolute rules and old warnings that pile up. Fable 5.2 treats "never" as absolute and can ask for approvals that nobody needs. Anthropic advises giving such a rule its scope and reason, and keeping a confirmation for risky actions. In its simulated test, a rule that listed messages to other people among the steps that need approval made the model hold back about half of its routine requests to colleagues.
 - Telling a model to check its own work again. Anthropic advises removing this for Opus 5, which already does it, but advises stating it for long runs on Fable 5.
 - Descriptions of the code structure, which agents can find themselves.
 - Templates that override what the task asks for.
@@ -69,10 +70,10 @@ What Claude Code can enforce is in [claude-code-enforcement.md](claude-code-enfo
 - Freehand compares whole setups, with their prompts, tools and handling of memory, not project rules. The order reversed clearly for the Claude models. For the GPT-6 models alone, the result was borderline (p = 0.053).
 - The study of `AGENTS.md` files used Sonnet 4.5, GPT-5.2, GPT-5.1 mini and Qwen3. The test of 98 skills used small or mid-range models, such as Haiku 4.5.
 - The two skill benchmarks disagree. They used different skills, tasks and models. The group of longest skills had only five tasks.
-- The test of contribution rules used models up to GPT-5.5 and Sonnet 4.6. Its result for handing a step to a human rests on 9 or 10 runs for each agent. The result for running the checks counts only runs that had broken the rule, which for GPT-5.5 were two.
+- The test of contribution rules used models up to GPT-5.5 and Sonnet 4.6. Its result for handing a step to a human rests on 9 or 10 runs for each agent, and the authors call it exploratory. For that kind of rule, the paper's table gives no result for agents that were shown the rule or a reminder before they started. The result for running the checks counts only runs that had broken the rule, which for GPT-5.5 were two.
 - The 34.0% for development process rules comes from 50 instructions. The difference from other kinds was not significant when the authors kept only the instructions with more evidence.
 - The test of wording used one rule, a comment to add to functions, with one text for each style.
-- The evidence on length conflicts. Claude Code's documentation says that files over 200 lines reduce how well rules are followed. A study of 1,650 sessions, mostly with Sonnet 4.6, found no detectable effect of file size. We read only its abstract.
+- The evidence on length conflicts. Claude Code's documentation says that files over 200 lines reduce how well rules are followed. A study of 1,650 sessions, mostly with Sonnet 4.6, found no detectable effect of file size. It compared files of 25, 100, 250 and 500 lines, so it covers the range in dispute, but it measured only one simple rule, a comment to add to functions.
 - A test from July 2025 found that the best model followed 68% of 500 instructions given at once. The models are old, and the instructions only asked for certain words to be included.
 
 ## Sources
