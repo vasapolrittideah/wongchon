@@ -16,10 +16,32 @@ Write `type(scope): description`, such as `docs(conventions): add branch name ru
 - Say exactly what changed, and leave only one way to read it. Do not claim more than the change does: `add issue, branch, commit and pull request rules`, not `add Git and GitHub rules`.
 - Start the description with a verb that says what the commit does: `add`, not `added` or `adds`.
 - Use lowercase after the colon, and no full stop at the end.
-- Keep the whole subject within **72 characters**, including the type and scope. The pull request number that GitHub adds does not count.
+- Keep the whole subject within **72 characters**, including the type and scope. The pull request number that GitHub adds does not count, and neither do [backticks](#backticks).
 - For a bug, say what was fixed. The issue title states the problem, so the two differ.
 - Mark a breaking change with `!` before the colon, such as `feat!: remove the old login page`.
 - Do not add an issue number. Put `Closes #42` in the pull request description instead.
+
+### Backticks
+
+Put backticks around code, and around names and values that must match exactly. This applies to commit subjects, pull request titles and [issue titles](issues.md#title).
+
+| Use backticks for | Do not use them for |
+|---|---|
+| Commands and options: `mise run check`, `--title` | Tools and products: Git, GitHub Actions, Renovate |
+| Files and folders: `AGENTS.md`, `conventions/` | Ordinary words: pull request, issue, commit |
+| Functions, classes and variables: `parseDate()` | Words you only want to stress |
+| Names and values of settings: `min_version`, `true` | The type and scope at the start of a commit subject |
+| Branches: `main` | A version you only mention: version 1.2 |
+| Other values that must match exactly, such as a status: `In progress` | |
+
+- Backticks do not count towards the 72 characters, but the text between them does.
+- In a shell, put a title or subject with backticks in single quotes. Inside double quotes, the shell runs the text between the backticks as a command:
+
+  ```bash
+  gh issue create --title 'Run `mise run check` on every pull request' --body-file issue.md --type Task
+  ```
+
+- If it also has an apostrophe, write it to a file first. Then use `--title "$(cat title.txt)"` with `gh`, or `git commit -F message.txt` with the whole commit message in the file.
 
 ### Type
 
@@ -93,4 +115,4 @@ To continue, add a new commit. The `wip:` commit can stay, because only the pull
 
 Never use `wip` in a pull request title, because the title becomes the commit on `main`.
 
-**Why:** checkpoint commits let a human follow what an agent is doing. After the merge, the pull request holds the full explanation, so nobody has to write a summary for `main`. The cost is that `git log` alone does not show the reason for a change.
+**Why:** checkpoint commits let a human follow what an agent is doing. After the merge, the pull request holds the full explanation, so nobody has to write a summary for `main`. The cost is that `git log` alone does not show the reason for a change. Backticks show where a command or a name starts and ends. They do not count because GitHub's website hides them, although `git log` still shows them.

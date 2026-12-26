@@ -37,6 +37,7 @@ Do not add, rename or delete a type. Types are managed for a whole account, so a
 - For any other work, start with a verb and say what will be done: `Define the issue title format`.
 - Make the work clear, and leave only one way to read it. This matters more than keeping the title short.
 - Aim for at most **72 characters**, the same as a [commit subject](commits.md#subject). Go over only when a shorter title would be unclear.
+- Follow the rule for [backticks](commits.md#backticks), which covers code such as a command or a file name.
 - Do not add a prefix such as `[Bug]`. The [issue type](#type) already shows it.
 
 Before creating an issue, read its title alone, as it appears in a list. Fix the title if:
@@ -144,7 +145,7 @@ Nobody adds issues to it. It shows every issue that matches the filter. Do not p
 `gh issue create` does not read the templates when you pass a body. Copy the sections from the template into a file, fill them in, and pass that file with an [issue type](#type):
 
 ```bash
-gh issue create --title "Let customers set a new password from a reset link" --body-file issue.md --type Feature --parent 40 --blocked-by 42
+gh issue create --title 'Let customers set a new password from a reset link' --body-file issue.md --type Feature --parent 40 --blocked-by 42
 ```
 
 Leave out `--parent` and `--blocked-by` when they do not apply. When an agent writes the issue, add the [closing line](../CONTRIBUTING.md#text-written-by-an-agent) at the end of the file.
