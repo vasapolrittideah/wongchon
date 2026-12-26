@@ -10,7 +10,7 @@ Do not rely on the hook after `git cherry-pick`, `git revert`, `git rebase` or `
 mise exec -- python scripts/scan_secrets.py history
 ```
 
-This scan does not read [every file](#what-the-scan-can-miss). Look for secrets in the others yourself.
+This scan does not read [every file](#what-the-scan-can-miss). For a file with a zero byte, run the `betterleaks fs` command [below](#with-a-fingerprint), which reads the file as it is in the folder now. Look for secrets in the others yourself.
 
 ## When the scan finds something
 
