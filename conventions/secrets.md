@@ -10,6 +10,8 @@ Do not rely on the hook after `git cherry-pick`, `git revert`, `git rebase` or `
 mise exec -- python scripts/scan_secrets.py history
 ```
 
+This scan does not read [every file](#what-the-scan-can-miss). If it leaves out a file only because of a zero byte, such as a database, run the `betterleaks fs` command [below](#with-a-fingerprint) on that file. It reads the file as it is in the folder now. It misses UTF-16 files and the files that betterleaks skips by default as well, so look for secrets in those yourself.
+
 ## When the scan finds something
 
 1. **Do not repeat the value** in chat, an issue, a pull request or a commit message. Give only the file, the line and the commit, which the scan prints.
@@ -81,6 +83,6 @@ A scan without a finding does not prove that there is no secret. Look for them i
 - the title, description and comments of an issue or a pull request
 - text files saved as UTF-16
 - files that betterleaks skips by default: images, fonts, `node_modules/`, some folders in `vendor/`, some lock files such as `package-lock.json` and `go.sum`, and copies of some JavaScript libraries such as `jquery.js`. The `prefilter` in [its settings](https://github.com/betterleaks/betterleaks/blob/v2.0.3/config/betterleaks.toml) has the full list
-- on GitHub, files that contain a zero byte, which are mostly binary files. The hook does read them
+- files with a zero byte near the start, which are mostly binary files. The scan on GitHub and the `history` scan on your computer both skip them. Only the hook reads them
 
 **Why:** the hook can stop a secret before anyone else sees it, but it can be skipped or missing, and Git does not run it for every commit. The check on GitHub stops the merge, but it runs only for a pull request and after the push, when the secret is already public. Each covers what the other cannot. Revoking comes first because it is the only step that makes a public value useless.
