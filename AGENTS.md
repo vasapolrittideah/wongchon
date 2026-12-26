@@ -19,7 +19,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before any other Git or GitHub work, such as a release: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Before starting or proposing work: [ROADMAP.md](ROADMAP.md).
 - Before naming something or writing a document: [GLOSSARY.md](GLOSSARY.md).
-- Before changing a rule, or researching a topic: the matching file in [docs/references/](docs/references/).
+- Before changing a rule, or researching a topic: the matching file in [docs/research/](docs/research/).
 
 ## Language
 
@@ -52,7 +52,7 @@ Chats do not last, but files, issues, pull requests, comments and commits do. Wr
 - Put documents used to do the work at the root, with names in capitals.
 - Put the Git and GitHub rules for one kind of work in `conventions/`, one file per topic, with lowercase names and hyphens. List each file in [CONTRIBUTING.md](CONTRIBUTING.md). `REVIEW.md` is the exception: it stays at the root, because review tools look for it there.
 - Put documents that explain the project in `docs/`, with lowercase names and hyphens.
-- `docs/references/` holds what outside sources say, one file per topic, in our own words. Give each file the sections What the sources say, Limits of the evidence, Sources and Used by. If we checked something ourselves, say so: a short result can stay next to the fact it confirms, and a longer one goes in a separate section, What we observed.
-- Name a file in `docs/references/` after everything it covers, and nothing more. Use the plain subject, such as `labels.md`, only when one file covers the whole subject. When a subject is split, name every file `subject-aspect.md`, such as `issue-status.md`, and keep no file with the plain name.
-- `docs/decisions/` holds what we chose and why. Link to the reference file instead of repeating it.
+- `docs/research/` holds what outside sources say, one file per topic, in our own words. Give each file the sections What the sources say, Limits of the evidence, Sources and Used by. If we checked something ourselves, say so: a short result can stay next to the fact it confirms, and a longer one goes in a separate section, What we observed.
+- Name a file in `docs/research/` after everything it covers, and nothing more. Use the plain subject, such as `labels.md`, only when one file covers the whole subject. When a subject is split, name every file `subject-aspect.md`, such as `issue-status.md`, and keep no file with the plain name.
+- `docs/decisions/` holds what we chose and why. Link to the research file instead of repeating it.
 - Create a document when there is something to put in it. Do not add empty placeholders.

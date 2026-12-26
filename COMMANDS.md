@@ -77,7 +77,7 @@ Write a command that fits on one line in `mise.toml`. Write anything longer as a
 
 This is about the scripts of this repository. The language of the Claude Code plugin is not chosen yet.
 
-**Why:** our first script was in Bash. It counted Thai text wrongly when the computer's language settings were not UTF-8, let two scopes through, and had a test that sometimes crashed. Python needed no extra work for these cases, and mise gives everyone the same version. The cost is a larger download, and about 0.02 seconds more for each commit. See [script-languages.md](docs/references/script-languages.md).
+**Why:** our first script was in Bash. It counted Thai text wrongly when the computer's language settings were not UTF-8, let two scopes through, and had a test that sometimes crashed. Python needed no extra work for these cases, and mise gives everyone the same version. The cost is a larger download, and about 0.02 seconds more for each commit. See [script-languages.md](docs/research/script-languages.md).
 
 ## Git hooks
 

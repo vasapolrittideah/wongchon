@@ -62,7 +62,7 @@ End an issue with a Sources section only when it relies on facts from outside th
 - Write a list with one source on each line: the name of the source as a link, a colon, then what the issue uses it for.
 - Add the date when the content depends on time, such as a post or an article.
 - Add a limit when there is one, such as figures that a company reports about itself.
-- List only sources that support a statement in the issue. The full research belongs in [docs/references/](../docs/references/).
+- List only sources that support a statement in the issue. The full research belongs in [docs/research/](../docs/research/).
 
 ```markdown
 - [Claude Code: costs](https://code.claude.com/docs/en/costs): what the conversation history costs on each request
