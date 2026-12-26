@@ -40,9 +40,10 @@ A checker reads the workflow files in `.github/workflows/` without running them.
 Tested on 2026-12-26 with arbitre 3.1.0 and zizmor 1.33.1, on one Mac with Apple silicon. We put 18 mistakes in copies of our workflow, one at a time.
 
 - Together, the two tools found 16 with arbitre's `default` rules and 14 with its `correctness` rules. The difference was a permission to write, and a mistake in shell syntax.
-- Neither found a misspelled input of an action, or a version in a comment that did not match the commit ID beside it.
+- arbitre found a misspelled input of `actions/checkout`, but not of `jdx/mise-action`, whose inputs it does not know. Neither tool found a version in a comment that did not match the commit ID beside it.
 - zizmor reported a missing `persist-credentials: false`, but accepted `persist-credentials: true` when it was written out.
 - Both fail when there is no workflow to check.
+- With `--shellcheck=`, arbitre did not use a shellcheck that was installed.
 - A person's own arbitre settings changed the result until the repository had settings of its own.
 
 ## Limits of the evidence

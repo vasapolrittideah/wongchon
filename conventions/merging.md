@@ -16,6 +16,8 @@ A human decides every merge. There are two ways to do it, and both must give the
 
 ### A human merges on GitHub
 
+When the pull request is ready, the agent [updates the branch](branches.md#updating-from-main) if `main` has moved, waits for the check, and tells the human that it can be merged.
+
 The agent keeps watching the pull request while its session is open. When a session reopens, it checks the state first. After the merge, the agent cleans up:
 
 1. Check that the local branch has nothing that was not pushed. Its last commit must be the last commit of the pull request:

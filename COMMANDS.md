@@ -20,7 +20,7 @@ Every project has the same six commands, whatever its language. People, agents, 
    mise run setup
    ```
 
-If you already have mise, any way of installing it is fine as long as its version is accepted. On Windows, follow [mise's own instructions](https://mise.jdx.dev/installing-mise.html). We have tested the commands in this file only on a Mac, not on Linux or Windows.
+If you already have mise, any way of installing it is fine as long as its version is accepted. On Windows, follow [mise's own instructions](https://mise.jdx.dev/installing-mise.html). We have tested the commands in this file on a Mac, and `mise run check` also on Ubuntu in GitHub Actions. We have not tested them on Windows.
 
 ## The commands
 
@@ -59,8 +59,8 @@ A new project still has all six commands. One with nothing to run prints a messa
 - `format` can change more than spacing. For example, it renumbers lists and repairs a link whose brackets are swapped, so read what it changed before you commit.
 - `format` leaves four mistakes for you to fix, because its own fix could hide a real problem: a skipped heading level, a second main heading, a code block without a language, and a table row with a missing or extra cell. `lint` reports them.
 - `format`, `format:check` and `lint` need a network connection. tombi downloads the lists of allowed settings and keeps them for a day. Without them the commands fail instead of skipping the check.
-- `lint` misses some mistakes in a workflow, so check these by eye: a misspelled input of an action, and a version in a comment that does not match the commit ID beside it.
-- `lint` does not check the shell commands in a workflow beyond their syntax. Keep them to a single `mise run`. Add shellcheck, pinned in `mise.toml`, before writing longer ones.
+- `lint` misses some mistakes in a workflow, so check these by eye: a misspelled input of an action that arbitre does not know, such as `jdx/mise-action`, and a version in a comment that does not match the commit ID beside it.
+- `lint` does not check the shell commands in a workflow beyond their syntax. Keep them to a single `mise run`. Before writing longer ones, pin shellcheck in `mise.toml` and change `--shellcheck=` in the `lint` command to `--shellcheck=shellcheck`. The empty value turns it off.
 - A Mac with an Intel chip is not supported, because ryl has no version for it.
 
 `mise.toml` pins the exact version of each tool, and `mise.lock` records a checksum for each system. After changing a version, run `mise lock` and commit both files.

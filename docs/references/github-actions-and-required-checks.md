@@ -59,4 +59,4 @@ Read on 2026-12-26 by research subagents.
 
 - [check.yml](../../.github/workflows/check.yml) and [COMMANDS.md](../../COMMANDS.md)
 - [The ruleset on `main`](../../conventions/merging.md#the-ruleset-on-main) and [updating from `main`](../../conventions/branches.md#updating-from-main)
-- The notes for step 1.7 in [ROADMAP.md](../../ROADMAP.md)
+- The notes for steps 1.6 and 1.7 in [ROADMAP.md](../../ROADMAP.md)
