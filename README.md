@@ -2,7 +2,7 @@
 
 Wongchon sets the rules and practices for building software with AI agents. Agents do most of the work, humans review it, and every project that adopts Wongchon works the same professional way. You define what your project needs; Wongchon defines how the work moves from plan to production.
 
-*Wongchon* (read *wong-chon*) is a Thai word. Here it means a cycle: something that comes back around, as software work does after each release.
+*Wongchon* (วงจร, read *wong-chon*) is a Thai word. Here it means a cycle: something that comes back around, as software work does after each release.
 
 ## Why it exists
 
