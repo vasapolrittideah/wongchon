@@ -19,7 +19,7 @@ Tools that could check our [subject rules](../../conventions/commits.md#subject)
 - hk is also a Git hook manager, so it would overlap with lefthook.
 - commitlint skips the subjects that Git writes for a merge, a revert or a fixup by default. git-sumi has no such option.
 - [action-semantic-pull-request](https://github.com/amannn/action-semantic-pull-request) 6.1.4 checks pull request titles only, and has no setting for the length.
-- Git runs the `commit-msg` hook for a merge as well, but not for `git revert`.
+- Git runs the `commit-msg` hook for a merge as well, but not for a `git revert` without a conflict.
 - A check on GitHub cannot see an edit of the squash message in the merge box. GitHub's own rule for commit messages needs an Enterprise plan.
 
 ## What we observed

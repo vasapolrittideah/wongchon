@@ -33,7 +33,7 @@ case $kind in
   commit)
     [ -f "$2" ] || usage
     # Git removes its comments, and the diff that `git commit -v` adds, after this check
-    message=$(sed '/^. -* >8 -*$/,$d' "$2" | git stripspace --strip-comments)
+    message=$(sed '/^.* -\{5,\} >8 -\{5,\}$/,$d' "$2" | git stripspace --strip-comments)
     subject=${message%%$'\n'*}
     if [ "$subject" != "$message" ]; then
       next_line=${message#*$'\n'}

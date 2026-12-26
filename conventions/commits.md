@@ -21,7 +21,7 @@ Write `type(scope): description`, such as `docs(conventions): add branch name ru
 - Mark a breaking change with `!` before the colon, such as `feat!: remove the old login page`.
 - Do not add an issue number. Put `Closes #42` in the pull request description instead.
 
-A [Git hook](../COMMANDS.md#git-hooks) checks the format of each commit message, and GitHub checks each pull request title. They cannot tell whether the words are exact, the verb is right, code has backticks or the type fits the change, so check those yourself. The hook also accepts subjects that Git writes for a merge or for `git commit --fixup`. It does not run for `git revert`, so change that subject to `revert: …` with `git commit --amend` before you push.
+A [Git hook](../COMMANDS.md#git-hooks) checks the format of each commit message, and GitHub checks each pull request title. They cannot tell whether the words are exact, the verb is right, code has backticks or the type fits the change, so check those yourself. The hook also accepts subjects that Git writes for a merge or for `git commit --fixup`. It does not run for a `git revert` without a conflict, so change that subject to `revert: …` with `git commit --amend` before you push. After a conflict, finish the revert with `git commit` and such a subject, without `--amend`, which would change the commit before it.
 
 ### Backticks
 

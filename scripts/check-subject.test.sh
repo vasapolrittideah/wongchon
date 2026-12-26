@@ -7,6 +7,9 @@ trap 'rm -r "$folder"' EXIT
 count=0
 failed=0
 
+# A person's own comment character must not change the result
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.commentChar GIT_CONFIG_VALUE_0='#'
+
 # expect <commit or title> <text the output must contain, or "ok"> <message>
 expect() {
   local output status argument=$3
@@ -92,6 +95,7 @@ expect commit 'empty line' $'docs: add a rule\nThe reason.'
 diff=$'# ------------------------ >8 ------------------------\n# Do not modify this line\ndiff --git a/x b/x'
 expect commit ok $'docs: add a rule\n# A comment from Git\n'"$diff"
 expect commit 'empty line' $'docs: add a rule\nThe reason.\n'"$diff"
+GIT_CONFIG_VALUE_0=';' expect commit ok $'docs: add a rule\n; A comment from Git\n'"${diff//#/;}"
 
 # Shell code in a title is only text
 expect title 'type(scope): description' '$(touch injected) `touch injected`'
