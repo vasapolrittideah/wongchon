@@ -101,7 +101,7 @@ One agent does each round, whatever the change touches. Stop after three rounds,
 1. **First round:** the whole pull request.
 2. **Second and third rounds:** only the changes made since the round before, and the earlier comments. The agent does not search the unchanged parts for new problems.
 
-The agent can still come across a problem that this pull request added in a part that has not changed since an earlier round. Such a late finding does not add another round:
+The agent can still come across a problem that this pull request added in a part that has not changed since an earlier round. Such a late finding never takes the review past three rounds. If it is fixed, the next round covers the fix, if there is one left:
 
 - It blocks the merge only if it meets the criteria for [`(blocking)`](../REVIEW.md#comments).
 - Any other gets its own issue. Link to it in the reply.
