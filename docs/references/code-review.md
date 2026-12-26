@@ -69,7 +69,7 @@ Eight of the 29 were marked `(blocking)` by at least one agent or by the origina
 | Three | 100%, because their results are the baseline | 100% | About 510,000 |
 
 - All three missed two real problems that the original review of pull request 25 had found. Two of them had even said that one of the wrong statements was correct.
-- Only two of the eight were marked `(blocking)` by all three agents, so agents agree less on how serious a problem is than on whether it exists.
+- All three agents found five of the eight, but all three marked only two as `(blocking)`. They agreed less on how serious a problem is than on whether it exists.
 - We saw no finding that was clearly false, but did not confirm three of them in their sources.
 - The smallest change used the most tokens, 206,000 to 245,000 for each agent. It was about research, and the agents opened many outside sources, which is probably why.
 

@@ -108,6 +108,8 @@ Two agents review when the change touches something where a mistake is hard to u
 
 This is not the list of changes where a human [reads every line](../REVIEW.md#read-every-line), which also has rules that agents follow.
 
+If a later commit is the first to touch something on the list, two agents review that part, even in the second round or after the human has started reviewing.
+
 When two agents review:
 
 - Neither sees the other's findings.
@@ -119,13 +121,13 @@ When two agents review:
 Stop after two rounds. A human decides what is left.
 
 1. **First round:** the whole pull request.
-2. **Second round:** one agent gets only the changes made since the first round, and the earlier comments. It does not search the unchanged parts for new problems.
+2. **Second round:** one agent, unless [two are needed](#how-many-agents), gets only the changes made since the first round, and the earlier comments. It does not search the unchanged parts for new problems.
 
 It can still come across a problem that this pull request added in a part that has not changed since the first round. Such a late finding does not add another round:
 
 - It blocks the merge only if it meets the criteria for [`(blocking)`](../REVIEW.md#comments).
 - Any other gets its own issue. Link to it in the reply.
-- If the reviewer cannot tell which it is, the human decides.
+- If the reviewer cannot tell which it is, it uses `question (blocking)`, and the human decides.
 
 ### The human's review
 
@@ -163,7 +165,7 @@ New commits cancel the earlier approval. Look only at what changed since the las
 
 1. The agent says in chat what changed since the commit the human last saw, with a link that shows only that part.
 2. It repeats the checks that are affected, then updates the description.
-3. The reviewing agent looks once more only if the change goes beyond what was asked, or touches something that needs [every line read](../REVIEW.md#read-every-line). This look does not count towards the two rounds. A human decides what is left after it.
+3. An agent, or two [if needed](#how-many-agents), looks once more only if the change goes beyond what was asked, or touches something that needs [every line read](../REVIEW.md#read-every-line). This look does not count towards the two rounds. A human decides what is left after it.
 4. After [updating the branch from `main`](branches.md#updating-from-main), wait for CI. If there was a conflict, review the resolved parts as new code.
 5. If it is no longer the same work, review the whole pull request again or move the new part to its own issue.
 

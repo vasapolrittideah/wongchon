@@ -15,11 +15,12 @@ Do not judge by taste. Do not comment on what CI or a formatter already checks.
 
 | What is checked | Who checks it | Example |
 |---|---|---|
-| Something a tool can check | The tool. Do not check it again | A link to a file that does not exist |
+| Something that CI or `mise run check` already checks | The tool. Do not check it again | A link to a file that does not exist |
+| Something a tool could check, but none does yet | An agent | Whether a title follows the commit format |
 | Something with one right answer that takes understanding | An agent, with evidence | Whether a summary matches the study |
 | Something people could reasonably disagree about | A human. An agent only recommends | Whether a trade-off is worth it |
 
-When the same kind of problem comes back, the agent proposes a check that would catch it, or a rule if no tool can check it.
+When the same kind of problem comes back, the author agent proposes a check that would catch it, or a rule if no tool can check it. It does this in chat after the review, and opens an issue if the human agrees.
 
 ## Evidence
 
