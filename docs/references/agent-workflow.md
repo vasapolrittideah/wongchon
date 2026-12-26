@@ -34,8 +34,9 @@ How others take an agent through one task, and what is known about using several
 **When to start a new session**
 
 - Claude Code sends the whole conversation with every request. Its documentation gives the example of a session with three unrelated tasks, which reads all three again on every turn of the fourth. The history costs less while it is cached, and the full price once the cache expires.
-- The documentation advises running `/clear` between unrelated tasks, because a focused context gives better answers and costs less. It also says that running out of context is now rare, because most current models have a window of 1 million tokens.
+- The documentation advises running `/clear` between unrelated tasks, because a focused context gives better answers and costs less. It also says that running out of context is now rare, because most current models have a window of 1 million tokens and Claude Code replaces the history with a summary before the window fills.
 - It advises `/clear` and a better prompt after two failed corrections of the same problem, and a fresh session to build from a finished spec.
+- For an application too large for one session, Anthropic had each session do one feature, then commit and write a progress update for the next session. This is the setup under "Steps for one task" above.
 - Anthropic says that models recall information less accurately as the context grows. The effect is stronger in some models than in others, but appears in all of them.
 - A new session does not see the earlier conversation. Claude Code loads `CLAUDE.md` and its own saved memory again when a session starts and after `/clear`.
 - Two other sources size a task by what fits in one session or context window. See [issue-content.md](issue-content.md).
@@ -63,7 +64,7 @@ How others take an agent through one task, and what is known about using several
 - The studies are on arXiv, and we did not confirm that any was peer reviewed. Most comparisons in the study of parallel subagents had only one to three runs, on projects built from nothing.
 - Both studies of notes test the authors' own tool. The first ran the same tasks a second time, which favours notes.
 - We found no study of notes kept by hand.
-- None of the pages we read about sessions says to use one session for each issue. They separate unrelated tasks, and do not say when related issues should share a session.
+- None of the pages we read about sessions says to use one session for each issue. The closest is Anthropic's setup with one feature for each session. The Claude Code pages separate unrelated tasks, and do not say when related issues should share a session.
 - The advice on sessions comes from Anthropic and gives no measured comparison. We did not measure the tokens that each choice uses.
 - The result for the advisor is Anthropic's own test on older models, averaged over five trials of 300 problems. We found no independent test, and none of an advisor that reads the project's notes.
 
