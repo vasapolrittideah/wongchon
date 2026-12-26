@@ -36,6 +36,7 @@ Do not add, rename or delete a type. Types are managed for a whole account, so a
 - For a bug, state the problem: `Local branch stays after a squash merge`.
 - For any other work, start with a verb and say what will be done: `Define the issue title format`.
 - Make the work clear, and leave only one way to read it. This matters more than keeping the title short.
+- Aim for at most **72 characters**, the same as a [commit subject](commits.md#subject). Go over only when a shorter title would be unclear.
 - Do not add a prefix such as `[Bug]`. The [issue type](#type) already shows it.
 
 Before creating an issue, read its title alone, as it appears in a list. Fix the title if:
