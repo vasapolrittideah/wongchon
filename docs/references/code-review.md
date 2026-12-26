@@ -75,15 +75,16 @@ Eight of the 29 were marked `(blocking)` by at least one agent or by the origina
 
 **Tokens in each round**
 
-These are the totals that Claude Code reported for three real reviews on the same day, with one new agent for each round:
+These are the totals that Claude Code reported for three real reviews on the same day. All three pull requests changed rules and added research:
 
 | Pull request | First round, whole change | Second round, only what changed |
 |---|---|---|
-| [33](https://github.com/vasapolrittideah/wongchon/pull/33), rules | About 134,000 | About 81,000 |
-| [34](https://github.com/vasapolrittideah/wongchon/pull/34), rules | About 112,000 | About 78,000 |
-| [52](https://github.com/vasapolrittideah/wongchon/pull/52), rules and research | About 211,000 | About 115,000 |
+| [33](https://github.com/vasapolrittideah/wongchon/pull/33) | About 134,000 | About 81,000 |
+| [34](https://github.com/vasapolrittideah/wongchon/pull/34) | About 112,000 | About 78,000 |
+| [52](https://github.com/vasapolrittideah/wongchon/pull/52) | About 211,000 | About 115,000 |
 
 - The second round used 54% to 70% of the tokens of the first, although it read only what had changed. We did not measure why.
+- An agent also looked at pull request 33 a third time. The tokens for that were not recorded, so the whole review cost more than the table shows.
 
 ## Limits of the evidence
 
