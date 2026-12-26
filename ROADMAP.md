@@ -32,7 +32,7 @@ These rules come first because all later work depends on them.
 
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
-| 2.1 | Source articles | Both founding articles read in full | Not started |
+| 2.1 | Source articles | Both [articles that Wongchon is founded on](docs/references/ai-native-sdlc.md#sources) read in full | Not started |
 | 2.2 | Similar tools | A decision to depend on agent-skills, adapt parts of it, or write our own, with a decision record | Not started |
 | 2.3 | Principles and scope | Written principles and limits for Wongchon | Not started |
 
@@ -40,7 +40,7 @@ These rules come first because all later work depends on them.
 
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
-| 3.1 | Stages | The playbook's six stages adapted to solo developers and small teams, with handoffs | Not started |
+| 3.1 | Stages | The six stages of Anthropic's [AI-native SDLC playbook](docs/references/ai-native-sdlc.md) adapted to solo developers and small teams, with handoffs | Not started |
 | 3.2 | Human checkpoints | Where a human must decide, based on risk level | Not started |
 | 3.3 | Agent workflow | The steps an agent follows for one issue, from start to finish, including when it stops and asks | Not started |
 | 3.4 | Sample task | One task walked through the whole cycle on paper | Not started |

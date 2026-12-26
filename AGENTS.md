@@ -25,6 +25,15 @@ There is no code yet. The tech stack and the plugin's folder structure are chose
 - Write every file in this repository in English.
 - Reply in chat in the language the person is using.
 
+## Writing
+
+Chats do not last, but files, issues, pull requests, comments and commits do. Write them for someone who has never seen the chat.
+
+- Name the thing itself: `Claude Opus 5.6`, not `the AI model`.
+- Use "the" only when the same text already says which one is meant, or links to it. Watch "this", "that", "our" and "as agreed" in the same way.
+- When you mention a decision, a test or a problem, say what it was or link to it.
+- Before publishing, read the text again as someone who has only that text, and fix whatever they could not understand.
+
 ## How to work
 
 - Research with a subagent before relying on outside facts, including ones you think you know. If you are a subagent, do the research yourself. List the links at the end of your reply.
