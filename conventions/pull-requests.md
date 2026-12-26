@@ -96,7 +96,7 @@ An agent reviews first, then a human. The human's decision to merge is the appro
 
 #### Rounds
 
-One agent does each round, whatever the change touches. Stop after three rounds, or earlier if nothing has changed since the last one. A human decides what is left.
+One agent does each round, whatever the change touches. Start a new one every time, so that it is not tied to the view of an earlier round. Stop after three rounds, or earlier if nothing has changed since the last one. A human decides what is left.
 
 1. **First round:** the whole pull request.
 2. **Second and third rounds:** only the changes made since the round before, and the earlier comments. The agent does not search the unchanged parts for new problems.
@@ -143,10 +143,10 @@ New commits cancel the earlier approval. Look only at what changed since the las
 
 1. The agent says in chat what changed since the commit the human last saw, with a link that shows only that part.
 2. It repeats the checks that are affected, then updates the description.
-3. The reviewing agent looks once more only if the change goes beyond what was asked, or touches something that needs [every line read](../REVIEW.md#read-every-line). This look does not count towards the three rounds. A human decides what is left after it.
+3. A new agent looks once more only if the change goes beyond what was asked, or touches something that needs [every line read](../REVIEW.md#read-every-line). This look does not count towards the three rounds. A human decides what is left after it.
 4. After [updating the branch from `main`](branches.md#updating-from-main), wait for CI. If there was a conflict, review the resolved parts as new code.
 5. If it is no longer the same work, review the whole pull request again or move the new part to its own issue.
 
 When the review is done, follow [merging.md](merging.md).
 
-**Why:** an author, human or agent, tends to miss their own mistakes, so a fresh reader looks first. The human still decides, and spends the most time where a mistake would cost the most. An agent does not find the same problems each time, and no number of agents finds them all. A second agent found more in [our test](../docs/references/code-review.md#what-we-observed), but doubled the tokens, so one agent does every round, and the later rounds read only what changed. The rule for late findings lets a review end without ignoring an important problem. The 400 lines, the single agent and the three rounds are starting values that the trial project will test.
+**Why:** an author, human or agent, tends to miss their own mistakes, so a fresh reader looks first. The human still decides, and spends the most time where a mistake would cost the most. An agent does not find the same problems each time, and no number of agents finds them all. A second agent found more in [our test](../docs/references/code-review.md#what-we-observed), but doubled the tokens, so only one agent does each round, and the later rounds read only what changed. The rule for late findings lets a review end without ignoring an important problem. The 400 lines, the single agent and the three rounds are starting values that the trial project will test.
