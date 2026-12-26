@@ -4,7 +4,7 @@ A secret is a value that gives access to something, such as a password, a key or
 
 [betterleaks](https://github.com/betterleaks/betterleaks) scans what you commit [before it is saved](../COMMANDS.md#git-hooks), and every commit of a pull request [on GitHub](../COMMANDS.md#in-github-actions). It hides the value it found and never tries it on a real service.
 
-The hook does not run for a commit that `git cherry-pick`, `git revert`, `git rebase` or `git am` makes without a conflict. Before you push such a commit, scan it yourself:
+Do not rely on the hook after `git cherry-pick`, `git revert`, `git rebase` or `git am`. Git does not run it for most commits that they make, and `git rebase` and `git am` leave it out even after you resolve a conflict. Always scan after these four commands, before you push:
 
 ```bash
 mise exec -- python scripts/scan_secrets.py history

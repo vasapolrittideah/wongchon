@@ -56,7 +56,7 @@ On 2026-12-26 we tried betterleaks 2.0.3 on a Mac with Apple silicon, with made-
 
 - **Options:** the behaviour in the table and in the part on testing a secret was the same as in the sources. For the second, all network traffic went to a closed port on the same computer.
 - **Hook:** our [script](../../scripts/scan_secrets.py) stopped a commit with a staged token, `git commit -a`, `git commit <file>`, `--amend`, a `wip:` commit, a merge and a token in the message. It also worked in a worktree and with the short `PATH` of Git apps.
-- **Commits without a scan:** `git cherry-pick`, `git revert`, `git rebase` and `git am` each saved a commit with a token when there was no conflict, because Git does not run the `commit-msg` hook for them.
+- **Commits without a scan:** `git cherry-pick`, `git revert`, `git rebase` and `git am` each saved a commit with a token when there was no conflict, because Git did not run the `commit-msg` hook. After a conflict, `git rebase --continue` and `git am --continue` did the same, while the hook stopped `git cherry-pick --continue` and `git revert --continue`. We used Git 2.54.0.
 - **GitHub Actions:** in a local copy of the trial merge, the script found a token that one commit added and the next one removed.
 - **Missed:** a UTF-16 file, `package-lock.json`, `go.sum`, a font, `jquery.conf.js`, and files in `node_modules/` and `vendor/github.com/` in both places, and a file with a zero byte in a scan of commits. The staged scan finds the last one because of `--text`.
 - **Time:** scanning a commit took about 0.13 seconds, and all 35 commits in the clone about 0.12 seconds.
