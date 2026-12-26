@@ -34,7 +34,8 @@ Tested on 2026-12-26 with rumdl 0.4.4, on one Mac with Apple silicon.
 
 - With the rules for line length and bold lines turned off, and exceptions for files that do not start with a heading, 41 of our 45 files passed. The other four broke only the rule on blank lines between list items. All passed once that rule allowed blank lines around a code block in an item.
 - It found every link we broke on purpose: to a file, to a heading in the same file, and to a heading in another file. When we gave it only the file with the broken link, it missed the last kind.
-- By default, the formatter added an empty cell to a table row with a missing one, and changed the level of a heading that skipped one. With `unfixable`, it left both alone and the linter reported them.
+- By default, the formatter added an empty cell to a table row with a missing one, and changed the level of a heading that skipped one. It also turned a second main heading into a smaller one, after which the linter passed. With `unfixable`, it left all three alone and the linter reported them.
+- The formatter also renumbered a list with a missing number, repaired a link with swapped brackets and removed the `$` in front of a command.
 - It does not notice a broken YAML block at the top of a file.
 - Checking all files took less than a tenth of a second.
 

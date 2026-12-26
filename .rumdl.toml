@@ -9,6 +9,7 @@ disable = [
 # `format` must not hide these mistakes. `lint` reports them.
 unfixable = [
   "MD001",  # Skipped heading level
+  "MD025",  # Second main heading in one file
   "MD040",  # Code block without a language
   "MD056",  # Table row with a missing or extra cell
 ]

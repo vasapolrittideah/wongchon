@@ -53,8 +53,9 @@ A new project still has all six commands. One with nothing to run prints a messa
 | TOML | [tombi](https://github.com/tombi-toml/tombi) | [tombi.toml](tombi.toml) |
 
 - `lint` also finds links to a file or heading in this repository that does not exist. It always reads the whole repository, because a link can break when another file changes.
-- `format` changes only the format. It leaves a skipped heading level, a code block without a language and a table row with a missing cell for you to fix, so that it cannot hide a mistake. `lint` reports them.
-- `lint` needs a network connection. tombi downloads the lists of allowed settings and keeps them for a day. Without them it fails instead of skipping the check.
+- `format` can change more than spacing. For example, it renumbers lists and repairs a link whose brackets are swapped, so read what it changed before you commit.
+- `format` leaves four mistakes for you to fix, because its own fix could hide a real problem: a skipped heading level, a second main heading, a code block without a language, and a table row with a missing or extra cell. `lint` reports them.
+- `format`, `format:check` and `lint` need a network connection. tombi downloads the lists of allowed settings and keeps them for a day. Without them the commands fail instead of skipping the check.
 - Nothing checks YAML yet, including the block at the top of the issue templates. Check it by eye.
 
 `mise.toml` pins the exact version of each tool, and `mise.lock` records a checksum for each system. After changing a version, run `mise lock` and commit both files.

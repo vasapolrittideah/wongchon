@@ -31,7 +31,8 @@ Tested on 2026-12-26 with tombi 1.12.6, rumdl 0.4.4 and mise 2026.12.17, on one 
 
 - **Misspelled settings:** mise only warns about a misspelled `min_version`, then runs without the limit. tombi reports it as an error.
 - **Warnings:** tombi gives only a warning for some misspelled settings of rumdl, and passes. It fails with `--error-on-warnings`. rumdl needs `--deny-config-warnings` to fail for the name of a rule that does not exist.
-- **Network:** with no network and no saved schemas, `tombi lint` fails. With `--offline` and no saved schemas, it passes without checking the settings and does not say so.
+- **Network:** with no network and no saved schemas, `tombi lint` and `tombi format` fail. With `--offline` and no saved schemas, `tombi lint` passes without checking the settings and does not say so.
+- **Copies of the repository:** tombi and rumdl both read a Git worktree inside the project folder, and rumdl then reported errors there. Both skip it when `.gitignore` lists the folder. Claude Code [puts its worktrees](https://code.claude.com/docs/en/worktrees) in `.claude/worktrees/`.
 - **Personal settings:** without a settings file in the project, tombi uses the person's own, which changed the result of the format check.
 - **Lock file:** `mise lock` recorded a checksum for both tools on seven systems, including Linux and Windows.
 
