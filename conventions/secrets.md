@@ -2,7 +2,13 @@
 
 A secret is a value that gives access to something, such as a password, a key or a token. Never commit one, not even for a moment: this repository is public, and a pushed commit stays readable on GitHub after a later commit removes the value.
 
-[betterleaks](https://github.com/betterleaks/betterleaks) scans each commit [before it is saved](../COMMANDS.md#git-hooks), and every commit of a pull request [on GitHub](../COMMANDS.md#in-github-actions). It hides the value it found and never tries it on a real service.
+[betterleaks](https://github.com/betterleaks/betterleaks) scans what you commit [before it is saved](../COMMANDS.md#git-hooks), and every commit of a pull request [on GitHub](../COMMANDS.md#in-github-actions). It hides the value it found and never tries it on a real service.
+
+The hook does not run for a commit that `git cherry-pick`, `git revert`, `git rebase` or `git am` makes without a conflict. Before you push such a commit, scan it yourself:
+
+```bash
+mise exec -- python scripts/scan_secrets.py history
+```
 
 ## When the scan finds something
 
@@ -74,7 +80,7 @@ A scan without a finding does not prove that there is no secret. Look for them i
 
 - the title, description and comments of an issue or a pull request
 - text files saved as UTF-16
-- images, and some lock files such as `package-lock.json`
+- files that betterleaks skips by default: images, fonts, `node_modules/`, some folders in `vendor/`, some lock files such as `package-lock.json` and `go.sum`, and copies of some JavaScript libraries such as `jquery.js`. The `prefilter` in [its settings](https://github.com/betterleaks/betterleaks/blob/v2.0.3/config/betterleaks.toml) has the full list
 - on GitHub, files that contain a zero byte, which are mostly binary files. The hook does read them
 
-**Why:** the hook can stop a secret before anyone else sees it, but it can be skipped or missing. The check on GitHub stops the merge, but it runs only for a pull request and after the push, when the secret is already public. Each covers what the other cannot. Revoking comes first because it is the only step that makes a public value useless.
+**Why:** the hook can stop a secret before anyone else sees it, but it can be skipped or missing, and Git does not run it for every commit. The check on GitHub stops the merge, but it runs only for a pull request and after the push, when the secret is already public. Each covers what the other cannot. Revoking comes first because it is the only step that makes a public value useless.
