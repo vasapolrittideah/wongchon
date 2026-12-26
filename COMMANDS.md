@@ -51,18 +51,29 @@ A new project still has all six commands. One with nothing to run prints a messa
 |---|---|---|
 | Markdown | [rumdl](https://github.com/rvben/rumdl) | [.rumdl.toml](.rumdl.toml) |
 | TOML | [tombi](https://github.com/tombi-toml/tombi) | [tombi.toml](tombi.toml) |
+| YAML, including the block at the top of a Markdown file | [ryl](https://github.com/owenlamont/ryl) | [.ryl.toml](.ryl.toml) |
+| GitHub Actions workflows: does it work? | [arbitre](https://github.com/jdx/arbitre) | [.github/arbitre.yaml](.github/arbitre.yaml) |
+| GitHub Actions workflows: is it safe? | [zizmor](https://github.com/zizmorcore/zizmor) | None |
 
 - `lint` also finds links to a file or heading in this repository that does not exist. It always reads the whole repository, because a link can break when another file changes.
 - `format` can change more than spacing. For example, it renumbers lists and repairs a link whose brackets are swapped, so read what it changed before you commit.
 - `format` leaves four mistakes for you to fix, because its own fix could hide a real problem: a skipped heading level, a second main heading, a code block without a language, and a table row with a missing or extra cell. `lint` reports them.
 - `format`, `format:check` and `lint` need a network connection. tombi downloads the lists of allowed settings and keeps them for a day. Without them the commands fail instead of skipping the check.
-- Nothing checks YAML yet, including the block at the top of the issue templates. Check it by eye.
+- `lint` misses some mistakes in a workflow, so check these by eye: a misspelled input of an action, and a version in a comment that does not match the commit ID beside it.
+- `lint` does not check the shell commands in a workflow beyond their syntax. Keep them to a single `mise run`. Add shellcheck, pinned in `mise.toml`, before writing longer ones.
+- A Mac with an Intel chip is not supported, because ryl has no version for it.
 
 `mise.toml` pins the exact version of each tool, and `mise.lock` records a checksum for each system. After changing a version, run `mise lock` and commit both files.
 
+## In GitHub Actions
+
+The workflow [check.yml](.github/workflows/check.yml) runs `mise run check` on every pull request. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) stops a merge until this check passes.
+
+If the check fails because tombi could not download its lists, run it again with `gh run rerun <run-id> --failed`.
+
 ## The version of mise
 
-`min_version` in `mise.toml` stops an older mise with an error. Raise it only for a security fix or for something the project needs.
+`min_version` in `mise.toml` stops an older mise with an error. Raise it only for a security fix or for something the project needs, and change `version` in [check.yml](.github/workflows/check.yml) to the same number. Nothing reports a newer number there.
 
 To update mise, run `mise self-update <version>`. Name the version here too, because mise skips releases that are less than 24 hours old. If you installed mise with a package manager, update it there. A package manager can be behind, so its newest version may not be accepted yet.
 

@@ -25,7 +25,7 @@ These rules come first because all later work depends on them.
 | 1.3 | Branch names and commit messages | Branch naming rules in [branches.md](conventions/branches.md), commit message format in [commits.md](conventions/commits.md), and the setting that controls the squash commit message in [merging.md](conventions/merging.md) | Done |
 | 1.4 | Pull requests and review | Pull request and review rules that also work for one person in [pull-requests.md](conventions/pull-requests.md), review criteria in [REVIEW.md](REVIEW.md), and who may merge in [merging.md](conventions/merging.md) | Done |
 | 1.5 | Milestones and projects | Milestone rules in [milestones.md](conventions/milestones.md). Rules for issue status, choosing the next issue, the board and other trackers in [issues.md](conventions/issues.md), without GitHub Projects and without repeating the status kept in this file | Done |
-| 1.6 | Tools and common commands | Linters and formatters chosen for Markdown and configuration files; [common commands](COMMANDS.md), mise, lefthook, betterleaks and Renovate set up | In progress |
+| 1.6 | Tools and common commands | Linters and formatters chosen for Markdown and configuration files; [common commands](COMMANDS.md), a check on every pull request with GitHub Actions, mise, lefthook, betterleaks and Renovate set up | In progress |
 | 1.7 | GitHub settings | Minimum repository settings, with alternatives where a GitHub plan lacks a feature | Not started |
 
 ## Phase 2: Foundation
@@ -107,12 +107,14 @@ Create each document when its condition is met, not before.
 
 ## Notes for later steps
 
-- **1.6:** choose a linter and formatter for YAML when the first YAML file is added, and for JSON in the same way. Compare ryl, which also checks the YAML block at the top of the issue templates, with Biome, which also covers JSON. See [formatters-and-linters-configuration.md](docs/references/formatters-and-linters-configuration.md).
+- **1.6:** choose a linter and formatter for JSON when the first JSON file is added. Compare Biome with keeping settings in a format that a tool already covers. See [formatters-and-linters-configuration.md](docs/references/formatters-and-linters-configuration.md).
+- **1.6:** when setting up Renovate, decide whether to pin actions with GitHub's lock file for actions. See [github-actions-and-required-checks.md](docs/references/github-actions-and-required-checks.md).
 - **1.6:** if a tool checks commit messages, set it to our types, scopes and 72 characters. It must also check pull request titles, and accept `wip` only in checkpoint commits. Make Renovate's pull request titles follow the format too.
 - **1.6:** once the tools and CI are chosen, decide whether to add a `ci` commit type and a `tools` scope. Until then, use `chore` without a scope, or `chore(conventions)` for a check that enforces a Git or GitHub rule.
 - **1.6:** decide whether branches made by bots, such as Renovate, count towards the two-day and three-branch limits in [conventions/branches.md](conventions/branches.md).
 - **1.6:** Claude Code has an `attribution` setting for the text it adds to commits and pull requests. Test whether setting it in this repository makes agents write [our co-author line](conventions/commits.md#co-author-line) and [closing line](CONTRIBUTING.md#text-written-by-an-agent) without being told, and whether its `sessionUrl` part keeps session links out. See [commit-messages.md](docs/references/commit-messages.md).
 - **1.7:** offer an alternative setting only where a GitHub plan lacks a feature, not to suit a preference. Wongchon [decides once](README.md#why-it-exists).
+- **1.7:** the [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) was created early, in Step 1.6. Include it in the minimum settings, with a way to create it in a new project. Decide whether following it by hand is enough in a free private repository, where GitHub does not enforce it.
 - **1.7:** the squash message settings in [conventions/merging.md](conventions/merging.md) were applied early, in Step 1.3. Include them in the minimum settings.
 - **1.7:** allow squash merge only, because merge commits and rebase merges are still allowed. Turn on `delete_branch_on_merge`, so that a merge on the website also deletes the remote branch.
 - **1.7:** decide whether every project uses a separate GitHub account or app for the agent, or none does. With one, the human could approve on GitHub, because authors cannot approve their own pull requests. Compare the settings for required approvals, old approvals and unresolved comments too.

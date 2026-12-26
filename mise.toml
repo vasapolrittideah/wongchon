@@ -2,8 +2,11 @@
 min_version = "2026.12.17"
 
 [tools]
+"aqua:owenlamont/ryl" = "0.31.0"
+arbitre = "3.1.0"
 rumdl = "0.4.4"  # Never go lower: older versions can delete files outside the repository
 tombi = "1.12.6"
+zizmor = "1.33.1"
 
 [tasks.setup]
 description = "Prepare a fresh clone"
@@ -11,15 +14,21 @@ run = "mise install"
 
 [tasks.format]
 description = "Fix the format of files"
-run = ["rumdl fmt .", "tombi format ."]
+run = ["rumdl fmt .", "tombi format .", "ryl format ."]
 
 [tasks."format:check"]
 description = "Report format problems without changing files"
-run = ["rumdl fmt --check .", "tombi format --check ."]
+run = ["rumdl fmt --check .", "tombi format --check .", "ryl format --check ."]
 
 [tasks.lint]
 description = "Report mistakes without changing files"
-run = ["rumdl check --deny-config-warnings .", "tombi lint --error-on-warnings ."]
+run = [
+  "rumdl check --deny-config-warnings .",
+  "tombi lint --error-on-warnings .",
+  "ryl check .",
+  "arbitre --strict-exit --no-online --shellcheck= --pyflakes=",
+  "zizmor --quiet --offline --strict-collection .",
+]
 
 [tasks.test]
 description = "Run the tests"

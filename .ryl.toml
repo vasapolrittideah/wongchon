@@ -1,0 +1,24 @@
+# Rules for the YAML files, and for the YAML block at the top of Markdown files.
+# COMMANDS.md says which commands use them.
+
+[files]
+yaml = ["*.yaml", "*.yml"]
+markdown = ["*.md"]
+
+[markdown]
+fenced-blocks = false
+
+[format]
+quote-style = "double"
+
+# `format` takes care of the layout, so these rules only look for mistakes
+[lint]
+strict = true
+
+[lint.rules]
+anchors = "enable"
+key-duplicates = "enable"
+octal-values = "enable"
+
+[lint.rules.truthy]
+check-keys = false  # GitHub Actions uses the key `on`, which old YAML versions read as `true`

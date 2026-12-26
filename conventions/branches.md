@@ -12,7 +12,15 @@ We use trunk-based development with short-lived branches.
 
 ## Updating from `main`
 
-Update a branch only when it has a conflict or needs new code from `main`. Every update after a review needs a new approval.
+GitHub merges a pull request only if its branch contains the latest `main` and the check has passed on the result. After each merge, every other open branch is behind again.
+
+Update a branch when:
+
+- it is ready to merge, just before the agent asks the human for a yes
+- it has a conflict
+- it needs new code from `main`
+
+Do not update it at other times, because each update starts the check again. Every update after a review needs a new approval.
 
 - **After the first push,** use a merge commit. Never rebase, because that rewrites commits others have seen:
 
