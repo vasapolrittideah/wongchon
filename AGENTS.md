@@ -14,6 +14,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before opening or updating a pull request, or answering a review: [conventions/pull-requests.md](conventions/pull-requests.md).
 - Before reviewing, or posting a comment on a pull request: [REVIEW.md](REVIEW.md) and the [review rules](conventions/pull-requests.md#review).
 - Before merging, or cleaning up after a merge: [conventions/merging.md](conventions/merging.md).
+- When a scan finds a secret, or before recording a false alarm: [conventions/secrets.md](conventions/secrets.md).
 - Before setting up a clone, writing a script, or adding or changing a command: [COMMANDS.md](COMMANDS.md).
 - Before any other Git or GitHub work, such as a release: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Before starting or proposing work: [ROADMAP.md](ROADMAP.md).

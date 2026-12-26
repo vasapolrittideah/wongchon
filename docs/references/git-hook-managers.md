@@ -26,6 +26,7 @@ On 2026-12-26 we tried lefthook 2.3.3 on a Mac, in a separate clone with a local
 - Without mise on the computer, a commit stopped with `mise: command not found`.
 - The message hook left the unstaged part of a partly staged file as it was.
 - A push with `wip:` as the last commit went through while the check failed.
+- Two jobs in the `commit-msg` hook left a stash and the unstaged part of a partly staged file as they were. This hook runs for merges too.
 - On a branch without lefthook in its `mise.toml`, mise found no lefthook to run. Commits there worked only because the Mac also had another version from Homebrew.
 
 ## Limits of the evidence

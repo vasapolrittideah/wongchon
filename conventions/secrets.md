@@ -1,0 +1,80 @@
+# Secrets
+
+A secret is a value that gives access to something, such as a password, a key or a token. Never commit one, not even for a moment: this repository is public, and a pushed commit stays readable on GitHub after a later commit removes the value.
+
+[betterleaks](https://github.com/betterleaks/betterleaks) scans each commit [before it is saved](../COMMANDS.md#git-hooks), and every commit of a pull request [on GitHub](../COMMANDS.md#in-github-actions). It hides the value it found and never tries it on a real service.
+
+## When the scan finds something
+
+1. **Do not repeat the value** in chat, an issue, a pull request or a commit message. Give only the file, the line and the commit, which the scan prints.
+2. **Do not try the value** to see whether it still works. For the same reason, never run betterleaks with `--validate` or `--analyze`, or its commands `validate`, `analyze` and `revoke`.
+3. **Decide whether it is real.** An agent asks the human, unless it made up the value itself. When unsure, treat it as real.
+4. If it is not real, record a [false alarm](#false-alarms). If it is real, follow the row that fits:
+
+| Where the secret is | What to do |
+|---|---|
+| Not committed, because the hook stopped it | Take it out of the file or the message, stage the file again and commit |
+| Committed, but not pushed | Remove it from every commit that has it, with `git commit --amend` or `git rebase`. Do not push before `python scripts/scan_secrets.py history` passes |
+| Pushed | Follow the steps [below](#after-a-push) |
+
+Run the script [through mise](../COMMANDS.md#scripts). If the scan could not finish, it prints an error instead of a finding. Fix the error, and do not skip the scan.
+
+### After a push
+
+A pushed secret is no longer secret, even if the branch or the pull request is deleted.
+
+1. **The agent tells the human at once,** and stops other work on the branch.
+2. **The human revokes the secret first,** on the service it belongs to, and creates a new one if it is still needed. An agent never does this.
+3. The human looks in the logs of that service for use by someone else.
+4. The agent removes the value from the files in a new commit. Do not rewrite the pushed commits. That does not remove them from GitHub, and [we never do it](commits.md#pushed-commits).
+5. The check on GitHub still fails, because it reads every commit. Once the human confirms that the value no longer works anywhere, add its [fingerprint](#with-a-fingerprint) to `.betterleaksignore`.
+
+If the value cannot be revoked, such as personal data, the human asks GitHub Support to remove it.
+
+## False alarms
+
+Record a false alarm only for a value that gives access to nothing. Say why in the same place, so that a reviewer can check it.
+
+| Situation | Use |
+|---|---|
+| The line can hold a comment, and the value has not been pushed | A comment on the line |
+| The line cannot hold a comment, or a pushed commit already has the value | A fingerprint |
+
+### With a comment
+
+Put `betterleaks:allow` and the reason on the same line as the value:
+
+```python
+EXAMPLE_KEY = "..."  # betterleaks:allow, made up for the documentation
+```
+
+This allows everything on that line, so do not put a real secret beside it later.
+
+### With a fingerprint
+
+A fingerprint is a SHA-256 hash of the value. It allows that value everywhere, also in earlier commits. Print it without showing the value, from a commit or from a file:
+
+```bash
+mise exec -- betterleaks git . --revision=<commit>~1..<commit> --include=merges,commit-messages --redact --validate=false --analyze=false --silent --output=-
+mise exec -- betterleaks fs <file> --redact --validate=false --analyze=false --silent --output=-
+```
+
+Copy `fingerprint` into `.betterleaksignore` at the root of the repository, below a comment with the reason. Create the file if it does not exist:
+
+```text
+# Made-up key in an example of the documentation
+<fingerprint>
+```
+
+Never add the fingerprint of a password that is still used somewhere. This file is public, and a simple password can be guessed from its fingerprint.
+
+## What the scan can miss
+
+A scan without a finding does not prove that there is no secret. Look for them in a [review](../REVIEW.md#read-every-line) as well. The scan does not read:
+
+- the title, description and comments of an issue or a pull request
+- text files saved as UTF-16
+- images, and some lock files such as `package-lock.json`
+- on GitHub, files that contain a zero byte, which are mostly binary files. The hook does read them
+
+**Why:** the hook can stop a secret before anyone else sees it, but it can be skipped or missing. The check on GitHub stops the merge, but it runs only for a pull request and after the push, when the secret is already public. Each covers what the other cannot. Revoking comes first because it is the only step that makes a public value useless.
