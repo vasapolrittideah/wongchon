@@ -37,8 +37,15 @@
 
 **Effect on agents**
 
-- One study found that context files brought no general gain in success and added over 20% to the cost, although agents did follow them.
+- One study found that context files brought no general gain in success, although agents did follow them. Files written by a model added 20% to 23% to the cost, and files written by developers up to 19%. The authors advise including only what the repository does not already say.
 - Claude loads a file at the start only if it is `CLAUDE.md`, or `AGENTS.md` when there is no `CLAUDE.md`, or is imported by one of them. Other files are read when needed, wherever they are.
+
+**Knowledge outside the repository**
+
+- Claude Code's auto memory is a folder in the person's home directory, shared by all worktrees of a repository. The first 200 lines or 25 KB of its index, `MEMORY.md`, load in every session, and the other notes when needed.
+- Its documentation puts standards, workflows and architecture in `CLAUDE.md`, which a team shares through version control. Auto memory is for preferences, corrections and facts that the code and the Git history do not show.
+- Andrej Karpathy's LLM Wiki is an idea for a personal knowledge base that an agent writes. It has original sources that never change, pages that the agent writes from them, and a file with instructions. An index lists the pages, and a log records what was done.
+- The agent adds new sources to the wiki, answers questions from it, and checks it for contradictions, old statements and pages without links. Karpathy says that the index is enough for about 100 sources and hundreds of pages.
 
 **Plugins**
 
@@ -51,13 +58,17 @@
 - We did not test lowercase names for agent files on Linux.
 - Nobody appears to have tested a glossary file inside a coding agent. The 2026 test of formats has one author and was not peer reviewed.
 - The purpose of OpenAI's `docs/references/` is inferred from its file names.
+- Claude Code's documentation does not say whether auto memory is shared with other people. That it is not is our conclusion from where the folder is.
+- We found no study that compares notes in a repository with an agent's own memory. Karpathy gives no measurements.
+- The study of context files used only Python projects and older models, with one run for each agent. Its gain for files written by developers was not statistically significant.
 
 ## Sources
 
-Read on 2026-12-24 by a research subagent.
+Read on 2026-12-24 by a research subagent. The pages on memory, the LLM Wiki and the study of context files were read on 2026-12-26.
 
 - [AGENTS.md](https://agents.md/)
 - [How Claude remembers your project](https://code.claude.com/docs/en/memory)
+- [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), by Andrej Karpathy
 - [About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
 - [Setting guidelines for repository contributors](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors)
 - [MADR](https://adr.github.io/madr/)
@@ -73,7 +84,7 @@ Read on 2026-12-24 by a research subagent.
 - [Google word list](https://developers.google.com/style/word-list), read only in part
 - [Prompt Design at Scale](https://arxiv.org/abs/2607.19257), the 2026 test of formats
 - [Which table format do LLMs understand best?](https://www.improvingagents.com/blog/best-input-data-format-for-llms) and [TabularMath](https://aclanthology.org/2026.findings-acl.759.pdf), on numeric data and maths
-- [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)
+- [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988), version 3
 - [Plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference), [Add components to a plugin](https://code.claude.com/docs/en/plugins/components) and [Publish and distribute a plugin](https://code.claude.com/docs/en/plugins/publish)
 - Repositories counted: [agent-skills](https://github.com/addyosmani/agent-skills), [spec-kit](https://github.com/github/spec-kit), [OpenSpec](https://github.com/Fission-AI/OpenSpec), [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) and [superpowers](https://github.com/obra/superpowers)
 

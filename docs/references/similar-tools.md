@@ -1,0 +1,76 @@
+# Similar tools
+
+What agent-skills and BMAD-METHOD cover, what they leave open and the problems reported about agent-skills. Both are open source and work with Claude Code. A short part covers a critique of three spec-driven tools.
+
+## What the sources say
+
+### agent-skills
+
+**What it covers**
+
+- Version 0.6.21 has 26 skills and ten commands for six stages: Define, Plan, Build, Verify, Review and Ship. It has the MIT licence, is a Claude Code plugin and also supports other agents.
+- Its Git skill recommends trunk-based development, but allows other ways to branch. It has six commit types, advises about 100 changed lines for each change, and does not accept a later squash as an excuse for messy commits. It also covers branch names, version numbers, tags and changelogs.
+- Its CI skill advises one approval, required checks and no force pushes to `main`. Nothing in the plugin sets these up.
+- `constraint-driven-development` writes a [quality bar](quality-bar.md) to `CONSTRAINTS.md` in the user's project, and helps to connect it to real checks.
+
+**What it leaves open**
+
+| Topic | What we found |
+|---|---|
+| Enforcing its rules | The plugin connects no hooks. Until version 0.6.9 it connected one, which only loaded the skill that chooses other skills |
+| GitHub's merge method | Not mentioned |
+| Milestones and GitHub Projects | Not mentioned |
+| Labels on issues and pull requests | No guidance |
+| Pull request template | None, but the review skill says how to describe a change |
+| GitHub issues | One bullet in the planning skill, repeated briefly in `/plan`: one item for each task, criteria in the body and dependencies linked |
+| Turning production signals into new work | No defined path. Other skills cover alerts, runbooks, error budgets and debugging incidents |
+
+**Reported problems**
+
+All three issues were open on 2026-12-26.
+
+- [Issue 433](https://github.com/addyosmani/agent-skills/issues/433), from a user: the skills fill the context all the time, give newer models too many instructions and overlap with commands that Claude Code already has. The owner accepted the overlap, corrected the cost figure and left the rest to be measured.
+- [Issue 602](https://github.com/addyosmani/agent-skills/issues/602), from a user: the agent does not load a skill that another skill only names, such as "see X". The owner says that most of these pointers are optional on purpose. In a test for a proposed fix, the named skills loaded in 0 of 6 runs with either wording.
+- [Issue 620](https://github.com/addyosmani/agent-skills/issues/620), from a collaborator: skills rarely load when the code is already in the prompt. Eight such prompts loaded the expected skill in 0 of 6 runs each. Six later pull requests changed single skills, but one skill still loaded in 0 of 12 runs on 2026-11-30.
+
+### BMAD-METHOD
+
+- Version 7.3.0 describes four activities that need no fixed order: clarify, plan, build and verify, learn and adjust. Agents with roles do the work, and small changes go straight to building.
+- It has the MIT licence, but its names are trademarks. Another product may say that it is compatible, but not use the name as its own.
+- By default, an initiative becomes a GitHub milestone, an epic a parent issue and a story a sub-issue. Labels show the kind of work and its status. It advises against publishing initiatives as milestones when a project uses milestones for releases.
+- Its agent commits on the computer and pushes only with permission. It opens one pull request for each epic or story, when asked.
+- For the user's project, we found no merge method, no pull request template and no commit format, except the words "conventional message" in a skill that is being retired.
+- Its two main plugins connect no hooks, so its Git advice is only text for the agent. An optional module for testing has hooks, but only for the quality of tests.
+
+### Spec-driven tools
+
+In October 2025, Birgitta Böckeler described her trial of Kiro, spec-kit and Tessl on Martin Fowler's website. These tools write a spec first and build from it.
+
+- One workflow did not fit work of every size. Kiro turned a small bug into four user stories with 16 acceptance criteria.
+- The tools made a lot of repetitive Markdown to review.
+- Agents still ignored some of the instructions.
+- It was often unclear what belongs in a functional spec and what in a technical one.
+- She still finds it valuable in many situations to write a spec first.
+
+## Limits of the evidence
+
+- Nothing was installed or run.
+- "Not mentioned" and "no guidance" for agent-skills come from searching all 108 files of its skills, commands, agents, references and hooks. For BMAD-METHOD we read the pages listed below and only searched the rest, so something may be missing.
+- The test results in the three issues are the reporters' own, with few runs. We did not repeat them, and read only the titles of the six later pull requests and whether they were merged.
+- agent-skills and BMAD-METHOD change often. Check their versions again before Step 2.2 relies on this.
+- The critique of spec-driven tools is one person's trial from September 2025, when Tessl was in a private beta.
+
+## Sources
+
+Read on 2026-12-24, and checked again on 2026-12-26 by a second research subagent, at commit `702dac3` of agent-skills and `2047f07` of BMAD-METHOD.
+
+- agent-skills: [README](https://github.com/addyosmani/agent-skills/blob/main/README.md), [plugin manifest](https://github.com/addyosmani/agent-skills/blob/main/.claude-plugin/plugin.json), and the skills on [Git](https://github.com/addyosmani/agent-skills/blob/main/skills/git-workflow-and-versioning/SKILL.md), [CI](https://github.com/addyosmani/agent-skills/blob/main/skills/ci-cd-and-automation/SKILL.md), [planning](https://github.com/addyosmani/agent-skills/blob/main/skills/planning-and-task-breakdown/SKILL.md), [review](https://github.com/addyosmani/agent-skills/blob/main/skills/code-review-and-quality/SKILL.md), [monitoring](https://github.com/addyosmani/agent-skills/blob/main/skills/observability-and-instrumentation/SKILL.md), [launching](https://github.com/addyosmani/agent-skills/blob/main/skills/shipping-and-launch/SKILL.md) and [constraints](https://github.com/addyosmani/agent-skills/blob/main/skills/constraint-driven-development/SKILL.md)
+- agent-skills pull requests: [574](https://github.com/addyosmani/agent-skills/pull/574), which removed the hook, and [657](https://github.com/addyosmani/agent-skills/pull/657), the test for issue 602
+- BMAD-METHOD: [how it works](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/start/how-bmad-works.md), [building and verifying](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/build/build-and-verify.md), [mapping to a tracker](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/reference/map-your-tracker.md), [licence](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/LICENSE), [trademarks](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/TRADEMARK.md) and [its plugins](https://github.com/bmad-code-org/bmad-plugins)
+- [Understanding spec-driven development: Kiro, spec-kit and Tessl](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html), by Birgitta Böckeler
+
+How agent-skills and BMAD-METHOD handle single topics, such as issues or pull request size, is in the other files of this folder.
+
+## Used by
+
+- The notes for step 2.2 in [ROADMAP.md](../../ROADMAP.md)
