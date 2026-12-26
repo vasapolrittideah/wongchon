@@ -2,6 +2,7 @@ name: Check
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]  # `edited` checks a changed title
 
 permissions:
   contents: read
@@ -25,3 +26,8 @@ jobs:
           version: 2026.12.17  # Keep the same as `min_version` in mise.toml
           cache: false  # mise does not compare cached tools with mise.lock
       - run: mise run check
+      - name: Check the title of the pull request
+        if: ${{ !cancelled() }}  # Report a wrong title even if the step above failed
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: bash scripts/check-subject.sh title "$TITLE"

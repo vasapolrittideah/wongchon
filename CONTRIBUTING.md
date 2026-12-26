@@ -2,7 +2,7 @@
 
 These are the Git and GitHub rules for this repository. They apply equally to humans and AI agents.
 
-GitHub enforces only the [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) so far. Follow the other rules by hand. Enforcement is planned in the [roadmap](ROADMAP.md).
+So far, GitHub enforces only the [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) and the format of pull request titles, and a [Git hook](COMMANDS.md#git-hooks) checks commit messages. Follow the other rules by hand. Enforcement is planned in the [roadmap](ROADMAP.md).
 
 ## Conventions
 

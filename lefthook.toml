@@ -1,0 +1,17 @@
+# The Git hooks. `mise run setup` installs them, and COMMANDS.md says what they do.
+# Every worktree shares the hooks, so an older branch must not rewrite them
+no_auto_install = true
+# mise finds the pinned version. The extra folders are for Git apps, which often do not have mise on their PATH
+lefthook = "PATH=$PATH:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin mise exec -- lefthook"
+
+[[commit-msg.jobs]]
+name = "commit message"
+run = "bash scripts/check-subject.sh commit {1}"
+
+[pre-push]
+# Unfinished work can be pushed while it still fails the checks
+skip = [{ run = "git log -1 --format=%s | grep -q '^wip:'" }]
+
+[[pre-push.jobs]]
+name = "check"
+run = "mise run check"

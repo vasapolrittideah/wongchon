@@ -16,7 +16,7 @@ Do not judge by taste. Do not comment on what CI or a formatter already checks.
 | What is checked | Who checks it | Example |
 |---|---|---|
 | Something that CI or `mise run check` already checks | The tool. Do not check it again | A link to a file that does not exist |
-| Something a tool could check, but none does yet | An agent | Whether a title follows the commit format |
+| Something a tool could check, but none does yet | An agent | Whether a branch name follows the format |
 | Something with one right answer that takes understanding | An agent, with evidence | Whether a summary matches the study |
 | Something people could reasonably disagree about | A human. An agent only recommends | Whether a trade-off is worth it |
 
