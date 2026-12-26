@@ -108,6 +108,18 @@ class CommitTest(ScanTest):
         self.assert_found(result)
         self.assertIn("folder/a.txt", result.stdout + result.stderr)
 
+    def test_personal_programs_for_diffs(self):
+        # Both settings replace the changes that `git diff` shows with the output of a program
+        self.write("a.txt", f"token = {self.token}\n")
+        self.git("add", "a.txt")
+        self.git("config", "diff.external", "true")
+        self.assert_found(self.scan_commit())
+        self.git("config", "--unset", "diff.external")
+        self.git("config", "diff.hidden.textconv", "true")
+        (self.folder / ".git" / "info").mkdir(exist_ok=True)
+        self.write(".git/info/attributes", "*.txt diff=hidden\n")
+        self.assert_found(self.scan_commit())
+
     def test_secret_in_message(self):
         self.assert_found(self.scan_commit(f"docs: add a file\n\ntoken = {self.token}\n"))
 
@@ -172,6 +184,26 @@ class HistoryTest(ScanTest):
 
     def test_unknown_commit(self):
         self.assertEqual(self.scan("history", "missing..HEAD").returncode, 1)
+
+
+class OptionsTest(ScanTest):
+    def test_every_scan_hides_the_value_and_never_tests_it(self):
+        # The other tests cannot see a missing `--validate=false`, because it is also the default
+        program = self.folder / "bin" / "betterleaks"
+        program.parent.mkdir()
+        program.write_text(f"#!{sys.executable}\nimport sys\nprint(*sys.argv[1:])\n")
+        program.chmod(0o755)
+        path = f"{program.parent}{os.pathsep}{self.env['PATH']}"
+        for result, scans in (
+            (self.scan_commit(PATH=path), 2),
+            (self.scan("history", PATH=path), 1),
+        ):
+            commands = result.stdout.splitlines()
+            self.assertEqual(len(commands), scans, result.stdout + result.stderr)
+            for command in commands:
+                with self.subTest(command=command):
+                    for option in ("--redact", "--validate=false", "--analyze=false"):
+                        self.assertIn(option, command.split())
 
 
 class FalseAlarmTest(ScanTest):
