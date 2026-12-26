@@ -4,7 +4,7 @@ A pull request carries the change for one [issue](issues.md). After the merge it
 
 ## Title
 
-The title becomes the commit on `main`, so it follows the [subject format](commits.md#subject). GitHub adds the pull request number when it merges.
+The title becomes the commit on `main`, so it follows the [subject format](commits.md#subject), including the rule for [backticks](commits.md#backticks). GitHub adds the pull request number when it merges.
 
 Do not add a label. The commit type in the title already shows what sort of work it is.
 
@@ -47,7 +47,7 @@ A command that prints a message such as `No tests yet` has checked nothing, so n
 `gh pr create` does not read the template when you pass a body. Copy the sections into a file, fill them in, and pass that file:
 
 ```bash
-gh pr create --title "feat: add a password reset link" --body-file pr.md
+gh pr create --title 'feat: add a password reset link' --body-file pr.md
 ```
 
 Then check the [status of the issue](issues.md#status).
