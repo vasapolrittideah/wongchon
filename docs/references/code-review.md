@@ -73,9 +73,23 @@ Eight of the 29 were marked `(blocking)` by at least one agent or by the origina
 - We saw no finding that was clearly false, but did not confirm three of them in their sources.
 - The smallest change used the most tokens, 206,000 to 245,000 for each agent. It was about research, and the agents opened many outside sources, which is probably why.
 
+**Tokens in each round**
+
+These are the totals that Claude Code reported for three real reviews on the same day. All three pull requests changed rules and added research:
+
+| Pull request | First round, whole change | Second round, only what changed |
+|---|---|---|
+| [33](https://github.com/vasapolrittideah/wongchon/pull/33) | About 134,000 | About 81,000 |
+| [34](https://github.com/vasapolrittideah/wongchon/pull/34) | About 112,000 | About 78,000 |
+| [52](https://github.com/vasapolrittideah/wongchon/pull/52) | About 211,000 | About 115,000 |
+
+- The second round used 54% to 70% of the tokens of the first, although it read only what had changed. We did not measure why.
+- An agent also looked at pull request 33 a third time. The tokens for that were not recorded, so the whole review cost more than the table shows.
+
 ## Limits of the evidence
 
 - Our test is small: three pull requests with almost only documents, and one model. One agent, which knew the purpose of the test, decided which findings were the same and which were real. Every agent read the whole change, so the test does not show what later rounds find.
+- The tokens in each round come from three pull requests of different sizes, and the instructions for the agents may have differed. The numbers for 33 and 34 were written down on the day of the review and cannot be checked again. They show a rough cost, not what makes a round cheaper.
 - The studies of repeated reviews use code, other models and different measures, so their percentages cannot be compared with each other or with ours. The ten scans looked for bugs in one project, and their extra findings were not confirmed. GitHub describes its own product.
 - We found no study of new findings in a second round on an almost unchanged pull request. Our rule for late findings is our own design.
 - We read most pages through a tool that summarises them, and some papers only in part.

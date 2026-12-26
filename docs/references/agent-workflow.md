@@ -14,6 +14,8 @@ How others take an agent through one task, and what is known about using several
 **Checking and stopping**
 
 - Claude Code's best practices advise giving the agent a check with a clear result, such as a test, and asking for the command and its output as evidence.
+- pstack's `principle-prove-it-works` skill tells the agent to check the real result: run the feature, read the actual value or look at the change. Code that compiles, the agent's own report and saved output do not count.
+- pstack's `create-verification-skill` studies a project and writes a skill that starts the product, checks that it is ready, uses it as a person would, and cleans up. The evidence is the action and its result, not only the last screen. The new skill must be run once from start to end before it counts as finished. A third skill, `maintain-verification-skill`, keeps it up to date.
 - Anthropic found that agents tend to praise their own work. A separate, sceptical evaluator helped, but it took several rounds of tuning. The two agents agreed on what "done" means before any code was written.
 - Anthropic advises stop conditions, such as a maximum number of rounds.
 - Claude Code's `/goal` keeps a session working until a small model judges that a condition is met or impossible. It also ends on an error that the person must fix, and pauses after several turns without any tool use. The small model runs no tools and sees only what the conversation shows.
@@ -61,6 +63,7 @@ How others take an agent through one task, and what is known about using several
 
 - The first ideas came from the maintainer's notes on a talk. We did not find the original, so nothing here relies on it.
 - Advice from Anthropic, agent-skills and pstack is experience, not a measured comparison.
+- pstack's authors report that `create-verification-skill` worked in four real repositories. We found no comparison with work done without the skill.
 - The studies are on arXiv, and we did not confirm that any was peer reviewed. Most comparisons in the study of parallel subagents had only one to three runs, on projects built from nothing.
 - Both studies of notes test the authors' own tool. The first ran the same tasks a second time, which favours notes.
 - We found no study of notes kept by hand.
@@ -70,12 +73,12 @@ How others take an agent through one task, and what is known about using several
 
 ## Sources
 
-Read on 2026-12-25 and 2026-12-26 by research subagents. Another subagent checked these claims against the sources, except those on when to start a new session. The agent that wrote that part checked them against the text of the original pages.
+Read on 2026-12-25 and 2026-12-26 by research subagents. Another subagent checked these claims against the sources, except those on when to start a new session and on pstack's skills for proving that work is done. The agents that wrote those two parts checked them against the text of the original pages.
 
 - Anthropic: [building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps), [the multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [context engineering for agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [the advisor strategy](https://claude.com/blog/the-advisor-strategy) and [the AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
 - Claude Code: [best practices](https://code.claude.com/docs/en/best-practices), [`/goal`](https://code.claude.com/docs/en/goal), [memory](https://code.claude.com/docs/en/memory), [hooks](https://code.claude.com/docs/en/hooks), [context window](https://code.claude.com/docs/en/context-window), [costs](https://code.claude.com/docs/en/costs), [prompt caching](https://code.claude.com/docs/en/prompt-caching) and [advisor](https://code.claude.com/docs/en/advisor)
 - agent-skills: [the build command](https://github.com/addyosmani/agent-skills/blob/main/.claude/commands/build.md) and [performance optimization](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/SKILL.md)
-- pstack: [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [Hillclimb](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md) and [the decision log](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md)
+- pstack: [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [Hillclimb](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md), [the decision log](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md), [prove it works](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md), [creating](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md) and [maintaining](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md) a verification skill, and [the authors' test of it](https://github.com/cursor/plugins/pull/150)
 - Research: [single agent against multi-agent](https://arxiv.org/abs/2612.28759), [parallel subagents for coding](https://arxiv.org/abs/2611.33893), [Confucius](https://arxiv.org/abs/2512.10398) and [MemTrace](https://arxiv.org/abs/2610.04838), the two studies of notes
 
 ## Used by
