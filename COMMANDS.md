@@ -87,13 +87,13 @@ A new project still has all six commands. One with nothing to run prints a messa
 
 ## In GitHub Actions
 
-The workflow [check.yml](.github/workflows/check.yml) runs `mise run check` on every pull request, and checks the title with the same script as the Git hook. It runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) stops a merge until this check passes.
+The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, and checks the title with the same script as the Git hook. It runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) stops a merge until this check passes.
 
 If the check fails because tombi could not download its lists, run it again with `gh run rerun <run-id> --failed`.
 
 ## The version of mise
 
-`min_version` in `mise.toml` stops an older mise with an error. Raise it only for a security fix or for something the project needs, and change `version` in [check.yml](.github/workflows/check.yml) to the same number. Nothing reports a newer number there.
+`min_version` in `mise.toml` stops an older mise with an error. Raise it only for a security fix or for something the project needs, and change `version` in [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) to the same number. Nothing reports a newer number there.
 
 To update mise, run `mise self-update <version>`. Name the version here too, because mise skips releases that are less than 24 hours old. If you installed mise with a package manager, update it there. A package manager can be behind, so its newest version may not be accepted yet.
 

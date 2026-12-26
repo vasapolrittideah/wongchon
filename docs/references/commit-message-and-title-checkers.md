@@ -51,4 +51,4 @@ Read on 2026-12-26 by research subagents.
 
 ## Used by
 
-- [scripts/check-subject.sh](../../scripts/check-subject.sh), [check.yml](../../.github/workflows/check.yml) and the [subject rules](../../conventions/commits.md#subject)
+- [scripts/check-subject.sh](../../scripts/check-subject.sh), [pull-request-checks.yml](../../.github/workflows/pull-request-checks.yml) and the [subject rules](../../conventions/commits.md#subject)
