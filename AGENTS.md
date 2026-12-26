@@ -2,7 +2,7 @@
 
 Wongchon sets the rules and practices for building software with AI agents, with humans reviewing. It will become a Claude Code plugin for projects on GitHub.
 
-There is no plugin code yet, only [scripts](scripts/) that check this repository's own rules. Its tech stack and folder structure are chosen in roadmap step 5.3, so do not assume either.
+There is no plugin code yet, only [scripts](scripts/) that check this repository's own rules. The plugin's tech stack and folder structure are chosen in roadmap step 5.3, so do not assume either.
 
 ## Read before you start
 
