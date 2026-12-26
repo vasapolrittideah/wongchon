@@ -1,0 +1,8 @@
+# Settings for the Python scripts. This file also stops Ruff from using a person's own settings.
+line-length = 100
+target-version = "py315"
+extend-exclude = ["*.md"]  # rumdl formats these
+
+[lint]
+# Beyond the default mistakes: import order, old syntax, likely bugs and needless code
+extend-select = ["B", "I", "SIM", "UP"]

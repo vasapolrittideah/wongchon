@@ -24,11 +24,9 @@ Tools that could check our [subject rules](../../conventions/commits.md#subject)
 
 ## What we observed
 
-On 2026-12-26 we wrote our own script, [scripts/check-subject.sh](../../scripts/check-subject.sh), and tried it on a Mac:
+On 2026-12-26 we wrote our own script and tried it on a Mac. The first version was in Bash. The current one, [scripts/check_subject.py](../../scripts/check_subject.py), is in [Python](script-languages.md).
 
-- It works in Bash 3.2, which comes with macOS, and in Bash 5.3.
-- With the locale `C`, Bash counted bytes and rejected a Thai title that was short enough. The script now sets a UTF-8 locale itself.
-- Bash 5.3.15 from Homebrew crashed in 44 of 600 runs when a test changed the locale inside `$(...)`. The crash was in a macOS library. It did not happen in 600 runs when `env` set the locale, or in 600 runs of the script itself.
+- Both versions gave the same answer, with the same text, for 1,800 random messages and titles. The Python version also passed all 85 tests of the Bash version.
 - Every subject on `main` passed.
 
 ## Limits of the evidence
@@ -51,4 +49,4 @@ Read on 2026-12-26 by research subagents.
 
 ## Used by
 
-- [scripts/check-subject.sh](../../scripts/check-subject.sh), [pull-request-checks.yml](../../.github/workflows/pull-request-checks.yml) and the [subject rules](../../conventions/commits.md#subject)
+- [scripts/check_subject.py](../../scripts/check_subject.py), [pull-request-checks.yml](../../.github/workflows/pull-request-checks.yml) and the [subject rules](../../conventions/commits.md#subject)
