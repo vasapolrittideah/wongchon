@@ -23,6 +23,7 @@ How to run checks on a pull request with GitHub Actions, and how GitHub can requ
 - GitHub shows the "Update branch" button only if the branch must be up to date, or if a repository setting always suggests updates.
 - In a ruleset, only those on the bypass list can bypass it. The owner can still edit or delete the ruleset.
 - Rulesets and protected branches need a paid plan in a private repository. A merge queue needs an organization.
+- The setting `require_extra_approval_for_unattributed_changes` asks for one more approval when Copilot opens a pull request under its own name and not for a person. It has no effect if the ruleset requires no approvals. It is on by default, also in rulesets that existed before it, and is in public preview.
 
 **Installing mise**
 
@@ -45,6 +46,7 @@ How to run checks on a pull request with GitHub Actions, and how GitHub can requ
 ## Limits of the evidence
 
 - The documentation does not say directly that an owner cannot bypass a ruleset with an empty bypass list.
+- The pages on `require_extra_approval_for_unattributed_changes` name only Copilot. They do not say whether it covers other agents and apps, or commits by an agent in a person's pull request. We did not test it.
 - We found no published numbers on how often the downloads by tombi fail. In our own first 16 finished runs, up to 2026-12-26, one failed because GitHub's file server answered with status 503. It passed when run again.
 - The statement that a repeated run gets the old data is from 2019. We found nothing newer.
 - The effect of one merge on other open pull requests is our reading of GitHub's description, not a direct statement.
