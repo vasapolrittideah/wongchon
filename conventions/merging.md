@@ -5,7 +5,7 @@ Squash merge is the only way to merge a pull request, so each one becomes a sing
 ## Before merging
 
 - The pull request has been [reviewed](pull-requests.md#review), and every `(blocking)` comment is resolved.
-- CI passes, if there is CI.
+- The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes on its last commit.
 - The title follows the [subject format](commits.md#subject), and the description matches the final code.
 - No line under Verification says `FAILED`. The one exception is a check that also fails on `main` and that this change does not make worse. The line must say so, the failure must have its own issue, and the human must accept it.
 - The human knows about every `NOT TESTED` line and accepts it.
@@ -16,12 +16,15 @@ A human decides every merge. There are two ways to do it, and both must give the
 
 ### A human merges on GitHub
 
+When the pull request is ready, the agent [updates the branch](branches.md#updating-from-main) if `main` has moved, waits for the check, and tells the human that it can be merged.
+
 The agent keeps watching the pull request while its session is open. When a session reopens, it checks the state first. After the merge, the agent cleans up:
 
-1. Check that the local branch has nothing that was not pushed. Its last commit must be the last commit of the pull request:
+1. Check that the pull request is merged, with `gh pr view 57 --json state`, and that the local branch has nothing that was not pushed. The pull request must contain its last commit, but can also have a newer one from an update on GitHub. The second command fails if something is missing:
 
    ```bash
-   gh pr view 57 --json state,headRefOid
+   git fetch origin pull/57/head
+   git merge-base --is-ancestor <local-branch> FETCH_HEAD
    ```
 
 2. Switch to `main` and pull.
@@ -33,16 +36,35 @@ If the pull request was closed without merging, delete nothing and ask.
 
 **An agent never merges without a clear yes from a human in chat.** If there is any doubt, it asks.
 
-1. Check that the local branch has nothing that was not pushed, as in step 1 above. `gh` deletes the branch without checking this.
-2. Sum up the pull request in chat: the link and title, the full ID of the last commit (`headRefOid`), Risks, every `FAILED` and `NOT TESTED` line, and open comments. Then ask whether to merge it.
-3. Wait for the answer. A yes covers one pull request in its current state. "OK" or "carry on" counts only as the answer to that question.
-4. Merge the commit named in that summary. Do not look it up again, because it may have changed. GitHub does not accept a short ID here. This also deletes the remote and local branches:
+1. Check that the local branch has nothing that was not pushed, with the two `git` commands in step 1 above. `gh` deletes the branch without checking this.
+2. If `main` has moved, [update the branch](branches.md#updating-from-main) and wait for the check. If `main` moves again after the yes, do the same and ask again, because the last commit has changed.
+3. Sum up the pull request in chat: the link and title, the full ID of the last commit (`headRefOid`), Risks, every `FAILED` and `NOT TESTED` line, and open comments. Then ask whether to merge it.
+4. Wait for the answer. A yes covers one pull request in its current state. "OK" or "carry on" counts only as the answer to that question.
+5. Merge the commit named in that summary. Do not look it up again, because it may have changed. GitHub does not accept a short ID here. This also deletes the remote and local branches:
 
    ```bash
    gh pr merge 57 --squash --delete-branch --match-head-commit <full-commit-id>
    ```
 
 If the branch is open in a worktree, `gh` may keep the local branch and print how to delete it. If there are new commits, ask again. Never use `--admin` or `--auto`.
+
+## The ruleset on `main`
+
+A GitHub ruleset named `main` applies these rules to everyone, including the owner of the repository:
+
+| Rule | Setting |
+|---|---|
+| Changes to `main` | Only through a pull request |
+| Required approvals on GitHub | 0, because an author cannot approve their own pull request |
+| Required check | `check`, from GitHub Actions |
+| Branch contains the latest `main` | Required |
+| Who can bypass the ruleset | Nobody |
+
+- If GitHub Actions is down, wait. Turning the ruleset off is a decision for the human, never for an agent.
+- In a new project, turn the ruleset on after the workflow has reached `main`. Before that, pull requests wait for a check that never starts.
+- GitHub's Free plan does not enforce rulesets in a private repository. Follow the same rules by hand there: update the branch, wait for the check, then merge.
+
+**Why:** two pull requests can each pass the check and still break something together. Testing each one with the latest `main` finds that before the merge. An agent often works with the owner's account, so an exception for the owner would also be one for the agent.
 
 ## The commit on `main`
 

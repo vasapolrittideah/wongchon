@@ -1,0 +1,27 @@
+name: Check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to a pull request stops the run for the older commit
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The ruleset on `main` requires a check with this name, so do not rename it
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28  # v5.7.0
+        with:
+          version: 2026.12.17  # Keep the same as `min_version` in mise.toml
+          cache: false  # mise does not compare cached tools with mise.lock
+      - run: mise run check

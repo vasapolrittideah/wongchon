@@ -22,7 +22,9 @@ No tool we found without a runtime finds mistakes in all three formats.
 - tombi had eight releases in 30 days, and one person does most of the work. Its one security advisory was fixed in version 1.8.0.
 - tombi downloads schemas from SchemaStore by default and keeps them for 24 hours.
 - taplo has had no release since May 2025.
-- ryl is below version 1.0 and still makes changes that break older settings.
+- ryl is below version 1.0 and still makes changes that break older settings. One person does most of the work. It has no version for a Mac with an Intel chip.
+- ryl has no rules until its settings turn some on, and then fails if there are none.
+- Biome has nine rules for YAML, and eight of them can still change in any release. It reads YAML at the top of a Markdown file only as part of its own Markdown support, which would overlap with rumdl.
 - lefthook accepts settings in TOML as well as YAML, and can check them itself.
 
 ## What we observed
@@ -36,11 +38,18 @@ Tested on 2026-12-26 with tombi 1.12.6, rumdl 0.4.4 and mise 2026.12.17, on one 
 - **Personal settings:** without a settings file in the project, tombi uses the person's own, which changed the result of the format check.
 - **Lock file:** `mise lock` recorded a checksum for both tools on seven systems, including Linux and Windows.
 
+Tested on the same day and computer with ryl 0.31.0:
+
+- **Mistakes:** it found broken YAML and a repeated key at the top of an issue template, and a value such as `yes` that some programs read as true. The [checkers for workflows](workflow-checkers.md) found none of these in a template.
+- **Settings:** it fails for a misspelled rule or section in its own settings file.
+- **Existing files:** it changed none of our Markdown files. It ignored `.claude/worktrees/`, as the other tools do.
+- **Lock file:** `mise lock` recorded six systems. The one missing is a Mac with an Intel chip.
+
 ## Limits of the evidence
 
-- Only mise, rumdl and tombi were run. The rest comes from documentation and source code.
+- Only mise, rumdl, tombi and ryl were run. The rest comes from documentation and source code.
 - The schemas on SchemaStore can change at any time, so a file that passes today may fail later without a change.
-- Biome and ryl were compared only briefly. Look at both again when choosing a tool for YAML.
+- Biome was compared from its documentation and source code. Look at it again when choosing a tool for JSON.
 
 ## Sources
 
@@ -49,14 +58,14 @@ Read on 2026-12-26 by a research subagent.
 - [mise fmt](https://github.com/jdx/mise/blob/v2026.12.17/docs/cli/fmt.md)
 - tombi: [documentation](https://github.com/tombi-toml/tombi/tree/v1.12.6/docs/src/routes/docs), [releases](https://github.com/tombi-toml/tombi/releases) and the [security advisory](https://github.com/tombi-toml/tombi/security/advisories/GHSA-6wm9-v9g6-3gfp)
 - [taplo](https://github.com/tamasfe/taplo)
-- ryl: [README](https://github.com/owenlamont/ryl/blob/v0.31.0/README.md) and [YAML in Markdown](https://github.com/owenlamont/ryl/blob/v0.31.0/docs/markdown.md)
+- ryl: [README](https://github.com/owenlamont/ryl/blob/v0.31.0/README.md), [YAML in Markdown](https://github.com/owenlamont/ryl/blob/v0.31.0/docs/markdown.md), [formatter](https://github.com/owenlamont/ryl/blob/v0.31.0/docs/formatter.md) and [releases](https://github.com/owenlamont/ryl/releases)
 - [yamlfmt](https://github.com/google/yamlfmt/blob/v0.21.0/README.md)
-- [Biome: supported languages](https://biomejs.dev/internals/language-support/)
+- Biome: [supported languages](https://biomejs.dev/internals/language-support/) and [its rules for YAML](https://github.com/biomejs/biome/tree/%40biomejs/biome%402.6.12/crates/biome_yaml_analyze/src/lint)
 - [oxfmt: supported languages](https://oxc.rs/docs/guide/usage/formatter/language-support.html)
 - [dprint plugins](https://dprint.dev/plugins/)
 - lefthook: [settings](https://github.com/evilmartians/lefthook/blob/v2.3.3/docs/configuration/README.md) and [validate](https://github.com/evilmartians/lefthook/blob/v2.3.3/docs/usage/commands/validate.md)
 
 ## Used by
 
-- [COMMANDS.md](../../COMMANDS.md), [tombi.toml](../../tombi.toml) and [mise.toml](../../mise.toml)
+- [COMMANDS.md](../../COMMANDS.md), [tombi.toml](../../tombi.toml), [.ryl.toml](../../.ryl.toml) and [mise.toml](../../mise.toml)
 - The notes for step 1.6 in [ROADMAP.md](../../ROADMAP.md)

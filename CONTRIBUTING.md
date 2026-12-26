@@ -2,7 +2,7 @@
 
 These are the Git and GitHub rules for this repository. They apply equally to humans and AI agents.
 
-Nothing checks these rules automatically yet, so follow them by hand. Enforcement is planned in the [roadmap](ROADMAP.md).
+GitHub enforces only the [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) so far. Follow the other rules by hand. Enforcement is planned in the [roadmap](ROADMAP.md).
 
 ## Conventions
 
@@ -45,6 +45,6 @@ These rules are still open. Ask before settling one yourself.
 
 | Topic | Roadmap step |
 |---|---|
-| Linters and formatters for YAML and JSON | 1.6 |
+| Linter and formatter for JSON | 1.6 |
 | GitHub repository settings | 1.7 |
 | Version numbers and the release process | 4.4 |
