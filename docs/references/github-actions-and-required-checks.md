@@ -1,0 +1,62 @@
+# GitHub Actions and required checks
+
+How to run checks on a pull request with GitHub Actions, and how GitHub can require them before a merge.
+
+## What the sources say
+
+**When a workflow runs**
+
+- `pull_request` runs when a pull request is opened, reopened or gets new commits. Editing the title does not start it.
+- It tests a trial merge of the branch and `main`. It does not run while there is a merge conflict.
+- `pull_request_target` can give code from outsiders access to secrets or a token that can write.
+- If a workflow is skipped because of a `paths` filter, a required check waits forever and blocks the merge.
+- Pushes made with the workflow's own `GITHUB_TOKEN` do not start other workflows in the usual way. Pushes with a personal token do.
+
+**Requiring a check**
+
+- "Require branches to be up to date before merging" works only together with a required check.
+- With it, every other open pull request must be updated after each merge, and the check runs again. Without it, a check can fail after the merge if two changes do not fit together.
+- The name of the job becomes the name of the check.
+- If a check is required but no workflow reports it, the pull request cannot be merged.
+- In a ruleset, only those on the bypass list can bypass it. The owner can still edit or delete the ruleset.
+- Rulesets and protected branches need a paid plan in a private repository. A merge queue needs an organization.
+
+**Installing mise**
+
+- `jdx/mise-action` checks mise against signed checksums, and uses `mise.lock` if there is one.
+- The official install script has built-in checksums for the newest version only. For an older one, it downloads them from the release.
+- mise does not compare tools restored from a cache with `mise.lock`.
+
+**Safety and cost**
+
+- GitHub advises giving a workflow only the permissions it needs, and pinning actions to a full commit ID.
+- GitHub now also has a lock file for actions and calls it stronger than pinning. Renovate's support for it is experimental.
+- `actions/checkout` stores its token for later steps unless `persist-credentials` is `false`.
+- Standard runners are free for public repositories. In private ones, the time of each job is rounded up to a full minute.
+
+**Downloads by tombi**
+
+- tombi waits at most five seconds for each download. We found no retry in its code.
+
+## Limits of the evidence
+
+- The documentation does not say directly that an owner cannot bypass a ruleset with an empty bypass list.
+- We found no numbers on how often the downloads by tombi fail.
+- The effect of one merge on other open pull requests is our reading of GitHub's description, not a direct statement.
+
+## Sources
+
+Read on 2026-12-26 by research subagents.
+
+- GitHub on workflows: [events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [`GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token), [secure use](https://docs.github.com/en/actions/reference/security/secure-use), [lock files for actions](https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/) and [cost](https://docs.github.com/en/billing/reference/actions-runner-pricing)
+- GitHub on requiring checks: [rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), [plans](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets), [the API](https://docs.github.com/en/rest/repos/rules), [checks that never finish](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks), [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and [merge queues](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)
+- [actions/checkout](https://github.com/actions/checkout)
+- mise: [mise-action](https://github.com/jdx/mise-action/blob/v5.7.0/action.yml), [mise in CI](https://mise.jdx.dev/continuous-integration.html), [installing mise](https://mise.jdx.dev/installing-mise.html) and [the install script](https://mise.run)
+- [Renovate: GitHub Actions](https://docs.renovatebot.com/modules/manager/github-actions/)
+- tombi: [download code](https://github.com/tombi-toml/tombi/blob/v1.12.6/crates/tombi-schema-store/src/http_client.rs)
+
+## Used by
+
+- [check.yml](../../.github/workflows/check.yml) and [COMMANDS.md](../../COMMANDS.md)
+- [The ruleset on `main`](../../conventions/merging.md#the-ruleset-on-main) and [updating from `main`](../../conventions/branches.md#updating-from-main)
+- The notes for step 1.7 in [ROADMAP.md](../../ROADMAP.md)
