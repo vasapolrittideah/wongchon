@@ -94,40 +94,18 @@ An agent reviews first, then a human. The human's decision to merge is the appro
 - If there are no findings, post one comment on the main page: `No problems found. Reviewed at <commit>.` It means that this review found none, not that there are none.
 - Skip this review only when the change leaves meaning and behaviour the same.
 
-#### How many agents
-
-One agent reviews by default. This includes changes to documents and to rules that agents follow.
-
-Two agents review when the change touches something where a mistake is hard to undo:
-
-- sign-in or permissions
-- secrets
-- money
-- deleting or moving data
-- CI
-
-This is not the list of changes where a human [reads every line](../REVIEW.md#read-every-line), which also has rules that agents follow.
-
-If a later commit is the first to touch something on the list, two agents review that part. They do so even after the second round, and this does not count towards the two rounds. One agent is enough for every other look after the first round.
-
-When two agents review:
-
-- Neither sees the other's findings.
-- Keep every finding, even if only one agent reported it. Do not vote.
-- Post a problem that both reported only once. If only one of them marked it `(blocking)`, post that comment.
-
 #### Rounds
 
-Stop after two rounds. A human decides what is left.
+One agent does each round, whatever the change touches. Stop after three rounds, or earlier if nothing has changed since the last one. A human decides what is left.
 
 1. **First round:** the whole pull request.
-2. **Second round:** one agent, or two [for a part that is new to the list](#how-many-agents), gets only the changes made since the first round, and the earlier comments. It does not search the unchanged parts for new problems.
+2. **Second and third rounds:** only the changes made since the round before, and the earlier comments. The agent does not search the unchanged parts for new problems.
 
-It can still come across a problem that this pull request added in a part that has not changed since the first round. Such a late finding does not add another round:
+The agent can still come across a problem that this pull request added in a part that has not changed since an earlier round. Such a late finding does not add another round:
 
 - It blocks the merge only if it meets the criteria for [`(blocking)`](../REVIEW.md#comments).
 - Any other gets its own issue. Link to it in the reply.
-- If the reviewer cannot tell which it is, it uses `question (blocking)`, and the human decides.
+- If the agent cannot tell which it is, it uses `question (blocking)`, and the human decides.
 
 ### The human's review
 
@@ -159,16 +137,16 @@ Reply to every comment before resolving it: fixed, with the commit; not fixed, w
 
 ### New commits after a review
 
-This applies once the human has started reviewing. Fixes made before that belong to the [two rounds](#the-agents-review) of the agent's review.
+This applies once the human has started reviewing. Fixes made before that belong to the [three rounds](#rounds) of the agent's review.
 
 New commits cancel the earlier approval. Look only at what changed since the last review:
 
 1. The agent says in chat what changed since the commit the human last saw, with a link that shows only that part.
 2. It repeats the checks that are affected, then updates the description.
-3. One agent, or two [for a part that is new to the list](#how-many-agents), looks once more only if the change goes beyond what was asked, or touches something that needs [every line read](../REVIEW.md#read-every-line). This look does not count towards the two rounds. A human decides what is left after it.
+3. The reviewing agent looks once more only if the change goes beyond what was asked, or touches something that needs [every line read](../REVIEW.md#read-every-line). This look does not count towards the three rounds. A human decides what is left after it.
 4. After [updating the branch from `main`](branches.md#updating-from-main), wait for CI. If there was a conflict, review the resolved parts as new code.
 5. If it is no longer the same work, review the whole pull request again or move the new part to its own issue.
 
 When the review is done, follow [merging.md](merging.md).
 
-**Why:** an author, human or agent, tends to miss their own mistakes, so a fresh reader looks first. The human still decides, and spends the most time where a mistake would cost the most. An agent does not find the same problems each time, and no number of agents finds them all. A second agent found more in [our test](../docs/references/code-review.md#what-we-observed), but doubles the tokens, so it is kept for mistakes that are hard to undo. The rule for late findings lets a review end without ignoring an important problem. The 400 lines, the number of agents and the two rounds are starting values that the trial project will test.
+**Why:** an author, human or agent, tends to miss their own mistakes, so a fresh reader looks first. The human still decides, and spends the most time where a mistake would cost the most. An agent does not find the same problems each time, and no number of agents finds them all. A second agent found more in [our test](../docs/references/code-review.md#what-we-observed), but doubled the tokens, so one agent does every round, and the later rounds read only what changed. The rule for late findings lets a review end without ignoring an important problem. The 400 lines, the single agent and the three rounds are starting values that the trial project will test.
