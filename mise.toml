@@ -4,13 +4,14 @@ min_version = "2026.12.17"
 [tools]
 "aqua:owenlamont/ryl" = "0.31.0"
 arbitre = "3.1.0"
+lefthook = "2.3.3"
 rumdl = "0.4.4"  # Never go lower: older versions can delete files outside the repository
 tombi = "1.12.6"
 zizmor = "1.33.1"
 
 [tasks.setup]
 description = "Prepare a fresh clone"
-run = "mise install"
+run = ["mise install", "mise exec -- lefthook install"]
 
 [tasks.format]
 description = "Fix the format of files"
@@ -26,13 +27,14 @@ run = [
   "rumdl check --deny-config-warnings .",
   "tombi lint --error-on-warnings .",
   "ryl check .",
+  "lefthook validate",
   "arbitre --strict-exit --no-online --shellcheck= --pyflakes=",
   "zizmor --quiet --offline --strict-collection .",
 ]
 
 [tasks.test]
 description = "Run the tests"
-run = "echo No tests yet"
+run = "bash scripts/check-subject.test.sh"
 
 [tasks.check]
 description = "Run every check"

@@ -26,7 +26,7 @@ If you already have mise, any way of installing it is fine as long as its versio
 
 | Command | What it does | Changes files |
 |---|---|---|
-| `mise run setup` | Prepares a fresh clone, including the tools the project needs. It is safe to run again | Only what it installs |
+| `mise run setup` | Prepares a fresh clone: installs the tools the project needs and the [Git hooks](#git-hooks). It is safe to run again | Only what it installs |
 | `mise run format` | Fixes the format of files | Yes |
 | `mise run format:check` | Reports format problems. Fix them with `mise run format` | No |
 | `mise run lint` | Reports mistakes that a tool can find without running the project | No |
@@ -40,7 +40,7 @@ If you already have mise, any way of installing it is fine as long as its versio
 
 ### When there is nothing to run yet
 
-A new project still has all six commands. One with nothing to run prints a message, such as `No tests yet`, and passes. Here, that is only `test`.
+A new project still has all six commands. One with nothing to run prints a message, such as `No tests yet`, and passes.
 
 - When the first test exists, replace the message with the real command. From then on, it must fail if it finds no tests. The same goes for the other commands.
 - The message shows that nothing was checked. See [Verification](conventions/pull-requests.md#verification) for how to report it.
@@ -54,26 +54,46 @@ A new project still has all six commands. One with nothing to run prints a messa
 | YAML, including the block at the top of a Markdown file | [ryl](https://github.com/owenlamont/ryl) | [.ryl.toml](.ryl.toml) |
 | GitHub Actions workflows: does it work? | [arbitre](https://github.com/jdx/arbitre) | [.github/arbitre.yaml](.github/arbitre.yaml) |
 | GitHub Actions workflows: is it safe? | [zizmor](https://github.com/zizmorcore/zizmor) | None |
+| `lefthook.toml` | [lefthook](https://github.com/evilmartians/lefthook), besides tombi | None |
 
 - `lint` also finds links to a file or heading in this repository that does not exist. It always reads the whole repository, because a link can break when another file changes.
 - `format` can change more than spacing. For example, it renumbers lists and repairs a link whose brackets are swapped, so read what it changed before you commit.
 - `format` leaves four mistakes for you to fix, because its own fix could hide a real problem: a skipped heading level, a second main heading, a code block without a language, and a table row with a missing or extra cell. `lint` reports them.
 - `format`, `format:check` and `lint` need a network connection. tombi downloads the lists of allowed settings and keeps them for a day. Without them the commands fail instead of skipping the check.
 - `lint` misses some mistakes in a workflow, so check these by eye: a misspelled input of an action that arbitre does not know, such as `jdx/mise-action`, and a version in a comment that does not match the commit ID beside it.
-- `lint` does not check the shell commands in a workflow beyond their syntax. Keep them to a single `mise run`. Before writing longer ones, pin shellcheck in `mise.toml` and change `--shellcheck=` in the `lint` command to `--shellcheck=shellcheck`. The empty value turns it off.
+- `lint` does not check the shell commands in a workflow beyond their syntax. Keep them to a single command, such as `mise run check`. Before writing longer ones, pin shellcheck in `mise.toml` and change `--shellcheck=` in the `lint` command to `--shellcheck=shellcheck`. The empty value turns it off.
+- No tool checks the scripts in `scripts/` for mistakes. `test` runs their tests instead.
 - A Mac with an Intel chip is not supported, because ryl has no version for it.
 
 `mise.toml` pins the exact version of each tool, and `mise.lock` records a checksum for each system. After changing a version, run `mise lock` and commit both files.
 
+## Git hooks
+
+[lefthook](https://github.com/evilmartians/lefthook) runs these quick checks on your computer. They are defined in [lefthook.toml](lefthook.toml), and `mise run setup` installs them once for a clone and all its worktrees.
+
+| When | What runs | If it fails |
+|---|---|---|
+| Before a commit is saved | [scripts/check-subject.sh](scripts/check-subject.sh) checks the message against the [subject rules](conventions/commits.md#subject) | There is no commit. Fix the message and commit again |
+| Before a push | `mise run check` | Nothing is pushed. Fix the problem, commit and push again |
+
+- No hook checks files before a commit, so work can be saved while a check still fails.
+- The check before a push reads the files in the folder, including changes that are not committed. The result on GitHub is the one that counts.
+- The check before a push does not run when the last commit is marked [`wip:`](conventions/commits.md#unfinished-work), so unfinished work can be pushed.
+- Do not skip a hook with `--no-verify` or `LEFTHOOK=0`. If a hook is wrong, fix the hook.
+- After a change to `lefthook.toml` that adds a hook or changes how lefthook starts, run `mise run setup` again.
+- A branch from before the hooks existed may not be able to commit, because its `mise.toml` does not have lefthook. [Update it from `main`](conventions/branches.md#updating-from-main).
+
+**Why:** a hook reports a mistake before anyone else sees it, but anyone can skip it, so GitHub checks the files and the title again. The full check runs before a push and not before each commit, because lefthook hides changes that are not staged while it checks a commit, and [can delete a stash of another worktree](https://github.com/evilmartians/lefthook/issues/1619).
+
 ## In GitHub Actions
 
-The workflow [check.yml](.github/workflows/check.yml) runs `mise run check` on every pull request. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) stops a merge until this check passes.
+The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, and checks the title with the same script as the Git hook. It runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) stops a merge until this check passes.
 
 If the check fails because tombi could not download its lists, run it again with `gh run rerun <run-id> --failed`.
 
 ## The version of mise
 
-`min_version` in `mise.toml` stops an older mise with an error. Raise it only for a security fix or for something the project needs, and change `version` in [check.yml](.github/workflows/check.yml) to the same number. Nothing reports a newer number there.
+`min_version` in `mise.toml` stops an older mise with an error. Raise it only for a security fix or for something the project needs, and change `version` in [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) to the same number. Nothing reports a newer number there.
 
 To update mise, run `mise self-update <version>`. Name the version here too, because mise skips releases that are less than 24 hours old. If you installed mise with a package manager, update it there. A package manager can be behind, so its newest version may not be accepted yet.
 
