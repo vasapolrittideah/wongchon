@@ -31,3 +31,7 @@ type: Bug
 ## Out of scope
 
 <!-- What this issue does not cover. Delete this section if nothing could be misread. -->
+
+## Sources
+
+<!-- Outside sources that support a statement in this issue, one on each line: - [Name](link): what it is used for. Add a date or a limit if it matters. Delete this section if the issue uses no facts from outside the repository. -->
