@@ -26,7 +26,9 @@ When the same kind of problem comes back, the author agent proposes a check that
 
 - Show evidence for every problem: the line, and what goes wrong in which situation.
 - Try to prove yourself wrong before you report a problem. If you cannot tell, ask a `question`.
-- Open an outside source only to check a statement that the pull request adds or changes, and that affects a decision.
+- Say that something is correct only if you checked it, and name what you checked it against.
+- Open an outside source only when a decision depends on it: to check a statement that the pull request adds or changes, or a fact that your own finding needs.
+- An agent ends its review with what it checked, against what, and what it did not check. The author agent passes this on to the human in chat.
 - "No problems found" is a valid result. Do not look for something to say.
 
 ## Read every line

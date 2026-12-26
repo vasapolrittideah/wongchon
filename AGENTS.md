@@ -31,7 +31,7 @@ There is no code yet. The tech stack and the plugin's folder structure are chose
 - Search however you like, but base each claim on the original source: official documentation, source code, a specification or the study itself. Use a blog post for its author's own experience, not as proof of a general fact. Open the page before citing it, and say so when the evidence is weak.
 - When a choice is open, present the options and let the human decide. Handle one topic at a time.
 - Run `mise run check` before opening or updating a pull request.
-- When you are stuck, ask. Do not guess or invent an answer.
+- If you do not know something, look it up before you answer. If you still cannot find it, say that you do not know and where you looked. Never fill the gap with a guess. If this or anything else blocks the work, ask.
 
 ## Documents
 
