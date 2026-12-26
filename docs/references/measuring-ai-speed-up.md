@@ -8,6 +8,7 @@ How METR, a research organisation, measured whether AI tools make developers fas
 - In its update from February 2026, 57 developers did more than 800 tasks. Tasks with AI took 18% less time for developers from the first study and 4% less for new ones. Both ranges include no change at all: from 38% less to 9% more, and from 15% less to 9% more.
 - METR calls the update "only very weak evidence" for the size of any speed-up.
 - It names three reasons. Developers avoid work without AI, they hold back tasks that suit AI, and they cannot time work well when several agents run in parallel.
+- METR says that the first two probably make the measured speed-up smaller than the real one. It also believes that developers were probably sped up more in early 2026 than in early 2025.
 - In a METR survey from May 2026, 349 workers estimated that AI made their work 1.4 to 2 times as valuable. METR doubts the size of that number.
 
 ## Limits of the evidence

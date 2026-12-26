@@ -13,7 +13,7 @@ An error monitoring tool collects the errors that people meet in a released prod
 | Create a GitHub issue automatically | From the Business plan, $89 a month | Not found |
 
 - Sentry's free hosted plan therefore cannot create GitHub issues.
-- Sentry's pages on running it yourself explain how to connect GitHub, and do not list GitHub issues among the missing features. No page says clearly that they work there.
+- Sentry says to think of the version you run yourself as the Business plan without software limits. Its setup page for GitHub asks for permission to read and write issues. So this version should be able to create GitHub issues without the price of a plan, but we did not test it.
 - GlitchTip sends alerts by email or webhook. A webhook with a script of our own might create issues.
 
 ## Limits of the evidence

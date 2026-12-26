@@ -37,7 +37,7 @@
 
 **Effect on agents**
 
-- One study found that context files brought no general gain in success, although agents did follow them. Files written by a model added 20% to 23% to the cost, and files written by developers up to 19%. The authors advise including only what the repository does not already say.
+- One study found that context files brought no general gain in success, although agents did follow them. Its numbers are in [rules-and-strong-models.md](rules-and-strong-models.md#what-the-sources-say). The authors advise including only what the repository does not already say.
 - Claude loads a file at the start only if it is `CLAUDE.md`, or `AGENTS.md` when there is no `CLAUDE.md`, or is imported by one of them. Other files are read when needed, wherever they are.
 
 **Knowledge outside the repository**
@@ -60,7 +60,7 @@
 - The purpose of OpenAI's `docs/references/` is inferred from its file names.
 - Claude Code's documentation does not say whether auto memory is shared with other people. That it is not is our conclusion from where the folder is.
 - We found no study that compares notes in a repository with an agent's own memory. Karpathy gives no measurements.
-- The study of context files used only Python projects and older models, with one run for each agent. Its gain for files written by developers was not statistically significant.
+- The study of context files used only Python projects, with one run for each agent.
 
 ## Sources
 
