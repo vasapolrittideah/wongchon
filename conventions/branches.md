@@ -14,7 +14,7 @@ We use trunk-based development with short-lived branches.
 
 The [ruleset on `main`](merging.md#the-ruleset-on-main) lets a pull request be merged only if its branch contains the latest `main` and the check has passed on the result. After each merge, every other open branch is behind again.
 
-GitHub does not enforce this in a private repository on its Free plan. Follow the same steps by hand there, and do not merge a branch that is behind.
+GitHub does not enforce this in a private repository on its Free plan. Follow the same steps by hand there, and do not merge a branch that is behind. The "Update branch" button is missing there by default, so the agent makes every update.
 
 Update a branch when:
 

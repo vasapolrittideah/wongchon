@@ -20,10 +20,11 @@ When the pull request is ready, the agent [updates the branch](branches.md#updat
 
 The agent keeps watching the pull request while its session is open. When a session reopens, it checks the state first. After the merge, the agent cleans up:
 
-1. Check that the local branch has nothing that was not pushed. Its last commit must be the last commit of the pull request:
+1. Check that the pull request is merged, with `gh pr view 57 --json state`, and that the local branch has nothing that was not pushed. The pull request must contain its last commit, but can also have a newer one from an update on GitHub. The second command fails if something is missing:
 
    ```bash
-   gh pr view 57 --json state,headRefOid
+   git fetch origin pull/57/head
+   git merge-base --is-ancestor <local-branch> FETCH_HEAD
    ```
 
 2. Switch to `main` and pull.
@@ -35,7 +36,7 @@ If the pull request was closed without merging, delete nothing and ask.
 
 **An agent never merges without a clear yes from a human in chat.** If there is any doubt, it asks.
 
-1. Check that the local branch has nothing that was not pushed, as in step 1 above. `gh` deletes the branch without checking this.
+1. Check that the local branch has nothing that was not pushed, with the two `git` commands in step 1 above. `gh` deletes the branch without checking this.
 2. If `main` has moved, [update the branch](branches.md#updating-from-main) and wait for the check. If `main` moves again after the yes, do the same and ask again, because the last commit has changed.
 3. Sum up the pull request in chat: the link and title, the full ID of the last commit (`headRefOid`), Risks, every `FAILED` and `NOT TESTED` line, and open comments. Then ask whether to merge it.
 4. Wait for the answer. A yes covers one pull request in its current state. "OK" or "carry on" counts only as the answer to that question.

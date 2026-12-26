@@ -43,7 +43,7 @@ Tested on 2026-12-26 with arbitre 3.1.0 and zizmor 1.33.1, on one Mac with Apple
 - arbitre found a misspelled input of `actions/checkout`, but not of `jdx/mise-action`, whose inputs it does not know. Neither tool found a version in a comment that did not match the commit ID beside it.
 - zizmor reported a missing `persist-credentials: false`, but accepted `persist-credentials: true` when it was written out.
 - Both fail when there is no workflow to check.
-- With `--shellcheck=`, arbitre did not use a shellcheck that was installed.
+- With `--shellcheck=`, arbitre did not call a stand-in program named `shellcheck` on the `PATH`. With `--shellcheck=shellcheck`, it did, and it failed when there was no such program.
 - A person's own arbitre settings changed the result until the repository had settings of its own.
 
 ## Limits of the evidence
