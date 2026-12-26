@@ -8,18 +8,18 @@ Tools that could check our [subject rules](../../conventions/commits.md#subject)
 |---|---|---|---|---|---|
 | [commitlint](https://github.com/conventional-changelog/commitlint) | 21.3.0 | 18,900 | Node.js | Backticks that do not count | Characters |
 | [git-sumi](https://github.com/welpo/git-sumi) | 0.3.0 | 33 | Nothing | Backticks that do not count | Characters |
-| [hk](https://github.com/jdx/hk) | 2.19.0 | 1,500 | Nothing | Lowercase, full stop | Characters |
-| [committed](https://github.com/crate-ci/committed) | 1.1.12 | 188 | Nothing | Lowercase, `wip:` | Characters as a reader sees them |
+| [hk](https://github.com/jdx/hk) | 2.19.0 | 1,500 | Nothing | Backticks that do not count, lowercase, full stop | Characters |
+| [committed](https://github.com/crate-ci/committed) | 1.1.12 | 188 | Nothing | Backticks that do not count, lowercase, `wip:` | Characters as a reader sees them |
 | [cocogitto](https://github.com/cocogitto/cocogitto) | 7.0.0 | 1,200 | Nothing | Length, lowercase, full stop | Nothing |
 | [convco](https://github.com/convco/convco) | 0.7.2 | 338 | Nothing | Length, lowercase, full stop | Nothing |
-| [conform](https://github.com/siderolabs/conform) | 0.1.0-alpha.33 | 529 | Nothing, but has no Windows version | Thai text | Bytes |
+| [conform](https://github.com/siderolabs/conform) | 0.1.0-alpha.33 | 529 | Nothing, but has no Windows version | Backticks that do not count, Thai text | Bytes |
 | [gitlint](https://github.com/jorisroovers/gitlint) | 0.19.1, from 2023 | 975 | Python | Backticks that do not count | Characters |
 | [commitizen](https://github.com/commitizen-tools/commitizen) | 4.21.1 | 3,600 | Python | Backticks that do not count | Characters |
 
 - hk is also a Git hook manager, so it would overlap with lefthook.
 - commitlint skips the subjects that Git writes for a merge, a revert or a fixup by default. git-sumi has no such option.
 - [action-semantic-pull-request](https://github.com/amannn/action-semantic-pull-request) 6.1.4 checks pull request titles only, and has no setting for the length.
-- Git runs the `commit-msg` hook for a merge as well.
+- Git runs the `commit-msg` hook for a merge as well, but not for `git revert`.
 - A check on GitHub cannot see an edit of the squash message in the merge box. GitHub's own rule for commit messages needs an Enterprise plan.
 
 ## What we observed
@@ -34,7 +34,7 @@ On 2026-12-26 we wrote our own script, [scripts/check-subject.sh](../../scripts/
 ## Limits of the evidence
 
 - The table comes from reading the documentation and source code of each tool. None of them was run.
-- "Backticks that do not count" comes from the length rules having no such setting. For commitlint and gitlint, [backticks.md](backticks.md) has the sources. For git-sumi and commitizen, a custom pattern might do it, and we did not try.
+- "Backticks that do not count" comes from the length rules having no such setting. For hk, committed and conform, it comes from their source code. For commitlint and gitlint, [backticks.md](backticks.md) has the sources. For git-sumi and commitizen, a custom pattern might do it, and we did not try.
 - The script was not tried on Windows.
 
 ## Sources

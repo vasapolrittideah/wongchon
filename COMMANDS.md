@@ -83,7 +83,7 @@ A new project still has all six commands. One with nothing to run prints a messa
 - After a change to `lefthook.toml` that adds a hook or changes how lefthook starts, run `mise run setup` again.
 - A branch from before the hooks existed may not be able to commit, because its `mise.toml` does not have lefthook. [Update it from `main`](conventions/branches.md#updating-from-main).
 
-**Why:** a hook reports a mistake before anyone else sees it, but anyone can skip it, so GitHub runs the same checks again. The full check runs before a push and not before each commit, because lefthook hides changes that are not staged while it checks a commit, and [can delete a stash of another worktree](https://github.com/evilmartians/lefthook/issues/1619).
+**Why:** a hook reports a mistake before anyone else sees it, but anyone can skip it, so GitHub checks the files and the title again. The full check runs before a push and not before each commit, because lefthook hides changes that are not staged while it checks a commit, and [can delete a stash of another worktree](https://github.com/evilmartians/lefthook/issues/1619).
 
 ## In GitHub Actions
 

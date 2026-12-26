@@ -56,6 +56,7 @@ expect_both 'is not a type' 'ci: add a workflow'
 expect_both 'is not a type' 'Docs: add a rule'
 expect_both 'is not a scope' 'chore(tools): update a tool'
 expect_both 'is not a scope' 'docs(agents,roadmap): add a rule'
+expect_both 'is not a scope' 'docs(agents roadmap): add a rule'
 expect_both 'is not a scope' 'docs(): add a rule'
 expect_both 'after the colon' 'docs:add a rule'
 expect_both 'after the colon' 'docs:  add a rule'
@@ -64,6 +65,8 @@ expect_both 'lowercase' 'docs: Add a rule'
 expect_both 'lowercase' 'docs: Édit a rule'
 expect_both 'full stop' 'docs: add a rule.'
 expect_both 'issue number' 'docs: add a rule (#19)'
+expect_both 'issue number' 'docs: add `a` rule for #19 and `b`'
+expect_both ok 'fix: use `#1a1a1a` for the text'
 
 # Every problem is reported at once
 expect_both 'full stop' 'ci: Add a rule.'
@@ -86,6 +89,9 @@ expect commit 'type(scope): description' 'Merge the two lists of rules'
 expect commit ok $'docs: add a rule\n\nThe reason. With a full stop.\n\nCo-Authored-By: Claude <noreply@anthropic.com>'
 expect commit ok $'\n# A comment from Git\ndocs: add a rule\n# Another comment'
 expect commit 'empty line' $'docs: add a rule\nThe reason.'
+diff=$'# ------------------------ >8 ------------------------\n# Do not modify this line\ndiff --git a/x b/x'
+expect commit ok $'docs: add a rule\n# A comment from Git\n'"$diff"
+expect commit 'empty line' $'docs: add a rule\nThe reason.\n'"$diff"
 
 # Shell code in a title is only text
 expect title 'type(scope): description' '$(touch injected) `touch injected`'

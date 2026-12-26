@@ -32,8 +32,8 @@ next_line=""
 case $kind in
   commit)
     [ -f "$2" ] || usage
-    # Git removes comments and leading empty lines after this check
-    message=$(grep -v '^#' "$2" | sed '/[^[:space:]]/,$!d')
+    # Git removes its comments, and the diff that `git commit -v` adds, after this check
+    message=$(sed '/^. -* >8 -*$/,$d' "$2" | git stripspace --strip-comments)
     subject=${message%%$'\n'*}
     if [ "$subject" != "$message" ]; then
       next_line=${message#*$'\n'}
@@ -54,6 +54,7 @@ problem() {
 
 # Whether the first argument is one of the words in the second
 is_one_of() {
+  [[ $1 == *" "* ]] && return 1
   case " $2 " in
     *" $1 "*) return 0 ;;
     *) return 1 ;;
@@ -90,7 +91,8 @@ else
 fi
 
 [[ $subject =~ \.[[:space:]]*$ ]] && problem "Remove the full stop at the end."
-[[ $subject =~ \#[0-9] ]] && problem "Remove the issue number. Put \`Closes #42\` in the pull request description instead."
+without_code=$(printf '%s' "$subject" | sed 's/`[^`]*`//g')
+[[ $without_code =~ \#[0-9] ]] && problem "Remove the issue number. Put \`Closes #42\` in the pull request description instead."
 [[ $next_line =~ [^[:space:]] ]] && problem "Leave an empty line between the subject and the body."
 
 counted=${subject//\`/}
