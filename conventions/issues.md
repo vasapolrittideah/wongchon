@@ -95,9 +95,9 @@ Record it with GitHub's **Blocked by** relationship. Do not only mention it in t
 
 A session works on one issue only. There are no exceptions, not even for small issues that change the same files. One issue can still take several sessions, such as one to plan and one to build.
 
-Working on an issue means changing the repository for it. A session may read, open and update other issues.
+Working on an issue means planning how to do it, or changing the repository for it. A session may still read, open and update other issues.
 
-- **The agent finds other work:** it opens an issue and leaves the work for another session.
+- **The agent finds other work:** it opens an issue and leaves the work for another session. If the work [needs no issue](#when-an-issue-is-required), such as fixing a typo in an unrelated file, it only tells the person.
 - **A person asks for work on another issue:** the agent opens the issue if there is none, and asks the person to start a new session for it.
 - **The session has no issue yet,** because it began with research or a discussion: it can open several issues, but works on only one of them.
 

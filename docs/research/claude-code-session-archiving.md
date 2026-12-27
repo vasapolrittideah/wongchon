@@ -30,6 +30,7 @@ On December 27, 2026, we listed the sessions of this repository from a session i
 - Each of the 20 entries had a title, a folder and one pull request with its state. None had a field for the issue.
 - The pull request did not always identify the issue. Two sessions titled with different issue numbers had the same pull request, and another pull request appeared on three sessions.
 - The session had a tool that archives one session at a time and can also archive the current one, which ends the conversation. Its description says that a session that is still working is not archived.
+- The same description says that archiving a session also archives its side sessions, which are sessions started from it, if they share its worktree, or have finished and have no open pull request of their own. The documentation pages that we read do not mention this.
 
 ## Limits of the evidence
 
