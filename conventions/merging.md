@@ -98,7 +98,7 @@ A GitHub ruleset named `main` applies these rules to everyone, including the own
 
 - If GitHub Actions is down, wait. Turning the ruleset off is a decision for the human, never for an agent.
 - In a new project, turn the ruleset on after the workflow has reached `main`. Before that, pull requests wait for a check that never starts.
-- GitHub's Free plan does not enforce rulesets in a private repository. Follow the same rules by hand there: update the branch, wait for the check, then merge.
+- GitHub's Free plan [has no rulesets in a private repository](../docs/research/github-free-private-repositories.md). Follow the same rules by hand there: update the branch, wait for the check, then merge.
 
 **Why:** two pull requests can each pass the check and still break something together. Testing each one with the latest `main` finds that before the merge. An agent often works with the owner's account, so an exception for the owner would also be one for the agent.
 
