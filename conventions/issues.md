@@ -123,9 +123,9 @@ Do not set `Draft` or `Todo` yourself, because we have not given them a use yet.
 
 The author agent ticks the acceptance criteria in the issue after the [agent's review](pull-requests.md#the-agents-review) ends, and before it tells the human that the pull request is ready to merge. If the change skips that review, it ticks them after its own check.
 
-A tick means that an agent checked the criterion and saw that it is met. It is not an approval. That is still the human's decision to merge.
+A tick means that an agent checked the criterion and saw that it is met. In a [parent issue](#large-work), it means that a human checked the criterion and confirmed it in chat. A tick is not an approval. That is still the human's decision to merge.
 
-- Tick only what you checked on the latest commit. Never tick a box because the work should have met it.
+- Tick only what you checked on the latest commit, or what the human confirmed in a parent issue. Never tick a box because the work should have met it.
 - If a criterion is not met, [stop and ask the human](pull-requests.md#before-asking-for-review).
 - If a criterion can only be checked after the merge, leave it unticked and write it as `NOT TESTED` under [Verification](pull-requests.md#verification). Check it after the merge, then tick it, or tell the human if it is not met.
 - If a later commit affects a criterion, check it again. Remove the tick if it is no longer met.

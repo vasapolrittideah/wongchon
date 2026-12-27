@@ -76,7 +76,7 @@ Open a pull request when the work is finished, ready for review. Use a draft onl
 
 The agent that wrote the change checks that:
 
-1. Every acceptance criterion in the issue is met. If one cannot be met, stop and ask the human. Then change the issue, or move that part to a new one, before asking for review.
+1. Every acceptance criterion in the issue is met, except any that [can only be checked after the merge](issues.md#ticking-the-acceptance-criteria). If one cannot be met, stop and ask the human. Then change the issue, or move that part to a new one, before asking for review.
 2. It has read the whole diff, and nothing in it is unrelated.
 3. `mise run check` passes, and so does CI, if there is CI.
 4. The title and description are complete and match the final code.

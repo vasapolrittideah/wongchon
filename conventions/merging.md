@@ -30,6 +30,7 @@ The agent keeps watching the pull request while its session is open. When a sess
 
 2. Switch to `main` and pull.
 3. Delete the local branch with `git branch -D`, and the remote branch if it is still there. Git does not recognise a squashed branch as merged, so `git branch -d` refuses.
+4. Check any acceptance criterion that was [left for after the merge](issues.md#ticking-the-acceptance-criteria).
 
 If the pull request was closed without merging, delete nothing and ask.
 
@@ -46,6 +47,8 @@ If the pull request was closed without merging, delete nothing and ask.
    ```bash
    gh pr merge 57 --squash --delete-branch --match-head-commit <full-commit-id>
    ```
+
+6. Check any acceptance criterion that was [left for after the merge](issues.md#ticking-the-acceptance-criteria).
 
 If the branch is open in a worktree, `gh` may keep the local branch and print how to delete it. If there are new commits, ask again. Never use `--admin` or `--auto`.
 
