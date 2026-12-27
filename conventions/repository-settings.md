@@ -121,6 +121,8 @@ No alert does not mean that everything is safe. GitHub creates none for:
 - an action that is pinned to a commit ID, which is how our workflows name them
 - the tools in `mise.toml`
 
+GitHub also turns the alerts off in most repositories that have had no activity for a year. Any push turns them on again, and so does the command above.
+
 A repository without Renovate still gets the alerts, but someone has to make the updates.
 
 ### Where a feature is not available
@@ -130,4 +132,4 @@ In a private repository on GitHub's Free plan:
 - **Private vulnerability reporting** has no replacement, because outsiders cannot see the repository.
 - **Secret scanning and push protection:** rely on betterleaks, in the [Git hook](../COMMANDS.md#git-hooks) and [on GitHub](../COMMANDS.md#in-github-actions). Nothing scans the text of issues and pull requests there, so [read it for secrets](../AGENTS.md#when-to-ask) before you post it.
 
-**Why:** GitHub turns on secret scanning and push protection by itself only in new public repositories of a personal account, so other repositories can be without them. They see what betterleaks cannot, such as a commit made on GitHub's website. Alerts let Renovate fix a known vulnerability at once instead of on its weekly day. They bring almost nothing to a repository that has only pinned actions and `mise.toml`, such as this one, but one rule for every repository means that nobody has to remember them when the first package is added. The cost is more notifications, and now and then a pull request outside the schedule. See [dependency-updaters.md](../docs/research/dependency-updaters.md), [leaked-secrets.md](../docs/research/leaked-secrets.md) and [private-vulnerability-reporting.md](../docs/research/private-vulnerability-reporting.md).
+**Why:** GitHub turns on secret scanning and push protection by itself only in new public repositories of a personal account, so other repositories can be without them. They do what betterleaks cannot: secret scanning reads the text of issues and comments, and push protection stops a commit on GitHub's website before it is saved. Alerts let Renovate fix a known vulnerability the next time it runs, instead of on its weekly day. They bring almost nothing to a repository that has only pinned actions and `mise.toml`, such as this one, but one rule for every repository means that nobody has to remember them when the first package is added. The cost is more notifications, and now and then a pull request outside the schedule. See [dependency-updaters.md](../docs/research/dependency-updaters.md), [leaked-secrets.md](../docs/research/leaked-secrets.md) and [private-vulnerability-reporting.md](../docs/research/private-vulnerability-reporting.md).

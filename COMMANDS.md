@@ -84,7 +84,7 @@ A new project still has all six commands. One with nothing to run prints a messa
 
 - It opens pull requests on Mondays, Bangkok time, and takes only versions that have been out for at least seven days.
 - Small updates come together in one pull request. Each major version gets its own. At most two are open at once.
-- It opens a security update at once, whatever the day, the age of the version or the number of open pull requests. It learns about them from GitHub's [Dependabot alerts](conventions/repository-settings.md#dependabot-alerts-and-renovate), which do not cover the tools in `mise.toml` or actions pinned to a commit ID.
+- It opens a security update the next time it runs, whatever the day, the age of the version or the number of open pull requests. It learns about them from GitHub's [Dependabot alerts](conventions/repository-settings.md#dependabot-alerts-and-renovate), which do not cover the tools in `mise.toml` or actions pinned to a commit ID.
 - It never merges. A person decides, as for [any other pull request](conventions/merging.md#who-merges).
 - It does not update the [list of settings of rumdl](#tools-for-each-kind-of-file). If a new version of rumdl changes that list, the check of the pull request fails until someone generates the list again on its branch.
 - It does not update [mise itself](#the-version-of-mise).

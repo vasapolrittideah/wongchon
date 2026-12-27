@@ -44,7 +44,7 @@ If the value cannot be revoked, such as personal data, the human asks GitHub Sup
 Public repositories also [turn on](repository-settings.md#security-features) GitHub's own secret scanning and push protection.
 
 - **Push protection stops a push:** the secret is not on GitHub yet. Follow [the steps above](#when-the-scan-finds-something), as for a secret that is committed but not pushed. An agent never bypasses the block by itself. It asks first, and the human must confirm that the value is not a real secret. If the agent made up the value itself, it still asks.
-- **Secret scanning opens an alert:** treat the secret as leaked and follow the steps [after a push](#after-a-push). The human revokes it first, and only then closes the alert with the reason. If the secret is in an issue, a pull request or a comment, there is no commit to correct, so remove the value from the text instead.
+- **Secret scanning opens an alert:** treat the secret as leaked and follow the steps [after a push](#after-a-push), unless the human confirms that the value is not a real secret. Then the human closes the alert as a false positive or as used in tests. The human revokes a real one first, and only then closes the alert with the reason. If the secret is in an issue, a pull request or a comment, there is no commit to correct. Remove the value from the text, then [delete the old text from the edit history](https://docs.github.com/en/communities/moderating-comments-and-conversations/tracking-changes-in-a-comment) on GitHub's website, because everyone who can see the repository can read it there.
 
 GitHub does not show an alert for every secret. It reports some only to the service they belong to, which decides whether to revoke them.
 
