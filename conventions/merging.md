@@ -72,10 +72,11 @@ If the pull request was closed without merging, delete nothing and ask.
 A session [works on one issue only](issues.md#one-issue-in-each-session), so nobody needs it once that issue is finished. An issue is finished when its pull request is merged, the issue is closed, every acceptance criterion is ticked and the [clean-up](#cleaning-up) is done. Until then, do not offer to archive anything.
 
 1. Find every session that worked on the issue, by its pull request, branch and title. A session can be linked to the pull request of another issue, so do not go by that alone. Claude Code's desktop app lists only the 20 most recent sessions unless you ask for more. It leaves out the current session, and those in the cloud, the terminal or VS Code.
-2. Find the side sessions that would be archived too. In the desktop app, these are nested under another session, because that session started them or because a person placed them there. They are archived with it if they share its worktree, or have finished and have no open pull request.
-3. If any of these sessions has a worktree that the clean-up did not cover, check what is left in it first. Archiving can delete the worktree, including ignored files such as `.env`.
-4. Ask the human once, in chat, whether to archive these sessions. Name each one, including the current session and the side sessions, and every file that would be lost. List separately any session that you cannot place, and say which kinds you could not see.
-5. **Archive nothing without a clear yes from the human in chat.** In some permission modes, Claude Code archives without asking. Archive the current session last, because that ends it.
+2. Find the side sessions that could be archived too. In the desktop app, these are nested under another session, because that session started them or because a person placed them there. They may be archived with it if they share its worktree, or have finished and have no open pull request.
+3. If a side session belongs to other work that is not finished, move it to the top level and leave it out. If you cannot move it, tell the human in step 5 that its work is not finished and that it may be archived too.
+4. If any of these sessions has a worktree that the clean-up did not cover, check what is left in it first. Archiving can delete the worktree, including ignored files such as `.env`.
+5. Ask the human once, in chat, whether to archive these sessions. Name each one, including the current session and the side sessions, and every file that would be lost. List separately any session that you cannot place, and say which kinds you could not see.
+6. **Archive nothing without a clear yes from the human in chat.** In some permission modes, Claude Code archives without asking. Archive the current session last, because that ends it.
 
 If you have no tool for archiving, tell the human which sessions to archive by hand. If the answer is no, do not ask again.
 
