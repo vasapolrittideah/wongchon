@@ -6,7 +6,7 @@ A pull request carries the change for one [issue](issues.md). After the merge it
 
 The title becomes the commit on `main`, so it follows the [subject format](commits.md#subject), including the rule for [backticks](commits.md#backticks). GitHub adds the pull request number when it merges.
 
-Before an agent opens a pull request, it shows the human the exact title in chat, not a translation or a summary, and waits for a yes.
+An agent does not [wait for a yes](../AGENTS.md#when-to-ask) to the title. After opening a pull request, it tells the human the exact title in chat, not a translation or a summary.
 
 Do not add a label. The commit type in the title already shows what sort of work it is.
 

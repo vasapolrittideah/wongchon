@@ -7,6 +7,7 @@ These criteria apply to every review of a pull request, by a human or an agent. 
 - Does the change meet the acceptance criteria in the issue?
 - Is it correct and safe?
 - Does it follow the rules in `AGENTS.md`, `CONTRIBUTING.md` and `conventions/`?
+- Do the [type](conventions/commits.md#type) and [scope](conventions/commits.md#scope) of the title fit the change? CI checks only that they are allowed, not that they fit or that a scope is missing.
 - Does the description match the final code, including the results under Verification?
 
 Do not judge by taste. Do not comment on what CI or a formatter already checks.
