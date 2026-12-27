@@ -13,12 +13,18 @@ npm install --global "@jdxcode/mise@$(sed -n 's/^min_version = "\(.*\)"$/\1/p' m
 sed -n '/^\[tools.arbitre."platforms.linux-x64"\]$/,/^$/p' mise.lock > /tmp/arbitre.lock
 curl -fsSL "$(sed -n 's/^url = "\(.*\)"$/\1/p' /tmp/arbitre.lock)" -o /tmp/arbitre.tar.gz
 echo "$(sed -n 's/^checksum = "sha256:\(.*\)"$/\1/p' /tmp/arbitre.lock)  /tmp/arbitre.tar.gz" | sha256sum --check &&
-  tar -xzf /tmp/arbitre.tar.gz -C /usr/local/bin arbitre
-mise settings set disable_tools arbitre
-MISE_LOCKED=1 mise run setup
+  tar -xzf /tmp/arbitre.tar.gz -C /usr/local/bin arbitre &&
+  mise settings set disable_tools arbitre &&
+  MISE_LOCKED=1 mise run setup
 ```
 
-If the checksum does not match, arbitre is not installed. Stop then, and tell the person. Do not commit until the last command has passed, because it installs the [Git hooks](../COMMANDS.md#git-hooks), and one of them looks for secrets. `mise run check` can pass without the hooks, so it does not show that they are there.
+If the checksum does not match, the commands stop. Tell the person then. Do not commit until the last command has passed, because it installs the [Git hooks](../COMMANDS.md#git-hooks), and one of them looks for secrets. `mise run check` can pass without the hooks, so it does not show that they are there.
+
+A session that continues after a pause can be on a new machine without the hooks, although the conversation says that the setup passed. Look for them before the next commit, and run the commands again if this one fails:
+
+```bash
+test -f "$(git rev-parse --git-path hooks/commit-msg)"
+```
 
 ## Commands
 
@@ -34,7 +40,7 @@ If the checksum does not match, arbitre is not installed. Stop then, and tell th
 | `gh issue view 42 --json body --jq .body` | `gh api 'repos/{owner}/{repo}/issues/42' --jq .body` |
 | `gh issue edit 42 --body-file issue.md` | `gh api -X PATCH 'repos/{owner}/{repo}/issues/42' -F body=@issue.md --silent` |
 | `gh issue edit 42 --milestone "v1.2.0"` | `gh api -X PATCH 'repos/{owner}/{repo}/issues/42' -F milestone=<number of the milestone> --silent` |
-| `gh issue list --milestone "v1.2.0"` | `gh api --paginate 'repos/{owner}/{repo}/issues?milestone=<number>&state=open' --jq '.[] \| [.number, .title] \| @tsv'` |
+| `gh issue list --milestone "v1.2.0"` | `gh api --paginate 'repos/{owner}/{repo}/issues?milestone=<number>&state=open' --jq 'map({number, title})'` |
 | `gh issue close 42 --duplicate-of 41` | `gh api -X PATCH 'repos/{owner}/{repo}/issues/42' -f state=closed -f state_reason=duplicate -F duplicate_issue_id=<id of issue 41> --silent` |
 | `gh issue close 42 --reason "not planned" --comment "..."` | `gh api 'repos/{owner}/{repo}/issues/42/comments' -F body=@comment.md --silent`, then `gh api -X PATCH 'repos/{owner}/{repo}/issues/42' -f state=closed -f state_reason=not_planned --silent` |
 
@@ -49,9 +55,14 @@ If the checksum does not match, arbitre is not installed. Stop then, and tell th
 | `gh pr create` | `gh api 'repos/{owner}/{repo}/pulls' -f title='...' -f head=<branch> -f base=main -F body=@pr.md --jq .number`. Add `-F draft=true` for a draft |
 | Editing the title or description | `gh api -X PATCH 'repos/{owner}/{repo}/pulls/57' -f title='...' -F body=@pr.md --silent` |
 | `gh pr view 57 --json state` | `gh api 'repos/{owner}/{repo}/pulls/57' --jq '{state, merged, draft, head: .head.sha}'` |
-| Reading the check | `gh api 'repos/{owner}/{repo}/commits/<full-commit-id>/check-runs' --jq '.check_runs[] \| [.started_at, .name, .status, .conclusion] \| @tsv'`. The newest run counts |
 | `gh pr update-branch 57` | `gh api -X PUT 'repos/{owner}/{repo}/pulls/57/update-branch'` |
 | `gh pr merge 57`, only after a [clear yes](merging.md#an-agent-merges-after-a-clear-yes) | `gh api -X PUT 'repos/{owner}/{repo}/pulls/57/merge' -f merge_method=squash -f sha=<full-commit-id>` |
+
+Read the result of the check on a commit like this. If there are several runs, the newest one counts, and this shows only that one:
+
+```bash
+gh api 'repos/{owner}/{repo}/commits/<full-commit-id>/check-runs' --jq '.check_runs | max_by(.started_at) | [.name, .status, .conclusion] | @tsv'
+```
 
 Give the branch [our name](branches.md#names) before the first push. If the session's own instructions let it push only to a branch such as `claude/<name>`, keep that name.
 
@@ -64,14 +75,17 @@ After opening a pull request, always do two things:
 
 | To | Use |
 |---|---|
-| Read the comments | `gh api --paginate 'repos/{owner}/{repo}/pulls/57/comments' --jq '.[] \| {id, in_reply_to_id, path, line, body}'` |
+| Read the comments on lines | `gh api --paginate 'repos/{owner}/{repo}/pulls/57/comments' --jq 'map({id, in_reply_to_id, path, line, body})'` |
+| Read the comments on the main page | `gh api --paginate 'repos/{owner}/{repo}/issues/57/comments' --jq 'map({id, body})'` |
+| Read what a person wrote when submitting a review | `gh api --paginate 'repos/{owner}/{repo}/pulls/57/reviews' --jq 'map({id, state, body})'` |
+| See which comments on lines are resolved | `gh api 'repos/{owner}/{repo}/pulls/57/ccr/review_threads'` |
 | Comment on a line | `gh api 'repos/{owner}/{repo}/pulls/57/comments' -F body=@comment.md -f commit_id=<full-commit-id> -f path=<file> -F line=<line> -f side=RIGHT --jq .id` |
 | Comment on the main page | `gh api 'repos/{owner}/{repo}/issues/57/comments' -F body=@comment.md --jq .id` |
 | Reply to a comment on a line | `gh api 'repos/{owner}/{repo}/pulls/57/comments/<id>/replies' -F body=@reply.md --jq .id` |
 | Resolve a comment | `gh api -X POST 'repos/{owner}/{repo}/pulls/57/ccr/comments/<id>/resolve'` |
 | Mark a draft as ready | `gh api -X POST 'repos/{owner}/{repo}/pulls/57/ccr/ready_for_review'` |
 
-The two addresses with `ccr` belong to Claude Code, not to GitHub. They exist only in a cloud session and can change. If one fails, ask the person to do that step on GitHub.
+To find every comment, use all three commands that read them. The addresses with `ccr` belong to Claude Code, not to GitHub. They exist only in a cloud session and can change. If one fails, ask the person to do that step on GitHub.
 
 ## What a cloud session cannot do
 

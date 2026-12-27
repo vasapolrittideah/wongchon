@@ -15,6 +15,8 @@ Claude Code can run on a person's computer or in the cloud. This file covers the
 - A `GH_TOKEN` of your own does not change this. Everyone who uses the environment can also read such a token.
 - `gh api` reaches only the repositories that are attached to the session.
 - A cloud session cannot delete a branch or push a tag.
+- A cloud session has built-in GitHub tools that read issues, list pull requests, fetch diffs and post comments.
+- The machine of an idle session can be taken away. When the session is opened again, it gets a new machine with the earlier conversation, but without files that were only on the old one.
 - By default, a session reaches only a list of allowed websites. GitHub is on it, and `mise.run` is not. A person can add others in the settings of the environment.
 - The variable `CLAUDE_CODE_REMOTE` is `true` in a cloud session. Node.js and npm are installed, and the machine runs Ubuntu on x86_64.
 
@@ -67,9 +69,9 @@ Every `gh pr` and `gh issue` command in our rules failed. REST did the same work
 | `gh pr update-branch` | GraphQL refused | `PUT R/pulls/N/update-branch` |
 | `gh pr merge --squash --delete-branch --match-head-commit` | GraphQL refused | `PUT R/pulls/N/merge` with `merge_method=squash` and `sha`. A wrong `sha` was refused. The commit on `main` had the title, the number and the co-author, as our rules want |
 
-- **Review:** a comment on a line, a reply and reading the checks worked with REST. GitHub's own API can resolve a comment or mark a draft as ready only with GraphQL. The proxy offers replacements: `POST R/pulls/N/ccr/comments/ID/resolve` and `POST R/pulls/N/ccr/ready_for_review`. Both worked. The `ccr` address that lists the comments answered `Not Found` from a computer.
+- **Review:** a comment on a line, a reply and reading the checks worked with REST. GitHub's own API can resolve a comment or mark a draft as ready only with GraphQL. The proxy offers replacements: `POST R/pulls/N/ccr/comments/ID/resolve` and `POST R/pulls/N/ccr/ready_for_review`. Both worked. `GET R/pulls/N/ccr/review_threads` listed the comments on lines and which of them were resolved. It answered `Not Found` from a computer.
 - **What still works:** `gh pr diff`, which our rules do not use, worked.
-- **Built-in tools:** the session had none for issues, pull requests or reviews.
+- **Built-in tools:** the session reported none for issues, pull requests or reviews, although the documentation says that cloud sessions have some.
 - **Branches:** pushing a branch named `chore/…` worked. Deleting one failed with both `git push --delete` and REST, and so did creating a tag. After a merge, GitHub deleted the branch by itself, because `delete_branch_on_merge` is on.
 - **Status:** the `gh api` commands that read and set the status of an issue worked. GitHub did not move the two issues to `In review` by itself, although their pull requests said `Closes #N`. We watched for more than a minute. In the same repository, two pull requests opened from a computer, one with `gh pr create` and one with REST, moved their issues within 5 seconds. The merges did set `Done`.
 - **Closing line:** the session sent our closing line, but the description on GitHub linked to the session instead: `https://claude.ai/code/session_…`. The setting `attribution.sessionUrl` was `false`. In the other pull request, the plain line was there after the session had replaced the description.
@@ -88,6 +90,8 @@ On the same day, a second cloud session in the same repository got a small task 
 
 - The closing line alone does not show where a post was made. Our own pull requests use the first line, but they are posted with `gh` on a computer, and GitHub records no app for them.
 - We tested in two cloud sessions, with the default environment and one private repository. We did not test a public repository, a ruleset, an environment with more allowed websites or a scheduled task.
+- We do not know why the first session reported no built-in GitHub tools. Another session may have them.
+- We did not test what happens when a session continues on a new machine.
 - That opening a pull request through the `claude` app is why the status did not change is our conclusion. It fits [a report from another team](issue-status.md#what-the-sources-say).
 - The `ccr` addresses belong to the proxy, not to GitHub. We found them in its error message, not in the documentation, so they can change without notice.
 - Parts of the documentation were read through a tool that summarises pages.
