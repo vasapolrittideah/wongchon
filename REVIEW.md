@@ -69,7 +69,7 @@ Use `(blocking)` only when:
 - the description does not match the code
 - the answer is needed before deciding to merge
 
-Use `(non-blocking)` for everything else. A problem that was there before this pull request is also `(non-blocking)`, and gets its own issue.
+Use `(non-blocking)` for everything else. The author can decide not to make the change, but still has to [reply and resolve the comment](conventions/pull-requests.md#comments) before the merge. A `(blocking)` problem has to be settled first. A problem that was there before this pull request is also `(non-blocking)`, and gets its own issue.
 
 Comment on the line itself. Use the main page of the pull request only for something that affects all of it.
 

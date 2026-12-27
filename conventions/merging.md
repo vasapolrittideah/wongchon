@@ -4,7 +4,8 @@ Squash merge is the only way to merge a pull request, so each one becomes a sing
 
 ## Before merging
 
-- The pull request has been [reviewed](pull-requests.md#review), and every `(blocking)` comment is resolved.
+- The pull request has been [reviewed](pull-requests.md#review). Every comment has been [answered and resolved](pull-requests.md#comments), including the `(non-blocking)` ones.
+- No reviewer's "Request changes" is still open. That reviewer has approved since, or a person with write access has decided to dismiss the review. An agent never dismisses one without [asking first](../AGENTS.md#when-to-ask).
 - The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes on its last commit.
 - The title follows the [subject format](commits.md#subject), and the description matches the final code.
 - The [acceptance criteria in the issue are ticked](issues.md#ticking-the-acceptance-criteria), except any that can only be checked after the merge.
@@ -27,7 +28,7 @@ The agent keeps watching the pull request while its session is open. When a sess
 
 1. Check that the local branch has nothing that was not pushed, with the two `git` commands under [Cleaning up](#cleaning-up).
 2. If `main` has moved, [update the branch](branches.md#updating-from-main) and wait for the check. If `main` moves again after the yes, do the same and ask again, because the last commit has changed.
-3. Sum up the pull request in chat: the link and title, the full ID of the last commit (`headRefOid`), Risks, every `FAILED` and `NOT TESTED` line, and open comments. Then ask whether to merge it.
+3. Sum up the pull request in chat: the link and title, the full ID of the last commit (`headRefOid`), Risks, and every `FAILED` and `NOT TESTED` line. Then ask whether to merge it.
 4. Wait for the answer. A yes covers one pull request in its current state. "OK" or "carry on" counts only as the answer to that question.
 5. Merge the commit named in that summary. Do not look it up again, because it may have changed. GitHub does not accept a short ID here. Run the command in the [worktree](branches.md#one-worktree-for-each-branch) of the branch, where it deletes only the remote branch:
 
@@ -91,16 +92,21 @@ A GitHub ruleset named `main` applies these rules to everyone, including the own
 | Rule | Setting |
 |---|---|
 | Changes to `main` | Only through a pull request |
-| Required approvals on GitHub | 0, because an author cannot approve their own pull request |
+| Required approvals on GitHub | 0, because the [agent uses the person's account](pull-requests.md#the-account-that-the-agent-uses) and an author cannot approve their own pull request |
+| Cancel an approval after new commits | Off. GitHub requires no approval, so it would change nothing. Our own rule for [new commits](pull-requests.md#new-commits-after-a-review) still applies |
+| Approval of the last push by someone else | Off, because it could stop a person who works alone from ever merging |
+| Unresolved comments on a line or a file | Block the merge |
 | Required check | `check`, from GitHub Actions |
 | Branch contains the latest `main` | Required |
 | Who can bypass the ruleset | Nobody |
 
+- The ruleset of this repository does not block unresolved comments yet. [Issue 94](https://github.com/vasapolrittideah/wongchon/issues/94) adds the setting. Until then, check them by hand.
+- The ruleset does not see comments on the main page of a pull request, so always check by hand that they are answered.
 - If GitHub Actions is down, wait. Turning the ruleset off is a decision for the human, never for an agent.
 - In a new project, turn the ruleset on after the workflow has reached `main`. Before that, pull requests wait for a check that never starts.
-- GitHub's Free plan [has no rulesets in a private repository](../docs/research/github-free-private-repositories.md). Follow the same rules by hand there: update the branch, wait for the check, then merge.
+- GitHub's Free plan [has no rulesets in a private repository](../docs/research/github-free-private-repositories.md). Follow the same rules by hand there: update the branch, wait for the check, resolve every comment, then merge.
 
-**Why:** two pull requests can each pass the check and still break something together. Testing each one with the latest `main` finds that before the merge. An agent often works with the owner's account, so an exception for the owner would also be one for the agent.
+**Why:** two pull requests can each pass the check and still break something together. Testing each one with the latest `main` finds that before the merge. An agent often works with the owner's account, so an exception for the owner would also be one for the agent. Requiring no approval is the only number that works for both one person and a team. The cost is that GitHub does not stop someone in a team from merging without a review. Blocking on unresolved comments makes it harder to forget a finding. It does not stop an agent from resolving a comment too early, because GitHub does not check who wrote it. See [pull-request-approvals-and-unresolved-comments.md](../docs/research/pull-request-approvals-and-unresolved-comments.md).
 
 ## The commit on `main`
 
