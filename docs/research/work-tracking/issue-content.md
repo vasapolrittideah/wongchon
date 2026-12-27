@@ -76,7 +76,7 @@ Read on 2026-12-24 by research subagents. The sources on the length of titles we
 - Templates in use: [claude-code](https://github.com/anthropics/claude-code/tree/main/.github/ISSUE_TEMPLATE), [cli/cli](https://github.com/cli/cli/tree/trunk/.github/ISSUE_TEMPLATE), [uv](https://github.com/astral-sh/uv/tree/main/.github/ISSUE_TEMPLATE), [mise](https://github.com/jdx/mise/tree/main/.github/ISSUE_TEMPLATE), [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/main/.github/ISSUE_TEMPLATE), [spec-kit](https://github.com/github/spec-kit/tree/main/.github/ISSUE_TEMPLATE), [BMAD](https://github.com/bmad-code-org/BMAD-METHOD/tree/main/.github/ISSUE_TEMPLATE) and [superpowers](https://github.com/obra/superpowers/tree/main/.github/ISSUE_TEMPLATE)
 - Contribution rules: [gemini-cli](https://github.com/google-gemini/gemini-cli/blob/main/CONTRIBUTING.md), [goose](https://github.com/aaif-goose/goose/blob/main/CONTRIBUTING.md) and [BMAD](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/CONTRIBUTING.md)
 
-What the playbook says about `intent.md` is in [agents/ai-native-sdlc.md](../agents/ai-native-sdlc.md). Issue types are in [issues/types.md](types.md), and labels are in [issues/labels.md](labels.md).
+What the playbook says about `intent.md` is in [agents/ai-native-sdlc.md](../agents/ai-native-sdlc.md). Issue types are in [work-tracking/issue-types.md](issue-types.md), and labels are in [work-tracking/labels.md](labels.md).
 
 ## Used by
 

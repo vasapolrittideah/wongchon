@@ -12,7 +12,7 @@ How projects name and use labels on issues and pull requests, what GitHub does w
 - odo and GitLab state that an issue has exactly one kind.
 - Kubernetes uses one set of kinds for issues and pull requests. OpenHands uses two, so a bug is `bug` on an issue and `type: fix` on a pull request.
 
-GitHub's own field for the kind of work is in [issues/types.md](types.md).
+GitHub's own field for the kind of work is in [work-tracking/issue-types.md](issue-types.md).
 
 **Labels on pull requests**
 

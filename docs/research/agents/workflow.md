@@ -44,7 +44,7 @@ How others take an agent through one task, and what is known about using several
 - For an application too large for one session, Anthropic had each session do one feature, then commit and write a progress update for the next session. This is the setup under "Steps for one task" above.
 - Anthropic says that models recall information less accurately as the context grows. The effect is stronger in some models than in others, but appears in all of them.
 - A new session does not see the earlier conversation. Claude Code loads `CLAUDE.md` and its own saved memory again when a session starts and after `/clear`.
-- Two other sources size a task by what fits in one session or context window. See [issues/content.md](../issues/content.md).
+- Two other sources size a task by what fits in one session or context window. See [work-tracking/issue-content.md](../work-tracking/issue-content.md).
 
 **Notes and failed attempts**
 

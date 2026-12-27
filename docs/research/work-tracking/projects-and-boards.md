@@ -84,7 +84,7 @@ Read on 2026-12-25 by research subagents.
 - Repository boards in use: [refarch](https://github.com/it-at-m/refarch/issues/views/MDQ6VmlldzM5NTg2), [refarch-templates](https://github.com/it-at-m/refarch-templates/issues/views/MDQ6VmlldzM5NDcz) and [macromapper](https://github.com/VanillaIceCube/macromapper/issues/views/MDQ6VmlldzM0MDcx)
 - Similar tools: [agent-skills](https://github.com/addyosmani/agent-skills) and [BMAD](https://github.com/bmad-code-org/BMAD-METHOD)
 
-The statuses themselves are in [issues/status.md](status.md).
+The statuses themselves are in [work-tracking/issue-status.md](issue-status.md).
 
 ## Used by
 

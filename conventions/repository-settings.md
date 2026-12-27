@@ -52,7 +52,7 @@ If a merge or squash setting is still wrong after that, tell the human:
 
 A value of `null` means that the account may not see the setting, not that it is off.
 
-Then open the [board](issues.md#board), if there is one. The board of this repository [still works without Projects](../docs/research/issues/projects-and-boards.md#what-we-observed), but GitHub does not say whether the setting affects boards, and we have not created a new one while Projects is off. If a board does not work or cannot be created, tell the human and suggest turning Projects on again.
+Then open the [board](issues.md#board), if there is one. The board of this repository [still works without Projects](../docs/research/work-tracking/projects-and-boards.md#what-we-observed), but GitHub does not say whether the setting affects boards, and we have not created a new one while Projects is off. If a board does not work or cannot be created, tell the human and suggest turning Projects on again.
 
 ### In a free private repository
 

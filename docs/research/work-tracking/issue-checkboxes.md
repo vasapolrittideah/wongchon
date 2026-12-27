@@ -57,7 +57,7 @@ Read on 2026-12-27 by a research subagent.
 - Anthropic: [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - Study: [missed files in reviews](https://arxiv.org/abs/2609.20812)
 
-What to write in the acceptance criteria is in [issues/content.md](content.md).
+What to write in the acceptance criteria is in [work-tracking/issue-content.md](issue-content.md).
 
 ## Used by
 

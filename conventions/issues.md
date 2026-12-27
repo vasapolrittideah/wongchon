@@ -180,7 +180,7 @@ Every repository has one board: a shared view on its Issues page that shows the 
 
 Nobody adds issues to it. It shows every issue that matches the filter. Do not put `status:` in the filter, because people who are not signed in may then see an empty board.
 
-Only a person who is signed in can check the hidden column. The board still [shows Done to a visitor who is not signed in](../docs/research/issues/projects-and-boards.md#what-we-observed), even when the setting is correct.
+Only a person who is signed in can check the hidden column. The board still [shows Done to a visitor who is not signed in](../docs/research/work-tracking/projects-and-boards.md#what-we-observed), even when the setting is correct.
 
 ## Creating an issue with `gh`
 

@@ -92,7 +92,7 @@ On the same day, a second cloud session in the same repository got a small task 
 - We tested in two cloud sessions, with the default environment and one private repository. We did not test a public repository, a ruleset, the commands that change repository settings, an environment with more allowed websites or a scheduled task.
 - We do not know why the first session reported no built-in GitHub tools. Another session may have them.
 - We did not test what happens when a session continues on a new machine.
-- That opening a pull request through the `claude` app is why the status did not change is our conclusion. It fits [a report from another team](../issues/status.md#what-the-sources-say).
+- That opening a pull request through the `claude` app is why the status did not change is our conclusion. It fits [a report from another team](../work-tracking/issue-status.md#what-the-sources-say).
 - The `ccr` addresses belong to the proxy, not to GitHub. We found them in its error message, not in the documentation, so they can change without notice.
 - Parts of the documentation were read through a tool that summarises pages.
 - Cherny's list is one person's experience. Cherny writes in the same thread that Claude does most of the code reviews and pull request approvals at Anthropic, so the tasks run where a person does not approve most changes. The thread does not say how the results of scheduled tasks in particular are reviewed, how many changes come out of it or how often a run goes wrong.

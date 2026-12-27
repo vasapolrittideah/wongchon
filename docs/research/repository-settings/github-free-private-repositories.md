@@ -63,4 +63,4 @@ Read on 2026-12-27. A research subagent found the pages. The agent that wrote th
 
 - [The ruleset on `main`](../../../conventions/repository-settings.md#the-ruleset-on-main)
 - The general settings and the security features in [conventions/repository-settings.md](../../../conventions/repository-settings.md)
-- [pull-requests/merge-methods.md](../pull-requests/merge-methods.md) and [issues/content.md](../issues/content.md)
+- [pull-requests/merge-methods.md](../pull-requests/merge-methods.md) and [work-tracking/issue-content.md](../work-tracking/issue-content.md)

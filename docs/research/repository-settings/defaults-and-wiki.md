@@ -50,7 +50,7 @@ Read on 2026-12-27 by a research subagent.
 - `gh` 2.108.0: [source of `gh repo create`](https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/repo/create/create.go)
 - [PyGithub issue 2890](https://github.com/PyGithub/PyGithub/issues/2890), on sending the squash title and message together
 
-What turning off projects does is in [issues/projects-and-boards.md](../issues/projects-and-boards.md).
+What turning off projects does is in [work-tracking/projects-and-boards.md](../work-tracking/projects-and-boards.md).
 
 ## Used by
 

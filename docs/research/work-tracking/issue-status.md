@@ -62,7 +62,7 @@ Read on 2026-12-25 by a research subagent.
 - Marking work as started: [Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md), [BMAD](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmad-agent-po/references/board.md) and [cadence, on two agents taking the same issue](https://github.com/cadence-workflow/cadence-ai-samples/issues/63)
 - Claude Code: [cloud sessions](https://code.claude.com/docs/en/cloud-environments#github-proxy)
 
-Boards that show these statuses are in [issues/projects-and-boards.md](projects-and-boards.md).
+Boards that show these statuses are in [work-tracking/projects-and-boards.md](projects-and-boards.md).
 
 ## Used by
 
