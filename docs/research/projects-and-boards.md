@@ -14,6 +14,11 @@ GitHub has two kinds of board. A **project** belongs to an account and can cover
 - `gh project` needs an extra token scope. Adding an issue and setting its status takes two commands. `GITHUB_TOKEN` in GitHub Actions cannot reach projects.
 - The Claude Code documentation says that cloud sessions cannot reach them.
 
+**Turning off projects in a repository**
+
+- Linked projects are no longer available in the repository's Projects tab. They stay available on the account.
+- We found nothing from GitHub on whether this affects repository boards, saved views or statuses, and no user who reports a problem.
+
 **Who uses projects**
 
 - Of 60 active repositories with 800 to 4,000 stars, two had a project that we could see. Of 35 others that we picked by hand, 11 had one.
@@ -41,6 +46,8 @@ GitHub has two kinds of board. A **project** belongs to an account and can cover
 
 On 25 December 2026, the maintainer created the board of this repository on the website, with the settings in [conventions/issues.md](../../conventions/issues.md#board). [Issue 9](https://github.com/vasapolrittideah/wongchon/issues/9) was in the In progress column. Nobody had added it to the board.
 
+On 27 December 2026, the public boards of refarch and refarch-templates loaded and were grouped by status, although `has_projects` is `false` in both repositories.
+
 ## Limits of the evidence
 
 - Private projects and boards do not show, so the counts are too low by an unknown amount.
@@ -48,6 +55,7 @@ On 25 December 2026, the maintainer created the board of this repository on the 
 - The accounts from people who dropped a board are single stories from very small projects.
 - Issue 9 existed before our board did. We have not yet watched an issue that is opened later appear on it.
 - We have not tested projects from a cloud session. GitHub also has a REST API for project items, which the Claude Code documentation does not mention.
+- refarch and refarch-templates belong to an organization, and we do not know whether their boards were created before projects were turned off. We have not seen a new board created while projects are off.
 - We found no measurement of what a board does for a small team.
 
 ## Sources
@@ -55,6 +63,7 @@ On 25 December 2026, the maintainer created the board of this repository on the 
 Read on 2026-12-25 by research subagents.
 
 - GitHub on projects: [about projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects), [built-in workflows](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations), [adding items automatically](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically), [copying](https://docs.github.com/en/issues/planning-and-tracking-with-projects/creating-projects/copying-an-existing-project), [using the API](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects), [GitHub Actions](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/automating-projects-using-actions) and [REST API for items](https://docs.github.com/en/rest/projects/items)
+- GitHub on [turning off projects in a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-projects-in-a-repository), read on 2026-12-27
 - GitHub on repository boards: [announcement](https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/), [improvements in December](https://blog.github.com/changelog/2026-12-10-issue-statuses-and-repository-boards-public-preview-improvements-public-preview/), [saved views](https://github.blog/changelog/2026-06-25-saved-views-for-repository-issues-and-adjustable-row-heights-in-projects/), [limit of 25 views](https://github.com/orgs/community/discussions/200164), [feedback from users](https://github.com/orgs/community/discussions/212171) and [search filters](https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests)
 - Claude Code: [cloud sessions](https://code.claude.com/docs/en/cloud-environments#github-proxy)
 - Projects in use: [immich](https://github.com/orgs/immich-app/projects/21), [goose](https://github.com/orgs/aaif-goose/projects/1) and [lazygit](https://github.com/users/jesseduffield/projects/3)
@@ -67,4 +76,5 @@ The statuses themselves are in [issue-status.md](issue-status.md).
 ## Used by
 
 - The board and the rule against GitHub Projects in [conventions/issues.md](../../conventions/issues.md#board)
+- Turning off projects in [conventions/repository-settings.md](../../conventions/repository-settings.md#general-settings)
 - The note on the board for step 4.5 in [ROADMAP.md](../../ROADMAP.md)
