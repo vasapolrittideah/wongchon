@@ -57,7 +57,7 @@ In October 2025, Birgitta Böckeler described her trial of Kiro, spec-kit and Te
 - Nothing was installed or run.
 - "Not mentioned" and "no guidance" for agent-skills come from searching its skills, commands, agents, references and hooks. For BMAD-METHOD we read the pages listed below and only searched the rest, so something may be missing.
 - The test results in the three issues are the reporters' own, with few runs. We did not repeat them, and read the seven pull requests for issue 620 only in part.
-- agent-skills and BMAD-METHOD change often. Check their versions again before Step 2.2 relies on this.
+- agent-skills and BMAD-METHOD change often. Check their versions again before Step 2.3 relies on this.
 - The critique of spec-driven tools is one person's trial from September 2025, when Tessl was in a private beta.
 
 ## Sources
@@ -73,4 +73,4 @@ How agent-skills and BMAD-METHOD handle single topics, such as issues or pull re
 
 ## Used by
 
-- The notes for step 2.2 in [ROADMAP.md](../../../ROADMAP.md)
+- The notes for step 2.3 in [ROADMAP.md](../../../ROADMAP.md)

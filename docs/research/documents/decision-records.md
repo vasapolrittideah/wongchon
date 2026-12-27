@@ -39,4 +39,4 @@ Read on 2026-12-26 by a research subagent.
 
 ## Used by
 
-- The notes for step 2.2 in [ROADMAP.md](../../../ROADMAP.md)
+- The notes for step 2.3 in [ROADMAP.md](../../../ROADMAP.md)
