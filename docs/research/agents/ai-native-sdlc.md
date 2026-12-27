@@ -22,7 +22,7 @@ Three marks show advice that a solo developer or a small team may not be able to
 - Agents also review. The playbook keeps human review of the code for regulated and critical parts, but people stay responsible for every decision that takes judgement.
 - Both articles advise running each step by hand first. The playbook's end state is a loop in which each accepted file starts the next stage. The second article automates the steps that work reliably.
 
-This is how the playbook hands over from one stage to the next:
+This is how the playbook hands over from one stage to the next. The last column names separate roles **(organisation)**:
 
 | Stage | Starts from | Result | Who decides |
 |---|---|---|---|
@@ -37,12 +37,12 @@ The second article describes three levels for each stage. In Crawl, people promp
 
 | Stage | Crawl | Walk | Run |
 |---|---|---|---|
-| Plan | The product owner drafts a requirements document with Claude | Claude drafts `intent.md` with a shared skill, and the product owner accepts or closes it | The organisation defines the format in a plugin. Claude drafts the intent by itself, and it is merged into the feature branch **(organisation)** |
+| Plan | The product owner drafts a requirements document with Claude | Claude drafts `intent.md` with a shared skill, and the product owner accepts or closes it | The organisation defines the format in a plugin. Claude drafts the intent automatically from the context and requirements that the product owner brings, and it is merged into the feature branch **(organisation)** |
 | Design | An engineer and Claude write a design document. Security and privacy are assessed separately | The accepted intent starts one `spec.md`, written under the policies of the security, compliance and privacy teams **(organisation)** | Anthropic's own team plans more in pull requests and prototypes and less in design documents. A team may approve its own security review if Claude rates the launch as low risk |
 | Build | An engineer agrees the approach, files and tests first, then reviews each edit and command | Claude builds from `spec.md` in auto mode, with shared skills, hooks and `CLAUDE.md` | Engineers run several sessions, each in its own environment, within set limits and with a clear definition of done |
 | Test | Some checks run before a pull request, but not every time | `CLAUDE.md` tells Claude to run the build, tests and lint, fix problems and show the results. An engineer helps when it is stuck | Claude also runs `/code-review` and `/verify` before the pull request opens. Evals test changes to Claude's setup |
 | Deploy | The same tests run on every pull request, and a colleague reviews by hand and with Claude **(organisation)** | Claude reviews every pull request with `REVIEW.md` and helps with failed checks. A code owner approves each one. A hook blocks deploy commands until a release manager approves **(organisation)** | CI runs only the tests that a change affects. PR Steward works on comments and failed checks. Claude Approvals decides who must approve, and when Claude can **(plan)** **(beta)** |
-| Maintain | People respond to alerts. Security scans run before a release or an audit | A script starts Claude, with read-only access, when a metric leaves its normal range. Claude writes an intent, and a person decides. Claude Security scans regularly **(plan)** **(beta)** | Claude can open a pull request or start a runbook approved in advance. Claude Tag responds first in Slack, and people authorise its actions **(plan)**. Each fixed incident gets an eval |
+| Maintain | People respond to alerts. Security scans run before a release or an audit | A script starts Claude, with read-only access, when a metric leaves its normal range. Claude writes an intent, and a person decides. Claude Security scans regularly **(plan)** **(beta)** | For serious problems, Claude can open a pull request or start a runbook approved in advance. Claude Tag responds first in Slack, and people authorise its actions **(plan)**. Each fixed incident gets an eval |
 
 ### Plan
 
@@ -52,7 +52,7 @@ From the playbook:
 - The person with the idea talks it through with Claude, which asks about scope, users, constraints and what success looks like. That person corrects the result.
 - The simplest place for it is an `intent/` folder in the product's repository. A repository of its own pays off only when an intent covers several.
 - It counts as accepted when it is merged. The playbook does not agree with itself on the order: one passage has the product owner correct an intent that an agent wrote before it is committed, while the steps commit it first.
-- Small fixes can skip it, but the playbook says so only in Maintain: a security finding that fits one pull request, and small work that Claude Tag picks up. It does not say whether every other change needs an `intent.md`.
+- Not every change needs one. In Maintain, a security finding that fits one pull request and small work that Claude Tag picks up go straight to review. In Build, plan mode starts from an intent or a spec "if one exists". The playbook gives no rule for which other changes can go without.
 - When work is also tracked in another tool, choose one source of truth for each kind of file. Linking both records is an acceptable start, even though there are then two sources of truth. The second article gives the same advice.
 
 ### Design
@@ -102,7 +102,7 @@ From the playbook:
 - List the approvals that must stay, and write each one as a hook that allows, asks or blocks. A hook that blocks says why, and how to get approval. Hooks that nobody may switch off go in managed settings **(organisation)**.
 - In CI, start with jobs that only read, such as explaining a failed build. Then add jobs that write. Everything an agent writes arrives as a pull request, and it has no way to push to `main`.
 - Agent jobs run in a sandbox with short-lived access and, by default, no production credentials.
-- An agent deploys freely in development. In production, it prepares the release and a release manager authorises it. Rolling back is a single command that is practised often.
+- An agent deploys freely in development. In production, it prepares the release and a release manager authorises it **(organisation)**. Rolling back is a single command that is practised often.
 
 ### Maintain
 
@@ -115,7 +115,7 @@ From the playbook:
 
 ### Prerequisites
 
-- **The playbook** lists them for each practice. Capturing the intent, `CLAUDE.md`, skills, a way for Claude to check its work, and hooks for approval need nothing first. Evals need `CLAUDE.md` and that way to check. Review needs `CLAUDE.md`, defined subagents and, if it enforces policies, skills. CI/CD needs review and hooks. The automatic loop in Maintain needs the intent, review, hooks and a way to roll back.
+- **The playbook** lists them for each practice. Capturing the intent, `CLAUDE.md`, skills, a way for Claude to check its work, and hooks for approval need nothing first. Requirements and design need the intent, and the policies for brand, security, compliance and user experience written as skills. Plan mode uses the intent or the spec if there is one, and `CLAUDE.md` helps. Parallel sessions and subagents need `CLAUDE.md`, and a way for Claude to check its work helps. Evals need `CLAUDE.md` and that way to check. Review needs `CLAUDE.md`, defined subagents and, if it enforces policies, skills. CI/CD needs review and hooks. The automatic loop in Maintain needs the intent, review, hooks and a way to roll back. Scheduled security scans need review, hooks for approval and the format of the intent.
 - **The second article** wants six things to be true for at least one team:
   1. The team uses Claude Code on real work every week.
   2. Agents can read and check the code and the tickets, with a short shared `CLAUDE.md`. Sessions are recorded, so that they can become evals.
@@ -157,7 +157,7 @@ An eval is a test case that says what a correct result is.
 | When it runs | On a schedule and whenever `CLAUDE.md`, a skill or a hook changes. Some teams run it only at set times | Before an agent is trusted, and again when a rule, a skill or the model changes |
 | Result | A lower score is reviewed before the merge | The agent moves on, or not |
 
-Both add cases for incidents. The playbook also replaces cases that newer models always pass. Evals in CI need an API key with a budget. The second article names `/eval-builder`, which makes evals from a team's own pull requests **(beta)**.
+Both add cases for incidents. The playbook also adds new cases when old ones no longer show a difference, because models improve. Evals in CI need an API key with a budget. The second article names `/eval-builder`, which makes evals from a team's own pull requests **(beta)**.
 
 ### Roles
 
@@ -212,7 +212,7 @@ We looked at all 12 images. The playbook has four, without a description for scr
 |---|---|
 | Playbook 1: the stages before and after agents | Build shrinks and the rest of the time is saved. It puts review under Test, while the text puts pull request review in Deploy |
 | Playbook 2: a line and a loop | A caption that people stand above the loop to start, direct and govern it, and that a cycle takes hours instead of weeks |
-| Playbook 3: the order of adoption | The whole order, which the text gives only one practice at a time. See below |
+| Playbook 3: the order of adoption | The order of 12 practices in one picture. The text gives it only one practice at a time. See below |
 | Playbook 4: a chat about an incident | An example in which Claude asks before it rolls back and a person answers after a minute |
 | Second article 1: work waiting in a pipe | What each queue waits for: a reviewer, a committee or a time slot |
 | Second article 2: the three steps | After a change ships, the loop goes back to finding the slowest stage, not to setting goals |
@@ -228,12 +228,13 @@ Playbook 3 starts with five practices in any order: capturing the intent, `CLAUD
 - It draws an arrow from `CLAUDE.md` to skills, but the text says that skills do not depend on it.
 - It draws an arrow from evals to review, but the text does not list evals among the prerequisites of review.
 - It leaves out the need of review for `CLAUDE.md` and subagents.
+- It does not include scheduled security scans, auto mode, the hooks of Build or Claude Tag.
 
 ### The PDF of the playbook
 
 The page says that the PDF has the same stages, practices and examples. The stages are the same, but the rest is not quite. The file was made on 23 September 2026, and the page seems to be the newer text, although it shows no date of change.
 
-- **Missing from the PDF:** the whole practice of scheduled security scans, a warning about the limits of the sample hook that guards production, and the link to a separate guide on securing coding agents.
+- **Missing from the PDF:** the whole practice of scheduled security scans, a warning about the limits of the sample hook that guards production, and the links to a guide on securing coding agents and to an article on how Anthropic secures its own development.
 - **The sample hook is weaker in the PDF.** It lets a deploy through in two cases that the version on the page blocks. See [what we observed](#what-we-observed).
 - **A setting is explained wrongly in the PDF.** It says that `allowManagedHooksOnly` leaves the approval hooks of the example running. The page says that the setting blocks them, because they are in the settings of the project, and that they must move to the managed file.
 - **The order of adoption differs.** The PDF has an arrow from `CLAUDE.md` to review and none from evals to review, which fits the text better. It also explains that dotted arrows mean "helps, not required".
@@ -257,7 +258,7 @@ The roles, the numbers and the other examples are the same.
 
 **They only seem to disagree on two:**
 
-- **Approval of the plan.** The text of the second article does not mention it, but its image of who does what has a person approve the plan.
+- **Approval of the plan.** The second article has an engineer agree the approach with Claude in Crawl, but its text does not mention this for Walk or Run. Its image of who does what still has a person approve the plan.
 - **Production releases.** Both have a release manager approve them. The second article does not say what happens to this in Run.
 
 ### What needs more than one person or an individual plan
@@ -300,7 +301,7 @@ We started the scripts by hand, not from Claude Code. The page itself warns that
 - This is a vendor's advice, not a measured comparison. Both articles recommend products that Anthropic sells, and the second says that new products were one reason for writing it.
 - The results of the Claude Code team compare one team before and after, without a control group or absolute numbers in the article.
 - Neither article gives a source for its starting values, such as two or three sessions, 20 to 50 tasks, weekly scans, or two minutes for the tests.
-- The example with 20 days, the claims system and the incident chat are illustrations, not data.
+- Some examples are illustrations, not data: the change that takes 20 days, the chat about an incident, and the sample files of the playbook, which are about a page that shows the status of a claim.
 - We did not read every article that the two link to, or check the results that they report from other companies.
 - The page and the PDF were compared by script, and each difference was then checked by eye. Differences in indentation or text style inside the examples may have been missed.
 - Plans and the status of beta features change often. The table shows what the documentation said on 2026-12-27.
