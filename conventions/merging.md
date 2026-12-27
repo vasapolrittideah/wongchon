@@ -19,38 +19,53 @@ A human decides every merge. There are two ways to do it, and both must give the
 
 When the pull request is ready, the agent [updates the branch](branches.md#updating-from-main) if `main` has moved, waits for the check, and tells the human that it can be merged.
 
-The agent keeps watching the pull request while its session is open. When a session reopens, it checks the state first. After the merge, the agent cleans up:
+The agent keeps watching the pull request while its session is open. When a session reopens, it checks the state first. After the merge, the agent [cleans up](#cleaning-up).
 
-1. Check that the pull request is merged, with `gh pr view 57 --json state`, and that the local branch has nothing that was not pushed. The pull request must contain its last commit, but can also have a newer one from an update on GitHub. The second command fails if something is missing:
+### An agent merges after a clear yes
+
+**An agent never merges without a clear yes from a human in chat.** If there is any doubt, it asks.
+
+1. Check that the local branch has nothing that was not pushed, with the two `git` commands under [Cleaning up](#cleaning-up).
+2. If `main` has moved, [update the branch](branches.md#updating-from-main) and wait for the check. If `main` moves again after the yes, do the same and ask again, because the last commit has changed.
+3. Sum up the pull request in chat: the link and title, the full ID of the last commit (`headRefOid`), Risks, every `FAILED` and `NOT TESTED` line, and open comments. Then ask whether to merge it.
+4. Wait for the answer. A yes covers one pull request in its current state. "OK" or "carry on" counts only as the answer to that question.
+5. Merge the commit named in that summary. Do not look it up again, because it may have changed. GitHub does not accept a short ID here. Run the command in the [worktree](branches.md#one-worktree-for-each-branch) of the branch, where it deletes only the remote branch:
+
+   ```bash
+   gh pr merge 57 --squash --delete-branch --match-head-commit <full-commit-id>
+   ```
+
+6. [Clean up](#cleaning-up).
+
+If there are new commits, ask again. Never use `--admin` or `--auto`.
+
+### Cleaning up
+
+After either kind of merge, the agent removes the [worktree](branches.md#one-worktree-for-each-branch) and the branch:
+
+1. Check that the pull request is merged, with `gh pr view 57 --json state`, and that the local branch has nothing that was not pushed. The pull request must contain its last commit, but can also have a newer one from an update on GitHub. The second `git` command fails if something is missing:
 
    ```bash
    git fetch origin pull/57/head
    git merge-base --is-ancestor <local-branch> FETCH_HEAD
    ```
 
-2. Switch to `main` and pull.
-3. Delete the local branch with `git branch -D`, and the remote branch if it is still there. Git does not recognise a squashed branch as merged, so `git branch -d` refuses.
-4. Check any acceptance criterion that was [left for after the merge](issues.md#ticking-the-acceptance-criteria).
-
-If the pull request was closed without merging, delete nothing and ask.
-
-### An agent merges after a clear yes
-
-**An agent never merges without a clear yes from a human in chat.** If there is any doubt, it asks.
-
-1. Check that the local branch has nothing that was not pushed, with the two `git` commands in step 1 above. `gh` deletes the branch without checking this.
-2. If `main` has moved, [update the branch](branches.md#updating-from-main) and wait for the check. If `main` moves again after the yes, do the same and ask again, because the last commit has changed.
-3. Sum up the pull request in chat: the link and title, the full ID of the last commit (`headRefOid`), Risks, every `FAILED` and `NOT TESTED` line, and open comments. Then ask whether to merge it.
-4. Wait for the answer. A yes covers one pull request in its current state. "OK" or "carry on" counts only as the answer to that question.
-5. Merge the commit named in that summary. Do not look it up again, because it may have changed. GitHub does not accept a short ID here. This also deletes the remote and local branches:
+2. List what is left in the worktree, with `git status --short --ignored`. Git deletes ignored files without a warning, so ask first if there is one that no command can make again, such as `.env`.
+3. Leave the worktree. In Claude Code, call the `ExitWorktree` tool with `keep`, because it does not remove a worktree that Git created.
+4. From the main checkout, remove the worktree and then the local branch:
 
    ```bash
-   gh pr merge 57 --squash --delete-branch --match-head-commit <full-commit-id>
+   git worktree remove .claude/worktrees/42-reset-password-link
+   git branch -D feat/42-reset-password-link
    ```
 
+   Git refuses to remove a worktree that has changed or new files. Ask then, and never use `--force`. `git branch -d` refuses because Git does not recognise a squashed branch as merged.
+5. Delete the remote branch if it is still there.
 6. Check any acceptance criterion that was [left for after the merge](issues.md#ticking-the-acceptance-criteria).
 
-If the branch is open in a worktree, `gh` may keep the local branch and print how to delete it. If there are new commits, ask again. Never use `--admin` or `--auto`.
+Do not update `main` in the main checkout, because a person or another session may be using that folder. Tell the person in chat to run `git pull --ff-only` there when it is on `main`. A new session that starts in that folder reads `AGENTS.md` from it, so it follows the old rules until then.
+
+If the pull request was closed without merging, delete nothing and ask.
 
 ## The ruleset on `main`
 
