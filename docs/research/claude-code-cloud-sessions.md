@@ -89,7 +89,7 @@ On the same day, a second cloud session in the same repository got a small task 
 ## Limits of the evidence
 
 - The closing line alone does not show where a post was made. Our own pull requests use the first line, but they are posted with `gh` on a computer, and GitHub records no app for them.
-- We tested in two cloud sessions, with the default environment and one private repository. We did not test a public repository, a ruleset, an environment with more allowed websites or a scheduled task.
+- We tested in two cloud sessions, with the default environment and one private repository. We did not test a public repository, a ruleset, the commands that change repository settings, an environment with more allowed websites or a scheduled task.
 - We do not know why the first session reported no built-in GitHub tools. Another session may have them.
 - We did not test what happens when a session continues on a new machine.
 - That opening a pull request through the `claude` app is why the status did not change is our conclusion. It fits [a report from another team](issue-status.md#what-the-sources-say).
@@ -113,4 +113,5 @@ Read on 2026-12-25 by research subagents. The sources on scheduled tasks were re
 ## Used by
 
 - [conventions/cloud-sessions.md](../../conventions/cloud-sessions.md)
-- The notes for steps 1.7 and 5.1 and for Phase 8 in [ROADMAP.md](../../ROADMAP.md)
+- [github-accounts-and-apps-for-agents.md](github-accounts-and-apps-for-agents.md)
+- The notes for step 5.1 and for Phase 8 in [ROADMAP.md](../../ROADMAP.md)

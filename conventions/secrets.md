@@ -39,6 +39,15 @@ A pushed secret is no longer secret, even if the branch or the pull request is d
 
 If the value cannot be revoked, such as personal data, the human asks GitHub Support to remove it.
 
+## When GitHub finds something
+
+Public repositories also [turn on](repository-settings.md#security-features) GitHub's own secret scanning and push protection.
+
+- **Push protection stops a push:** the secret is not on GitHub yet. Follow [the steps above](#when-the-scan-finds-something), as for a secret that is committed but not pushed. An agent never bypasses the block by itself. It asks first, and the human must confirm that the value is not a real secret. If the agent made up the value itself, it still asks.
+- **Secret scanning opens an alert:** treat the secret as leaked and follow the steps [after a push](#after-a-push), unless the human confirms that the value is not a real secret. Then the human closes the alert as a false positive or as used in tests. The human revokes a real one first, and only then closes the alert with the reason. If the secret is in an issue, a pull request or a comment, there is no commit to correct. Remove the value from the text, then [delete the old text from the edit history](https://docs.github.com/en/communities/moderating-comments-and-conversations/tracking-changes-in-a-comment) on GitHub's website, because everyone who can see the repository can read it there.
+
+GitHub does not show an alert for every secret. It reports some only to the service they belong to, which decides whether to revoke them.
+
 ## False alarms
 
 Record a false alarm only for a value that gives access to nothing. Say why in the same place, so that a reviewer can check it.
@@ -80,9 +89,9 @@ Never add the fingerprint of a password that is still used somewhere. This file 
 
 A scan without a finding does not prove that there is no secret. Look for them in a [review](../REVIEW.md#read-every-line) as well. The scan does not read:
 
-- the title, description and comments of an issue or a pull request
+- the title, description and comments of an issue or a pull request. In a public repository, [GitHub scans them](#when-github-finds-something), but only after they are posted
 - text files saved as UTF-16
 - files that betterleaks skips by default: images, fonts, `node_modules/`, some folders in `vendor/`, some lock files such as `package-lock.json` and `go.sum`, and copies of some JavaScript libraries such as `jquery.js`. The `prefilter` in [its settings](https://github.com/betterleaks/betterleaks/blob/v2.0.3/config/betterleaks.toml) has the full list
 - files with a zero byte near the start, which are mostly binary files. The scan on GitHub and the `history` scan on your computer both skip them. Only the hook reads them
 
-**Why:** the hook can stop a secret before anyone else sees it, but it can be skipped or missing, and Git does not run it for every commit. The check on GitHub stops the merge, but it runs only for a pull request and after the push, when the secret is already public. Each covers what the other cannot. Revoking comes first because it is the only step that makes a public value useless.
+**Why:** the hook can stop a secret before anyone else sees it, but it can be skipped or missing, and Git does not run it for every commit. The check on GitHub stops the merge, but it runs only for a pull request and after the push, when the secret is already public. Each covers what the other cannot. GitHub's own protection adds commits made on its website or in a clone without the hook, but it knows fewer kinds of secrets, so it does not replace betterleaks. Revoking comes first because it is the only step that makes a public value useless.

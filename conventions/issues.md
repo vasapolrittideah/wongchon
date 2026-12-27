@@ -4,10 +4,11 @@ An issue describes one piece of work: why it is needed, and how we will know it 
 
 ## When an issue is required
 
-Open an issue before starting any change. There are only two exceptions:
+Open an issue before starting any change. There are only three exceptions:
 
 - Fixing typos, broken links or formatting, when the meaning and behaviour stay the same.
 - Dependency updates that a bot opens as a pull request.
+- Fixing a vulnerability that was [reported in private](vulnerability-reports.md#fixing-it-in-private), because an issue would make it public.
 
 When unsure, open an issue.
 

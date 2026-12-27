@@ -46,7 +46,7 @@ How to run checks on a pull request with GitHub Actions, and how GitHub can requ
 ## Limits of the evidence
 
 - The documentation does not say directly that an owner cannot bypass a ruleset with an empty bypass list.
-- The pages on `require_extra_approval_for_unattributed_changes` name only Copilot. They do not say whether it covers other agents and apps, or commits by an agent in a person's pull request. We did not test it.
+- The pages on `require_extra_approval_for_unattributed_changes` name only Copilot. They do not say whether it covers other agents and apps, or commits by an agent in a person's pull request. In the repositories we looked at, it [did not seem to cover other apps](pull-request-approvals-and-unresolved-comments.md#what-we-observed).
 - We found no published numbers on how often the downloads by tombi fail. In our own first 16 finished runs, up to 2026-12-26, one failed because GitHub's file server answered with status 503. It passed when run again.
 - The statement that a repeated run gets the old data is from 2019. We found nothing newer.
 - The effect of one merge on other open pull requests is our reading of GitHub's description, not a direct statement.
@@ -66,4 +66,4 @@ Read on 2026-12-26 by research subagents.
 
 - [pull-request-checks.yml](../../.github/workflows/pull-request-checks.yml) and [COMMANDS.md](../../COMMANDS.md)
 - [The ruleset on `main`](../../conventions/merging.md#the-ruleset-on-main) and [updating from `main`](../../conventions/branches.md#updating-from-main)
-- The notes for step 1.7 in [ROADMAP.md](../../ROADMAP.md)
+- [pull-request-approvals-and-unresolved-comments.md](pull-request-approvals-and-unresolved-comments.md)
