@@ -11,6 +11,38 @@ We use trunk-based development with short-lived branches.
 
 **Why:** small changes are easier to review and tend to conflict less. The two limits are starting values that the trial project will test. Bots are left out so that a waiting update never stops someone from starting work, and their own limit keeps updates from piling up.
 
+## One worktree for each branch
+
+An agent does all its work on a branch in a Git worktree of its own: a separate folder that has only that branch checked out. It creates or enters the worktree before it changes the first file.
+
+An agent never changes files or switches branches in the main checkout, which is the folder that the repository was cloned into. A person or another session may be using it.
+
+There are two exceptions:
+
+- Work that changes no files in the repository, such as research or a review.
+- A cloud session, which already has a clone of its own.
+
+A person may work in the main checkout. Subagents that help with the same issue use the same worktree.
+
+### Starting
+
+1. Look for a worktree that already has the branch, with `git worktree list`. If there is one, enter it and continue there.
+2. Otherwise, create one from the root of the main checkout. Name the folder like the branch, without the prefix:
+
+   ```bash
+   git fetch origin main
+   git worktree add --no-track -b feat/42-reset-password-link .claude/worktrees/42-reset-password-link origin/main
+   ```
+
+   If the branch already exists, leave out `--no-track`, `-b` and `origin/main`, and put the branch name after the folder. A [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from its tag instead of `origin/main`.
+3. Enter it. In Claude Code, call the `EnterWorktree` tool with the folder as `path`. Without such a tool, run every command in that folder and edit only files in it.
+
+If a tool has already started the session in a new worktree, stay there. Check that it contains the latest `main`, and [rename the branch](#names-made-by-tools).
+
+Files that Git ignores, such as `.env`, are not in a new worktree. Keep the worktree until the pull request is merged, then [clean up](merging.md#cleaning-up).
+
+**Why:** two sessions in one folder share its files and its current branch, so one can overwrite the changes of the other or commit them to the wrong issue. Git does not prevent this. The commands start from the latest `main` and give the branch its final name, which Claude Code's own way of creating a worktree does not. See [claude-code-worktrees.md](../docs/research/claude-code-worktrees.md).
+
 ## Updating from `main`
 
 The [ruleset on `main`](merging.md#the-ruleset-on-main) lets a pull request be merged only if its branch contains the latest `main` and the check has passed on the result. After each merge, every other open branch is behind again.

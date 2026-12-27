@@ -13,11 +13,11 @@ Read the file for the work you are about to do.
 | Opening, splitting, choosing or starting an issue | [conventions/issues.md](conventions/issues.md) |
 | Planning a version with a milestone | [conventions/milestones.md](conventions/milestones.md) |
 | Adding or deleting a label, or closing an issue without doing the work | [conventions/labels.md](conventions/labels.md) |
-| Creating, naming, splitting or updating a branch | [conventions/branches.md](conventions/branches.md) |
+| Creating, naming, splitting or updating a branch, or its worktree | [conventions/branches.md](conventions/branches.md) |
 | Writing a commit | [conventions/commits.md](conventions/commits.md) |
 | Opening a pull request, or having it reviewed | [conventions/pull-requests.md](conventions/pull-requests.md) |
 | Reviewing a pull request | [REVIEW.md](REVIEW.md) |
-| Merging a pull request | [conventions/merging.md](conventions/merging.md) |
+| Merging a pull request, or cleaning up after it | [conventions/merging.md](conventions/merging.md) |
 | Handling a password or key that the scan found, or a false alarm | [conventions/secrets.md](conventions/secrets.md) |
 
 ## Text written by an agent
