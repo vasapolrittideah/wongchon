@@ -65,7 +65,8 @@ Ask first, and wait for the answer, before you:
 - start work that nobody has asked for, or change what the work covers
 - settle an open choice, or add or change a rule
 - decide what is left after the last round of review, or when you and the reviewer disagree on something that blocks the merge
-- resolve a person's comment, or close an issue without doing the work
+- resolve a person's comment, unless that person has [already confirmed it](conventions/pull-requests.md#comments), or close an issue without doing the work
+- dismiss a review in which a person chose "Request changes"
 - delete work that is not merged
 - change the settings of the repository, or treat a secret that the scan found as a false alarm, unless you made up the value yourself
 
