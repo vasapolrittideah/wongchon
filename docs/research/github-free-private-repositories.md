@@ -62,5 +62,6 @@ Read on 2026-12-27. A research subagent found the pages. The agent that wrote th
 ## Used by
 
 - [The ruleset on `main`](../../conventions/merging.md#the-ruleset-on-main)
+- The general settings in [conventions/repository-settings.md](../../conventions/repository-settings.md#in-a-free-private-repository)
 - The note for step 1.7 on the ruleset in [ROADMAP.md](../../ROADMAP.md)
 - [merge-methods.md](merge-methods.md) and [issue-content.md](issue-content.md)

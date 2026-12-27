@@ -1,6 +1,6 @@
 # Merging
 
-Squash merge is the only way to merge a pull request, so each one becomes a single commit on `main`.
+Squash merge is the only way to merge a pull request, so each one becomes a single commit on `main`. The [repository settings](repository-settings.md#general-settings) turn off the other ways.
 
 ## Before merging
 
@@ -115,11 +115,6 @@ Co-authored-by: Claude <noreply@anthropic.com>
 - GitHub takes the co-author from the [checkpoint commits](commits.md#co-author-line), and writes `Co-authored-by` in its own spelling.
 - Do not use `--subject` or `--body`, and do not edit the message on GitHub. The pull request number or the co-authors can be lost.
 
-These two settings produce the message:
-
-| Setting | Value |
-|---|---|
-| `squash_merge_commit_title` | `PR_TITLE` |
-| `squash_merge_commit_message` | `BLANK` |
+Two of the [repository settings](repository-settings.md#general-settings) produce this message.
 
 **Why:** you can commit as often as you like while working, and `main` still shows one commit per reviewed task. Undoing a task, or copying a fix to an older version, takes one commit. The number in the subject leads to the pull request, which explains the change in full.

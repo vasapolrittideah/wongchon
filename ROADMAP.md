@@ -22,11 +22,11 @@ These rules come first because all later work depends on them.
 |---|---|---|---|
 | 1.1 | Branch strategy, merging and the first documents | [Branch](conventions/branches.md) and [merge](conventions/merging.md) rules, the first set of documents, and the document layout in [AGENTS.md](AGENTS.md) | Done |
 | 1.2 | Issues and labels | Issue rules in [issues.md](conventions/issues.md), including issue types, issue templates, and label rules in [labels.md](conventions/labels.md) | Done |
-| 1.3 | Branch names and commit messages | Branch naming rules in [branches.md](conventions/branches.md), commit message format in [commits.md](conventions/commits.md), and the setting that controls the squash commit message in [merging.md](conventions/merging.md) | Done |
+| 1.3 | Branch names and commit messages | Branch naming rules in [branches.md](conventions/branches.md), commit message format in [commits.md](conventions/commits.md), and the settings that control the squash commit message, now in [repository-settings.md](conventions/repository-settings.md) | Done |
 | 1.4 | Pull requests and review | Pull request and review rules that also work for one person in [pull-requests.md](conventions/pull-requests.md), review criteria in [REVIEW.md](REVIEW.md), and who may merge in [merging.md](conventions/merging.md) | Done |
 | 1.5 | Milestones and projects | Milestone rules in [milestones.md](conventions/milestones.md). Rules for issue status, choosing the next issue, the board and other trackers in [issues.md](conventions/issues.md), without GitHub Projects and without repeating the status kept in this file | Done |
 | 1.6 | Tools and common commands | Linters and formatters chosen for Markdown and configuration files; [common commands](COMMANDS.md), a check on every pull request with GitHub Actions, a check on commit messages and pull request titles, mise, lefthook, betterleaks and Renovate set up | Done |
-| 1.7 | GitHub settings | Minimum repository settings, with alternatives where a GitHub plan lacks a feature | Not started |
+| 1.7 | GitHub settings | Minimum [repository settings](conventions/repository-settings.md), with alternatives where a GitHub plan lacks a feature | In progress |
 
 ## Phase 2: Foundation
 
@@ -99,6 +99,7 @@ Create each document when its condition is met, not before.
 | [REVIEW.md](REVIEW.md) | The first rule that applies only to review is agreed | Created in Step 1.4 |
 | [conventions/milestones.md](conventions/milestones.md) | The milestone rules are agreed | Created in Step 1.5 |
 | [COMMANDS.md](COMMANDS.md) | The common commands are agreed | Created in Step 1.6 |
+| [conventions/repository-settings.md](conventions/repository-settings.md) | The first settings that every repository needs are agreed | Created in Step 1.7 |
 | `docs/decisions/` | The first decision meets the test for a decision record above | Step 2.2 at the latest |
 | `CONSTRAINTS.md` | We decide to use it, and there is code to measure | After Step 4.5 |
 | `ARCHITECTURE.md` | There is a system structure to describe | After Step 5.3 |
@@ -109,8 +110,6 @@ Create each document when its condition is met, not before.
 
 - **1.7:** offer an alternative setting only where a GitHub plan lacks a feature, not to suit a preference. Wongchon [decides once](README.md#why-it-exists).
 - **1.7:** the [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) was created early, in Step 1.6. Include it in the minimum settings, with a way to create it in a new project. Decide whether following it by hand is enough in a free private repository, where GitHub [does not offer rulesets](docs/research/github-free-private-repositories.md).
-- **1.7:** the squash message settings in [conventions/merging.md](conventions/merging.md) were applied early, in Step 1.3. Include them in the minimum settings.
-- **1.7:** allow squash merge only, because merge commits and rebase merges are still allowed. Turn on `delete_branch_on_merge`, so that a merge on the website also deletes the remote branch.
 - **1.7:** decide whether every project uses a separate GitHub account or app for the agent, or none does. With one, the human could approve on GitHub, because authors cannot approve their own pull requests. Compare the settings for required approvals, old approvals and unresolved comments too.
 - **1.7:** posts from a cloud session show "with Claude" next to the person's name, because they go through the Claude app on GitHub. Posts made with `gh` on a computer do not, and we found no supported way to change that. When comparing a separate app for the agent, include which name and logo it would show. See [claude-code-cloud-sessions.md](docs/research/claude-code-cloud-sessions.md).
 - **1.7:** `gh pr` and `gh issue` do not work in cloud sessions, according to [the documentation](docs/research/claude-code-cloud-sessions.md), but `gh api` does. Our rules use the first two. Test this, then decide how the rules support people who work in the cloud.

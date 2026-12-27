@@ -66,5 +66,6 @@ Read on 2026-12-24 and 2026-12-25 by research subagents.
 ## Used by
 
 - The merge rules in [conventions/merging.md](../../conventions/merging.md)
+- The merge settings in [conventions/repository-settings.md](../../conventions/repository-settings.md#general-settings)
 - The co-author line in [conventions/commits.md](../../conventions/commits.md#co-author-line)
 - Updating a branch in [conventions/branches.md](../../conventions/branches.md#updating-from-main)
