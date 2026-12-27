@@ -47,13 +47,17 @@ This covers tools that open a pull request when a newer version of a tool or Git
 Tested on 2026-12-27 with Renovate 45.54.6 and Node.js 24.24.0, on one Mac with Apple silicon.
 
 - **Settings:** `renovate-config-validator --strict` accepts [renovate.json](../../.github/renovate.json).
-- **What it finds:** `renovate --platform=local`, a dry run on the files of a folder, found every tool in `mise.toml`, both actions, the runner image and the `version` input for mise.
-- **Limits of the dry run:** it cannot look up new versions on GitHub without a token, and it never creates a branch.
+- **What it finds:** `renovate --platform=local`, a dry run on the files of a folder, found every tool in `mise.toml`, both actions, the runner image and the `version` input for mise. It looks up new versions on GitHub only with a token.
+- **What it would open here:** one pull request, `chore: update tools and actions`, for arbitre, Biome, tombi and `jdx/mise-action`. It would wait, because every new version was less than seven days old.
+- **Titles:** the dry run does not print them, so we added one line to our copy of Renovate that saved them. On a copy of this repository with older versions, it planned that same title for small updates, and one pull request for each major version, such as `chore: update lefthook to 2.3.3` and `chore: update actions/checkout to v7.0.1`. These titles pass our check.
+- **Waiting:** on that copy, it chose Biome 2.6.11, not 2.6.12, which was four days old.
+- **Tags:** without the patterns in our settings, it missed Biome without a warning, and wrote arbitre and betterleaks with a `v`, such as `v3.1.0`, which `mise.toml` does not use.
+- **Limits of the dry run:** it never runs `mise lock` or creates a branch.
 
 ## Limits of the evidence
 
 - The hosted app was not run. We do not know how it handles version 5 of the format of `mise.lock`, or whether `mise lock` works for arbitre there. mise's list of what works in its safe mode does not name packslip, which arbitre uses.
-- The titles and the pattern for Biome come from Renovate's source code and documentation. No pull request has shown that they work yet.
+- No pull request from Renovate has been opened here yet. The dry run does not show how it updates `mise.lock`.
 - That `GITHUB_TOKEN` cannot change workflow files is our reading of two pages, not a direct statement.
 - Many of these facts come from the `main` branch of Renovate's source code, and the hosted app can run an older version.
 

@@ -30,6 +30,11 @@
       "extractVersion": "^@biomejs/biome@(?<version>.+)$"
     },
     {
+      "description": "Write the version without the v of the Git tag, as in mise.toml",
+      "matchDepNames": ["arbitre", "betterleaks"],
+      "extractVersion": "^v(?<version>.+)$"
+    },
+    {
       "description": "Put small updates in one pull request, and each major one in its own",
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "tools and actions"
