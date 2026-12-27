@@ -1,6 +1,6 @@
 # Archiving Claude Code sessions
 
-What happens when a Claude Code session is archived in the desktop app, on the web and in the terminal, whether Claude can do it, and how to find the sessions that belong to one piece of work. When to start a new session is in [agent-workflow.md](agent-workflow.md).
+What happens when a Claude Code session is archived in the desktop app, on the web and in the terminal, whether Claude can do it, how to find the sessions that belong to one piece of work, and what nesting one session under another changes. When to start a new session is in [agent-workflow.md](agent-workflow.md).
 
 ## What the sources say
 
@@ -11,6 +11,7 @@ What happens when a Claude Code session is archived in the desktop app, on the w
 - A setting archives a session by itself when its pull request merges or closes. It skips cloud sessions and sessions that are still running. The documentation tells people to turn it on, but does not state the default.
 - A person can ask Claude to archive sessions, such as those whose pull requests have merged. An approval card appears first, except in Auto mode and Bypass permissions mode.
 - Claude sees only the sessions that the desktop app runs itself: local, SSH and WSL. It does not see cloud sessions, or those started in the terminal or in VS Code. It never lists the session that it is asked from. By default it sees the 20 most recently active sessions and leaves out archived ones.
+- A session that a person starts from a task that Claude suggests appears under the current session in the sidebar.
 
 **On the web**
 
@@ -31,6 +32,7 @@ On December 27, 2026, we listed the sessions of this repository from a session i
 - The pull request did not always identify the issue. Two sessions titled with different issue numbers had the same pull request, and another pull request appeared on three sessions.
 - The session had a tool that archives one session at a time and can also archive the current one, which ends the conversation. Its description says that a session that is still working is not archived.
 - The same description says that archiving a session also archives its side sessions, if they share its worktree, or have finished and have no open pull request of their own. It does not say what a side session is. The descriptions of two related tools show that it is nested under another session, usually the one that started it, and that a person can also place a session there. The documentation pages that we read do not mention this.
+- The session also had tools that start a session and move one to the top level. We read their descriptions and used neither. A new session gets either a brief or a copy of the whole conversation. It is nested under the session that started it, which is told when the new one ends a turn. Moving it to the top level stops both that and being archived together. The tool refuses to move a session that a person placed there, or one that shares another session's worktree.
 
 ## Limits of the evidence
 
@@ -47,4 +49,5 @@ Read on 2026-12-27. A research subagent found the pages, and the agent that wrot
 
 ## Used by
 
+- The rule on nested sessions in [conventions/issues.md](../../conventions/issues.md#one-issue-in-each-session)
 - The steps for archiving sessions in [conventions/merging.md](../../conventions/merging.md#archiving-the-sessions)
