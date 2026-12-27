@@ -20,7 +20,12 @@ No tool we found without a runtime finds mistakes in all three formats.
 
 - yamllint needs Python, and Prettier needs Node. The others need no runtime.
 - tombi had eight releases in 30 days, and one person does most of the work. Its one security advisory was fixed in version 1.8.0.
-- tombi downloads schemas from SchemaStore by default and keeps them for 24 hours.
+- tombi downloads schemas from SchemaStore by default and keeps them for 24 hours. If it cannot download a newer copy after that, it uses the old one.
+- tombi first downloads a catalog, which is the list that says which schema belongs to which file. It does this even if every file has a schema of its own in `tombi.toml`. If the catalog cannot be downloaded and no copy is saved, the command fails.
+- tombi does not try a failed download again, and has no setting for it. We found no change to this up to version 1.12.8.
+- A schema can be a file in the repository, named under `[[schemas]]` in `tombi.toml`. It goes before the catalog.
+- tombi has a catalog and the schemas for `tombi.toml`, `Cargo.toml` and `pyproject.toml` built in. `catalog.paths` can point to that catalog, so that nothing is downloaded for them.
+- mise, rumdl, ryl, lefthook and Ruff each keep the schema of their settings file in their own repository, under the MIT licence. The copies on SchemaStore were not the same as those of the versions we use.
 - taplo has had no release since May 2025.
 - ryl is below version 1.0 and still makes changes that break older settings. One person does most of the work. It has no version for a Mac with an Intel chip.
 - ryl has no rules until its settings turn some on, and then fails if there are none.
@@ -34,11 +39,16 @@ No tool we found without a runtime finds mistakes in all three formats.
 
 ## What we observed
 
-Tested on 2026-12-26 with tombi 1.12.6, rumdl 0.4.4 and mise 2026.12.17, on one Mac with Apple silicon.
+Tested on 2026-12-26 and 2026-12-27 with tombi 1.12.6, rumdl 0.4.4 and mise 2026.12.17, on one Mac with Apple silicon. For the tests without a network, we sent every download to an address that does not answer.
 
 - **Misspelled settings:** mise only warns about a misspelled `min_version`, then runs without the limit. tombi reports it as an error.
 - **Warnings:** tombi gives only a warning for some misspelled settings of rumdl, and passes. It fails with `--error-on-warnings`. rumdl needs `--deny-config-warnings` to fail for the name of a rule that does not exist.
 - **Network:** with no network and no saved schemas, `tombi lint` and `tombi format` fail. With `--offline` and no saved schemas, `tombi lint` passes without checking the settings and does not say so.
+- **One missing schema:** when only the schema of rumdl was missing, `tombi lint --error-on-warnings` printed a warning and `6 files linted successfully`, then failed.
+- **Old copies:** with no network and saved schemas that were too old, `tombi lint` passed.
+- **Without downloads:** with the built-in catalog, a copy of mise's schema, no network and no saved schemas, `mise run check` passed. A misspelled setting in each of our six TOML files made `mise run lint` fail.
+- **A file without a schema:** with the built-in catalog, tombi passed a TOML file that it had no schema for, and did not say so.
+- **Who finds a misspelling:** we misspelled 39 names of settings and tables, one at a time, in the settings files of rumdl, ryl, lefthook and Ruff. The tool that each file belongs to found 38, and tombi with the schemas from SchemaStore found 36. tombi found none that the tool itself missed. Both missed a misspelled `pre-push` in `lefthook.toml`.
 - **Copies of the repository:** tombi and rumdl both read a Git worktree inside the project folder, and rumdl then reported errors there. Both skip it when `.gitignore` lists the folder. Claude Code [puts its worktrees](https://code.claude.com/docs/en/worktrees) in `.claude/worktrees/`.
 - **Personal settings:** without a settings file in the project, tombi uses the person's own, which changed the result of the format check.
 - **Lock file:** `mise lock` recorded a checksum for both tools on seven systems, including Linux and Windows.
@@ -61,15 +71,17 @@ Tested on 2026-12-27 with Biome 2.6.11 on the same computer, using our [biome.js
 ## Limits of the evidence
 
 - Only mise, rumdl, tombi, ryl and Biome were run. The rest comes from documentation and source code.
-- The schemas on SchemaStore can change at any time, so a file that passes today may fail later without a change.
+- The schemas on SchemaStore can change at any time, so a file that is checked against them may pass today and fail later without a change.
+- The 39 misspellings cover only the settings that our files use, and no wrong values.
 - Biome's documentation does not say whether it sends usage data. We found no code or setting for it, but did not search everything.
 
 ## Sources
 
-Read on 2026-12-26, and again for Biome on 2026-12-27, by research subagents.
+Read on 2026-12-26, and again for Biome and for the schemas of tombi on 2026-12-27, by research subagents.
 
 - [mise fmt](https://github.com/jdx/mise/blob/v2026.12.17/docs/cli/fmt.md)
-- tombi: [documentation](https://github.com/tombi-toml/tombi/tree/v1.12.6/docs/src/routes/docs), [releases](https://github.com/tombi-toml/tombi/releases) and the [security advisory](https://github.com/tombi-toml/tombi/security/advisories/GHSA-6wm9-v9g6-3gfp)
+- tombi: [documentation](https://github.com/tombi-toml/tombi/tree/v1.12.6/docs/src/routes/docs), [releases](https://github.com/tombi-toml/tombi/releases), the [security advisory](https://github.com/tombi-toml/tombi/security/advisories/GHSA-6wm9-v9g6-3gfp), [how it finds a schema](https://github.com/tombi-toml/tombi/blob/v1.12.6/docs/src/routes/docs/json-schema.mdx), [saved schemas](https://github.com/tombi-toml/tombi/blob/v1.12.6/crates/tombi-schema-store/src/http_client/cached.rs), [catalogs](https://github.com/tombi-toml/tombi/blob/v1.12.6/crates/tombi-schema-store/src/store.rs), [built-in schemas](https://github.com/tombi-toml/tombi/blob/v1.12.6/crates/tombi-schema-store/src/lib.rs) and [changes up to 1.12.8](https://github.com/tombi-toml/tombi/compare/v1.12.6...v1.12.8)
+- Schemas: [mise](https://github.com/jdx/mise/blob/v2026.12.17/schema/mise.json), [rumdl](https://github.com/rvben/rumdl/blob/v0.4.4/rumdl.schema.json), [ryl](https://github.com/owenlamont/ryl/blob/v0.31.0/ryl.toml.schema.json), [lefthook](https://github.com/evilmartians/lefthook/blob/v2.3.3/schema.json), [Ruff](https://github.com/astral-sh/ruff/blob/0.17.8/ruff.schema.json) and the [SchemaStore catalog](https://www.schemastore.org/api/json/catalog.json)
 - [taplo](https://github.com/tamasfe/taplo)
 - ryl: [README](https://github.com/owenlamont/ryl/blob/v0.31.0/README.md), [YAML in Markdown](https://github.com/owenlamont/ryl/blob/v0.31.0/docs/markdown.md), [formatter](https://github.com/owenlamont/ryl/blob/v0.31.0/docs/formatter.md) and [releases](https://github.com/owenlamont/ryl/releases)
 - [yamlfmt](https://github.com/google/yamlfmt/blob/v0.21.0/README.md)

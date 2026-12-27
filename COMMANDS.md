@@ -61,7 +61,9 @@ A new project still has all six commands. One with nothing to run prints a messa
 - `lint` also finds links to a file or heading in this repository that does not exist. It always reads the whole repository, because a link can break when another file changes.
 - `format` can change more than spacing. For example, it renumbers lists and repairs a link whose brackets are swapped, so read what it changed before you commit.
 - `format` leaves four mistakes for you to fix, because its own fix could hide a real problem: a skipped heading level, a second main heading, a code block without a language, and a table row with a missing or extra cell. `lint` reports them.
-- `format`, `format:check` and `lint` need a network connection. tombi downloads the lists of allowed settings and keeps them for a day. Without them the commands fail instead of skipping the check.
+- After `mise run setup`, `format`, `format:check` and `lint` need no network connection, so a failure of another service cannot stop them.
+- tombi checks the settings in `mise.toml` against [a copy of mise's own list](schemas/mise/schema.json), and those in `tombi.toml` against a list built into tombi. rumdl, ryl, lefthook and Ruff each check their own settings file, so tombi checks only the TOML syntax and format there.
+- Before adding a TOML file for another tool, misspell a setting in it and run `mise run lint`. If that passes, nothing checks the settings in the file. Then add a command of that tool that checks them to `lint`, or add a copy of its schema to `tombi.toml`, as for mise.
 - `lint` misses some mistakes in a workflow, so check these by eye: a misspelled input of an action that arbitre does not know, such as `jdx/mise-action`, and a version in a comment that does not match the commit ID beside it.
 - `lint` finds broken JSON and repeated keys, but not a misspelled setting in `renovate.json`. To check the settings, run `npx --package renovate renovate-config-validator --strict --no-global renovate.json`, which needs Node.js.
 - Biome does not read `.json5` files, so use `.json`, or `.jsonc` if the file needs comments.
@@ -117,11 +119,18 @@ This is about the scripts of this repository. The language of the Claude Code pl
 
 The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, and checks the title and looks for secrets with the same scripts as the Git hook. The scan for secrets reads every commit of the pull request, not only the result. The workflow runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) stops a merge until this check passes.
 
-If the check fails because tombi could not download its lists, run it again with `gh run rerun <run-id> --failed`.
-
 ## The version of mise
 
-`min_version` in `mise.toml` stops an older mise with an error. Raise it only for a security fix or for something the project needs, and change `version` in [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) to the same number. Nothing reports a newer number there.
+`min_version` in `mise.toml` stops an older mise with an error. Raise it only for a security fix or for something the project needs, and in the same pull request:
+
+1. Change `version` in [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) to the same number. Nothing reports a newer number there.
+2. Replace the list of settings that tombi uses for `mise.toml` with the one of that version. Run this in the root folder of the repository:
+
+   ```bash
+   curl -fsSL "https://raw.githubusercontent.com/jdx/mise/v$(sed -n 's/^min_version = "\(.*\)"$/\1/p' mise.toml)/schema/mise.json" -o schemas/mise/schema.json
+   ```
+
+   Do not edit or format the file, so that it stays an exact copy. Biome skips it for this reason.
 
 To update mise, run `mise self-update <version>`. Name the version here too, because mise skips releases that are less than 24 hours old. If you installed mise with a package manager, update it there. A package manager can be behind, so its newest version may not be accepted yet.
 
