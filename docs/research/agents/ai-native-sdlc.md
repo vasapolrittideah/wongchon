@@ -234,7 +234,7 @@ Playbook 3 starts with five practices in any order: capturing the intent, `CLAUD
 
 The page says that the PDF has the same stages, practices and examples. The stages are the same, but the rest is not quite. The file was made on 23 September 2026, and the page seems to be the newer text, although it shows no date of change.
 
-- **Missing from the PDF:** the whole practice of scheduled security scans, a warning about the limits of the sample hook that guards production, and the links to a guide on securing coding agents and to an article on how Anthropic secures its own development.
+- **Missing from the PDF:** the whole practice of scheduled security scans, a warning about the limits of the sample hook that guards production, and every link to Anthropic's other articles, such as the guide on securing coding agents. The PDF links only to documentation.
 - **The sample hook is weaker in the PDF.** It lets a deploy through in two cases that the version on the page blocks. See [what we observed](#what-we-observed).
 - **A setting is explained wrongly in the PDF.** It says that `allowManagedHooksOnly` leaves the approval hooks of the example running. The page says that the setting blocks them, because they are in the settings of the project, and that they must move to the managed file.
 - **The order of adoption differs.** The PDF has an arrow from `CLAUDE.md` to review and none from evals to review, which fits the text better. It also explains that dotted arrows mean "helps, not required".
@@ -301,7 +301,7 @@ We started the scripts by hand, not from Claude Code. The page itself warns that
 - This is a vendor's advice, not a measured comparison. Both articles recommend products that Anthropic sells, and the second says that new products were one reason for writing it.
 - The results of the Claude Code team compare one team before and after, without a control group or absolute numbers in the article.
 - Neither article gives a source for its starting values, such as two or three sessions, 20 to 50 tasks, weekly scans, or two minutes for the tests.
-- Some examples are illustrations, not data: the change that takes 20 days, the chat about an incident, and the sample files of the playbook, which are about a page that shows the status of a claim.
+- Some examples are illustrations, not data: the change that takes 20 days, the chat about an incident, and the sample files of the playbook, such as an `intent.md` for a page that shows the status of a claim.
 - We did not read every article that the two link to, or check the results that they report from other companies.
 - The page and the PDF were compared by script, and each difference was then checked by eye. Differences in indentation or text style inside the examples may have been missed.
 - Plans and the status of beta features change often. The table shows what the documentation said on 2026-12-27.
