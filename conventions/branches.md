@@ -56,7 +56,7 @@ If a tool has already started the session in a new worktree, stay there. Check t
 
 Files that Git ignores, such as `.env`, are not in a new worktree. Keep the worktree until the pull request is merged, then [clean up](merging.md#cleaning-up).
 
-**Why:** two sessions in one folder share its files and its current branch, so one can overwrite the changes of the other or commit them to the wrong issue. Git does not prevent this. The commands start from the latest `main` and give the branch its final name, which Claude Code's own way of creating a worktree does not. See [claude-code-worktrees.md](../docs/research/claude-code-worktrees.md).
+**Why:** two sessions in one folder share its files and its current branch, so one can overwrite the changes of the other or commit them to the wrong issue. Git does not prevent this. The commands start from the latest `main` and give the branch its final name, which Claude Code's own way of creating a worktree does not. See [claude-code/worktrees.md](../docs/research/claude-code/worktrees.md).
 
 ## Updating from `main`
 

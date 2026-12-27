@@ -22,7 +22,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before any other Git or GitHub work, such as a release: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Before starting or proposing work: [ROADMAP.md](ROADMAP.md).
 - Before naming something or writing a document: [GLOSSARY.md](GLOSSARY.md).
-- Before changing a rule, or researching a topic: the matching file in [docs/research/](docs/research/). If the names do not show which one, run `awk 'FNR==3 {print FILENAME ": " $0}' docs/research/*.md`, which prints the path and the introduction of every file.
+- Before changing a rule, or researching a topic: the matching file in [docs/research/](docs/research/). If the names do not show which one, run `awk 'FNR==3 {print FILENAME ": " $0}' docs/research/*/*.md`, which prints the path and the introduction of every file. To list one folder only, such as `issues/`, use `docs/research/issues/*.md` instead.
 
 ## Language
 
@@ -86,7 +86,8 @@ Ask first, and wait for the answer, before you:
 - Put the Git and GitHub rules for one kind of work in `conventions/`, one file per topic, with lowercase names and hyphens. List each file in [CONTRIBUTING.md](CONTRIBUTING.md). `REVIEW.md` is the exception: it stays at the root, because review tools look for it there.
 - Put documents that explain the project in `docs/`, with lowercase names and hyphens.
 - `docs/research/` holds what outside sources say, one file per topic, in our own words. Give each file the sections What the sources say, Limits of the evidence, Sources and Used by. If we checked something ourselves, say so: a short result can stay next to the fact it confirms, and a longer one goes in a separate section, What we observed.
-- Name a file in `docs/research/` after everything it covers, and nothing more. Use the plain subject, such as `labels.md`, only when one file covers the whole subject. When a subject is split, name every file `subject-aspect.md`, such as `issue-status.md`, and keep no file with the plain name.
+- Put every file in `docs/research/` in a folder, one level deep. The folder says the subject in one or two words, such as `issues/`. Look for a subject first, and use `github/` and `claude-code/`, which are named after a tool, only for a file that fits no subject. `agents/` is about agents in general, not about how Claude Code itself works. If a file fits two subjects, choose the one where people would look first.
+- Name the file after the part of the subject that it covers: everything in it, and nothing more, however long the name gets. Do not repeat the folder, except in the name of a product: `issues/status.md`, not `issues/issue-status.md`.
 - Start every file in `docs/research/` with a heading on line 1 and an introduction on line 3: one paragraph, on a single line, that says what the file covers. Update it when the file covers something new.
 - `docs/decisions/` holds what we chose and why. Link to the research file instead of repeating it.
 - Create a document when there is something to put in it. Do not add empty placeholders.

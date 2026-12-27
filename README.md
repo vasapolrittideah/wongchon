@@ -38,4 +38,4 @@ Wongchon will be tested on a trial project before any real project depends on it
 | [AGENTS.md](AGENTS.md) | Instructions for AI agents working in this repository |
 | [ROADMAP.md](ROADMAP.md) | Phases, steps and current status |
 | [GLOSSARY.md](GLOSSARY.md) | Words with a fixed meaning in this project |
-| [docs/research/](docs/research/) | What outside sources say, one file per topic |
+| [docs/research/](docs/research/) | What outside sources say, with one folder per subject |
