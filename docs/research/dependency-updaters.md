@@ -13,6 +13,7 @@ This covers tools that open a pull request when a newer version of a tool or Git
 | Who sees the code | Mend, which says that it deletes its copy after each run. It keeps a list of dependencies and details of pull requests | Only GitHub | Only the person's computer and GitHub |
 
 - The workflow's own `GITHUB_TOKEN` is not enough. It has no permission to change workflow files, and a person must approve each check run on a pull request that it opens.
+- If an organization installs the hosted app for all its repositories, Renovate opens no pull requests until that is changed. The page does not say whether this applies to a personal account.
 
 **What Renovate updates**
 
@@ -32,7 +33,8 @@ This covers tools that open a pull request when a newer version of a tool or Git
 
 **Timing and number**
 
-- `schedule:weekly` means Monday before 04:00. By default, ten pull requests can be open at once.
+- The hosted app runs once a day on a repository until one of its pull requests has been merged there, then every four hours. We did not find at what hour the daily run happens.
+- `schedule:weekly` means Monday before 04:00, which a daily run can miss every week. By default, ten pull requests can be open at once.
 - `minimumReleaseAge` makes Renovate wait until a version has been out for some time. It is off by default. We found no general advice on the number of days. Security updates do not wait.
 - If a ruleset requires the latest `main`, Renovate rebases its open branches after each merge.
 - Security updates need Dependabot alerts to be turned on. They ignore the schedule and the limits.
@@ -65,7 +67,7 @@ Tested on 2026-12-27 with Renovate 45.54.6 and Node.js 24.24.0, on one Mac with 
 
 Read on 2026-12-27 by a research subagent.
 
-- Running Renovate: [hosted app](https://docs.renovatebot.com/mend-hosted/overview/), [permissions](https://docs.renovatebot.com/security-and-permissions/), [GitHub tokens](https://docs.renovatebot.com/modules/platform/github/), [the action](https://github.com/renovatebot/github-action/blob/main/README.md), [by hand](https://docs.renovatebot.com/getting-started/running/) and [the local dry run](https://docs.renovatebot.com/modules/platform/local/)
+- Running Renovate: [hosted app](https://docs.renovatebot.com/mend-hosted/overview/), [permissions](https://docs.renovatebot.com/security-and-permissions/), [how often the app runs](https://docs.renovatebot.com/mend-hosted/job-scheduling/), [settings of the app](https://docs.renovatebot.com/mend-hosted/hosted-apps-config/), [GitHub tokens](https://docs.renovatebot.com/modules/platform/github/), [the action](https://github.com/renovatebot/github-action/blob/main/README.md), [by hand](https://docs.renovatebot.com/getting-started/running/) and [the local dry run](https://docs.renovatebot.com/modules/platform/local/)
 - GitHub: [`GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token), [its permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax), [cost](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [lock files for actions](https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/)
 - Renovate and mise: [mise manager](https://docs.renovatebot.com/modules/manager/mise/), [its limits](https://github.com/renovatebot/renovate/blob/main/lib/modules/manager/mise/readme.md), [its code for the lock file](https://github.com/renovatebot/renovate/blob/main/lib/modules/manager/mise/artifacts.ts), [version 43.186.0](https://github.com/renovatebot/renovate/releases/tag/43.186.0), [how updates are collected](https://github.com/renovatebot/renovate/blob/main/lib/workers/repository/update/branch/get-updated.ts) and [the project where `mise lock` failed](https://github.com/jrv97/tag-kit-for-steam/pull/306)
 - mise: [`mise lock`](https://mise.jdx.dev/dev-tools/mise-lock.html), [safe mode](https://mise.jdx.dev/security.html) and [releases](https://github.com/jdx/mise/releases)

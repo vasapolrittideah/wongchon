@@ -74,12 +74,13 @@ A new project still has all six commands. One with nothing to run prints a messa
 
 [Renovate](https://docs.renovatebot.com/), a GitHub app from the company Mend, opens pull requests for new versions of the tools in `mise.toml` and of the actions in the workflows. Its settings are in [.github/renovate.json](.github/renovate.json).
 
-- It starts on Monday before 04:00, Bangkok time, and takes only versions that have been out for at least seven days.
+- It opens pull requests on Mondays, Bangkok time, and takes only versions that have been out for at least seven days.
 - Small updates come together in one pull request. Each major version gets its own. At most two are open at once.
 - It never merges. A person decides, as for [any other pull request](conventions/merging.md#who-merges).
 - It does not update [mise itself](#the-version-of-mise).
+- When installing the app, choose "Only select repositories" and pick the ones that need it, so that it cannot change the others.
 
-**Why:** one group each week costs one review instead of many, but one bad update holds back the whole group. Seven days gives others time to find a broken or harmful release. It is a starting value, not a number from a source. See [dependency-updaters.md](docs/research/dependency-updaters.md).
+**Why:** one group each week costs one review instead of many, but one bad update holds back the whole group. The schedule allows the whole of Monday, because Mend may run Renovate only once a day and does not say at what hour. Seven days gives others time to find a broken or harmful release. It is a starting value, not a number from a source. See [dependency-updaters.md](docs/research/dependency-updaters.md).
 
 ## Scripts
 
