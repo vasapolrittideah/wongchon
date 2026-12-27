@@ -37,13 +37,13 @@ Always send the two squash message settings together, because GitHub's API requi
 
 ### Checking them
 
-Always check the values after a change, because GitHub [can report success without changing anything](../docs/research/github/free-private-repositories.md#what-we-observed):
+Always check the values after a change, because GitHub [can report success without changing anything](../docs/research/repository-settings/github-free-private-repositories.md#what-we-observed):
 
 ```bash
 gh api 'repos/{owner}/{repo}' --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, delete_branch_on_merge, squash_merge_commit_title, squash_merge_commit_message, has_wiki, has_projects}'
 ```
 
-If some values are still old, wait half a minute and read them again. The API [returned old values for a short time](../docs/research/github/repository-settings-defaults-and-wiki.md#what-we-observed) after we changed this repository.
+If some values are still old, wait half a minute and read them again. The API [returned old values for a short time](../docs/research/repository-settings/defaults-and-wiki.md#what-we-observed) after we changed this repository.
 
 If a merge or squash setting is still wrong after that, tell the human:
 
@@ -58,8 +58,8 @@ Then open the [board](issues.md#board), if there is one. The board of this repos
 
 Use the same commands in a private repository on GitHub's Free plan:
 
-- **The merge and squash settings** all worked there in [our test](../docs/research/github/free-private-repositories.md#what-we-observed), so they need no alternative.
-- **The wiki** [does not exist there](../docs/research/github/repository-settings-defaults-and-wiki.md), so nothing is lost if `has_wiki` does not change.
+- **The merge and squash settings** all worked there in [our test](../docs/research/repository-settings/github-free-private-repositories.md#what-we-observed), so they need no alternative.
+- **The wiki** [does not exist there](../docs/research/repository-settings/defaults-and-wiki.md), so nothing is lost if `has_wiki` does not change.
 - **Projects** we have not tested there. If `has_projects` stays `true`, leave the tab unused.
 
 **Why:** GitHub allows all three merge methods in a new repository, so one wrong click could break the rule of one commit for each pull request. Settings stop that for everyone, while a written rule only asks. A page in the wiki goes live without a pull request, so nobody reviews it, and an agent that clones the repository does not see it. Turning the wiki off hides its pages without erasing them. GitHub turns on both the wiki and Projects by default. One list means that a new project can be set up, and later checked, from one place.
@@ -130,7 +130,7 @@ EOF
 
 - `~DEFAULT_BRANCH` is the default branch, whatever its name.
 - `15368` is the ID of GitHub Actions, so no other app or person can report the check as passed.
-- To change one setting, change it here and send everything again. An update replaces the whole list of rules. If `allowed_merge_methods` is missing, GitHub [allows all three methods](../docs/research/github/rulesets-force-pushes-merge-methods-and-api.md#what-we-observed) without a warning.
+- To change one setting, change it here and send everything again. An update replaces the whole list of rules. If `allowed_merge_methods` is missing, GitHub [allows all three methods](../docs/research/repository-settings/rulesets-force-pushes-merge-methods-and-api.md#what-we-observed) without a warning.
 
 ### Checking it
 
@@ -139,11 +139,11 @@ id=$(gh api 'repos/{owner}/{repo}/rulesets?includes_parents=false' --jq '.[] | s
 gh api "repos/{owner}/{repo}/rulesets/$id" --jq '{name, target, enforcement, bypass_actors, conditions, rules}'
 ```
 
-Compare the answer with the values above. The order does not matter. GitHub adds two values of its own, which change nothing here: an empty `required_reviewers`, and `require_extra_approval_for_unattributed_changes`, which [has no effect](../docs/research/github/actions-and-required-checks.md) when no approval is required.
+Compare the answer with the values above. The order does not matter. GitHub adds two values of its own, which change nothing here: an empty `required_reviewers`, and `require_extra_approval_for_unattributed_changes`, which [has no effect](../docs/research/tooling/github-actions-and-required-checks.md) when no approval is required.
 
 ### Without a ruleset
 
-GitHub [has no rulesets in a private repository on its Free plan](../docs/research/github/free-private-repositories.md), and answers the commands above with status 403. Leave them out there, and follow the same rules by hand:
+GitHub [has no rulesets in a private repository on its Free plan](../docs/research/repository-settings/github-free-private-repositories.md), and answers the commands above with status 403. Leave them out there, and follow the same rules by hand:
 
 - Change `main` only through a pull request. Never push to it, force push to it or delete it.
 - Before each merge, go through the whole list under [Before merging](merging.md#before-merging). GitHub does not stop a merge when the branch is behind, the check has failed, a comment is unresolved or a reviewer's "Request changes" is open.
@@ -152,7 +152,7 @@ Squash merge needs no such care, because the [general settings](#in-a-free-priva
 
 When the repository becomes public or moves to a paid plan, create the ruleset at once.
 
-**Why:** two pull requests can each pass the check and still break something together. Testing each one with the latest `main` finds that before the merge. An agent often works with the owner's account, so an exception for the owner would also be one for the agent. Requiring no approval is the only number that works for both one person and a team. The cost is that GitHub does not stop someone in a team from merging without a review. Blocking on unresolved comments makes it harder to forget a finding. It does not stop an agent from resolving a comment too early, because GitHub does not check who wrote it. The rules against force pushes and deletion stopped nothing extra in our test, because the other rules and GitHub itself already did. They keep the history of `main` safe if someone loosens the other rules, and GitHub does not document that those rules stop a force push. Following the rules by hand is enough without a ruleset, because agents already work on branches of their own and a human decides every merge. The cost is that nothing stops a mistake. See [github/rulesets-force-pushes-merge-methods-and-api.md](../docs/research/github/rulesets-force-pushes-merge-methods-and-api.md) and [pull-requests/approvals-and-unresolved-comments.md](../docs/research/pull-requests/approvals-and-unresolved-comments.md).
+**Why:** two pull requests can each pass the check and still break something together. Testing each one with the latest `main` finds that before the merge. An agent often works with the owner's account, so an exception for the owner would also be one for the agent. Requiring no approval is the only number that works for both one person and a team. The cost is that GitHub does not stop someone in a team from merging without a review. Blocking on unresolved comments makes it harder to forget a finding. It does not stop an agent from resolving a comment too early, because GitHub does not check who wrote it. The rules against force pushes and deletion stopped nothing extra in our test, because the other rules and GitHub itself already did. They keep the history of `main` safe if someone loosens the other rules, and GitHub does not document that those rules stop a force push. Following the rules by hand is enough without a ruleset, because agents already work on branches of their own and a human decides every merge. The cost is that nothing stops a mistake. See [repository-settings/rulesets-force-pushes-merge-methods-and-api.md](../docs/research/repository-settings/rulesets-force-pushes-merge-methods-and-api.md) and [pull-requests/approvals-and-unresolved-comments.md](../docs/research/pull-requests/approvals-and-unresolved-comments.md).
 
 ## Security features
 

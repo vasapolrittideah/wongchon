@@ -33,7 +33,7 @@ What to write in an issue: its content, template, title and size, the links betw
 
 - agent-skills splits a task that needs more than one session, has more than three criteria, touches several subsystems or has "and" in its title.
 - Pocock sizes a ticket to one context window. BMAD sizes a story to one capability, and maps larger work to a parent issue with sub-issues.
-- GitHub has sub-issues and a Blocked by relationship, and `gh` can set both. `gh` creates the issue before it links it, so a failed command can leave an issue behind. Both links also work in a free private repository, as [our test](../github/free-private-repositories.md#what-we-observed) shows.
+- GitHub has sub-issues and a Blocked by relationship, and `gh` can set both. `gh` creates the issue before it links it, so a failed command can leave an issue behind. Both links also work in a free private repository, as [our test](../repository-settings/github-free-private-repositories.md#what-we-observed) shows.
 
 **When an issue is required**
 

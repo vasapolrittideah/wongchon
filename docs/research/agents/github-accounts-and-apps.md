@@ -10,7 +10,7 @@ Which GitHub identity an AI agent can use: the person's own account, a separate 
 |---|---|---|---|
 | Author of the agent's pull requests | The person | The account | The app |
 | The person can approve on GitHub | No | Yes, by GitHub's general rule. We found no page about this case | Yes |
-| Name and logo on posts | The person's. From a cloud session, GitHub can add "with Claude" and the app's badge, see [claude-code/cloud-sessions.md](../claude-code/cloud-sessions.md) | The account's own | `name[bot]` with the app's logo |
+| Name and logo on posts | The person's. From a cloud session, GitHub can add "with Claude" and the app's badge, see [agents/claude-code-cloud-sessions.md](claude-code-cloud-sessions.md) | The account's own | `name[bot]` with the app's logo |
 | Setup | None | A second email, two-factor authentication, and an invitation for each repository | Registering and installing the app, keeping a private key, and a script that makes a new token every hour |
 | Cost in a personal repository | None | None | None |
 | Cost in an organization on a paid plan | No extra | A seat, unless it works only in public repositories as an outside collaborator | None |

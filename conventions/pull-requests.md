@@ -96,7 +96,7 @@ An agent works on GitHub with the account of the person it works for. This is th
 - The [closing lines](../REVIEW.md#closing-lines) show what an agent wrote and who asked for it. The account name does not.
 - In a team, a reviewer who wants to stop a merge chooses "Request changes" on GitHub. This blocks the merge although no approval is required, if the reviewer has write access and the repository has the ruleset. Without the ruleset, such as in a private repository on GitHub's Free plan, [check for it by hand](merging.md#before-merging).
 
-**Why:** this works everywhere without any setup or another credential to protect. A separate account needs a second email and an invitation to each repository. An app needs a private key and a script that makes a new token every hour, and we found no documented way to use it in a cloud session. The cost is that the author on GitHub does not show who did the work, and that GitHub cannot require a person's approval before an agent merges. See [github/accounts-and-apps-for-agents.md](../docs/research/github/accounts-and-apps-for-agents.md).
+**Why:** this works everywhere without any setup or another credential to protect. A separate account needs a second email and an invitation to each repository. An app needs a private key and a script that makes a new token every hour, and we found no documented way to use it in a cloud session. The cost is that the author on GitHub does not show who did the work, and that GitHub cannot require a person's approval before an agent merges. See [agents/github-accounts-and-apps.md](../docs/research/agents/github-accounts-and-apps.md).
 
 ### The agent's review
 

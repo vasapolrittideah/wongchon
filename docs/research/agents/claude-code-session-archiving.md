@@ -1,13 +1,13 @@
 # Archiving Claude Code sessions
 
-What happens when a Claude Code session is archived in the desktop app, on the web and in the terminal, whether Claude can do it, how to find the sessions that belong to one piece of work, and what nesting one session under another changes. When to start a new session is in [agents/workflow.md](../agents/workflow.md).
+What happens when a Claude Code session is archived in the desktop app, on the web and in the terminal, whether Claude can do it, how to find the sessions that belong to one piece of work, and what nesting one session under another changes. When to start a new session is in [agents/workflow.md](workflow.md).
 
 ## What the sources say
 
 **In the desktop app**
 
 - A person archives a session from its menu in the sidebar. It moves to the archived sessions, where Unarchive brings it back.
-- Archiving can delete the session's worktree. What the app keeps, and for how long, is in [claude-code/worktrees.md](worktrees.md).
+- Archiving can delete the session's worktree. What the app keeps, and for how long, is in [agents/claude-code-worktrees.md](claude-code-worktrees.md).
 - A setting archives a session by itself when its pull request merges or closes. It skips cloud sessions and sessions that are still running. The documentation tells people to turn it on, but does not state the default.
 - A person can ask Claude to archive sessions, such as those whose pull requests have merged. An approval card appears first, except in Auto mode and Bypass permissions mode.
 - Claude sees only the sessions that the desktop app runs itself: local, SSH and WSL. It does not see cloud sessions, or those started in the terminal or in VS Code. It never lists the session that it is asked from. By default it sees the 20 most recently active sessions and leaves out archived ones.

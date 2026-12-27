@@ -12,7 +12,7 @@ What GitHub's ruleset settings for approvals, new commits after an approval, and
 | `dismiss_stale_reviews_on_push` | Cancels an approval when the diff changes | Nothing depends on the approval, so it does not affect the merge. This is our conclusion |
 | `require_last_push_approval` | Someone other than the person who pushed last must approve | Probably still asks for that approval. GitHub's announcement from 2022 says so for classic branch protection |
 | `required_review_thread_resolution` | Every conversation on code must be resolved | Still blocks the merge, see [below](#what-we-observed) |
-| `require_extra_approval_for_unattributed_changes` | Asks for one more approval for some pull requests by Copilot | No effect, according to GitHub. See [github/actions-and-required-checks.md](../github/actions-and-required-checks.md) |
+| `require_extra_approval_for_unattributed_changes` | Asks for one more approval for some pull requests by Copilot | No effect, according to GitHub. See [tooling/github-actions-and-required-checks.md](../tooling/github-actions-and-required-checks.md) |
 
 **Approvals**
 
@@ -45,7 +45,7 @@ On 2026-12-27 we read public pull requests through GitHub's API, and changed not
 - That an outdated conversation blocks comes from one pull request.
 - We found no repository that combines `require_last_push_approval` with 0 approvals, so we do not know whether it blocks there.
 - A research subagent compared a few approvals before and after "Update branch". They stayed when the diff was the same, and were cancelled when even nearby lines had moved. We did not check these cases again.
-- We did not test whether the built-in GitHub tools of a cloud session can resolve a conversation. In [our test](../claude-code/cloud-sessions.md#github-commands-in-a-cloud-session), the session reported no such tools, but resolved one through an address that Claude Code adds.
+- We did not test whether the built-in GitHub tools of a cloud session can resolve a conversation. In [our test](../agents/claude-code-cloud-sessions.md#github-commands-in-a-cloud-session), the session reported no such tools, but resolved one through an address that Claude Code adds.
 
 ## Sources
 

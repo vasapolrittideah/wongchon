@@ -113,5 +113,5 @@ Read on 2026-12-25 by research subagents. The sources on scheduled tasks were re
 ## Used by
 
 - [conventions/cloud-sessions.md](../../../conventions/cloud-sessions.md)
-- [github/accounts-and-apps-for-agents.md](../github/accounts-and-apps-for-agents.md)
+- [agents/github-accounts-and-apps.md](github-accounts-and-apps.md)
 - The notes for step 5.1 and for Phase 8 in [ROADMAP.md](../../../ROADMAP.md)

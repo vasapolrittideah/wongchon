@@ -64,7 +64,7 @@ In short, it depends on the kind of rule. Advice on how to work is the most like
 - Anthropic first cut one of its setups back radically, and could not match the earlier results or tell which parts mattered. Removing one part at a time worked better.
 - `/doctor prompt-audit` in Claude Code reports instructions written for older models, references to missing files and rules that contradict each other. It changes nothing by itself.
 
-What Claude Code can enforce is in [claude-code/rule-enforcement.md](../claude-code/rule-enforcement.md).
+What Claude Code can enforce is in [agents/claude-code-rule-enforcement.md](claude-code-rule-enforcement.md).
 
 ## Limits of the evidence
 

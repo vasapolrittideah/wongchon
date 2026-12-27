@@ -14,7 +14,7 @@ How squash, merge commits and rebase differ, what a squash commit message contai
 
 - GitHub suggests squash when a pull request is one logical change, and merge commits when each commit matters on its own.
 - After a squash, Git does not see the local branch as merged. A branch started from it can conflict with `main`.
-- A repository can be limited to one merge method. One team reports that this works on a free private repository, and [our test](../github/free-private-repositories.md#what-we-observed) confirms it.
+- A repository can be limited to one merge method. One team reports that this works on a free private repository, and [our test](../repository-settings/github-free-private-repositories.md#what-we-observed) confirms it.
 - A repository setting controls the squash commit message. Some projects lost `Co-Authored-By` lines after squashing, and one blames this setting.
 - agent-skills takes the opposite view: keep clean, incremental commits instead of squashing.
 

@@ -49,7 +49,7 @@ Two sessions also shared one checkout of this repository that day. One saw files
 
 ## Limits of the evidence
 
-- We did not test what Claude Code blocks, when the desktop app deletes a worktree or how `gh` behaves after a merge. What was left a few minutes after archiving is in [claude-code/session-archiving.md](session-archiving.md#what-we-observed).
+- We did not test what Claude Code blocks, when the desktop app deletes a worktree or how `gh` behaves after a merge. What was left a few minutes after archiving is in [agents/claude-code-session-archiving.md](claude-code-session-archiving.md#what-we-observed).
 - The documentation does not say whether the regular removal can reach a worktree that was created with `git worktree add` inside `.claude/worktrees/`. Nor does it say whether the desktop app deletes such a worktree when it archives a session. Pushing the branch protects committed work.
 - How often an agent forgets a written rule to use a worktree is not known.
 
