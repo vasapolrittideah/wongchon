@@ -26,7 +26,7 @@ A person may work in the main checkout. Subagents that help with the same issue 
 
 ### Starting
 
-1. See whether the branch is already checked out, with `git worktree list`. The first line is the main checkout, and the others are worktrees. If a worktree has the branch, enter it and continue there. If the main checkout has it, ask the person to switch that folder to another branch first.
+1. See whether the branch is already checked out, with `git worktree list`. The first line is the main checkout, and the others are worktrees. If a worktree has the branch, go to step 3. If the main checkout has it, ask the person to switch that folder to another branch first.
 2. Otherwise, create one from the root of the main checkout. Name the folder like the branch, without the prefix:
 
    ```bash
@@ -41,10 +41,16 @@ A person may work in the main checkout. Subagents that help with the same issue 
    git worktree add .claude/worktrees/42-reset-password-link feat/42-reset-password-link
    ```
 
-   The local branch can be older than the one on GitHub. Run `git status -sb` in the worktree, and if it says `behind`, run `git pull --ff-only` there.
-
    A [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from its tag instead of `origin/main`.
 3. Enter it. In Claude Code, call the `EnterWorktree` tool with the folder as `path`. Without such a tool, run every command in that folder and edit only files in it.
+4. If the branch is already on GitHub, get its newest commits before you change anything, because the local branch can be older:
+
+   ```bash
+   git fetch origin
+   git merge --ff-only origin/feat/42-reset-password-link
+   ```
+
+   If the second command stops because both sides have new commits, run it without `--ff-only`.
 
 If a tool has already started the session in a new worktree, stay there. Check that it contains the latest `main`, and [rename the branch](#names-made-by-tools).
 
