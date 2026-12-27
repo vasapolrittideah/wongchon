@@ -64,4 +64,5 @@ Read on 2026-12-25 by research subagents. The sources on scheduled tasks were re
 
 ## Used by
 
+- [github-accounts-and-apps-for-agents.md](github-accounts-and-apps-for-agents.md)
 - The notes for steps 1.7 and 5.1 and for Phase 8 in [ROADMAP.md](../../ROADMAP.md)
