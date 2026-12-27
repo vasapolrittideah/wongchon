@@ -16,7 +16,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before merging, or cleaning up after a merge: [conventions/merging.md](conventions/merging.md).
 - Before changing a setting of a repository on GitHub, or setting up a new one: [conventions/repository-settings.md](conventions/repository-settings.md).
 - When a scan finds a secret, when GitHub blocks a push, or before recording a false alarm: [conventions/secrets.md](conventions/secrets.md).
-- When someone reports a vulnerability in private, or before fixing one: [conventions/vulnerability-reports.md](conventions/vulnerability-reports.md).
+- When you find a vulnerability or someone reports one in private, or before fixing one: [conventions/vulnerability-reports.md](conventions/vulnerability-reports.md).
 - Before setting up a clone, writing a script, or adding or changing a command: [COMMANDS.md](COMMANDS.md).
 - At the start of a Claude Code cloud session, where `gh pr` and `gh issue` do not work: [conventions/cloud-sessions.md](conventions/cloud-sessions.md).
 - Before any other Git or GitHub work, such as a release: [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -53,7 +53,7 @@ Chats do not last, but files, issues, pull requests, comments and commits do. Wr
 
 When the human has asked for a piece of work or agreed to it, carry it through until its pull request is ready to merge. Do these without asking, and report them in chat:
 
-- Open the issue, after searching for one that already covers the work. Open one too for other work that you find, or that the review leaves for later, but do not start on it.
+- Open the issue, after searching for one that already covers the work. Open one too for other work that you find, or that the review leaves for later, but do not start on it. The exception is a vulnerability in a public repository, which an issue would show to everyone: [record it in private](conventions/vulnerability-reports.md#when-we-find-one-ourselves).
 - Create the branch and its worktree, commit and push.
 - Open the pull request when the work is finished.
 - Run every round of the [agent's review](conventions/pull-requests.md#the-agents-review), post the findings, fix them and reply.
@@ -71,7 +71,7 @@ Ask first, and wait for the answer, before you:
 - dismiss a review in which a person chose "Request changes"
 - delete work that is not merged
 - change the settings of the repository, or treat a secret that the scan found as a false alarm, unless you made up the value yourself
-- bypass GitHub's push protection, or reply to, accept, close or publish a private report of a vulnerability
+- bypass GitHub's push protection, reply to or accept a private report of a vulnerability, close or publish an advisory, or add a person to one
 
 `REVIEW.md` and the files in `conventions/` name a few more cases. If the human sets a limit, such as "do not push yet", follow the limit.
 

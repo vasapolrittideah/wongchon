@@ -94,7 +94,7 @@ gh api -X PATCH 'repos/{owner}/{repo}' --silent \
 
 Then ask the maintainer to [turn on the notifications](vulnerability-reports.md#who-receives-a-report).
 
-When a private repository becomes public, turn on the missing features at once.
+Before a private repository becomes public, [look for vulnerabilities that are not fixed](vulnerability-reports.md#in-a-private-repository) in its issues and pull requests. When it is public, turn on the missing features at once.
 
 ### Checking their state
 

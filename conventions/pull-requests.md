@@ -101,7 +101,7 @@ An agent works on GitHub with the account of the person it works for. This is th
 ### The agent's review
 
 - Start an agent that has not seen the author's conversation. It may read the issue, the pull request and the whole repository, but must not edit files.
-- Post every finding on the pull request, as the reviewer wrote it. The author agent must not leave one out or reword it.
+- Post every finding on the pull request, as the reviewer wrote it. The author agent must not leave one out or reword it. The one exception is a [vulnerability that is also on `main`](vulnerability-reports.md#in-a-review) or in a released version of a public repository.
 - The author agent checks that each finding is real before fixing it. If it is not, the author agent replies with the reason.
 - If there are no findings, post one comment on the main page: `No problems found. Reviewed at <commit>.` It means that this review found none, not that there are none.
 - Skip this review only when the change leaves meaning and behaviour the same.
