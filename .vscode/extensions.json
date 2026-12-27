@@ -6,6 +6,7 @@
     "biomejs.biome", // JSON
     "charliermarsh.ruff", // Python: lint and format
     "ms-python.python", // Python: run, debug and test
-    "hverlin.mise-vscode" // Tools and tasks in mise.toml
+    "hverlin.mise-vscode", // Tools and tasks in mise.toml
+    "EditorConfig.EditorConfig" // Basic file format from .editorconfig
   ]
 }
