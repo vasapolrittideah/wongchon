@@ -1,6 +1,6 @@
 # Code review
 
-How humans and agents review a pull request: what an agent's review finds, what repeating it or splitting it by role adds and costs, what the human reads, how comments are written, and which tools read `REVIEW.md`. It also covers who merges, and what new commits do to an approval.
+How humans and agents review a pull request: what an agent's review finds, what repeating it or splitting it by role adds and costs, what the human reads, how comments are written, and which tools read `REVIEW.md`. It also covers how one team matches human approval to risk, who merges, and what new commits do to an approval.
 
 ## What the sources say
 
@@ -49,6 +49,20 @@ What was measured:
 
 - Google asks reviewers to understand every line they are assigned, starting with whether the change should exist, then the main parts.
 - The AI-native SDLC playbook moves humans to judging intent and risk.
+
+**Human approval matched to risk**
+
+Two articles from Anthropic, from October and December 2026, describe how the Claude Code team does this:
+
+- In October there were three levels. Low risk, such as documents or additions behind a feature flag, needed no human approval once the automated reviews and checks passed. Medium risk needed one person and high risk two.
+- A classifier chooses the level from the change, not the author. A second one asks whether the change needs a person even when its level says no. Files that their owners listed as sensitive and every CI workflow always need a person.
+- Only authors on a list of trusted people get the lighter levels. When an agent wrote the change, the person who directs it counts as one of the required reviewers. An agent's approval never counts as a person's.
+- The December article gives the order. The team first tuned its agent's review on 12 months of incidents, reverts and other problems, until it caught close to 80% of the real incidents in that set. It tested the classifiers on past pull requests before using them. It then allowed one person for lower risk, and only later none.
+- Around this, the October article describes required CI, a separate security review that can block a merge, a merge queue, feature flags that turn off without a release, gradual releases, people on call and dashboards for reverts and incidents.
+- A decision tree with many factors flagged too many safe changes. A description of the product and its risks, which a model compares with the change, worked better. One set of risk rules did not fit every product, so teams can now replace parts of it.
+- In early November, 96% of changes had one person or fewer involved, counting a human author, and about a third had no human review.
+- Across the Claude Code and Claude app repositories, reverts fell from 4.9 for each 1,000 changes in June to 1.6 in October, while the number of changes grew more than seven times.
+- The October article advises starting strict and loosening with evidence.
 
 **Comments**
 
@@ -117,6 +131,7 @@ These are the totals that Claude Code reported for three real reviews on the sam
 - We found no study of new findings in a second round on an almost unchanged pull request. Our rule for late findings is our own design.
 - We read most pages through a tool that summarises them, and some papers only in part.
 - No source sets a number of rounds for code review. Three is our own number.
+- The results of matching approval to risk are Anthropic's own. Many things changed in the same months, so the articles do not show that the risk levels caused the fall in reverts. Fixes made without a revert are not counted. Neither article gives results for the changes that no person approved. Anthropic also sells the review and approval tools that it describes.
 - We found no study of the least a human must read, and none that compares comment labels.
 - Conventional Comments does not say how long the first line may be. Keeping it to one sentence, and the rest short, is our own rule.
 - We found no source on merging a pull request with failed or missing checks. That rule is our own design, and so are the two lines that end a comment.
@@ -125,10 +140,10 @@ These are the totals that Claude Code reported for three real reviews on the sam
 
 ## Sources
 
-Read on 2026-12-25 by research subagents. The sources on several reviews of the same change were read on 2026-12-26, and we compared their numbers with the original pages. The sources on reviewers split by role were read on 2026-12-27 by a research subagent, and we checked every claim from them against the text of the original pages.
+Read on 2026-12-25 by research subagents. The sources on several reviews of the same change were read on 2026-12-26, and we compared their numbers with the original pages. The sources on reviewers split by role were read on 2026-12-27 by a research subagent, and we checked every claim from them against the text of the original pages. The two articles on how the Claude Code team reviews were read on the same day, and we checked them in the same way.
 
 - GitHub: [approving a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews), [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [Copilot's limits](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations), [Copilot code review](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review), [several reviewers in Copilot](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)
-- Anthropic: [best practices for Claude Code](https://code.claude.com/docs/en/best-practices), [local review](https://code.claude.com/docs/en/code-review-local), [customising reviews](https://code.claude.com/docs/en/code-review-customize.md), [reviews of a pull request](https://code.claude.com/docs/en/code-review-pull-requests), [glossary](https://platform.claude.com/docs/en/about-claude/glossary), [securing source code](https://claude.com/resources/articles/using-llms-to-secure-source-code), [the AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook), [the `code-review` plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/commands/code-review.md), [the `pr-review-toolkit` plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/pr-review-toolkit/commands/review-pr.md)
+- Anthropic: [best practices for Claude Code](https://code.claude.com/docs/en/best-practices), [local review](https://code.claude.com/docs/en/code-review-local), [customising reviews](https://code.claude.com/docs/en/code-review-customize.md), [reviews of a pull request](https://code.claude.com/docs/en/code-review-pull-requests), [glossary](https://platform.claude.com/docs/en/about-claude/glossary), [securing source code](https://claude.com/resources/articles/using-llms-to-secure-source-code), [the AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook), how the Claude Code team reviews, in [October](https://claude.dev/blog/solving-code-review-at-anthropic/) and [December 2026](https://claude.dev/blog/our-prs-doubled-every-45-days/), [the `code-review` plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/commands/code-review.md), [the `pr-review-toolkit` plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/pr-review-toolkit/commands/review-pr.md)
 - Practice: [Google on what to look for](https://google.github.io/eng-practices/review/reviewer/looking-for.html) and [in what order](https://google.github.io/eng-practices/review/reviewer/navigate.html), [Conventional Comments](https://conventionalcomments.org/), [GitLab](https://docs.gitlab.com/development/code_review/), [OpenAI](https://openai.com/index/harness-engineering/), [pstack](https://github.com/cursor/plugins) and its [`interrogate` skill](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md), [article about Lauren Tan's talk](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine), [Cloudflare](https://blog.cloudflare.com/ai-code-review/), [Kodus](https://kodus.io/en/best-llms-for-code-review/)
 - Research: [judging one's own output](https://arxiv.org/html/2603.04582v1), [humans and agents finding defects](https://arxiv.org/html/2610.13668v1), [AI comments acted on](https://arxiv.org/html/2508.18771v2), [the experiment with 29 people](https://arxiv.org/html/2411.11401v3), [one developer reviewing and merging](https://arxiv.org/abs/2607.14037), [ten scans of the same code](https://arxiv.org/html/2609.05335), [merging several reviews](https://arxiv.org/html/2509.01494), [more reviewers and false alarms](https://arxiv.org/html/2505.17928), [one agent against agents split by role](https://arxiv.org/html/2611.23283), [specialists that verify code](https://arxiv.org/html/2511.16708), [security reviews of real changes](https://arxiv.org/html/2610.33509), [a reviewer with security knowledge](https://arxiv.org/html/2601.19138)
 
