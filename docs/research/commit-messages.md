@@ -71,10 +71,10 @@ What a commit message should contain: the Conventional Commits format, types, th
 - In a cloud or Remote Control session, it also adds a link to the session: a `Claude-Session` trailer on commits and an address in pull request descriptions. This is on by default, and `attribution.sessionUrl` set to `false` turns it off.
 - The page we read names no such setting for issues or comments.
 - Claude Code tells the agent that a person's own instructions, such as a `CLAUDE.md`, come before these texts, unless an organisation's managed settings set them.
-- Users report cases where these settings did not work. All three reports were open on 2026-12-27:
-  - Claude Opus 5.6 once added a co-author line in the VS Code extension, although the setting turned it off.
-  - A session with Remote Control was told to add session links, although `attribution.commit` and `attribution.pr` were empty. The report does not mention `attribution.sessionUrl`.
-  - A session with Remote Control put its link in four pull request descriptions. The user's own rule against such links named only commits.
+- Users report lines or links that they did not want. Only the first of these three reports, all open on 2026-12-27, describes a setting that was in use and not followed:
+  - Claude Opus 5.6 once added a co-author line in the VS Code extension, although the user had turned it off in the setting.
+  - A session with Remote Control was told to add session links. The user had set only `attribution.commit` and `attribution.pr` to empty, and `attribution.sessionUrl` controls the links.
+  - A session with Remote Control put its link in four pull request descriptions. The report names no `attribution` setting in use, only the user's own rule against such links in commits. It suggests `attribution.sessionUrl` set to `false` as part of a workaround.
 
 ## What we observed
 
@@ -90,6 +90,8 @@ On 2026-12-27 we tested the `attribution` setting with Claude Code 2.1.312 on a 
 - The setting works without any written rule. In a copy of this repository, the written rules were already enough in the one run without it.
 - The setting did nothing for issues and comments. In the small repositories, each of the 7 runs also wrote one issue and one comment, and none had a closing line.
 - Without the setting, Claude Opus 5.6 signed as `Claude Code`, not with its model name. This version of Claude Code did not recognise that model.
+- Claude Code updated itself to 2.1.358 during the day. We ran the small repository with the setting once more on that version, with Claude Opus 5.6, and got the same result.
+- A session that was already running in the Claude desktop app was told to use Claude Code's own lines at first, and our two lines after we added the settings file. It did not have to be restarted.
 
 On the same day we tested `attribution.sessionUrl` with Claude Code 2.1.358 and Claude Opus 5.6, in two small repositories. A person started each session with Remote Control and gave it a similar task. Both repositories had our two lines in the setting.
 
@@ -109,7 +111,7 @@ On the same day we tested `attribution.sessionUrl` with Claude Code 2.1.358 and 
 - The 52 problems show what people ask about, not how often users have trouble.
 - That semantic-release's default preset ignores `!` comes from reading its source and testing its pattern, not from running the tool.
 - Our scopes, the limit of three sentences and the rule that matches issue types to commit types are our own design.
-- Our test of the `attribution` setting is small: 11 short runs, 9 with `claude -p` and 2 with Remote Control. We did not test the setting in the desktop app, in a long session or after a change during a session.
+- Our test of the `attribution` setting is small: 12 short runs, 10 with `claude -p` and 2 with Remote Control. In the desktop app we saw only what one session was told, not what it writes without our rules. We did not test whether an agent still follows the setting late in a long session.
 - We tested `attribution.sessionUrl` with Remote Control only, once for each value, and not in a cloud session.
 
 ## Sources
