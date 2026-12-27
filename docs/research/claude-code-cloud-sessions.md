@@ -16,6 +16,7 @@ Claude Code can run on a person's computer or in the cloud. This file covers the
 - `gh api` reaches only the repositories that are attached to the session.
 - A cloud session cannot delete a branch or push a tag.
 - By default, a session reaches only a list of allowed websites. GitHub is on it, and `mise.run` is not. A person can add others in the settings of the environment.
+- The variable `CLAUDE_CODE_REMOTE` is `true` in a cloud session. Node.js and npm are installed, and the machine runs Ubuntu on x86_64.
 
 **What a cloud session can see**
 
@@ -97,4 +98,5 @@ Read on 2026-12-25 by research subagents. The sources on scheduled tasks were re
 
 ## Used by
 
+- [conventions/cloud-sessions.md](../../conventions/cloud-sessions.md)
 - The notes for steps 1.7 and 5.1 and for Phase 8 in [ROADMAP.md](../../ROADMAP.md)
