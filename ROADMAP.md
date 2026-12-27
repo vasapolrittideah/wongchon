@@ -107,10 +107,6 @@ Create each document when its condition is met, not before.
 
 ## Notes for later steps
 
-- **1.6:** choose a linter and formatter for JSON when the first JSON file is added. Compare Biome with keeping settings in a format that a tool already covers. See [formatters-and-linters-configuration.md](docs/research/formatters-and-linters-configuration.md).
-- **1.6:** when setting up Renovate, decide whether to pin actions with GitHub's lock file for actions. See [github-actions-and-required-checks.md](docs/research/github-actions-and-required-checks.md).
-- **1.6:** make Renovate's pull request titles follow the [subject rules](conventions/commits.md#subject), because the check on GitHub rejects any other title.
-- **1.6:** decide whether branches made by bots, such as Renovate, count towards the two-day and three-branch limits in [conventions/branches.md](conventions/branches.md).
 - **1.6:** Claude Code has an `attribution` setting for the text it adds to commits and pull requests. Test whether setting it in this repository makes agents write [our co-author line](conventions/commits.md#co-author-line) and [closing line](CONTRIBUTING.md#text-written-by-an-agent) without being told, and whether its `sessionUrl` part keeps session links out. See [commit-messages.md](docs/research/commit-messages.md).
 - **1.7:** offer an alternative setting only where a GitHub plan lacks a feature, not to suit a preference. Wongchon [decides once](README.md#why-it-exists).
 - **1.7:** the [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) was created early, in Step 1.6. Include it in the minimum settings, with a way to create it in a new project. Decide whether following it by hand is enough in a free private repository, where GitHub does not enforce it.
@@ -120,6 +116,7 @@ Create each document when its condition is met, not before.
 - **1.7:** posts from a cloud session show "with Claude" next to the person's name, because they go through the Claude app on GitHub. Posts made with `gh` on a computer do not, and we found no supported way to change that. When comparing a separate app for the agent, include which name and logo it would show. See [claude-code-cloud-sessions.md](docs/research/claude-code-cloud-sessions.md).
 - **1.7:** `gh pr` and `gh issue` do not work in cloud sessions, according to [the documentation](docs/research/claude-code-cloud-sessions.md), but `gh api` does. Our rules use the first two. Test this, then decide how the rules support people who work in the cloud.
 - **1.7:** decide whether to turn on GitHub's private vulnerability reporting, which is off in this repository. It gives people a private way to report a security problem before `SECURITY.md` exists.
+- **1.7:** decide whether to turn on Dependabot alerts, which are off in this repository. Renovate needs them to open security updates outside its weekly schedule. See [dependency-updaters.md](docs/research/dependency-updaters.md).
 - **1.7:** test that a free private repository can allow squash merge only. We have one report that it can.
 - **1.7:** GitHub turned on `require_extra_approval_for_unattributed_changes` in the ruleset on `main` by itself. It has no effect while no approvals are required. If this step requires any, decide whether to keep it. See [github-actions-and-required-checks.md](docs/research/github-actions-and-required-checks.md).
 - **2.2:** when deciding how far to rely on agent-skills, include its `constraint-driven-development` skill. Choose the format for decision records and write the first one here, unless an earlier step already needed one.

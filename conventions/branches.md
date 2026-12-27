@@ -7,8 +7,9 @@ We use trunk-based development with short-lived branches.
 - Use one branch for one task, worked on by one agent.
 - Merge a work branch within **two days** of creating it, including review time. If the work will not fit, split it into smaller tasks.
 - Keep at most **three work branches** open in the repository at once.
+- Branches made by a bot, such as Renovate, do not count towards these two limits. Give each bot a limit of its own in its settings. For Renovate, it is [two open pull requests](../COMMANDS.md#updates-from-renovate).
 
-**Why:** small changes are easier to review and tend to conflict less. The two limits are starting values that the trial project will test.
+**Why:** small changes are easier to review and tend to conflict less. The two limits are starting values that the trial project will test. Bots are left out so that a waiting update never stops someone from starting work, and their own limit keeps updates from piling up.
 
 ## Updating from `main`
 
@@ -33,6 +34,7 @@ Do not update it at other times, because each update starts the check again. Eve
 
 - **With a conflict,** merge `main` in your local copy instead, then fix and check the result before pushing.
 - **Before the first push,** you may rebase.
+- Renovate rebases its own branches. The rule against rebasing is for people and agents.
 - Keep the merge message that Git writes. It never reaches `main`, so it does not follow our commit format.
 
 ## Names
