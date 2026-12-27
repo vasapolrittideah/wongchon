@@ -48,11 +48,13 @@ Chats do not last, but files, issues, pull requests, comments and commits do. Wr
 
 When the human has asked for a piece of work or agreed to it, carry it through until its pull request is ready to merge. Do these without asking, and report them in chat:
 
-- Open the issue, after searching for one that already covers the work. Open one too for a problem that the review leaves for later.
-- Create the branch, commit and push. Before each push, read the changes for names and other private information, because the scan for secrets does not find them.
+- Open the issue, after searching for one that already covers the work. Open one too for other work that you find, or that the review leaves for later, but do not start on it.
+- Create the branch, commit and push.
 - Open the pull request when the work is finished.
 - Run every round of the [agent's review](conventions/pull-requests.md#the-agents-review), post the findings, fix them and reply.
 - Set the status of the issue, update the branch from `main`, and clean up after a merge.
+
+Before each push, and before posting an issue, a pull request or a comment, read the text for secrets, names and other private information. The scan for secrets does not find names, and [does not read what you post](conventions/secrets.md).
 
 Ask first, and wait for the answer, before you:
 
