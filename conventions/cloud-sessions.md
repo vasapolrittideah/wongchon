@@ -12,13 +12,13 @@ The install command in [COMMANDS.md](../COMMANDS.md#set-up-a-fresh-clone) is blo
 npm install --global "@jdxcode/mise@$(sed -n 's/^min_version = "\(.*\)"$/\1/p' mise.toml)"
 sed -n '/^\[tools.arbitre."platforms.linux-x64"\]$/,/^$/p' mise.lock > /tmp/arbitre.lock
 curl -fsSL "$(sed -n 's/^url = "\(.*\)"$/\1/p' /tmp/arbitre.lock)" -o /tmp/arbitre.tar.gz
-echo "$(sed -n 's/^checksum = "sha256:\(.*\)"$/\1/p' /tmp/arbitre.lock)  /tmp/arbitre.tar.gz" | sha256sum --check
-tar -xzf /tmp/arbitre.tar.gz -C /usr/local/bin arbitre
+echo "$(sed -n 's/^checksum = "sha256:\(.*\)"$/\1/p' /tmp/arbitre.lock)  /tmp/arbitre.tar.gz" | sha256sum --check &&
+  tar -xzf /tmp/arbitre.tar.gz -C /usr/local/bin arbitre
 mise settings set disable_tools arbitre
 MISE_LOCKED=1 mise run setup
 ```
 
-Stop if the checksum does not match. Do not commit until the last command has passed, because it installs the [Git hooks](../COMMANDS.md#git-hooks), and one of them looks for secrets. `mise run check` can pass without the hooks, so it does not show that they are there.
+If the checksum does not match, arbitre is not installed. Stop then, and tell the person. Do not commit until the last command has passed, because it installs the [Git hooks](../COMMANDS.md#git-hooks), and one of them looks for secrets. `mise run check` can pass without the hooks, so it does not show that they are there.
 
 ## Commands
 
@@ -58,7 +58,7 @@ Give the branch [our name](branches.md#names) before the first push. If the sess
 After opening a pull request, always do two things:
 
 1. **Send the description once more,** with the command for editing it. Claude Code puts a link to the session in the [closing line](../CONTRIBUTING.md#text-written-by-an-agent) when the pull request is opened, and this puts our line back. It also starts the check again, so an older run can show `cancelled`.
-2. **Set the [status of the issue](issues.md#status) to `In review`,** unless the pull request is a draft. GitHub does not do it for a pull request from a cloud session.
+2. **Set the [status of the issue](issues.md#status) to `In review`,** or, for a draft, when you mark it as ready. GitHub does not do it for a pull request from a cloud session.
 
 ### Reviews
 
@@ -86,4 +86,4 @@ It cannot delete a branch on GitHub or create a tag. Do not look for a way aroun
 
 A cloud session [has no worktree](branches.md#one-worktree-for-each-branch), so skip the steps for it in the [clean-up](merging.md#cleaning-up).
 
-**Why:** the network of a cloud session refuses GitHub's GraphQL API, which `gh pr` and `gh issue` need. The other files keep these commands because they are shorter and catch more mistakes, and most work happens on a computer. A separate file costs a second set of commands to keep correct, but only agents in the cloud have to read it. We tried the commands in a cloud session. See [claude-code-cloud-sessions.md](../docs/research/claude-code-cloud-sessions.md#github-commands-in-a-cloud-session).
+**Why:** the network of a cloud session refuses GitHub's GraphQL API, which `gh pr` and `gh issue` need. The other files keep these commands because they are shorter, and most work happens on a computer. A separate file costs a second set of commands to keep correct, but only agents in the cloud have to read it. We tried the commands in a cloud session. See [claude-code-cloud-sessions.md](../docs/research/claude-code-cloud-sessions.md#github-commands-in-a-cloud-session).

@@ -68,6 +68,7 @@ Every `gh pr` and `gh issue` command in our rules failed. REST did the same work
 | `gh pr merge --squash --delete-branch --match-head-commit` | GraphQL refused | `PUT R/pulls/N/merge` with `merge_method=squash` and `sha`. A wrong `sha` was refused. The commit on `main` had the title, the number and the co-author, as our rules want |
 
 - **Review:** a comment on a line, a reply and reading the checks worked with REST. GitHub's own API can resolve a comment or mark a draft as ready only with GraphQL. The proxy offers replacements: `POST R/pulls/N/ccr/comments/ID/resolve` and `POST R/pulls/N/ccr/ready_for_review`. Both worked. The `ccr` address that lists the comments answered `Not Found` from a computer.
+- **What still works:** `gh pr diff`, which our rules do not use, worked.
 - **Built-in tools:** the session had none for issues, pull requests or reviews.
 - **Branches:** pushing a branch named `chore/…` worked. Deleting one failed with both `git push --delete` and REST, and so did creating a tag. After a merge, GitHub deleted the branch by itself, because `delete_branch_on_merge` is on.
 - **Status:** the `gh api` commands that read and set the status of an issue worked. GitHub did not move the two issues to `In review` by itself, although their pull requests said `Closes #N`. We watched for more than a minute. In the same repository, two pull requests opened from a computer, one with `gh pr create` and one with REST, moved their issues within 5 seconds. The merges did set `Done`.
