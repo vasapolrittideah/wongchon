@@ -1,6 +1,6 @@
 # Project documents
 
-Where a project keeps documents such as `AGENTS.md`, the README, a glossary and an architecture file, how it names them, and what is known about how agents read them.
+Where a project keeps documents such as `AGENTS.md`, the README, a glossary, an architecture file and its principles, how it names them, and what is known about how agents read them.
 
 ## What the sources say
 
@@ -22,6 +22,12 @@ Where a project keeps documents such as `AGENTS.md`, the README, a glossary and 
 - It is a short map of the system: the problem it solves, its main parts and how they relate, the rules that are hard to see in the code, and the boundaries between parts.
 - Leave out details of each part. Review it a couple of times a year instead of syncing it with every change.
 - Its author suggests placing it beside the README, and OpenAI also keeps it at the root.
+
+**Files for principles**
+
+- Boris Cherny, who created Claude Code, has started to try keeping the principles behind each product in the repository, in `docs/PRODUCT.md`, `docs/DESIGN.md` and `docs/SECURITY.md`. The purpose is to share them between the team and Claude, so that Claude does things the team's way.
+- Cherny finds descriptions of security threats especially useful. Without them, Claude can assume the worst and be too careful.
+- GitHub uses the name `SECURITY.md` for something else: instructions on how to report a vulnerability. It looks for the file in `.github/`, the root and `docs/`, in that order. `docs/SECURITY.md` would therefore be shown as the reporting instructions if the other two places have none.
 
 **Glossary**
 
@@ -51,18 +57,22 @@ Where a project keeps documents such as `AGENTS.md`, the README, a glossary and 
 
 - We found no measurement of whether agents find documents better at the root or in a folder.
 - We did not test lowercase names for agent files on Linux.
+- Cherny calls the files for principles an experiment and gives no results. The thread does not show what the files contain.
+- That GitHub would show `docs/SECURITY.md` as the reporting instructions follows from its general rule on folders. We did not test it.
 - Nobody appears to have tested a glossary file inside a coding agent. The 2026 test of formats has one author and was not peer reviewed.
 - The purpose of OpenAI's `docs/references/` is inferred from its file names.
 - The study of context files used only Python projects, with one run for each agent.
 
 ## Sources
 
-Read on 2026-12-24 by a research subagent. The page on Claude Code's memory and the study of context files were read on 2026-12-26.
+Read on 2026-12-24 by a research subagent. The page on Claude Code's memory and the study of context files were read on 2026-12-26. The sources on files for principles were read on 2026-12-27, and we checked the claims against the original pages. Boris Cherny's thread was read on X without signing in, so we did not see the replies from other people.
 
 - [AGENTS.md](https://agents.md/)
 - [How Claude remembers your project](https://code.claude.com/docs/en/memory)
 - [About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
 - [Setting guidelines for repository contributors](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors)
+- [Default community health files](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file), on `SECURITY.md`
+- [How I use Claude Code today](https://x.com/bcherny/status/2135821781680509089), a thread on X by Boris Cherny from December 24, 2026, post 8
 - [MADR](https://adr.github.io/madr/)
 - [Jargon File: README file](http://www.catb.org/jargon/html/R/README-file.html)
 - [Filenames and file types](https://developers.google.com/style/filenames)
@@ -84,4 +94,4 @@ Read on 2026-12-24 by a research subagent. The page on Claude Code's memory and 
 
 - The document rules in [AGENTS.md](../../AGENTS.md)
 - [GLOSSARY.md](../../GLOSSARY.md)
-- The list of documents created when needed, and the notes for step 5.3, in [ROADMAP.md](../../ROADMAP.md)
+- The list of documents created when needed, and the notes for steps 4.5 and 5.3, in [ROADMAP.md](../../ROADMAP.md)

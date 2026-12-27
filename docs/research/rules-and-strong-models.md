@@ -16,6 +16,11 @@ In short, it depends on the kind of rule. Advice on how to work is the most like
 - Context files such as `AGENTS.md` [brought no general gain in success](project-documents.md#what-the-sources-say). In that study, files written by a model changed success by -0.5% and -2% on two benchmarks and raised the cost by 20% and 23%. Files written by developers changed it by +2.4%, at up to 19% more cost. None of the changes in success was statistically significant.
 - In a test of 98 public skills for software work, 92 had no detectable effect. The average result went from 76.6% to 76.9%.
 
+**Stating the outcome instead of the steps**
+
+- Boris Cherny, who created Claude Code, wrote in December 2026 that older models had to be told exactly what to do, step by step, and watched closely. Cherny now gives a high-level request, as to a coworker.
+- The example is about unreliable tests. The prompt that Cherny calls bad lists each step: which folder to check, how many times to run the tests and where to write the results. The one that Cherny calls good names the goal, where to find the data, how thorough to be and how often to do it, and leaves the method open.
+
 **Rules and skills can still help**
 
 - In another benchmark, selected skills raised the average pass rate from 33.9% to 50.5%. For software engineering tasks the gain was 11.6 points. Strong models gained too: Opus 4.7 by 18.2 points in Claude Code, and Opus 4.8 by 8.4 points in OpenHands.
@@ -67,6 +72,7 @@ What Claude Code can enforce is in [claude-code-rule-enforcement.md](claude-code
 - We found no study of whether Git and GitHub rules make an agent's code better or worse. The benchmarks measure whether a task succeeds, not whether the work is easy to review or consistent, which is what our rules are for. No gain in success does not show that such rules are useless.
 - Most of the studies are preprints on arXiv, and we did not confirm that any was peer reviewed.
 - Anthropic's results are its own, given without details of the tests. The OpenAI article is one team's experience.
+- Cherny's advice is one person's experience with their own work, given without a measurement. Cherny works on Claude Code at Anthropic, so it is not an independent view. It is about how to write a request, not about the rules that a project keeps.
 - Freehand compares whole setups, with their prompts, tools and handling of memory, not project rules. The order reversed clearly for the Claude models. For the GPT-6 models alone, the result was borderline (p = 0.053).
 - The study of `AGENTS.md` files used Sonnet 4.5, GPT-5.2, GPT-5.1 mini and Qwen3. The test of 98 skills used small or mid-range models, such as Haiku 4.5.
 - The two skill benchmarks disagree. They used different skills, tasks and models. The group of longest skills had only five tasks.
@@ -78,12 +84,13 @@ What Claude Code can enforce is in [claude-code-rule-enforcement.md](claude-code
 
 ## Sources
 
-Found on 2026-12-26 by a research subagent. We then checked every number and claim above against the text of the original pages, on the same day.
+Found on 2026-12-26 by a research subagent. We then checked every number and claim above against the text of the original pages, on the same day. Boris Cherny's thread was read on X on 2026-12-27, without signing in, so we did not see the replies from other people.
 
 - Anthropic's guides: [Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5), [Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2), [Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5), [Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), [Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6) and [writing skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 - Anthropic's articles: [the new rules of context engineering](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/) and [harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
 - Claude Code: [best practices](https://code.claude.com/docs/en/best-practices) and [memory](https://code.claude.com/docs/en/memory)
 - OpenAI: [harness engineering](https://openai.com/index/harness-engineering/)
+- Boris Cherny: [how I use Claude Code today](https://x.com/bcherny/status/2135821781680509089), a thread on X from December 24, 2026, post 6
 - Research on setups: [Freehand](https://arxiv.org/html/2612.02442v2) and [machine learning tasks](https://arxiv.org/html/2609.40303v1)
 - Research on context files and skills: [Evaluating AGENTS.md](https://arxiv.org/html/2602.11988v3), [SWE-Skills-Bench](https://arxiv.org/html/2603.15401v2), the test of 98 skills, and [SkillsBench](https://arxiv.org/html/2602.12670v4), the benchmark of selected skills
 - Research on following rules: [contribution rules](https://arxiv.org/html/2607.26819), [real commits](https://arxiv.org/html/2611.13709), [wording](https://arxiv.org/html/2611.04367v1), [out-of-date lines](https://arxiv.org/html/2611.09802v1), [file structure](https://arxiv.org/abs/2605.10039) and [many instructions at once](https://arxiv.org/abs/2507.11538)
