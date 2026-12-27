@@ -91,6 +91,17 @@ On 2026-12-27 we tested the `attribution` setting with Claude Code 2.1.312 on a 
 - The setting did nothing for issues and comments. In the small repositories, each of the 7 runs also wrote one issue and one comment, and none had a closing line.
 - Without the setting, Claude Opus 5.6 signed as `Claude Code`, not with its model name. This version of Claude Code did not recognise that model.
 
+On the same day we tested `attribution.sessionUrl` with Claude Code 2.1.358 and Claude Opus 5.6, in two small repositories. A person started each session with Remote Control and gave it a similar task. Both repositories had our two lines in the setting.
+
+| `attribution.sessionUrl` | Runs | Link on the commit | Link in the pull request description |
+|---|---|---|---|
+| Not set, so `true` | 1 | Yes, a `Claude-Session` line below our co-author line | Yes, below our closing line |
+| `false` | 1 | No | No |
+
+- With `false`, the record of the session has no instruction to add a `Claude-Session` line. With the default, it has one.
+- Both sessions still wrote our co-author and closing lines.
+- The session with the default had loaded this repository's `AGENTS.md`, and the other had not. `AGENTS.md` says nothing about session links, and the files that hold our two lines were not in the test repository. The test therefore does not show whether those rules alone would keep the link out.
+
 ## Limits of the evidence
 
 - We found no study that tests whether Conventional Commits improves messages, review or maintenance.
@@ -98,8 +109,8 @@ On 2026-12-27 we tested the `attribution` setting with Claude Code 2.1.312 on a 
 - The 52 problems show what people ask about, not how often users have trouble.
 - That semantic-release's default preset ignores `!` comes from reading its source and testing its pattern, not from running the tool.
 - Our scopes, the limit of three sentences and the rule that matches issue types to commit types are our own design.
-- Our test of the `attribution` setting is small: 9 short runs, all with `claude -p`. We did not test the setting in the desktop app, in a long session or after a change during a session.
-- We have not tested whether `attribution.sessionUrl` set to `false` keeps session links out. None of our runs used a cloud or Remote Control session, the only kinds that the settings reference says get a link.
+- Our test of the `attribution` setting is small: 11 short runs, 9 with `claude -p` and 2 with Remote Control. We did not test the setting in the desktop app, in a long session or after a change during a session.
+- We tested `attribution.sessionUrl` with Remote Control only, once for each value, and not in a cloud session.
 
 ## Sources
 
