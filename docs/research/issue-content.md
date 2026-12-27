@@ -33,7 +33,7 @@ What to write in an issue: its content, template, title and size, the links betw
 
 - agent-skills splits a task that needs more than one session, has more than three criteria, touches several subsystems or has "and" in its title.
 - Pocock sizes a ticket to one context window. BMAD sizes a story to one capability, and maps larger work to a parent issue with sub-issues.
-- GitHub has sub-issues and a Blocked by relationship, and `gh` can set both. `gh` creates the issue before it links it, so a failed command can leave an issue behind.
+- GitHub has sub-issues and a Blocked by relationship, and `gh` can set both. `gh` creates the issue before it links it, so a failed command can leave an issue behind. Both links also work in a free private repository, as [our test](github-free-private-repositories.md#what-we-observed) shows.
 
 **When an issue is required**
 
@@ -58,7 +58,6 @@ On 2026-12-26 we also looked at long titles on GitHub's website, signed out. The
 - We did not find the limit of 256 characters in GitHub's documentation. We did not test how long titles look in notifications, email or the mobile app.
 - The study of 21,116 issues is a preprint and covers one field.
 - GitHub's pages disagree on whether forms can require fields in private repositories.
-- We have not confirmed that sub-issues and Blocked by work in a free private repository.
 
 ## Sources
 
