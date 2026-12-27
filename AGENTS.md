@@ -10,7 +10,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before creating or changing a milestone, adding an issue to one, or releasing a version: [conventions/milestones.md](conventions/milestones.md).
 - Before adding or deleting a label, or closing an issue without doing the work: [conventions/labels.md](conventions/labels.md).
 - Before creating a branch, pushing one for the first time, or updating one from `main`: [conventions/branches.md](conventions/branches.md).
-- Before committing: [conventions/commits.md](conventions/commits.md).
+- Before committing, or proposing a commit subject or pull request title: [conventions/commits.md](conventions/commits.md).
 - Before opening or updating a pull request, or answering a review: [conventions/pull-requests.md](conventions/pull-requests.md).
 - Before reviewing, or posting a comment on a pull request: [REVIEW.md](REVIEW.md) and the [review rules](conventions/pull-requests.md#review).
 - Before merging, or cleaning up after a merge: [conventions/merging.md](conventions/merging.md).
@@ -43,6 +43,32 @@ Chats do not last, but files, issues, pull requests, comments and commits do. Wr
 - When you propose a rule or a way of working, weigh what it costs in tokens against what it brings. Say which numbers were measured and which are a guess.
 - Run `mise run check` before opening or updating a pull request.
 - If you do not know something, look it up before you answer. If you still cannot find it, say that you do not know and where you looked. Never fill the gap with a guess. If this or anything else blocks the work, ask.
+
+## When to ask
+
+When the human has asked for a piece of work or agreed to it, carry it through until its pull request is ready to merge. Do these without asking, and report them in chat:
+
+- Open the issue, after searching for one that already covers the work. Open one too for other work that you find, or that the review leaves for later, but do not start on it.
+- Create the branch, commit and push.
+- Open the pull request when the work is finished.
+- Run every round of the [agent's review](conventions/pull-requests.md#the-agents-review), post the findings, fix them and reply.
+- Set the status of the issue, update the branch from `main`, and clean up after a merge.
+
+Before each push, and before posting an issue, a pull request or a comment, read the text for secrets, names and other private information. The scan for secrets does not find names, and [does not read what you post](conventions/secrets.md).
+
+Ask first, and wait for the answer, before you:
+
+- merge a pull request or release a version
+- start work that nobody has asked for, or change what the work covers
+- settle an open choice, or add or change a rule
+- decide what is left after the last round of review, or when you and the reviewer disagree on something that blocks the merge
+- resolve a person's comment, or close an issue without doing the work
+- delete work that is not merged
+- change the settings of the repository, or treat a secret that the scan found as a false alarm, unless you made up the value yourself
+
+`REVIEW.md` and the files in `conventions/` name a few more cases. If the human sets a limit, such as "do not push yet", follow the limit.
+
+**Why:** a wrong title or an unneeded issue is easy to correct, and the human still sees the result before the merge. The second list holds what is hard to undo or changes the direction of the work.
 
 ## Documents
 

@@ -46,7 +46,7 @@ Before creating an issue, read its title alone, as it appears in a list. Fix the
 - it sounds like a single action, but the work sets up something that keeps running, such as `Scan for secrets`
 - it leaves out a main part of the acceptance criteria
 
-An agent also shows the human the exact titles in chat, not a translation or a summary, and waits for a yes before it creates the issues.
+An agent does not [wait for a yes](../AGENTS.md#when-to-ask) to the title. After creating an issue, it tells the human the exact title in chat, not a translation or a summary.
 
 ## Content
 
