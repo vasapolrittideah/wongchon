@@ -11,8 +11,11 @@ Claude Code can run on a person's computer or in the cloud. This file covers the
 
 **Commands**
 
-- `gh pr` and `gh issue` do not work in a cloud session. `gh api` does.
+- `gh pr` and `gh issue` do not work in a cloud session. `gh api` does. A proxy between the session and GitHub refuses every request to GitHub's GraphQL API, which these two use, and lets the REST API through.
+- A `GH_TOKEN` of your own does not change this. Everyone who uses the environment can also read such a token.
+- `gh api` reaches only the repositories that are attached to the session.
 - A cloud session cannot delete a branch or push a tag.
+- By default, a session reaches only a list of allowed websites. GitHub is on it, and `mise.run` is not. A person can add others in the settings of the environment.
 
 **What a cloud session can see**
 
@@ -43,10 +46,40 @@ We looked at the field `performed_via_github_app` in GitHub's API for 60 recent 
 
 GitHub shows "with Claude" next to the person's name when the `claude` app is recorded.
 
+### GitHub commands in a cloud session
+
+On 2026-12-27 a cloud session tried the commands in our rules in a temporary private repository, a copy of this one at commit `91727b0`. It had `gh` 2.89.0. We then checked the issues, pull requests, commits and branches from a computer.
+
+Every `gh pr` and `gh issue` command in our rules failed. REST did the same work, except deleting a branch. In the table, `R` stands for `repos/{owner}/{repo}`:
+
+| Command in our rules | Result | With `gh api` |
+|---|---|---|
+| `gh issue create --type --parent --blocked-by` | Failed: this version of `gh` does not know the three options. Without them, GraphQL was refused | `POST R/issues` with `type`, then `POST R/issues/N/sub_issues` and `POST R/issues/N/dependencies/blocked_by`. The last two need the long `id` of the other issue, not its number |
+| `gh issue view --json body` | GraphQL refused | `GET R/issues/N` |
+| `gh issue edit --body-file` | GraphQL refused | `PATCH R/issues/N` with `body` |
+| `gh issue edit --milestone` | GraphQL refused | `PATCH R/issues/N` with the number of the milestone, not its title |
+| `gh issue list --milestone` | GraphQL refused | `GET R/issues?milestone=N`. It was empty right after the change and correct on the next read |
+| `gh issue close --duplicate-of` | GraphQL refused | `PATCH R/issues/N` with `state=closed`, `state_reason=duplicate` and `duplicate_issue_id`. Without the last one, the issue closes with no link to the original and no error |
+| `gh issue close --reason "not planned" --comment` | GraphQL refused | `POST R/issues/N/comments`, then `PATCH R/issues/N` with `state_reason=not_planned` |
+| `gh pr create` | GraphQL refused | `POST R/pulls` |
+| `gh pr view --json state` | GraphQL refused | `GET R/pulls/N` |
+| `gh pr update-branch` | GraphQL refused | `PUT R/pulls/N/update-branch` |
+| `gh pr merge --squash --delete-branch --match-head-commit` | GraphQL refused | `PUT R/pulls/N/merge` with `merge_method=squash` and `sha`. A wrong `sha` was refused. The commit on `main` had the title, the number and the co-author, as our rules want |
+
+- **Review:** a comment on a line, a reply and reading the checks worked with REST. GitHub's own API can resolve a comment or mark a draft as ready only with GraphQL. The proxy offers replacements: `POST R/pulls/N/ccr/comments/ID/resolve` and `POST R/pulls/N/ccr/ready_for_review`. Both worked. The `ccr` address that lists the comments answered `Not Found` from a computer.
+- **Built-in tools:** the session had none for issues, pull requests or reviews.
+- **Branches:** pushing a branch named `chore/…` worked. Deleting one failed with both `git push --delete` and REST, and so did creating a tag. After a merge, GitHub deleted the branch by itself, because `delete_branch_on_merge` is on.
+- **Status:** the `gh api` commands that read and set the status of an issue worked. GitHub did not move the two issues to `In review` by itself, although their pull requests said `Closes #N`. We watched for more than a minute. In the same repository, two pull requests opened from a computer, one with `gh pr create` and one with REST, moved their issues within 5 seconds. The merges did set `Done`.
+- **Closing line:** the session sent our closing line, but the description on GitHub linked to the session instead: `https://claude.ai/code/session_…`. The setting `attribution.sessionUrl` was `false`. In the other pull request, the plain line was there after the session had replaced the description.
+- **mise:** `mise.run` was blocked. The release file of mise from GitHub worked, and so did its npm package. `mise run setup` could not install arbitre, because mise looks up its releases on `mise-versions.jdx.dev`, which was blocked, and then through the API of a repository that was not attached. `mise run setup` then stopped before it installed the Git hooks, and `mise run check` failed too. With `MISE_DISABLE_TOOLS=arbitre`, `format:check` and `test` passed.
+
 ## Limits of the evidence
 
 - The closing line alone does not show where a post was made. Our own pull requests use the first line, but they are posted with `gh` on a computer, and GitHub records no app for them.
-- We tested nothing in a cloud session. Parts of the documentation were read through a tool that summarises pages.
+- We tested the commands in one cloud session, with the default environment and a private repository. We did not test a public repository, a ruleset, an environment with more allowed websites or a scheduled task.
+- That opening a pull request through the `claude` app is why the status did not change is our conclusion. It fits [a report from another team](issue-status.md#what-the-sources-say).
+- The `ccr` addresses belong to the proxy, not to GitHub. We found them in its error message, not in the documentation, so they can change without notice.
+- Parts of the documentation were read through a tool that summarises pages.
 - Cherny's list is one person's experience. Cherny writes in the same thread that Claude does most of the code reviews and pull request approvals at Anthropic, so the tasks run where a person does not approve most changes. The thread does not say how the results of scheduled tasks in particular are reviewed, how many changes come out of it or how often a run goes wrong.
 - Scheduled tasks are in preview, so the limits and names can change.
 - We found no supported way for a local session to post through the `claude` app, but we did not read every page.
@@ -55,7 +88,7 @@ GitHub shows "with Claude" next to the person's name when the `claude` app is re
 
 ## Sources
 
-Read on 2026-12-25 by research subagents. The sources on scheduled tasks were read on 2026-12-27, and we checked the claims against the text of the original pages. Boris Cherny's thread was read on X without signing in, so we did not see the replies from other people.
+Read on 2026-12-25 by research subagents. The sources on scheduled tasks were read on 2026-12-27, and we checked the claims against the text of the original pages. Boris Cherny's thread was read on X without signing in, so we did not see the replies from other people. The first two pages in the list were read again in full on 2026-12-27.
 
 - [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web), [cloud environments](https://code.claude.com/docs/en/cloud-environments) and [settings](https://code.claude.com/docs/en/settings)
 - [A GitHub App that acts for a person](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-with-a-github-app-on-behalf-of-a-user) and [its tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
