@@ -5,7 +5,7 @@ Squash merge is the only way to merge a pull request, so each one becomes a sing
 ## Before merging
 
 - The pull request has been [reviewed](pull-requests.md#review). Every comment has been [answered and resolved](pull-requests.md#comments), including the `(non-blocking)` ones.
-- No reviewer's "Request changes" is still open. That reviewer has approved since, or someone with write access has dismissed the review.
+- No reviewer's "Request changes" is still open. That reviewer has approved since, or a person with write access has decided to dismiss the review. An agent never dismisses one without [asking first](../AGENTS.md#when-to-ask).
 - The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes on its last commit.
 - The title follows the [subject format](commits.md#subject), and the description matches the final code.
 - The [acceptance criteria in the issue are ticked](issues.md#ticking-the-acceptance-criteria), except any that can only be checked after the merge.
