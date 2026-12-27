@@ -1,10 +1,11 @@
 {
   "recommendations": [
-    "rvben.rumdl",           // Markdown
-    "tombi-toml.tombi",      // TOML
-    "owenlamont.ryl",        // YAML
-    "charliermarsh.ruff",    // Python: lint and format
-    "ms-python.python",      // Python: run, debug and test
-    "hverlin.mise-vscode"    // Tools and tasks in mise.toml
+    "rvben.rumdl", // Markdown
+    "tombi-toml.tombi", // TOML
+    "owenlamont.ryl", // YAML
+    "biomejs.biome", // JSON
+    "charliermarsh.ruff", // Python: lint and format
+    "ms-python.python", // Python: run, debug and test
+    "hverlin.mise-vscode" // Tools and tasks in mise.toml
   ]
 }
