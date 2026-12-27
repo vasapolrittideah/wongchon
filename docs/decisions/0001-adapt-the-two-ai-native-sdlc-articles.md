@@ -109,6 +109,7 @@ Most of this moves in the pull request that builds each part. The last one goes 
 | Claude marks its concerns in the spec, and the owner of each policy settles them | Change | The person in charge of the work settles all of them before the build |
 | Security and privacy of a design are assessed separately | Change | This is part of checking `spec.md`, and closer for high risk |
 | One source of truth for each kind of file | Take | Our rule for [issues](../../conventions/issues.md#where-work-is-tracked) is stricter: we never sync them with another tool |
+| Plan more in prototypes and less in design documents | Later | Step 4.2 decides whether an agent may build a prototype first |
 | Mock up screens in Claude Design | Change | Allowed, not required |
 | Smaller specs for each team | Leave out | Needs several teams |
 
@@ -126,6 +127,7 @@ Most of this moves in the pull request that builds each part. The last one goes 
 
 - The agent waits for the person after writing `intent.md` and `spec.md`.
 - It always stops and asks if the plan differs from the spec, whatever the risk.
+- For high-risk work, it also asks again before it departs from the plan that the person approved.
 - High-risk work that is small has no `plan.md`. The agent sums up its approach in chat and waits.
 
 #### The goal for low-risk work
@@ -143,14 +145,18 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | Practice | Choice | What Wongchon does |
 |---|---|---|
 | Start in plan mode and commit `plan.md` | Change | Only for medium and large work, and the file never reaches `main` |
-| Update `plan.md` in the same commit when the work departs from it | Take | If the work would depart from the spec, the agent stops and asks first |
+| Update `plan.md` in the same commit when the work departs from it | Take | The agent stops and asks first if the work would depart from the spec, or from a high-risk plan that a person approved |
+| Ask what could break, what is riskiest and which options were left out. The plan is ready when someone who never saw the conversation could follow it | Later | Step 4.2, with the format of `plan.md` |
 | Auto mode for routine work only | Change | Allowed for all work, but not required. A command that affects production, real data or the work of others always asks first |
 | `CLAUDE.md` of less than a page | Change | Short, with links to the details, and no fixed length, because the [evidence on length conflicts](../research/agents/rules-and-strong-models.md) |
 | A mistake that Claude makes twice goes into `CLAUDE.md` | Change | First a check that catches it. A rule only [if no tool can check it](../../REVIEW.md#who-checks-what) |
 | Skills for knowledge that is applied the same way each time, tested to start when they should | Take | Which ones: Steps 2.3 and 5.3 |
 | Hooks for rules without exceptions, fast and only on the changed file | Take | Step 5.3 |
+| Hooks that ask a person belong in Deploy, because they would stop sessions that run in parallel | Change | In Build, only commands that affect production, real data or the work of others ask |
+| A check that is repeated by hand becomes a skill | Change | First a command or an automatic check. A skill only when it takes judgement |
 | One worktree for each session | Take | [Already a rule](../../conventions/branches.md#one-worktree-for-each-branch) |
 | Two or three sessions at the same time | Change | Our limit is [three open branches](../../conventions/branches.md) |
+| Split parallel work by files, and run tasks that share files one after another | Take | With Blocked by between the sub-issues |
 | Subagents for jobs that come back | Take | For research and checking. Other uses: Step 3.3 |
 
 **Why auto mode for all work:** a change on a branch can be undone. High-risk work already has a plan that a person approved, a person who reads every line and a person who decides the merge. What agents may do [without asking](../../AGENTS.md#when-to-ask), such as pushing their own branch, stays allowed.
@@ -169,6 +175,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | A faster set when tests take more than two minutes | Change | The idea without the number, because the article gives no reason for it |
 | Run `/code-review` and `/verify` before the pull request | Later | Step 4.3 |
 | Test the reviewer on a small set of past problems | Take | Collected from the start of the trial, with some changes that have no problem. Runs when the review rules or the model change |
+| Make evals from past pull requests with `/eval-builder` | Later | Step 6.2 |
 | Test changes to the setup with 20 to 50 tasks | Later | Phase 8, when there is enough work on code |
 | Replace cases that no longer show a difference | Take | When the set is large enough |
 | Record sessions, so that they can become evals | Change | Keep only the cases where the review missed something |
@@ -190,8 +197,7 @@ For a feature, every criterion about behaviour has a test before the pull reques
 | Agents in CI only read at first, and write later | Take | Whether there are any: Step 5.2 |
 | Everything an agent writes arrives as a pull request | Take | Already a rule |
 | Claude reviews every pull request with `REVIEW.md` | Take | With a subagent, not the managed Code Review, which needs a Team or Enterprise plan |
-| `/security-review`, for teams without the managed products | Later | Step 4.3, for high-risk work |
-| An open source GitHub Action that reviews, for teams without the managed products | Leave out | The agent's review already does this |
+| `/security-review` and an open source GitHub Action for security reviews, for teams without the managed products | Later | Step 4.3, for high-risk work |
 | Review findings do not block by themselves | Change | A `(blocking)` one is [settled before the merge](../../REVIEW.md#comments) |
 | A limit on small remarks | Leave out | They are marked `(non-blocking)`, and the reviewer is told not to look for something to say |
 | Adjust the review once a month | Change | When the same kind of problem comes back |
@@ -222,6 +228,7 @@ For a feature, every criterion about behaviour has a test before the pull reques
 | Start with the practices that need nothing first, or with the slowest stage | Change | Adopters get all the rules at once. We build them in the order of the roadmap |
 | By hand, then in shadow, then automated | Take | For everything that will later run without a person, such as merging low-risk work |
 | Teams share the formats and approval points, and choose the rest | Change | All adopters use the same rules. What they may adjust: Step 2.2 |
+| The team uses Claude Code on real work every week before it starts | Leave out | Our rules do not depend on it |
 | Limit what agents can reach before giving them more freedom | Take | |
 | Claude can query at least one internal system | Change | GitHub is enough. Others when they are needed |
 | When information is spread over many tools, follow one real change and test what Claude can answer | Leave out | Our work is in one place, GitHub |
@@ -269,6 +276,6 @@ Some choices differ from the rules that this repository has now. [Issue #117](ht
 
 - [Large work](../../conventions/issues.md#large-work) gets an `intent.md` whenever it needs several pull requests, and has no step for a spec.
 - [When to ask](../../AGENTS.md#when-to-ask) lets the agent go from an issue to a finished pull request without waiting for a yes to the spec, or to the plan of high-risk work.
-- [Checkpoint commits](../../conventions/commits.md#checkpoint-commits) are made only when nothing is broken. The failing test for a bug becomes the one exception.
+- [Checkpoint commits](../../conventions/commits.md#checkpoint-commits) are made only when nothing is broken. The failing test for a bug becomes a second exception, besides `wip:` commits.
 
 These rules stay although an article advises something else, for the reasons in the tables: the limit of three branches, `(blocking)` findings, issues as the only tracker, and no output from CI in a pull request.
