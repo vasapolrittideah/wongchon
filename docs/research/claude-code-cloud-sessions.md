@@ -1,6 +1,6 @@
 # Claude Code cloud sessions
 
-Claude Code can run on a person's computer or in the cloud. This file covers the differences that affect our Git and GitHub rules.
+Claude Code can run on a person's computer or in the cloud. This file covers the differences that affect our Git and GitHub rules, and scheduled tasks, which start cloud sessions by themselves.
 
 ## What the sources say
 
@@ -21,6 +21,17 @@ Claude Code can run on a person's computer or in the cloud. This file covers the
 - It does not read the settings, skills or plugins that a person keeps on their computer.
 - From the repository's `.claude/settings.json`, a session with one repository reads hooks and the `deny` and `ask` rules. In an environment hosted by Anthropic, it ignores the `allow` rules, `additionalDirectories` and any plugin marketplaces listed there.
 
+**Scheduled tasks**
+
+- A cloud scheduled task, formerly called a routine, is a saved prompt that starts a cloud session on a schedule, from an API call or from an event on GitHub. The shortest interval is one hour. The feature is in research preview.
+- Each run clones the repository and starts from the default branch, unless the prompt says otherwise. It pushes to a branch that starts with `claude/`, unless the prompt names another. Only GitHub's own branch rules limit where it can push.
+- It can open pull requests. Its commits and pull requests carry the GitHub account of the person who created the task.
+- Nobody chooses a permission mode. A run normally starts in auto mode, where a second model allows or blocks actions, and can still stop to wait for an answer. The saved prompt does not count as approval for what the run does.
+- The result "Succeeded" says how the session ended, not that the work was done.
+- Claude Code can also schedule work on a person's own computer, with a scheduled task in the desktop app or with `/loop`. Both see local files. The first needs the app open and the computer awake, and the second an open session.
+- Anthropic advises protecting `main` with a rule that the task cannot bypass, and watching the first few runs.
+- Boris Cherny, who created Claude Code, uses scheduled tasks every week for maintenance: deleting dead code, looking for crashes with random input, making released experiments a permanent part of the code, fixing unreliable tests, making CI faster, making the app smaller and keeping documents up to date.
+
 ## What we observed
 
 We looked at the field `performed_via_github_app` in GitHub's API for 60 recent public pull requests, chosen by their closing line:
@@ -36,17 +47,21 @@ GitHub shows "with Claude" next to the person's name when the `claude` app is re
 
 - The closing line alone does not show where a post was made. Our own pull requests use the first line, but they are posted with `gh` on a computer, and GitHub records no app for them.
 - We tested nothing in a cloud session. Parts of the documentation were read through a tool that summarises pages.
+- Cherny's list is one person's experience. The thread does not say how the results are reviewed, how many changes come out of it or how often a run goes wrong.
+- Scheduled tasks are in preview, so the limits and names can change.
 - We found no supported way for a local session to post through the `claude` app, but we did not read every page.
 - The documentation we read does not say whether a cloud session can use the memory that Claude Code keeps on a computer.
 - That an app of our own would show its own name and logo is our conclusion. We did not try it.
 
 ## Sources
 
-Read on 2026-12-25 by research subagents.
+Read on 2026-12-25 by research subagents. The sources on scheduled tasks were read on 2026-12-27, and we checked the claims against the text of the original pages. Boris Cherny's thread was read on X without signing in, so we did not see the replies from other people.
 
 - [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web), [cloud environments](https://code.claude.com/docs/en/cloud-environments) and [settings](https://code.claude.com/docs/en/settings)
 - [A GitHub App that acts for a person](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-with-a-github-app-on-behalf-of-a-user) and [its tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+- [Cloud scheduled tasks](https://code.claude.com/docs/en/routines), [the ways to schedule work](https://code.claude.com/docs/en/scheduled-tasks), [scheduled tasks in the desktop app](https://code.claude.com/docs/en/desktop-scheduled-tasks) and [best practices](https://code.claude.com/docs/en/best-practices)
+- [How I use Claude Code today](https://x.com/bcherny/status/2135821781680509089), a thread on X by Boris Cherny from December 24, 2026, post 5
 
 ## Used by
 
-- The notes for steps 1.7 and 5.1 in [ROADMAP.md](../../ROADMAP.md)
+- The notes for steps 1.7 and 5.1 and for Phase 8 in [ROADMAP.md](../../ROADMAP.md)
