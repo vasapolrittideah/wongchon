@@ -31,19 +31,19 @@ How humans and agents review a pull request: what an agent's review finds, what 
 
 **Reviewers split by role**
 
-How tools do it, in their own words:
+How tools do it, according to the companies that make them:
 
-- Claude Code's `code-review` plugin starts four agents: two check the rules in `CLAUDE.md`, and two look for bugs. Security is part of what one of the bug agents looks for. Other agents then check the findings, and each problem gets one comment.
+- Claude Code's `code-review` plugin starts four agents: two check the rules in `CLAUDE.md`, and two look for bugs. Security is part of what one of the bug agents looks for. Other agents then check the bugs that were found, and each problem gets one comment.
 - Claude Code's `pr-review-toolkit` plugin always runs a general reviewer. It adds others when the change needs them, such as one for tests when test files changed.
 - Cloudflare starts more agents for larger changes: one general reviewer for up to 10 lines, and all its specialists, including security, for more than 100 lines or any file that looks related to security. A coordinator keeps one copy of a problem that two agents found. In its first 30 days, a review cost $1.19 on average, from $0.20 for the smallest changes to $1.68 for a full review.
 
 What was measured:
 
 - One study compared agents split by role with one agent on 328 Java changes, in two pairs. In the first, one agent with the instructions of all 18 roles wrote more accurate comments than 18 agents, 55.8% against 48.6%. In the second, the split agents wrote more accurate comments, 74.9% against 63.6%, but fewer valid ones, 79.6% against 97.8%. They used about 29 and 10 times the tokens.
-- Another study split the check of 300 code changes into correctness, security, performance and style. The four agents did not judge measurably better than one general agent with the same model. Three runs of the general agent did about as well as the four. The agents noticed the same bugs, although each was told to look only at its own role.
-- Kodus, which sells a review tool, ran nine specialists beside its general agent on 30 pull requests with 250 known bugs. On average over 21 models, the share of bugs found rose by 8.7 points, the share of comments that were right fell by 10 points, and the cost was about 2.4 times as high.
+- Another study split the check of 300 code changes into correctness, security, performance and style. The four agents did not judge measurably better than one general agent with the same model. Three runs of the general agent did about as well as the four. The agents mostly noticed the same bugs, although each was told to look only at its own role.
+- Kodus, which sells a review tool, ran nine specialists beside its general agent on 30 pull requests with 250 known bugs. On average over 21 models, the share of bugs found rose by 8.7 points, the share of comments that matched a known bug fell by 10 points, and the cost was about 2.4 times as high.
 - On 265 changes that added a security flaw, Anthropic's security review found 7.7 points more flaws than the same model reviewing directly, at about ten times the median cost. It did not finish five of the changes, and those are left out. OpenAI's found 8.3 points fewer. Each was run with only one model.
-- In a study of a security reviewer on 144 commits, adding security rules and a list of known kinds of flaws raised the share of fully correct comments from 7.3% to 17.5%. The gain came from that knowledge, not from a separate role.
+- In a study of a security reviewer on 144 commits, adding security rules and a list of known kinds of flaws raised the share of fully correct comments from 7.3% to 17.5%. The reviewer had one agent that detects flaws and one that checks them. The study did not test these roles without that knowledge, so it does not show how much the roles added.
 
 **What the human reads**
 
@@ -110,7 +110,9 @@ These are the totals that Claude Code reported for three real reviews on the sam
 - The tokens in each round come from three pull requests of different sizes, and the instructions for the agents may have differed. The numbers for 33 and 34 were written down on the day of the review and cannot be checked again. They show a rough cost, not what makes a round cheaper.
 - The studies of repeated reviews use code, other models and different measures, so their percentages cannot be compared with each other or with ours. The ten scans looked for bugs in one project, and their extra findings were not confirmed. GitHub describes its own product.
 - We found no study that splits a review into description, code and security, or that splits the review of documents. We also found none that compares roles that may overlap with roles that must not.
-- The studies of reviewers split by role do not show how many problems a split review misses in a real pull request. The one with 328 changes used GPT-4o-mini, an old and small model, and a model judged the comments. The one with 300 changes gave the agents only the issue and the change, and measured only bugs in how the code works. Kodus ran each model once and did not compare the specialists with more general agents.
+- Two of the studies of reviewers split by role do not show how many problems a split review misses. The one with 328 changes used GPT-4o-mini, an old and small model, and a model judged the comments. The one with 300 changes gave the agents only the issue and the change, and measured only bugs in how the code works.
+- Kodus did not compare its specialists with more general agents. It ran each model once, and says that drawing the same 30 pull requests again moves the share of bugs found by about 20 points for one model. Claude Opus 5.5 helped to make the list of known bugs and also judged the comments. A comment on a real problem that was not in the list counted as wrong.
+- The study with 265 security flaws did not measure how many findings were false. Anthropic's security review reported 8.4 findings for each change, against 2.5 for the direct review. Their instructions and budgets differed too, so the study does not show that the separate review itself caused the gain.
 - We found no study of new findings in a second round on an almost unchanged pull request. Our rule for late findings is our own design.
 - We read most pages through a tool that summarises them, and some papers only in part.
 - No source sets a number of rounds for code review. Three is our own number.
