@@ -146,7 +146,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 |---|---|---|
 | Start in plan mode and commit `plan.md` | Change | Only for medium and large work, and the file never reaches `main` |
 | Update `plan.md` in the same commit when the work departs from it | Take | The agent stops and asks first if the work would depart from the spec, or from a high-risk plan that a person approved |
-| Ask what could break, what is riskiest and which options were left out. The plan is ready when someone who never saw the conversation could follow it | Later | Step 4.2, with the format of `plan.md` |
+| Ask what could break, what is riskiest and which options were left out. The plan is ready when someone who never saw the conversation could follow it | Later | Step 4.2 decides where the answers go, such as `spec.md` or the chat, and when a plan is ready. `plan.md` still holds only the plan |
 | Auto mode for routine work only | Change | Allowed for all work, but not required. A command that affects production, real data or the work of others always asks first |
 | `CLAUDE.md` of less than a page | Change | Short, with links to the details, and no fixed length, because the [evidence on length conflicts](../research/agents/rules-and-strong-models.md) |
 | A mistake that Claude makes twice goes into `CLAUDE.md` | Change | First a check that catches it. A rule only [if no tool can check it](../../REVIEW.md#who-checks-what) |
