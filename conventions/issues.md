@@ -102,9 +102,9 @@ Working on an issue means planning how to do it, or changing the repository for 
 - **The other work [needs no issue](#when-an-issue-is-required),** such as fixing a typo in an unrelated file: it still belongs in another session, whoever brought it up. The agent tells the person so.
 - **The session has no issue yet,** because it began with research or a discussion: it can open several issues, but works on only one of them.
 
-Claude Code's desktop app nests a session that an agent starts under the one that started it. The first session is then told each time the nested one ends a turn, and archiving the first can archive both. When an agent starts a session:
+Claude Code's desktop app nests a session that an agent starts under the one that started it. The first session is then told each time the nested one ends a turn, and archiving the first can archive both. This comes from the descriptions of the app's tools, and we have not tested it. See [claude-code-session-archiving.md](../docs/research/claude-code-session-archiving.md). When an agent starts a session:
 
-- **For another issue,** it gives the new session a worktree of its own and only what the work needs, not a copy of the conversation. It then moves the session to the top level at once. If it cannot, it asks the person to do so.
+- **For another issue, or for work that needs no issue,** it gives the new session a worktree of its own and only what the work needs, not a copy of the conversation. It then moves the session to the top level at once. If it cannot, it asks the person to do so.
 - **For the same issue,** the session may stay nested.
 
 Subagents belong to the session that started them. When the issue is finished, the agent asks whether to [archive its sessions](merging.md#archiving-the-sessions).
