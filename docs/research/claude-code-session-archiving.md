@@ -30,11 +30,11 @@ On December 27, 2026, we listed the sessions of this repository from a session i
 - Each of the 20 entries had a title, a folder and one pull request with its state. None had a field for the issue.
 - The pull request did not always identify the issue. Two sessions titled with different issue numbers had the same pull request, and another pull request appeared on three sessions.
 - The session had a tool that archives one session at a time and can also archive the current one, which ends the conversation. Its description says that a session that is still working is not archived.
-- The same description says that archiving a session also archives its side sessions, which are sessions started from it, if they share its worktree, or have finished and have no open pull request of their own. The documentation pages that we read do not mention this.
+- The same description says that archiving a session also archives its side sessions, if they share its worktree, or have finished and have no open pull request of their own. It does not say what a side session is. The descriptions of two related tools show that it is nested under another session, usually the one that started it, and that a person can also place a session there. The documentation pages that we read do not mention this.
 
 ## Limits of the evidence
 
-- We did not test archiving on any surface, or what it deletes.
+- We did not test archiving on any surface, or what it deletes. We also do not know whether a session that a person nested by hand is archived with the one above it.
 - We compared the sessions by title only, and did not read them to see which issues they worked on.
 - In the pages listed below, we found no way for Claude to archive a session on the web or in the terminal, and no way to find sessions by issue. We did not read the whole documentation.
 - We found no source that recommends archiving sessions when an issue is finished. That is our own choice.

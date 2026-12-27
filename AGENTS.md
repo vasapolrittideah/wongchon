@@ -37,7 +37,7 @@ Chats do not last, but files, issues, pull requests, comments and commits do. Wr
 
 ## How to work
 
-- Work on only [one issue in each session](conventions/issues.md#one-issue-in-each-session). If other work comes up, open an issue and leave it for a new session.
+- Work on only [one issue in each session](conventions/issues.md#one-issue-in-each-session). If other work comes up, open an issue if it needs one, and leave the work for a new session.
 - Work on each issue in a Git worktree of its own. Before you change the first file, [create the worktree](conventions/branches.md#one-worktree-for-each-branch) and enter it with `EnterWorktree`. The same section names the exceptions.
 - Research with a subagent before relying on outside facts, including ones you think you know. If you are a subagent, do the research yourself. List the links at the end of your reply.
 - Search however you like, but base each claim on the original source: official documentation, source code, a specification or the study itself. Use a blog post for its author's own experience, not as proof of a general fact. Open the page before citing it, and say so when the evidence is weak.

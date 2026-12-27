@@ -97,8 +97,9 @@ A session works on one issue only. There are no exceptions, not even for small i
 
 Working on an issue means planning how to do it, or changing the repository for it. A session may still read, open and update other issues.
 
-- **The agent finds other work:** it opens an issue and leaves the work for another session. If the work [needs no issue](#when-an-issue-is-required), such as fixing a typo in an unrelated file, it only tells the person.
+- **The agent finds other work:** it opens an issue and leaves the work for another session.
 - **A person asks for work on another issue:** the agent opens the issue if there is none, and asks the person to start a new session for it.
+- **The other work [needs no issue](#when-an-issue-is-required),** such as fixing a typo in an unrelated file: it still belongs in another session, whoever brought it up. The agent tells the person so.
 - **The session has no issue yet,** because it began with research or a discussion: it can open several issues, but works on only one of them.
 
 Subagents belong to the session that started them. When the issue is finished, the agent asks whether to [archive its sessions](merging.md#archiving-the-sessions).
