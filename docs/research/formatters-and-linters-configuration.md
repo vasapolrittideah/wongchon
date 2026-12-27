@@ -52,7 +52,7 @@ Tested on the same day and computer with ryl 0.31.0:
 
 Tested on 2026-12-27 with Biome 2.6.11 on the same computer, using our [biome.json](../../biome.json):
 
-- **Files:** it read `biome.json` and `.github/renovate.json`, and left YAML and Markdown alone. It ignored `.claude/worktrees/`, including a `biome.json` there.
+- **Files:** it read `biome.json` and `renovate.json`, and left YAML and Markdown alone. It ignored `.claude/worktrees/`, including a `biome.json` there.
 - **Mistakes:** it failed for a repeated key, and for an unknown setting in its own settings file.
 - **Files it does not know:** it passed over a `.json5` file with a repeated key and did not say so.
 - **Comments:** it removes the extra spaces that line up comments after values.

@@ -48,7 +48,7 @@ This covers tools that open a pull request when a newer version of a tool or Git
 
 Tested on 2026-12-27 with Renovate 45.54.6 and Node.js 24.24.0, on one Mac with Apple silicon.
 
-- **Settings:** `renovate-config-validator --strict` accepts [renovate.json](../../.github/renovate.json).
+- **Settings:** `renovate-config-validator --strict` accepts [renovate.json](../../renovate.json).
 - **What it finds:** `renovate --platform=local`, a dry run on the files of a folder, found every tool in `mise.toml`, both actions, the runner image and the `version` input for mise. It looks up new versions on GitHub only with a token.
 - **What it would open here:** one pull request, `chore: update tools and actions`, for arbitre, Biome, tombi and `jdx/mise-action`. It would wait, because every new version was less than seven days old.
 - **Titles:** the dry run does not print them, so we added one line to our copy of Renovate that saved them. On a copy of this repository with older versions, it planned that same title for small updates, and one pull request for each major version, such as `chore: update lefthook to 2.3.3` and `chore: update actions/checkout to v7.0.1`. These titles pass our check.
@@ -78,6 +78,6 @@ Read on 2026-12-27 by a research subagent.
 
 ## Used by
 
-- [renovate.json](../../.github/renovate.json) and [COMMANDS.md](../../COMMANDS.md#updates-from-renovate)
+- [renovate.json](../../renovate.json) and [COMMANDS.md](../../COMMANDS.md#updates-from-renovate)
 - The limits for bots in [branches.md](../../conventions/branches.md)
 - The note for step 1.7 on Dependabot alerts in [ROADMAP.md](../../ROADMAP.md)

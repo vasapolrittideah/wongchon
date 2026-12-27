@@ -63,7 +63,7 @@ A new project still has all six commands. One with nothing to run prints a messa
 - `format` leaves four mistakes for you to fix, because its own fix could hide a real problem: a skipped heading level, a second main heading, a code block without a language, and a table row with a missing or extra cell. `lint` reports them.
 - `format`, `format:check` and `lint` need a network connection. tombi downloads the lists of allowed settings and keeps them for a day. Without them the commands fail instead of skipping the check.
 - `lint` misses some mistakes in a workflow, so check these by eye: a misspelled input of an action that arbitre does not know, such as `jdx/mise-action`, and a version in a comment that does not match the commit ID beside it.
-- `lint` finds broken JSON and repeated keys, but not a misspelled setting in `.github/renovate.json`. To check the settings, run `npx --package renovate renovate-config-validator --strict --no-global .github/renovate.json`, which needs Node.js.
+- `lint` finds broken JSON and repeated keys, but not a misspelled setting in `renovate.json`. To check the settings, run `npx --package renovate renovate-config-validator --strict --no-global renovate.json`, which needs Node.js.
 - Biome does not read `.json5` files, so use `.json`, or `.jsonc` if the file needs comments.
 - `lint` does not check the shell commands in a workflow beyond their syntax. Keep them to a single command, such as `mise run check`. Before writing longer ones, pin shellcheck in `mise.toml` and change `--shellcheck=` in the `lint` command to `--shellcheck=shellcheck`. The empty value turns it off.
 - A Mac with an Intel chip is not supported, because ryl has no version for it.
@@ -72,7 +72,7 @@ A new project still has all six commands. One with nothing to run prints a messa
 
 ### Updates from Renovate
 
-[Renovate](https://docs.renovatebot.com/), a GitHub app from the company Mend, opens pull requests for new versions of the tools in `mise.toml` and of the actions in the workflows. Its settings are in [.github/renovate.json](.github/renovate.json).
+[Renovate](https://docs.renovatebot.com/), a GitHub app from the company Mend, opens pull requests for new versions of the tools in `mise.toml` and of the actions in the workflows. Its settings are in [renovate.json](renovate.json).
 
 - It opens pull requests on Mondays, Bangkok time, and takes only versions that have been out for at least seven days.
 - Small updates come together in one pull request. Each major version gets its own. At most two are open at once.
