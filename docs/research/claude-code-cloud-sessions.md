@@ -24,7 +24,7 @@ Claude Code can run on a person's computer or in the cloud. This file covers the
 **Scheduled tasks**
 
 - A cloud scheduled task, formerly called a routine, is a saved prompt that starts a cloud session on a schedule, from an API call or from an event on GitHub. The shortest interval is one hour. The feature is in research preview.
-- Each run clones the repository and starts from the default branch, unless the prompt says otherwise. It pushes to a branch that starts with `claude/`, unless the prompt names another. Only GitHub's own branch rules limit where it can push.
+- Each run clones the repository and starts from the default branch, unless the prompt says otherwise. A run that a pull request in the task's first repository started begins from the last commit of that pull request instead. A run pushes to a branch that starts with `claude/`, unless the prompt names another. Only GitHub's own branch rules limit where it can push.
 - It can open pull requests. Its commits and pull requests carry the GitHub account of the person who created the task.
 - Nobody chooses a permission mode. A run normally starts in auto mode, where a second model allows or blocks actions, and can still stop to wait for an answer. The saved prompt does not count as approval for what the run does.
 - The result "Succeeded" says how the session ended, not that the work was done.
@@ -47,7 +47,7 @@ GitHub shows "with Claude" next to the person's name when the `claude` app is re
 
 - The closing line alone does not show where a post was made. Our own pull requests use the first line, but they are posted with `gh` on a computer, and GitHub records no app for them.
 - We tested nothing in a cloud session. Parts of the documentation were read through a tool that summarises pages.
-- Cherny's list is one person's experience. The thread does not say how the results are reviewed, how many changes come out of it or how often a run goes wrong.
+- Cherny's list is one person's experience. Cherny writes in the same thread that Claude does most of the code reviews and pull request approvals at Anthropic, so the tasks run where a person does not approve most changes. The thread does not say how the results of scheduled tasks in particular are reviewed, how many changes come out of it or how often a run goes wrong.
 - Scheduled tasks are in preview, so the limits and names can change.
 - We found no supported way for a local session to post through the `claude` app, but we did not read every page.
 - The documentation we read does not say whether a cloud session can use the memory that Claude Code keeps on a computer.
@@ -60,7 +60,7 @@ Read on 2026-12-25 by research subagents. The sources on scheduled tasks were re
 - [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web), [cloud environments](https://code.claude.com/docs/en/cloud-environments) and [settings](https://code.claude.com/docs/en/settings)
 - [A GitHub App that acts for a person](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-with-a-github-app-on-behalf-of-a-user) and [its tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
 - [Cloud scheduled tasks](https://code.claude.com/docs/en/routines), [the ways to schedule work](https://code.claude.com/docs/en/scheduled-tasks), [scheduled tasks in the desktop app](https://code.claude.com/docs/en/desktop-scheduled-tasks) and [best practices](https://code.claude.com/docs/en/best-practices)
-- [How I use Claude Code today](https://x.com/bcherny/status/2135821781680509089), a thread on X by Boris Cherny from December 24, 2026, post 5
+- [How I use Claude Code today](https://x.com/bcherny/status/2135821781680509089), a thread on X by Boris Cherny from December 24, 2026, posts 5 and 9
 
 ## Used by
 
