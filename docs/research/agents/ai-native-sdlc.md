@@ -306,7 +306,7 @@ We started the scripts by hand, not from Claude Code. The page itself warns that
 - The page and the PDF were compared by script, and each difference was then checked by eye. Differences in indentation or text style inside the examples may have been missed.
 - Plans and the status of beta features change often. The table shows what the documentation said on 2026-12-27.
 
-What Wongchon takes from the articles is not decided here. It is the subject of Step 2.1 in the [roadmap](../../../ROADMAP.md).
+What Wongchon takes from the articles is in [decision record 0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md).
 
 ## Sources
 
@@ -322,6 +322,7 @@ For plans and beta features, read in part on 2026-12-27:
 
 ## Used by
 
+- [Decision record 0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md), on what Wongchon takes from both articles
 - The purpose and structure in [README.md](../../../README.md)
 - The rules for large work in [conventions/issues.md](../../../conventions/issues.md)
 - Phases 2 to 4 of [ROADMAP.md](../../../ROADMAP.md)
