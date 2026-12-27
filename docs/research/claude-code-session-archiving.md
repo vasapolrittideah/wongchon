@@ -26,17 +26,38 @@ What happens when a Claude Code session is archived in the desktop app, on the w
 
 ## What we observed
 
-On December 27, 2026, we listed the sessions of this repository from a session in the desktop app. We archived nothing.
+On December 27, 2026, we worked from a session in the desktop app, version 20.3155.1, on a Mac.
+
+**The list of sessions and the tools**
 
 - Each of the 20 entries had a title, a folder and one pull request with its state. None had a field for the issue.
 - The pull request did not always identify the issue. Two sessions titled with different issue numbers had the same pull request, and another pull request appeared on three sessions.
 - The session had a tool that archives one session at a time and can also archive the current one, which ends the conversation. Its description says that a session that is still working is not archived.
 - The same description says that archiving a session also archives its side sessions, if they share its worktree, or have finished and have no open pull request of their own. It does not say what a side session is. The descriptions of two related tools show that it is nested under another session, usually the one that started it, and that a person can also place a session there. The documentation pages that we read do not use the term, and do not say that a nested session is archived with the one above it.
-- The session also had tools that start a session and move one to the top level. We read their descriptions and used neither. A new session gets either a brief or a copy of the whole conversation. It is nested under the session that started it, which is told when the new one ends a turn. Moving it to the top level stops both that and being archived together. The tool refuses to move a session that a person placed there, or one that shares another session's worktree.
+- The session also had tools that start a session and move one to the top level. According to their descriptions, a new session gets either a brief or a copy of the whole conversation. It is nested under the session that started it, which is told when the new one ends a turn. Moving it to the top level stops both that and being archived together. The tool refuses to move a session that a person placed there, or one that shares another session's worktree.
+
+**A test with throwaway sessions**
+
+We started two sessions, and one of them, the parent, started four more. Then we archived the parent with the tool:
+
+| Session under the parent | What happened to it |
+|---|---|
+| Finished, with a worktree of its own | Archived with the parent |
+| Finished, in the parent's worktree | Archived with the parent |
+| Waiting for an answer to a question from the `AskUserQuestion` tool | Not archived. It moved under the session above the parent |
+| Finished, but moved to the top level before | Not archived |
+
+- Moving a session to the top level worked at once, also while it was still working. The session that started it got no report when it finished. The parent, which had stayed nested, did report.
+- The parent had ended its turn, but started working again by itself when its nested sessions finished.
+- When we archived the waiting session directly, the tool did so without a warning.
+- Unarchive brought a session back with its conversation. It did not come back to its archived parent, but moved under the session above.
+- About two minutes after archiving, the worktree folders were still there, including an ignored file, but no longer had a branch checked out. The branches were still there too. We then removed both by hand.
 
 ## Limits of the evidence
 
-- We did not test archiving on any surface, or what it deletes. We also do not know whether a session that a person nested by hand is archived with the one above it.
+- The test was one run with small sessions that did no real work. We did not test the web or the terminal, a session with uncommitted changes or an open pull request, archiving the current session, or one that a person nested by hand.
+- We do not know when the app deletes the worktree of an archived session, because we removed ours after a few minutes.
+- A session that ends its turn with a question in plain text is probably idle to the app, like a finished one. We did not test this.
 - We compared the sessions by title only, and did not read them to see which issues they worked on.
 - In the pages listed below, we found no way for Claude to archive a session on the web or in the terminal, and no way to find sessions by issue. We did not read the whole documentation.
 - We found no source that recommends archiving sessions when an issue is finished. That is our own choice.
