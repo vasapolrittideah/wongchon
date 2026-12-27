@@ -6,7 +6,7 @@ What others may do with a public GitHub repository that has no licence, and what
 
 - GitHub says that nobody has to choose a licence. Without one, ordinary copyright applies: the owner keeps all rights, and nobody else may copy, distribute or build on the work.
 - Under GitHub's terms of service, other people on GitHub may still view and fork a public repository.
-- GitHub strongly encourages an open source licence for an open source project, in a file at the root of the repository.
+- GitHub strongly encourages an open source licence for an open source project. It advises including the licence file, and says that most people put it at the root of the repository.
 - agent-skills has the MIT licence. It allows use, changes and distribution, on the condition that its copyright notice and the text of the licence go with every copy or substantial part.
 
 ## Limits of the evidence

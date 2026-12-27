@@ -14,6 +14,7 @@ How a Claude Code plugin can depend on another plugin, how a new version of a pl
 **Updates**
 
 - Claude Code copies most plugins from a marketplace into a folder of its own, `~/.claude/plugins/cache/`, with one folder for each version. A new version gets a new folder.
+- A plugin also has a folder for its own data, in `~/.claude/plugins/data/`, which is kept when the plugin is updated. By default, Claude Code deletes it when the last installation of the plugin is removed.
 - If a plugin states a `version`, people stay on their copy until that text changes. If neither the plugin nor its marketplace entry states one, a plugin from Git takes its version from the commit.
 - Automatic updates are on by default for Anthropic's official marketplaces and for those added from claude.ai, and off for most others. A person or a settings file can change this for each marketplace.
 - The pages that we read do not say what happens to files that a plugin has written into a person's project.

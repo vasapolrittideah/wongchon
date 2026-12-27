@@ -63,7 +63,7 @@ Wongchon fixes only where its own files go. The agent proposes a code structure 
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
 | 5.1 | Claude Code plugins | What a plugin can and cannot enforce | Not started |
-| 5.2 | GitHub Actions and checks | Which of the rules that nothing checks on GitHub yet can be checked there, and what replaces those checks in a private repository on GitHub's Free plan | Not started |
+| 5.2 | GitHub Actions and checks | Which of the rules that nothing checks on GitHub yet can be checked there, and what stops a merge when a check fails in a private repository on GitHub's Free plan, where [no ruleset is available](conventions/repository-settings.md#without-a-ruleset) | Not started |
 | 5.3 | Rules and mechanisms | Each rule matched to a mechanism and a check point, then Wongchon's tech stack, the linters and formatters for its code, and the full folder structure | Not started |
 | 5.4 | Setup and updates | How a project gets what Step 4.5 lists, and how it later gets changed rules without losing its own changes | Not started |
 
