@@ -1,6 +1,6 @@
 # Dependency updaters
 
-This covers tools that open a pull request when a newer version of a tool or GitHub Action is available: how Renovate can run, what it can update here, its pull request titles and its timing, and whether Dependabot supports mise.
+This covers tools that open a pull request when a newer version of a tool or GitHub Action is available: how Renovate can run, what it can update here, its pull request titles and its timing, whether Dependabot supports mise, and how Dependabot alerts work together with Renovate.
 
 ## What the sources say
 
@@ -37,12 +37,20 @@ This covers tools that open a pull request when a newer version of a tool or Git
 - `schedule:weekly` means Monday before 04:00, which a daily run can miss every week. By default, ten pull requests can be open at once.
 - `minimumReleaseAge` makes Renovate wait until a version has been out for some time. It is off by default. We found no general advice on the number of days. Security updates do not wait.
 - If a ruleset requires the latest `main`, Renovate rebases its open branches after each merge.
-- Security updates need Dependabot alerts to be turned on. They ignore the schedule and the limits.
+- Security updates need Dependabot alerts and the dependency graph to be turned on. They ignore the schedule and the limits, and take the lowest version with the fix. If the alerts are off, Renovate does not warn about it.
 - `config:recommended` opens an issue that lists all updates, called the dependency dashboard. It can be turned off.
 
 **Dependabot**
 
 - mise is not on its list of supported tools. An issue and a pull request to add it are open, and in November 2026 the maintainers could not say when they would continue.
+
+**Dependabot alerts**
+
+- There are three separate features. Alerts only warn. Security updates open a pull request for an alert, also without a `dependabot.yml`. Version updates keep everything current.
+- Turning alerts on through the API also turns on the dependency graph, which is the list of dependencies that GitHub reads from files. The description of the call does not mention security updates, which have a call of their own.
+- GitHub creates no alerts for an action pinned to a commit ID, only for one named by a version. mise is not on the list of files that the dependency graph reads. npm, pip, Go, Cargo and others are.
+- The hosted Renovate app has permission to read the alerts.
+- Renovate's page on security updates does not mention Dependabot's own. In one project that had both, an issue from December 2026 names two updates for which each tool opened a pull request, and proposes turning Dependabot's off.
 
 ## What we observed
 
@@ -61,11 +69,12 @@ Tested on 2026-12-27 with Renovate 45.54.6 and Node.js 24.24.0, on one Mac with 
 - The hosted app was not run. We do not know how it handles version 5 of the format of `mise.lock`, or whether `mise lock` works for arbitre there. mise's list of what works in its safe mode does not name packslip, which arbitre uses.
 - No pull request from Renovate has been opened here yet. The dry run does not show how it updates `mise.lock`.
 - That `GITHUB_TOKEN` cannot change workflow files is our reading of two pages, not a direct statement.
+- We have not seen Renovate open a security update, and found no advice from Renovate on using it together with Dependabot security updates.
 - Many of these facts come from the `main` branch of Renovate's source code, and the hosted app can run an older version.
 
 ## Sources
 
-Read on 2026-12-27 by a research subagent.
+Read on 2026-12-27 by research subagents. The agent that added the part on Dependabot alerts checked it against the source of GitHub's and Renovate's documentation, except for the permission of the app and what Renovate does when the alerts are off.
 
 - Running Renovate: [hosted app](https://docs.renovatebot.com/mend-hosted/overview/), [permissions](https://docs.renovatebot.com/security-and-permissions/), [how often the app runs](https://docs.renovatebot.com/mend-hosted/job-scheduling/), [settings of the app](https://docs.renovatebot.com/mend-hosted/hosted-apps-config/), [GitHub tokens](https://docs.renovatebot.com/modules/platform/github/), [the action](https://github.com/renovatebot/github-action/blob/main/README.md), [by hand](https://docs.renovatebot.com/getting-started/running/) and [the local dry run](https://docs.renovatebot.com/modules/platform/local/)
 - GitHub: [`GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token), [its permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax), [cost](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [lock files for actions](https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/)
@@ -75,9 +84,11 @@ Read on 2026-12-27 by a research subagent.
 - Titles: [settings](https://docs.renovatebot.com/configuration-options/), [code for titles](https://github.com/renovatebot/renovate/blob/main/lib/workers/repository/updates/generate.ts), [closing a pull request](https://github.com/renovatebot/renovate/blob/main/lib/workers/repository/finalize/prune.ts) and [the first pull request](https://docs.renovatebot.com/getting-started/installing-onboarding/)
 - Timing: [schedules](https://docs.renovatebot.com/presets-schedule/), [minimum release age](https://docs.renovatebot.com/key-concepts/minimum-release-age/), [dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) and [detecting a ruleset](https://github.com/renovatebot/renovate/blob/main/lib/modules/platform/github/index.ts)
 - Dependabot: [supported tools](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories), [issue 12320](https://github.com/dependabot/dependabot-core/issues/12320) and [pull request 14500](https://github.com/dependabot/dependabot-core/pull/14500)
+- Dependabot alerts: [about alerts](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts), [security updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates), [files that the dependency graph reads](https://docs.github.com/en/code-security/reference/supply-chain-security/dependency-graph-supported-package-ecosystems) and [the API description](https://github.com/github/rest-api-description/blob/main/descriptions/api.github.com/api.github.com.json)
+- Renovate and alerts: [`vulnerabilityAlerts`](https://docs.renovatebot.com/configuration-options/#vulnerabilityalerts), [its code for reading alerts](https://github.com/renovatebot/renovate/blob/main/lib/modules/platform/github/index.ts) and [the project with both tools](https://github.com/konflux-ci/build-definitions/issues/3945)
 
 ## Used by
 
 - [renovate.json](../../renovate.json) and [COMMANDS.md](../../COMMANDS.md#updates-from-renovate)
 - The limits for bots in [branches.md](../../conventions/branches.md)
-- The note for step 1.7 on Dependabot alerts in [ROADMAP.md](../../ROADMAP.md)
+- The security features in [conventions/repository-settings.md](../../conventions/repository-settings.md#security-features)
