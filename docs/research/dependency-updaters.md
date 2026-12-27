@@ -64,6 +64,8 @@ Tested on 2026-12-27 with Renovate 45.54.6 and Node.js 24.24.0, on one Mac with 
 - **Tags:** without the patterns in our settings, it missed Biome without a warning, and wrote arbitre and betterleaks with a `v`, such as `v3.1.0`, which `mise.toml` does not use.
 - **Limits of the dry run:** it never runs `mise lock` or creates a branch.
 
+On the same day we turned on Dependabot alerts in this repository through the API, with Dependabot security updates off. Three seconds later, and again after we had sent the call that turns them off, the API still showed security updates as off. There were no alerts.
+
 ## Limits of the evidence
 
 - The hosted app was not run. We do not know how it handles version 5 of the format of `mise.lock`, or whether `mise lock` works for arbitre there. mise's list of what works in its safe mode does not name packslip, which arbitre uses.

@@ -24,7 +24,7 @@ What GitHub does about secrets in a public repository, and what it advises after
 
 ## What we observed
 
-On 2026-12-26 GitHub's API showed both secret scanning and push protection as enabled in this repository, and the search for other patterns, such as private keys, as disabled.
+On 2026-12-26 GitHub's API showed both secret scanning and push protection as enabled in this repository, and the search for other patterns, such as private keys, as disabled. On 2026-12-27 it still showed the same.
 
 ## Limits of the evidence
 
