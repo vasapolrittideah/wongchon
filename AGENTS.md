@@ -52,7 +52,7 @@ When the human has asked for a piece of work or agreed to it, carry it through u
 - Create the branch, commit and push.
 - Open the pull request when the work is finished.
 - Run every round of the [agent's review](conventions/pull-requests.md#the-agents-review), post the findings, fix them and reply.
-- Set the status of the issue, update the branch from `main`, and clean up after a merge.
+- Set the status of the issue, [tick its acceptance criteria](conventions/issues.md#ticking-the-acceptance-criteria), update the branch from `main`, and clean up after a merge.
 
 Before each push, and before posting an issue, a pull request or a comment, read the text for secrets, names and other private information. The scan for secrets does not find names, and [does not read what you post](conventions/secrets.md).
 

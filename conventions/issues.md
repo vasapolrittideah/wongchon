@@ -85,7 +85,7 @@ Large work also gets an `intent.md`, which holds what is wanted and why. The par
 1. Open the parent issue, and a first sub-issue for writing `intent.md`.
 2. When `intent.md` is merged, split the rest of the work into sub-issues.
 3. Give each sub-issue its own branch and pull request.
-4. When every sub-issue is closed, a human checks the parent's acceptance criteria and then closes it.
+4. When every sub-issue is closed, a human checks the parent's acceptance criteria and then closes it. The agent [ticks them](#ticking-the-acceptance-criteria) once the human confirms in chat that they are met.
 
 ## Work that waits for other work
 
@@ -118,6 +118,25 @@ GitHub gives every new issue a status and changes most of them by itself. The ag
 Read the status from the issue itself, as above. Search can be a little behind.
 
 Do not set `Draft` or `Todo` yourself, because we have not given them a use yet. Never set `Done` by hand, because that closes the issue.
+
+## Ticking the acceptance criteria
+
+The author agent ticks the acceptance criteria in the issue after the [agent's review](pull-requests.md#the-agents-review) ends, and before it tells the human that the pull request is ready to merge. If the change skips that review, it ticks them after its own check.
+
+A tick means that an agent checked the criterion and saw that it is met. In a [parent issue](#large-work), it means that a human checked the criterion and confirmed it in chat. A tick is not an approval. That is still the human's decision to merge.
+
+- Tick only what you checked on the latest commit, or what the human confirmed in a parent issue. Never tick a box because the work should have met it.
+- If a criterion is not met, [stop and ask the human](pull-requests.md#before-asking-for-review).
+- If a criterion can only be checked after the merge, leave it unticked and write it as `NOT TESTED` under [Verification](pull-requests.md#verification). Check it after the merge, then tick it, or tell the human if it is not met.
+- If a later commit affects a criterion, check it again. Remove the tick if it is no longer met.
+
+`gh` has no command for a single box, so it replaces the whole text of the issue. Read the issue again just before the change, or you can overwrite what someone else has just written. Change only the boxes:
+
+```bash
+gh issue view 42 --json body --jq .body > issue.md
+# In issue.md, change "- [ ]" to "- [x]" for each criterion that is met
+gh issue edit 42 --body-file issue.md
+```
 
 ## Choosing the next issue
 
@@ -152,4 +171,4 @@ Leave out `--parent` and `--blocked-by` when they do not apply. When an agent wr
 
 If the command fails, check whether the issue exists before running it again. `gh` creates the issue first, then sets its type and links, so a second run can create a duplicate.
 
-**Why:** one issue for each pull request keeps a clear path from a commit back to the reason for it. Clear criteria tell an agent when to stop and a reviewer what to check. Saying what each source is used for lets a reader check one statement without opening every link. GitHub allows only one type for each issue, so an issue cannot be marked as two sorts of work. The status shows the one thing GitHub cannot see by itself, which is work that has started but has no pull request yet. The board shows the issues directly, while a GitHub Project must first be set up to add them and follow their status. A second tracker would be another record to keep correct. Priority is left out because the milestone and Blocked by already say most of what comes next.
+**Why:** one issue for each pull request keeps a clear path from a commit back to the reason for it. Clear criteria tell an agent when to stop and a reviewer what to check. Saying what each source is used for lets a reader check one statement without opening every link. GitHub allows only one type for each issue, so an issue cannot be marked as two sorts of work. The status shows the one thing GitHub cannot see by itself, which is work that has started but has no pull request yet. The boxes are ticked after the agent's review because an agent tends to call its own work finished too early, and by then a second agent has compared the change with the criteria. The board shows the issues directly, while a GitHub Project must first be set up to add them and follow their status. A second tracker would be another record to keep correct. Priority is left out because the milestone and Blocked by already say most of what comes next.
