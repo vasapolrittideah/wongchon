@@ -97,4 +97,4 @@ Found on 2026-12-26 by a research subagent. We then checked every number and cla
 
 ## Used by
 
-- The notes for steps 2.3, 3.3, 4.2, 4.6 and 6.2 in [ROADMAP.md](../../../ROADMAP.md)
+- The notes for steps 2.2, 3.3, 4.2, 4.6 and 6.2 in [ROADMAP.md](../../../ROADMAP.md)

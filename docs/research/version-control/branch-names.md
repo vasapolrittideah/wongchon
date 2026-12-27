@@ -77,4 +77,4 @@ Read on 2026-12-25 by research subagents.
 ## Used by
 
 - The name rules in [conventions/branches.md](../../../conventions/branches.md)
-- The note on branch name checks for step 5.3 in [ROADMAP.md](../../../ROADMAP.md)
+- The note on branch name checks for step 5.2 in [ROADMAP.md](../../../ROADMAP.md)

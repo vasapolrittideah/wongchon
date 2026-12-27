@@ -32,16 +32,16 @@ These rules come first because all later work depends on them.
 
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
-| 2.1 | Source articles | Both [articles that Wongchon is founded on](docs/research/agents/ai-native-sdlc.md#sources) read in full | Not started |
-| 2.2 | Similar tools | A decision to depend on agent-skills, adapt parts of it, or write our own, with a decision record | Not started |
-| 2.3 | Principles and scope | Written principles and limits for Wongchon | Not started |
+| 2.1 | Source articles | A decision on what Wongchon takes from the two [articles that it is founded on](docs/research/agents/ai-native-sdlc.md), what it changes and what it leaves out | Not started |
+| 2.2 | Principles and scope | Written principles and limits for Wongchon | Not started |
+| 2.3 | Similar tools | A decision to depend on agent-skills, adapt parts of it, or write our own, with a decision record, and a licence for Wongchon | Not started |
 
 ## Phase 3: The cycle
 
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
 | 3.1 | Stages | The six stages of Anthropic's [AI-native SDLC playbook](docs/research/agents/ai-native-sdlc.md) adapted to solo developers and small teams, with handoffs | Not started |
-| 3.2 | Human checkpoints | Where a human must decide, based on risk level | Not started |
+| 3.2 | Human checkpoints | Where a human must decide, based on risk level. Starts from the list that agents [follow now](AGENTS.md#when-to-ask) | Not started |
 | 3.3 | Agent workflow | The steps an agent follows for one issue, from start to finish, including when it stops and asks | Not started |
 | 3.4 | Sample task | One task walked through the whole cycle on paper | Not started |
 
@@ -50,10 +50,10 @@ These rules come first because all later work depends on them.
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
 | 4.1 | Plan and Design | Formats for intent and spec. A new project states its tech stack and intended structure before Build | Not started |
-| 4.2 | Build | Rules for plans, worktrees and correcting repeated mistakes | Not started |
-| 4.3 | Test | What counts as evidence, a definition of done, a measurable quality bar, and the common commands every project needs | Not started |
+| 4.2 | Build | Rules for plans, and a check that the rules we have for [worktrees](conventions/branches.md#one-worktree-for-each-branch) and for [problems that come back](REVIEW.md#who-checks-what) are enough | Not started |
+| 4.3 | Test | What counts as evidence besides the [common commands](COMMANDS.md), a definition of done, and a measurable quality bar | Not started |
 | 4.4 | Deploy and Maintain | Versioning, releases, and how production signals become new work | Not started |
-| 4.5 | Documents for adopters | Which documents Wongchon sets up in a project, and where its own files go | Not started |
+| 4.5 | What each project needs | Which documents, settings and tools Wongchon sets up in a project, and where its own files go | Not started |
 | 4.6 | Review of phase 1 | Git and GitHub rules updated to match the later decisions | Not started |
 
 Wongchon fixes only where its own files go. The agent proposes a code structure that follows the conventions of the project's stack, and a human approves it before Build.
@@ -63,8 +63,9 @@ Wongchon fixes only where its own files go. The agent proposes a code structure 
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
 | 5.1 | Claude Code plugins | What a plugin can and cannot enforce | Not started |
-| 5.2 | GitHub Actions and checks | What automated checks can enforce | Not started |
+| 5.2 | GitHub Actions and checks | Which of the rules that nothing checks on GitHub yet can be checked there, and what stops a merge when a check fails in a private repository on GitHub's Free plan, where [no ruleset is available](conventions/repository-settings.md#without-a-ruleset) | Not started |
 | 5.3 | Rules and mechanisms | Each rule matched to a mechanism and a check point, then Wongchon's tech stack, the linters and formatters for its code, and the full folder structure | Not started |
+| 5.4 | Setup and updates | How a project gets what Step 4.5 lists, and how it later gets changed rules without losing its own changes | Not started |
 
 ## Phase 6: Trial design
 
@@ -85,22 +86,12 @@ These phases are split into steps when we reach them.
 
 ## Documents created when needed
 
-Create each document when its condition is met, not before.
+Create each document when its condition is met, not before. Then remove its row.
 
 | Document | Create it when | Expected |
 |---|---|---|
-| [GLOSSARY.md](GLOSSARY.md) | The meaning of the first ambiguous term is agreed | Created in Step 1.1 |
-| [conventions/branches.md](conventions/branches.md) | The branch rules are agreed | Created in Step 1.2 from the Step 1.1 rules |
-| [conventions/merging.md](conventions/merging.md) | The merge rules are agreed | Created in Step 1.2 from the Step 1.1 rules |
-| [conventions/issues.md](conventions/issues.md) | The issue format is agreed | Created in Step 1.2 |
-| [conventions/labels.md](conventions/labels.md) | The label rules are agreed | Created in Step 1.2 |
-| [conventions/commits.md](conventions/commits.md) | The commit message format is agreed | Created in Step 1.3 |
-| [conventions/pull-requests.md](conventions/pull-requests.md) | The pull request format is agreed | Created in Step 1.4 |
-| [REVIEW.md](REVIEW.md) | The first rule that applies only to review is agreed | Created in Step 1.4 |
-| [conventions/milestones.md](conventions/milestones.md) | The milestone rules are agreed | Created in Step 1.5 |
-| [COMMANDS.md](COMMANDS.md) | The common commands are agreed | Created in Step 1.6 |
-| [conventions/repository-settings.md](conventions/repository-settings.md) | The first settings that every repository needs are agreed | Created in Step 1.7 |
-| `docs/decisions/` | The first decision meets the test for a decision record above | Step 2.2 at the latest |
+| `docs/decisions/` | The first decision meets the test for a decision record above | Step 2.3 at the latest |
+| `LICENSE` | The licence is chosen | Step 2.3 |
 | `CONSTRAINTS.md` | We decide to use it, and there is code to measure | After Step 4.5 |
 | `ARCHITECTURE.md` | There is a system structure to describe | After Step 5.3 |
 | `docs/installation.md` | There is a plugin to install | Phase 7 |
@@ -108,12 +99,15 @@ Create each document when its condition is met, not before.
 
 ## Notes for later steps
 
-- **2.2:** when deciding how far to rely on agent-skills, include its `constraint-driven-development` skill. Choose the format for decision records and write the first one here, unless an earlier step already needed one.
-- **2.2:** the maintainer has used agent-skills in other projects. Its stages and content worked well. It recommends some Git and review rules but does not fix them, so each project still had to settle its own. Weigh this when choosing between depending on it, adapting it and writing our own, and check where its advice conflicts with our rules, such as on [squash merging](docs/research/pull-requests/merge-methods.md).
-- **2.2:** what agent-skills and BMAD-METHOD cover, what they leave open and the problems reported about agent-skills are in [agents/agent-skills-and-similar-tools.md](docs/research/agents/agent-skills-and-similar-tools.md). It also has a critique of tools such as spec-kit, which matters again in Step 4.1.
-- **2.2:** when choosing the format for decision records, decide too whether a record that is replaced stays or is deleted, because the sources disagree. See [documents/decision-records.md](docs/research/documents/decision-records.md).
-- **2.3:** turn [why Wongchon exists](README.md#why-it-exists) and [which projects it fits](README.md#which-projects-it-fits) into principles. Decide whether adopters may adjust anything, such as the 400 changed lines at which a pull request is split or explained, or nothing at all.
-- **2.3:** decide whether to adopt this principle: be strict about results and approval points, and leave the way of working to the agent. The evidence is mixed, and we found no study of the newest models. Boris Cherny, who created Claude Code, describes working in a similar way: naming the goal, the data to use and how thorough to be, but not the steps. This is one person's experience, not a measurement. See [agents/rules-and-strong-models.md](docs/research/agents/rules-and-strong-models.md).
+- **2.1:** a subagent has read the whole text of both articles, but not the images or the PDF. Look at those before deciding what to leave out. See [agents/ai-native-sdlc.md](docs/research/agents/ai-native-sdlc.md).
+- **2.2:** turn [why Wongchon exists](README.md#why-it-exists) and [which projects it fits](README.md#which-projects-it-fits) into principles. Decide whether adopters may adjust anything, such as the 400 changed lines at which a pull request is split or explained, or nothing at all.
+- **2.2:** decide whether to adopt this principle: be strict about results and approval points, and leave the way of working to the agent. The evidence is mixed, and we found no study of the newest models. Boris Cherny, who created Claude Code, describes working in a similar way: naming the goal, the data to use and how thorough to be, but not the steps. This is one person's experience, not a measurement. See [agents/rules-and-strong-models.md](docs/research/agents/rules-and-strong-models.md).
+- **2.3:** when deciding how far to rely on agent-skills, include its `constraint-driven-development` skill. Choose the format for decision records and write the first one here, unless an earlier step already needed one.
+- **2.3:** the maintainer has used agent-skills in other projects. Its stages and content worked well. It recommends some Git and review rules but does not fix them, so each project still had to settle its own. Weigh this when choosing between depending on it, adapting it and writing our own, and check where its advice conflicts with our rules, such as on [squash merging](docs/research/pull-requests/merge-methods.md).
+- **2.3:** what agent-skills and BMAD-METHOD cover, what they leave open and the problems reported about agent-skills are in [agents/agent-skills-and-similar-tools.md](docs/research/agents/agent-skills-and-similar-tools.md). It also has a critique of tools such as spec-kit, which matters again in Step 4.1.
+- **2.3:** when choosing the format for decision records, decide too whether a record that is replaced stays or is deleted, because the sources disagree. See [documents/decision-records.md](docs/research/documents/decision-records.md).
+- **2.3:** judge each option by the principles from Step 2.2. A Claude Code plugin can depend on another plugin, but if that plugin is in another marketplace, the marketplace of Wongchon must allow it. See [agents/claude-code-plugin-dependencies-and-updates.md](docs/research/agents/claude-code-plugin-dependencies-and-updates.md).
+- **2.3:** choose the licence together with the tools, because text that we adapt from another project brings the conditions of its licence with it. Until then, others may view and fork this public repository, but not reuse it. See [documents/licences.md](docs/research/documents/licences.md).
 - **3.1:** when sources disagree about the stages, the structure of Anthropic's [AI-native SDLC playbook](docs/research/agents/ai-native-sdlc.md) leads. Other tools supply practices within a stage.
 - **3.2:** decide how to mark an issue as ready for an agent to start, together with the points where a human must approve. Compare a label with GitHub's issue statuses `Draft` and `Todo`, which [have no use here yet](conventions/issues.md#status).
 - **3.2:** replace the fixed list of changes that need every line read, in [REVIEW.md](REVIEW.md#read-every-line), with the risk levels chosen here.
@@ -139,28 +133,32 @@ Create each document when its condition is met, not before.
 - **4.4:** when choosing a release tool, consider letting it or a workflow close the [milestone](conventions/milestones.md#at-a-release), which the agent does by hand until then.
 - **4.4:** a release tool that works out the version from commits can choose a different number from the milestone's title. Decide which one leads. The title follows the Git tag, so deciding whether tags start with `v` settles both.
 - **4.4:** choose an error monitoring tool when the first product is about to go live. Compare Sentry and GlitchTip, and check how an error becomes a GitHub issue, because Sentry's free hosted plan cannot create one. See [tooling/error-monitoring.md](docs/research/tooling/error-monitoring.md).
-- **4.5:** setup must include the [board](conventions/issues.md#board), which a person creates on the website. Check first whether GitHub has added a way to do it with the API. Issue statuses and boards are still in public preview, so check that they work as our rules say.
+- **4.5:** decide which parts of this repository every project gets. Consider the [repository settings](conventions/repository-settings.md), the [commands, Git hooks and checks on GitHub](COMMANDS.md), Renovate, the issue and pull request templates, and the rules themselves.
 - **4.5:** choose where an adopter's quality bar lives: a `CONSTRAINTS.md` file at the root or the tools' own configuration. This repository does not have that file, because there is no plugin code to measure yet. Keep that exact name if we reuse the sample check from agent-skills, because it silently skips any other.
-- **4.5:** an adopter's account may have renamed or removed the issue types `Bug`, `Feature` and `Task`. Templates then lose the type without a warning, and `gh issue create --type` fails after it has created the issue. Setup must check for all three first, such as with `gh api repos/OWNER/REPO/issue-types`.
-- **4.5:** for an existing project whose [process differs](README.md#which-projects-it-fits), decide how setup finds the rules that differ and shows them before changing anything, and what happens to issues, commits and open pull requests made before the change.
 - **4.5:** decide where an adopter's tech stack goes. Compare a few lines in `AGENTS.md`, with the reason in a decision record, with a file of its own.
 - **4.5:** decide whether setup gives every project a skill that says how to test it, and what to name it. A project skill named `verify` replaces the `/verify` that comes with Claude Code, and makes Claude run it before most commits. A skill inside the Wongchon plugin would do neither, so setup would have to write it into the project. See [agents/workflow.md](docs/research/agents/workflow.md).
 - **4.5:** decide whether adopters keep lasting principles for product, design and security in files, as Boris Cherny, who created Claude Code, has started to try. Decide how these differ from `intent.md`, which describes one large piece of work. If there is a file for security, choose a name other than `docs/SECURITY.md`, because GitHub reads that name as instructions for reporting a vulnerability. See [documents/locations-names-and-agent-reading.md](docs/research/documents/locations-names-and-agent-reading.md).
 - **4.6:** sort each existing rule into one of three kinds: an agreement that a model cannot guess, a rule that must never be broken, or advice on how to work. Then decide which to keep as text, which to enforce and which to test without. See [agents/rules-and-strong-models.md](docs/research/agents/rules-and-strong-models.md).
 - **5.1:** a cloud session hosted by Anthropic ignores the plugin marketplaces that a repository lists in its settings, according to [the documentation](docs/research/agents/claude-code-cloud-sessions.md). Find out how an adopter who works in the cloud can get the Wongchon plugin.
 - **5.1:** test whether a plugin can bring permission deny rules, such as in its `settings.json`, because the documentation does not say. Find out too when a mod can approve a call that a hook or a deny rule blocked. See [agents/claude-code-rule-enforcement.md](docs/research/agents/claude-code-rule-enforcement.md).
+- **5.2:** these rules are followed by hand so far: [branch names](conventions/branches.md#names), the [two-day and three-branch limits](conventions/branches.md), and the [sections, issue link and size](conventions/pull-requests.md) of a pull request. Decide which of them are worth a check.
+- **5.2:** a check on branch names must allow the names that bots and cloud agents make. GitHub's own rule for name patterns needs an Enterprise plan.
 - **5.3:** decide which rules have no exceptions and need a hook that blocks. A deny rule for a Bash command only matches its text, so [it does not stop every way to run the program](docs/research/agents/claude-code-rule-enforcement.md).
 - **5.3:** a pull request is reviewed first by an agent that has not seen the author's conversation. Until the plugin exists, start an ordinary subagent for this. When the folder structure is known, plan a reviewer file in the plugin's `agents/` folder that can read but not edit.
 - **5.3:** block an agent from merging a pull request that a human has not approved. Until then, only the written rule in [conventions/merging.md](conventions/merging.md#who-merges) prevents it.
 - **5.3:** decide whether a hook blocks a push to `main`. It matters most in a private repository on GitHub's Free plan, where only [the written rules](conventions/repository-settings.md#without-a-ruleset) prevent one. A Git hook works only in a clone that ran the setup, and anyone can skip it.
 - **5.3:** match each part of the quality bar to a hook or CI check that really blocks.
 - **5.3:** once the folder structure is known, decide whether to add an `area/` label group, and add commit scopes for the parts of the code. Use the same names for both. If this or an earlier step adds the first label, keep the definitions in a file and add a command that applies them with `gh label create --force` and never deletes.
-- **5.3:** a check on branch names must allow the names that bots and cloud agents make. GitHub's own rule for name patterns needs an Enterprise plan.
 - **5.3:** a `CLAUDE.md` at a plugin's root fails `claude plugin validate --strict`. If this repository's root becomes the plugin's root, move the file or put the plugin in a subfolder.
 - **5.3:** decide whether a hook blocks an agent from changing files in the main checkout. Until then, only the written rule in [conventions/branches.md](conventions/branches.md#one-worktree-for-each-branch) prevents it. A hook on the editing tools does not see files written by a shell command. See [agents/claude-code-worktrees.md](docs/research/agents/claude-code-worktrees.md).
+- **5.4:** decide how a changed rule reaches a project that already uses Wongchon, and what happens to a file that the project has changed itself. An update of a Claude Code plugin replaces the plugin's own files, and the pages that we read do not mention files that a plugin wrote into a project. See [agents/claude-code-plugin-dependencies-and-updates.md](docs/research/agents/claude-code-plugin-dependencies-and-updates.md).
+- **5.4:** setup must include the [board](conventions/issues.md#board), which a person creates on the website. Check first whether GitHub has added a way to do it with the API. Issue statuses and boards are still in public preview, so check that they work as our rules say.
+- **5.4:** an adopter's account may have renamed or removed the issue types `Bug`, `Feature` and `Task`. Templates then lose the type without a warning, and `gh issue create --type` fails after it has created the issue. Setup must check for all three first, such as with `gh api repos/OWNER/REPO/issue-types`.
+- **5.4:** for an existing project whose [process differs](README.md#which-projects-it-fits), decide how setup finds the rules that differ and shows them before changing anything, and what happens to issues, commits and open pull requests made before the change.
 - **6.2:** test our starting values: two days per branch, three open branches, 400 changed lines per pull request, one reviewing agent and three rounds of agent review. Compare the important problems that each round finds, and that a second agent would add, with the tokens they use. See [our first test and the tokens in each round](docs/research/pull-requests/code-review.md#what-we-observed).
 - **6.2:** decide whether to split the agent's review by role. Compare four setups on the same pull requests: one general agent, one general agent with a security agent only for risky changes, two general agents, and three agents that check the description, the code and the security. Count the important problems found, the false alarms and the tokens. Decide too whether roles may overlap, with duplicates merged before posting, or must not. The evidence is thin and does not favour a split at the same cost. See [pull-requests/code-review.md](docs/research/pull-requests/code-review.md).
 - **6.2:** decide whether to compare results with and without our rules, taking away one at a time, and whether to repeat this when a new model comes out. Measure how easy the work is to review and how consistent it is, not only whether the task succeeds. See [agents/rules-and-strong-models.md](docs/research/agents/rules-and-strong-models.md).
+- **6.2:** consider the issues and pull requests of this repository, made before there was a plugin, as a starting point for comparison. Most of them change documents, so they may say little about work on code.
 - **6.2:** if the trial measures speed, do not rely on how fast people feel. In a METR study, developers were slower with AI but believed that they were faster. See [agents/measuring-ai-speed-up.md](docs/research/agents/measuring-ai-speed-up.md).
 - **Phase 8:** consider an agent that runs without a person watching, sorts new bugs, tries to fix them and opens a pull request for a human to review, or hands the bug over when it cannot. It would need a sandbox and a time limit.
 - **Phase 8:** decide which maintenance to schedule, such as fixing unreliable tests, removing dead code and updating documents. Decide how it fits our rules: whether each run needs [an issue](conventions/issues.md#when-an-issue-is-required), whether to keep the rule that lets it use a [branch name](conventions/branches.md#names-made-by-tools) that starts with `claude/`, and whether its branches count towards the [limit of three](conventions/branches.md) or get a limit of their own, as bots do. See [agents/claude-code-cloud-sessions.md](docs/research/agents/claude-code-cloud-sessions.md).

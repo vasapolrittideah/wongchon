@@ -52,4 +52,4 @@ Read on 2026-12-25 by research subagents. We checked the three types of this rep
 
 - The issue type rules in [conventions/issues.md](../../../conventions/issues.md)
 - The templates in [.github/ISSUE_TEMPLATE/](../../../.github/ISSUE_TEMPLATE/)
-- The note on issue types for step 4.5 in [ROADMAP.md](../../../ROADMAP.md)
+- The note on issue types for step 5.4 in [ROADMAP.md](../../../ROADMAP.md)

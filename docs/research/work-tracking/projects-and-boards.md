@@ -90,4 +90,4 @@ The statuses themselves are in [work-tracking/issue-status.md](issue-status.md).
 
 - The board and the rule against GitHub Projects in [conventions/issues.md](../../../conventions/issues.md#board)
 - Turning off projects in [conventions/repository-settings.md](../../../conventions/repository-settings.md#general-settings)
-- The note on the board for step 4.5 in [ROADMAP.md](../../../ROADMAP.md)
+- The note on the board for step 5.4 in [ROADMAP.md](../../../ROADMAP.md)
