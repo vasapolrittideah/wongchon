@@ -2,7 +2,7 @@
 
 This is a living plan. When work on one step shows that something is missing or in the wrong place, propose the change, say why, and update this file once it is agreed.
 
-**Current step:** 1.6
+**Current step:** 1.7
 
 Phase, step, stage and other terms are defined in the [glossary](GLOSSARY.md).
 
@@ -25,7 +25,7 @@ These rules come first because all later work depends on them.
 | 1.3 | Branch names and commit messages | Branch naming rules in [branches.md](conventions/branches.md), commit message format in [commits.md](conventions/commits.md), and the setting that controls the squash commit message in [merging.md](conventions/merging.md) | Done |
 | 1.4 | Pull requests and review | Pull request and review rules that also work for one person in [pull-requests.md](conventions/pull-requests.md), review criteria in [REVIEW.md](REVIEW.md), and who may merge in [merging.md](conventions/merging.md) | Done |
 | 1.5 | Milestones and projects | Milestone rules in [milestones.md](conventions/milestones.md). Rules for issue status, choosing the next issue, the board and other trackers in [issues.md](conventions/issues.md), without GitHub Projects and without repeating the status kept in this file | Done |
-| 1.6 | Tools and common commands | Linters and formatters chosen for Markdown and configuration files; [common commands](COMMANDS.md), a check on every pull request with GitHub Actions, mise, lefthook, betterleaks and Renovate set up | In progress |
+| 1.6 | Tools and common commands | Linters and formatters chosen for Markdown and configuration files; [common commands](COMMANDS.md), a check on every pull request with GitHub Actions, a check on commit messages and pull request titles, mise, lefthook, betterleaks and Renovate set up | Done |
 | 1.7 | GitHub settings | Minimum repository settings, with alternatives where a GitHub plan lacks a feature | Not started |
 
 ## Phase 2: Foundation

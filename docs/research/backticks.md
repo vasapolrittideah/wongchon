@@ -91,4 +91,3 @@ Read on 2026-12-26 by a research subagent.
 ## Used by
 
 - The [rule for backticks](../../conventions/commits.md#backticks) in `conventions/commits.md`
-- The note for Step 1.6 on checking commit messages in [ROADMAP.md](../../ROADMAP.md#notes-for-later-steps)
