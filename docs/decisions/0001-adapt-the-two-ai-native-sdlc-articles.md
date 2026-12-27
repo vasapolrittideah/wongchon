@@ -1,4 +1,4 @@
-# Adapt the two AI-native SDLC articles to one person
+# ADR-0001: Adapt the two AI-native SDLC articles to one person
 
 The maintainer of Wongchon decided this on 2026-12-27, one topic at a time, in [issue #115](https://github.com/vasapolrittideah/wongchon/issues/115).
 

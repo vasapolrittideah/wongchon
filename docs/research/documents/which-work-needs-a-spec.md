@@ -59,4 +59,4 @@ What the AI-native SDLC playbook says about `intent.md` and `spec.md` is in [age
 
 ## Used by
 
-- The sizes of work in [decision record 0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md)
+- The sizes of work in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md)
