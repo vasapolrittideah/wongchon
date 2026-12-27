@@ -2,7 +2,7 @@
 
 This is a living plan. When work on one step shows that something is missing or in the wrong place, propose the change, say why, and update this file once it is agreed.
 
-**Current step:** 1.7
+**Current step:** 2.1
 
 Phase, step, stage and other terms are defined in the [glossary](GLOSSARY.md).
 
@@ -26,7 +26,7 @@ These rules come first because all later work depends on them.
 | 1.4 | Pull requests and review | Pull request and review rules that also work for one person in [pull-requests.md](conventions/pull-requests.md), review criteria in [REVIEW.md](REVIEW.md), and who may merge in [merging.md](conventions/merging.md) | Done |
 | 1.5 | Milestones and projects | Milestone rules in [milestones.md](conventions/milestones.md). Rules for issue status, choosing the next issue, the board and other trackers in [issues.md](conventions/issues.md), without GitHub Projects and without repeating the status kept in this file | Done |
 | 1.6 | Tools and common commands | Linters and formatters chosen for Markdown and configuration files; [common commands](COMMANDS.md), a check on every pull request with GitHub Actions, a check on commit messages and pull request titles, mise, lefthook, betterleaks and Renovate set up | Done |
-| 1.7 | GitHub settings | Minimum [repository settings](conventions/repository-settings.md), with alternatives where a GitHub plan lacks a feature | In progress |
+| 1.7 | GitHub settings | Minimum [repository settings](conventions/repository-settings.md): general settings, the ruleset on `main` and security features, with alternatives where a GitHub plan lacks a feature. Rules for [vulnerability reports](conventions/vulnerability-reports.md), for the [GitHub account that an agent uses](conventions/pull-requests.md#the-account-that-the-agent-uses) and for [Claude Code cloud sessions](conventions/cloud-sessions.md) | Done |
 
 ## Phase 2: Foundation
 
@@ -108,7 +108,6 @@ Create each document when its condition is met, not before.
 
 ## Notes for later steps
 
-- **1.7:** offer an alternative setting only where a GitHub plan lacks a feature, not to suit a preference. Wongchon [decides once](README.md#why-it-exists).
 - **2.2:** when deciding how far to rely on agent-skills, include its `constraint-driven-development` skill. Choose the format for decision records and write the first one here, unless an earlier step already needed one.
 - **2.2:** the maintainer has used agent-skills in other projects. Its stages and content worked well. It recommends some Git and review rules but does not fix them, so each project still had to settle its own. Weigh this when choosing between depending on it, adapting it and writing our own, and check where its advice conflicts with our rules, such as on [squash merging](docs/research/merge-methods.md).
 - **2.2:** what agent-skills and BMAD-METHOD cover, what they leave open and the problems reported about agent-skills are in [agent-skills-and-similar-tools.md](docs/research/agent-skills-and-similar-tools.md). It also has a critique of tools such as spec-kit, which matters again in Step 4.1.
