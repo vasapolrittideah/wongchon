@@ -1,5 +1,7 @@
 # Issue content
 
+What to write in an issue: its content, template, title and size, the links between issues, and when an issue is required.
+
 ## What the sources say
 
 **Content**

@@ -1,5 +1,7 @@
 # Branch names
 
+The limits that Git and GitHub set on branch names, the formats that others use, the names that tools choose by themselves, and ways to enforce a format.
+
 ## What the sources say
 
 **Limits set by Git and GitHub**

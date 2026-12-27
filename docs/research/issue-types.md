@@ -1,5 +1,7 @@
 # Issue types
 
+What GitHub's issue types are, how to set and search for them, and how projects use them instead of labels or beside them.
+
 ## What the sources say
 
 **What they are**

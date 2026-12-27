@@ -1,4 +1,4 @@
-# Cloud sessions
+# Claude Code cloud sessions
 
 Claude Code can run on a person's computer or in the cloud. This file covers the differences that affect our Git and GitHub rules.
 

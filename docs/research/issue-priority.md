@@ -1,5 +1,7 @@
 # Issue priority
 
+Ways to show which issue comes first: GitHub's Priority field, labels, and the order in a milestone. It also covers whether priority values help.
+
 ## What the sources say
 
 **GitHub's Priority field**

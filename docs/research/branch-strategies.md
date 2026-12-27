@@ -1,5 +1,7 @@
 # Branch strategies
 
+How GitHub flow, trunk-based development and Git flow differ in branches, releases and fixes to old versions, and what is known about their results.
+
 ## What the sources say
 
 | Strategy | Branches | Path to `main` | Releases and old versions |

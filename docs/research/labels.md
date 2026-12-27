@@ -1,5 +1,7 @@
 # Labels
 
+How projects name and use labels on issues and pull requests, what GitHub does with labels, and how to keep them in a file.
+
 ## What the sources say
 
 **Kind of work**

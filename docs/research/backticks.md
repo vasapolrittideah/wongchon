@@ -1,5 +1,7 @@
 # Backticks
 
+What backticks are for, which words get them in style guides, and how titles, commit subjects and shells treat them.
+
 ## What the sources say
 
 **What they are for**
