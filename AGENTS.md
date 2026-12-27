@@ -66,7 +66,7 @@ Ask first, and wait for the answer, before you:
 - delete work that is not merged
 - change the settings of the repository, or treat a secret that the scan found as a false alarm, unless you made up the value yourself
 
-The files in `conventions/` name a few more cases. If the human sets a limit, such as "do not push yet", follow the limit.
+`REVIEW.md` and the files in `conventions/` name a few more cases. If the human sets a limit, such as "do not push yet", follow the limit.
 
 **Why:** a wrong title or an unneeded issue is easy to correct, and the human still sees the result before the merge. The second list holds what is hard to undo or changes the direction of the work.
 
