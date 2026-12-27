@@ -85,7 +85,7 @@ If you have no tool for archiving, tell the human which sessions to archive by h
 
 The desktop app can also archive a session by itself when its pull request merges or closes. Do not rely on that setting for this, because it does not wait for the clean-up or for a criterion that is checked after the merge.
 
-**Why:** finished sessions hide the ones that still need attention. The agent asks first because someone may still want to continue the conversation. See [claude-code-session-archiving.md](../docs/research/claude-code-session-archiving.md).
+**Why:** finished sessions hide the ones that still need attention. The agent asks first because someone may still want to continue the conversation. See [agents/claude-code-session-archiving.md](../docs/research/agents/claude-code-session-archiving.md).
 
 ## The commit on `main`
 

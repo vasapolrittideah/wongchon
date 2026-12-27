@@ -92,7 +92,7 @@ A new project still has all six commands. One with nothing to run prints a messa
 - It does not update [mise itself](#the-version-of-mise).
 - When installing the app, choose "Only select repositories" and pick the ones that need it, so that it cannot change the others.
 
-**Why:** one group each week costs one review instead of many, but one bad update holds back the whole group. The schedule allows the whole of Monday, because Mend may run Renovate only once a day and does not say at what hour. Seven days gives others time to find a broken or harmful release. It is a starting value, not a number from a source. See [dependency-updaters.md](docs/research/dependency-updaters.md).
+**Why:** one group each week costs one review instead of many, but one bad update holds back the whole group. The schedule allows the whole of Monday, because Mend may run Renovate only once a day and does not say at what hour. Seven days gives others time to find a broken or harmful release. It is a starting value, not a number from a source. See [tooling/dependency-updaters.md](docs/research/tooling/dependency-updaters.md).
 
 ## Scripts
 
@@ -104,7 +104,7 @@ Write a command that fits on one line in `mise.toml`. Write anything longer as a
 
 This is about the scripts of this repository. The language of the Claude Code plugin is not chosen yet.
 
-**Why:** our first script was in Bash. It counted Thai text wrongly when the computer's language settings were not UTF-8, let two scopes through, and had a test that sometimes crashed. Python needed no extra work for these cases, and mise gives everyone the same version. The cost is a larger download, and about 0.02 seconds more for each commit. See [script-languages.md](docs/research/script-languages.md).
+**Why:** our first script was in Bash. It counted Thai text wrongly when the computer's language settings were not UTF-8, let two scopes through, and had a test that sometimes crashed. Python needed no extra work for these cases, and mise gives everyone the same version. The cost is a larger download, and about 0.02 seconds more for each commit. See [tooling/script-languages.md](docs/research/tooling/script-languages.md).
 
 ## Git hooks
 

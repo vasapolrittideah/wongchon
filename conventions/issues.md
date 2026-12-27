@@ -103,14 +103,14 @@ Working on an issue means planning how to do it, or changing the repository for 
 - **The other work [needs no issue](#when-an-issue-is-required),** such as fixing a typo in an unrelated file: it still belongs in another session, whoever brought it up. The agent tells the person so.
 - **The session has no issue yet,** because it began with research or a discussion: it can open several issues, but works on only one of them.
 
-Claude Code's desktop app nests a session that an agent starts under the one that started it. The first session is then told each time the nested one ends a turn, and can start working again because of it. Archiving the first also archives a nested one that shares its worktree, or that is idle and has no open pull request. See [our test](../docs/research/claude-code-session-archiving.md#what-we-observed). When an agent starts a session:
+Claude Code's desktop app nests a session that an agent starts under the one that started it. The first session is then told each time the nested one ends a turn, and can start working again because of it. Archiving the first also archives a nested one that shares its worktree, or that is idle and has no open pull request. See [our test](../docs/research/agents/claude-code-session-archiving.md#what-we-observed). When an agent starts a session:
 
 - **For another issue, or for work that needs no issue,** it gives the new session a worktree of its own and only what the work needs, not a copy of the conversation. It then moves the session to the top level at once. If it cannot, it asks the person to do so.
 - **For the same issue,** the session may stay nested.
 
 Subagents belong to the session that started them. When the issue is finished, the agent asks whether to [archive its sessions](merging.md#archiving-the-sessions).
 
-**Why:** an agent such as Claude Code sends the whole conversation with every request. After nine unrelated issues, the tenth would pay for the history of all nine and have it in its context without needing it. Related issues would gain from sharing a session, but "related" is hard to judge, and one fixed rule also shows when a session can be archived. The cost is that a new session reads the rules and files again and does not see the earlier conversation. We have not measured either side. See [agent-workflow.md](../docs/research/agent-workflow.md).
+**Why:** an agent such as Claude Code sends the whole conversation with every request. After nine unrelated issues, the tenth would pay for the history of all nine and have it in its context without needing it. Related issues would gain from sharing a session, but "related" is hard to judge, and one fixed rule also shows when a session can be archived. The cost is that a new session reads the rules and files again and does not see the earlier conversation. We have not measured either side. See [agents/workflow.md](../docs/research/agents/workflow.md).
 
 ## Status
 
@@ -180,7 +180,7 @@ Every repository has one board: a shared view on its Issues page that shows the 
 
 Nobody adds issues to it. It shows every issue that matches the filter. Do not put `status:` in the filter, because people who are not signed in may then see an empty board.
 
-Only a person who is signed in can check the hidden column. The board still [shows Done to a visitor who is not signed in](../docs/research/projects-and-boards.md#what-we-observed), even when the setting is correct.
+Only a person who is signed in can check the hidden column. The board still [shows Done to a visitor who is not signed in](../docs/research/work-tracking/projects-and-boards.md#what-we-observed), even when the setting is correct.
 
 ## Creating an issue with `gh`
 
