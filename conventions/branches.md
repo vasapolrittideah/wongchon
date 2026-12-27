@@ -26,7 +26,7 @@ A person may work in the main checkout. Subagents that help with the same issue 
 
 ### Starting
 
-1. Look for a worktree that already has the branch, with `git worktree list`. If there is one, enter it and continue there.
+1. See whether the branch is already checked out, with `git worktree list`. The first line is the main checkout, and the others are worktrees. If a worktree has the branch, enter it and continue there. If the main checkout has it, ask the person to switch that folder to another branch first.
 2. Otherwise, create one from the root of the main checkout. Name the folder like the branch, without the prefix:
 
    ```bash
@@ -34,7 +34,14 @@ A person may work in the main checkout. Subagents that help with the same issue 
    git worktree add --no-track -b feat/42-reset-password-link .claude/worktrees/42-reset-password-link origin/main
    ```
 
-   If the branch already exists, leave out `--no-track`, `-b` and `origin/main`, and put the branch name after the folder. A [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from its tag instead of `origin/main`.
+   If the branch already exists, here or on GitHub, fetch every branch and leave out the options and the starting point:
+
+   ```bash
+   git fetch origin
+   git worktree add .claude/worktrees/42-reset-password-link feat/42-reset-password-link
+   ```
+
+   A [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from its tag instead of `origin/main`.
 3. Enter it. In Claude Code, call the `EnterWorktree` tool with the folder as `path`. Without such a tool, run every command in that folder and edit only files in it.
 
 If a tool has already started the session in a new worktree, stay there. Check that it contains the latest `main`, and [rename the branch](#names-made-by-tools).

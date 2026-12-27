@@ -61,8 +61,9 @@ After either kind of merge, the agent removes the [worktree](branches.md#one-wor
 
    Git refuses to remove a worktree that has changed or new files. Ask then, and never use `--force`. `git branch -d` refuses because Git does not recognise a squashed branch as merged.
 5. Delete the remote branch if it is still there.
-6. If the main checkout is on `main`, update it with `git pull --ff-only`. If it is on another branch, leave it alone.
-7. Check any acceptance criterion that was [left for after the merge](issues.md#ticking-the-acceptance-criteria).
+6. Check any acceptance criterion that was [left for after the merge](issues.md#ticking-the-acceptance-criteria).
+
+Do not update `main` in the main checkout, because a person or another session may be using that folder. New worktrees start from `origin/main` and do not need it.
 
 If the pull request was closed without merging, delete nothing and ask.
 

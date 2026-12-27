@@ -17,21 +17,22 @@ How Git worktrees keep the work of several Claude Code sessions apart: how one i
 - The tool's own description, in version 2.1.358, tells Claude to use it only when the person or project instructions such as `CLAUDE.md` ask for a worktree. The documentation does not mention this.
 - A new worktree starts from the default branch on the remote. Claude Code fetches first only if the last fetch was more than 24 hours ago.
 - Ignored files are not copied, unless `.worktreeinclude` lists them.
-- In the desktop app, each session has a Worktree option, which is off by default. We found no setting that turns worktrees on for every session.
+- In the desktop app, each session has a Worktree option, which is off by default. It can be on by default for a saved local or SSH environment, and then applies to the sessions started from that environment. We found no single setting for every session.
 - A cloud session runs in its own virtual machine, which clones the repository.
 
 **What Claude Code blocks**
 
 - After `--worktree` without `--tmux`, or `EnterWorktree`, Claude Code blocks its editing tools from changing the main checkout. It also blocks shell commands that run there, and Git commands that it can see are pointed there.
 - Shell commands without Git, such as `cp`, can still write there. So can a script that runs Git.
-- A session that was never moved into a worktree has none of these limits.
+- An ordinary session that was never moved into a worktree has none of these limits.
+- A background session is different: Claude Code refuses its edits in the main checkout until it calls `EnterWorktree`. The setting `worktree.bgIsolation` can turn this off. A session that was moved to the background after it started keeps editing where it was.
 - The setting `permissions.blockWritesOutsideWorkingDirectories` makes `EnterWorktree` unavailable, so the two cannot be combined.
 
 **Removing a worktree**
 
 - `ExitWorktree` does not remove a worktree that was entered with `path`, according to its description.
 - Claude Code regularly removes old worktrees that it created for subagents and background sessions. It leaves alone those that a person created with `git worktree add` outside `.claude/worktrees/`.
-- When a pull request that Claude opened is merged, the desktop app can delete a worktree that has only untracked files, without asking. It does not count ignored files, such as `.env`, as work to keep.
+- The desktop app can delete a session's worktree when the session is archived. A person does that, or the app does it after a merge if the setting for auto-archiving is on. Ignored files, such as `.env`, do not count as work to keep. If the pull request that Claude opened is merged, neither do untracked files.
 - `gh pr merge --delete-branch` depends on where it runs. In the worktree of the branch, it deletes the remote branch, keeps the local one and prints how to finish. From another folder, it removes the worktree and the local branch too. This comes from the source code of `gh` 2.108.0.
 
 ## What we observed
@@ -48,7 +49,7 @@ Two sessions also shared one checkout of this repository that day. One saw files
 ## Limits of the evidence
 
 - We did not test what Claude Code blocks, what the desktop app deletes or how `gh` behaves after a merge.
-- The documentation does not say whether the regular removal can reach a worktree that was created with `git worktree add` inside `.claude/worktrees/`. Pushing the branch protects committed work.
+- The documentation does not say whether the regular removal can reach a worktree that was created with `git worktree add` inside `.claude/worktrees/`. Nor does it say whether the desktop app deletes such a worktree when it archives a session. Pushing the branch protects committed work.
 - How often an agent forgets a written rule to use a worktree is not known.
 
 ## Sources
