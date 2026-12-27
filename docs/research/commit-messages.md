@@ -71,6 +71,25 @@ What a commit message should contain: the Conventional Commits format, types, th
 - In a cloud or Remote Control session, it also adds a link to the session: a `Claude-Session` trailer on commits and an address in pull request descriptions. This is on by default, and `attribution.sessionUrl` set to `false` turns it off.
 - The page we read names no such setting for issues or comments.
 - Claude Code tells the agent that a person's own instructions, such as a `CLAUDE.md`, come before these texts, unless an organisation's managed settings set them.
+- Users report cases where these settings did not work. All three reports were open on 2026-12-27:
+  - Claude Opus 5.6 once added a co-author line in the VS Code extension, although the setting turned it off.
+  - A session with Remote Control was told to add session links, although `attribution.commit` and `attribution.pr` were empty. The report does not mention `attribution.sessionUrl`.
+  - A session with Remote Control put its link in four pull request descriptions. The user's own rule against such links named only commits.
+
+## What we observed
+
+On 2026-12-27 we tested the `attribution` setting with Claude Code 2.1.312 on a Mac. Each run was a new session started with `claude -p`. It committed a small change, pushed it to a local folder and called a stand-in for `gh` that only recorded the text. Where the setting was used, it was in `.claude/settings.json` in the repository and held our [co-author line](../../conventions/commits.md#co-author-line) and [closing line](../../CONTRIBUTING.md#text-written-by-an-agent).
+
+| Repository | Setting | Runs | Co-author line on the commit | Closing line on the pull request |
+|---|---|---|---|---|
+| Small, without any rules | No | Claude Opus 5.5 and 5.6, one each | Claude Code's own | Claude Code's own |
+| Small, without any rules | Yes | Claude Opus 5.6 twice; Opus 5.5, Sonnet 5.6 and Haiku 5.5 once each | Ours in all 5 | Ours in all 5, with the blank line above `---` |
+| Copy of this repository | No | Claude Opus 5.6 once | Ours | Ours |
+| Copy of this repository | Yes | Claude Opus 5.6 once | Ours | Ours |
+
+- The setting works without any written rule. In a copy of this repository, the written rules were already enough in the one run without it.
+- The setting did nothing for issues and comments. In the small repositories, each of the 7 runs also wrote one issue and one comment, and none had a closing line.
+- Without the setting, Claude Opus 5.6 signed as `Claude Code`, not with its model name. This version of Claude Code did not recognise that model.
 
 ## Limits of the evidence
 
@@ -79,11 +98,12 @@ What a commit message should contain: the Conventional Commits format, types, th
 - The 52 problems show what people ask about, not how often users have trouble.
 - That semantic-release's default preset ignores `!` comes from reading its source and testing its pattern, not from running the tool.
 - Our scopes, the limit of three sentences and the rule that matches issue types to commit types are our own design.
-- We have not tested the `attribution` settings.
+- Our test of the `attribution` setting is small: 9 short runs, all with `claude -p`. We did not test the setting in the desktop app, in a long session or after a change during a session.
+- We have not tested whether `attribution.sessionUrl` set to `false` keeps session links out. None of our runs used a cloud or Remote Control session, the only kinds that the settings reference says get a link.
 
 ## Sources
 
-Read on 2026-12-25 by research subagents.
+Read on 2026-12-25 by research subagents, and the pages on the text that Claude Code adds again on 2026-12-27.
 
 - Format: [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), [commitlint's default rules](https://github.com/conventional-changelog/commitlint/blob/master/@commitlint/config-conventional/src/index.ts) and [Angular](https://github.com/angular/angular/blob/main/contributing-docs/commit-message-guidelines.md)
 - General advice: [git commit](https://git-scm.com/docs/git-commit#_discussion), [Git's own project](https://git-scm.com/docs/SubmittingPatches), [Chris Beams](https://cbea.ms/git-commit/), [Linux kernel](https://docs.kernel.org/process/submitting-patches.html) and [Google](https://google.github.io/eng-practices/review/developer/cl-descriptions.html)
@@ -91,7 +111,7 @@ Read on 2026-12-25 by research subagents.
 - Issue numbers: [linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
 - Release tools: [release-please](https://github.com/googleapis/release-please), [semantic-release](https://github.com/semantic-release/semantic-release), [its default parser](https://github.com/conventional-changelog/conventional-changelog/blob/master/packages/conventional-changelog-angular/src/parser.js), [changesets](https://github.com/changesets/changesets/blob/maintenance/v2/docs/detailed-explanation.md) and [GitHub release notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes)
 - Research: [message quality](https://arxiv.org/abs/2202.02974), [choosing a type](https://0x404.github.io/assets/pdf/conventional_commit.pdf) and [length of agents' messages](https://arxiv.org/abs/2610.36229)
-- Text that Claude Code adds: [its settings reference](https://code.claude.com/docs/en/settings-reference#attribution)
+- Text that Claude Code adds: [its settings reference](https://code.claude.com/docs/en/settings-reference#attribution), and the reports on [the co-author line](https://github.com/anthropics/claude-code/issues/120143), [empty settings](https://github.com/anthropics/claude-code/issues/115611) and [session links](https://github.com/anthropics/claude-code/issues/117904)
 - Criticism: [Sumner Evans](https://sumnerevans.com/posts/software-engineering/stop-using-conventional-commits/)
 
 ## Used by
