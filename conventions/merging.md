@@ -67,6 +67,23 @@ Do not update `main` in the main checkout, because a person or another session m
 
 If the pull request was closed without merging, delete nothing and ask.
 
+### Archiving the sessions
+
+A session [works on one issue only](issues.md#one-issue-in-each-session), so nobody needs it once that issue is finished. An issue is finished when its pull request is merged, the issue is closed, every acceptance criterion is ticked and the [clean-up](#cleaning-up) is done. Until then, do not offer to archive anything.
+
+1. Find every session that worked on the issue, by its pull request, branch and title. A session can be linked to the pull request of another issue, so do not go by that alone. Claude Code's desktop app lists only the 20 most recent sessions unless you ask for more. It leaves out the current session, and those in the cloud, the terminal or VS Code.
+2. Find the side sessions that could be archived too. In the desktop app, these are nested under another session, because that session started them or because a person placed them there. They are archived with it if they share its worktree, or are idle and have no open pull request. The app does not know whether their work is done. We have not tested this for one that a person placed there.
+3. If a side session belongs to other work that is not finished, move it to the top level and leave it out. If you cannot move it, tell the human in step 5 that its work is not finished and that it may be archived too.
+4. If any of these sessions has a worktree that the clean-up did not cover, check what is left in it first. Archiving can delete the worktree, including ignored files such as `.env`.
+5. Ask the human once, in chat, whether to archive these sessions. Name each one, including the current session and the side sessions, and every file that would be lost. List separately any session that you cannot place, and say which kinds you could not see.
+6. **Archive nothing without a clear yes from the human in chat.** In some permission modes, Claude Code archives without asking. Check first that none of them still waits for an answer. The desktop app refuses to archive a session whose question from a tool is open, but one that asked in plain text has ended its turn and probably looks idle to the app. Archive the current session last, because that ends it.
+
+If you have no tool for archiving, tell the human which sessions to archive by hand. If the answer is no, do not ask again.
+
+The desktop app can also archive a session by itself when its pull request merges or closes. Do not rely on that setting for this, because it does not wait for the clean-up or for a criterion that is checked after the merge.
+
+**Why:** finished sessions hide the ones that still need attention. The agent asks first because someone may still want to continue the conversation. See [claude-code-session-archiving.md](../docs/research/claude-code-session-archiving.md).
+
 ## The ruleset on `main`
 
 A GitHub ruleset named `main` applies these rules to everyone, including the owner of the repository:
