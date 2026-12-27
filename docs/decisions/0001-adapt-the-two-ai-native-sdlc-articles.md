@@ -76,10 +76,10 @@ Two questions decide the size:
 |---|---|---|---|
 | `intent.md` | What is wanted and why | Merged into `main` | In the last sub-issue |
 | `spec.md` of large work | Requirements and design | Merged into `main`, because every sub-issue needs it | In the last sub-issue |
-| `spec.md` of medium work | The same | Only on the work branch | Before the pull request opens |
-| `plan.md` | Only what will be done, in which order, and which tests prove it | Only on the work branch | Before the pull request opens |
+| `spec.md` of medium work | The same | Only on the work branch | Before the pull request is ready for review |
+| `plan.md` | Only what will be done, in which order, and which tests prove it | Only on the work branch | Before the pull request is ready for review |
 
-- `plan.md` holds nothing that `intent.md` or `spec.md` does not say. It links to them for everything else, so nothing is lost when it is deleted. Something new that comes up during the work goes to its real place at once, such as `spec.md`.
+- `plan.md` holds only the plan. It never holds a requirement, a design choice or a reason that `spec.md`, `intent.md` or the issue does not have. It links to them instead, so nothing is lost when it is deleted. Something new that comes up during the work goes to its real place at once, such as `spec.md`.
 - The pull request of medium work links to the last version of `spec.md` at its commit, so that the person and the reviewing agent can compare it with the code. The parent issue of large work links to both files in the same way.
 
 **After the work, tests say what a feature must do now.** Issues and old specs are history. Before a spec is deleted, what still matters moves:
@@ -143,6 +143,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | Practice | Choice | What Wongchon does |
 |---|---|---|
 | Start in plan mode and commit `plan.md` | Change | Only for medium and large work, and the file never reaches `main` |
+| Update `plan.md` in the same commit when the work departs from it | Take | If the work would depart from the spec, the agent stops and asks first |
 | Auto mode for routine work only | Change | Allowed for all work, but not required. A command that affects production, real data or the work of others always asks first |
 | `CLAUDE.md` of less than a page | Change | Short, with links to the details, and no fixed length, because the [evidence on length conflicts](../research/agents/rules-and-strong-models.md) |
 | A mistake that Claude makes twice goes into `CLAUDE.md` | Change | First a check that catches it. A rule only [if no tool can check it](../../REVIEW.md#who-checks-what) |
@@ -160,7 +161,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 |---|---|---|
 | Tests and the build run with one command | Take | `mise run check` |
 | A goal that can be measured | Take | The criteria in the issue and `spec.md` |
-| For a bug, commit a failing test first, then fix the code without changing it | Take | Always |
+| For a bug, commit a failing test first, then fix the code without changing it | Take | Always. The two commits are pushed together, so that the check before a push passes |
 | Protect the tests | Change | Covers all tests. A test may change when the wanted behaviour changes, and the pull request says so |
 | Compare a screenshot with the design | Take | For work with screens. Step 4.3 |
 | Done means that the checks ran and their output is shown | Take | [Verification](../../conventions/pull-requests.md#verification) in the pull request, without the output of CI |
@@ -168,7 +169,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | A faster set when tests take more than two minutes | Change | The idea without the number, because the article gives no reason for it |
 | Run `/code-review` and `/verify` before the pull request | Later | Step 4.3 |
 | Test the reviewer on a small set of past problems | Take | Collected from the start of the trial, with some changes that have no problem. Runs when the review rules or the model change |
-| Test changes to the setup with 20 to 50 tasks | Later | When there is enough work on code |
+| Test changes to the setup with 20 to 50 tasks | Later | Phase 8, when there is enough work on code |
 | Replace cases that no longer show a difference | Take | When the set is large enough |
 | Record sessions, so that they can become evals | Change | Keep only the cases where the review missed something |
 
@@ -189,10 +190,12 @@ For a feature, every criterion about behaviour has a test before the pull reques
 | Agents in CI only read at first, and write later | Take | Whether there are any: Step 5.2 |
 | Everything an agent writes arrives as a pull request | Take | Already a rule |
 | Claude reviews every pull request with `REVIEW.md` | Take | With a subagent, not the managed Code Review, which needs a Team or Enterprise plan |
+| `/security-review`, for teams without the managed products | Later | Step 4.3, for high-risk work |
+| An open source GitHub Action that reviews, for teams without the managed products | Leave out | The agent's review already does this |
 | Review findings do not block by themselves | Change | A `(blocking)` one is [settled before the merge](../../REVIEW.md#comments) |
 | A limit on small remarks | Leave out | They are marked `(non-blocking)`, and the reviewer is told not to look for something to say |
 | Adjust the review once a month | Change | When the same kind of problem comes back |
-| CI runs only the tests that a change affects | Later | When the tests are too slow |
+| CI runs only the tests that a change affects | Later | Step 5.2, if the tests are too slow |
 | PR Steward works on comments and failed checks | Leave out | Needs a Team or Enterprise plan and is in beta |
 
 ### Maintain
@@ -221,6 +224,7 @@ For a feature, every criterion about behaviour has a test before the pull reques
 | Teams share the formats and approval points, and choose the rest | Change | All adopters use the same rules. What they may adjust: Step 2.2 |
 | Limit what agents can reach before giving them more freedom | Take | |
 | Claude can query at least one internal system | Change | GitHub is enough. Others when they are needed |
+| When information is spread over many tools, follow one real change and test what Claude can answer | Leave out | Our work is in one place, GitHub |
 | Claude drafts a map of the code, and its owner corrects it | Take | `ARCHITECTURE.md`, once there is a structure to describe |
 | Start with a small task in very old code | Later | Step 5.4 |
 | Advice for one very large repository | Leave out | Not the projects that Wongchon is for |
@@ -265,5 +269,6 @@ Some choices differ from the rules that this repository has now. [Issue #117](ht
 
 - [Large work](../../conventions/issues.md#large-work) gets an `intent.md` whenever it needs several pull requests, and has no step for a spec.
 - [When to ask](../../AGENTS.md#when-to-ask) lets the agent go from an issue to a finished pull request without waiting for a yes to the spec, or to the plan of high-risk work.
+- [Checkpoint commits](../../conventions/commits.md#checkpoint-commits) are made only when nothing is broken. The failing test for a bug becomes the one exception.
 
 These rules stay although an article advises something else, for the reasons in the tables: the limit of three branches, `(blocking)` findings, issues as the only tracker, and no output from CI in a pull request.
