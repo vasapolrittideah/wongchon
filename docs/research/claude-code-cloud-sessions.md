@@ -74,10 +74,19 @@ Every `gh pr` and `gh issue` command in our rules failed. REST did the same work
 - **Closing line:** the session sent our closing line, but the description on GitHub linked to the session instead: `https://claude.ai/code/session_…`. The setting `attribution.sessionUrl` was `false`. In the other pull request, the plain line was there after the session had replaced the description.
 - **mise:** `mise.run` was blocked. The release file of mise from GitHub worked, and so did its npm package. `mise run setup` could not install arbitre, because mise looks up its releases on `mise-versions.jdx.dev`, which was blocked, and then through the API of a repository that was not attached. `mise run setup` then stopped before it installed the Git hooks, and `mise run check` failed too. With `MISE_DISABLE_TOOLS=arbitre`, `format:check` and `test` passed.
 
+### Following the rules in a cloud session
+
+On the same day, a second cloud session in the same repository got a small task and a draft of [conventions/cloud-sessions.md](../../conventions/cloud-sessions.md). We checked the result on GitHub.
+
+- **The work:** it opened an issue and a pull request, corrected the closing line, set `In review`, had another agent review the change and ticked the criteria. An agent on a computer then left a comment on a line. The session fixed it, replied, resolved it and had the change reviewed again. It did not merge.
+- **Preparing the clone:** the only command that failed was the last one, `mise run setup`. We then tried three ways with empty mise folders. The commands of the draft worked when the last one was `MISE_LOCKED=1 mise run setup`. `MISE_LOCKED=1 mise run setup` alone failed, because mise still looked up the releases of arbitre. The commands without `MISE_LOCKED=1` failed again.
+- **Git hooks:** they ran after that setup, and refused a wrong commit subject. Where setup had failed, a wrong subject was committed and pushed without a warning.
+- **Branch name:** this session said that it could push only to its own `claude/…` branch, and kept that name. The first session had pushed `chore/…` branches.
+
 ## Limits of the evidence
 
 - The closing line alone does not show where a post was made. Our own pull requests use the first line, but they are posted with `gh` on a computer, and GitHub records no app for them.
-- We tested the commands in one cloud session, with the default environment and a private repository. We did not test a public repository, a ruleset, an environment with more allowed websites or a scheduled task.
+- We tested in two cloud sessions, with the default environment and one private repository. We did not test a public repository, a ruleset, an environment with more allowed websites or a scheduled task.
 - That opening a pull request through the `claude` app is why the status did not change is our conclusion. It fits [a report from another team](issue-status.md#what-the-sources-say).
 - The `ccr` addresses belong to the proxy, not to GitHub. We found them in its error message, not in the documentation, so they can change without notice.
 - Parts of the documentation were read through a tool that summarises pages.

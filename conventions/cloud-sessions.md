@@ -15,10 +15,10 @@ curl -fsSL "$(sed -n 's/^url = "\(.*\)"$/\1/p' /tmp/arbitre.lock)" -o /tmp/arbit
 echo "$(sed -n 's/^checksum = "sha256:\(.*\)"$/\1/p' /tmp/arbitre.lock)  /tmp/arbitre.tar.gz" | sha256sum --check
 tar -xzf /tmp/arbitre.tar.gz -C /usr/local/bin arbitre
 mise settings set disable_tools arbitre
-mise run setup
+MISE_LOCKED=1 mise run setup
 ```
 
-Stop if the checksum does not match. Do not commit until `mise run setup` has passed, because it installs the [Git hooks](../COMMANDS.md#git-hooks), and one of them looks for secrets.
+Stop if the checksum does not match. Do not commit until the last command has passed, because it installs the [Git hooks](../COMMANDS.md#git-hooks), and one of them looks for secrets. `mise run check` can pass without the hooks, so it does not show that they are there.
 
 ## Commands
 
@@ -49,13 +49,15 @@ Stop if the checksum does not match. Do not commit until `mise run setup` has pa
 | `gh pr create` | `gh api 'repos/{owner}/{repo}/pulls' -f title='...' -f head=<branch> -f base=main -F body=@pr.md --jq .number`. Add `-F draft=true` for a draft |
 | Editing the title or description | `gh api -X PATCH 'repos/{owner}/{repo}/pulls/57' -f title='...' -F body=@pr.md --silent` |
 | `gh pr view 57 --json state` | `gh api 'repos/{owner}/{repo}/pulls/57' --jq '{state, merged, draft, head: .head.sha}'` |
-| Reading the check | `gh api 'repos/{owner}/{repo}/commits/<full-commit-id>/check-runs' --jq '.check_runs[] \| [.name, .status, .conclusion] \| @tsv'` |
+| Reading the check | `gh api 'repos/{owner}/{repo}/commits/<full-commit-id>/check-runs' --jq '.check_runs[] \| [.started_at, .name, .status, .conclusion] \| @tsv'`. The newest run counts |
 | `gh pr update-branch 57` | `gh api -X PUT 'repos/{owner}/{repo}/pulls/57/update-branch'` |
 | `gh pr merge 57`, only after a [clear yes](merging.md#an-agent-merges-after-a-clear-yes) | `gh api -X PUT 'repos/{owner}/{repo}/pulls/57/merge' -f merge_method=squash -f sha=<full-commit-id>` |
 
+Give the branch [our name](branches.md#names) before the first push. If the session's own instructions let it push only to a branch such as `claude/<name>`, keep that name.
+
 After opening a pull request, always do two things:
 
-1. **Send the description once more,** with the command for editing it. Claude Code puts a link to the session in the [closing line](../CONTRIBUTING.md#text-written-by-an-agent) when the pull request is opened, and this puts our line back.
+1. **Send the description once more,** with the command for editing it. Claude Code puts a link to the session in the [closing line](../CONTRIBUTING.md#text-written-by-an-agent) when the pull request is opened, and this puts our line back. It also starts the check again, so an older run can show `cancelled`.
 2. **Set the [status of the issue](issues.md#status) to `In review`,** unless the pull request is a draft. GitHub does not do it for a pull request from a cloud session.
 
 ### Reviews
