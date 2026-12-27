@@ -1,0 +1,49 @@
+# Archiving Claude Code sessions
+
+What happens when a Claude Code session is archived in the desktop app, on the web and in the terminal, whether Claude can do it, and how to find the sessions that belong to one piece of work. When to start a new session is in [agent-workflow.md](agent-workflow.md).
+
+## What the sources say
+
+**In the desktop app**
+
+- A person archives a session from its menu in the sidebar. It moves to the archived sessions, where Unarchive brings it back.
+- Archiving can delete the session's worktree. What the app keeps, and for how long, is in [claude-code-worktrees.md](claude-code-worktrees.md).
+- A setting archives a session by itself when its pull request merges or closes. It skips cloud sessions and sessions that are still running. The documentation tells people to turn it on, but does not state the default.
+- A person can ask Claude to archive sessions, such as those whose pull requests have merged. An approval card appears first, except in Auto mode and Bypass permissions mode.
+- Claude sees only the sessions that the desktop app runs itself: local, SSH and WSL. It does not see cloud sessions, or those started in the terminal or in VS Code. It never lists the session that it is asked from. By default it sees the 20 most recently active sessions and leaves out archived ones.
+
+**On the web**
+
+- A person archives a session from its menu, which removes it from the sidebar, and can bring it back with Unarchive. Deleting is separate and cannot be undone.
+- An archived cloud session accepts no new messages.
+
+**In the terminal**
+
+- `Ctrl+E` in the session picker archives the highlighted session or brings it back, and `Ctrl+S` shows the archived ones. This works only if the picker shows these keys.
+- Archiving hides the session from the picker. Claude Code still deletes its transcript under the usual rules for old sessions.
+- `claude --from-pr <number>` opens the picker with only the sessions linked to that pull request.
+
+## What we observed
+
+On December 27, 2026, we listed the sessions of this repository from a session in the desktop app. We archived nothing.
+
+- Each of the 20 entries had a title, a folder and one pull request with its state. None had a field for the issue.
+- The pull request did not always identify the issue. Two sessions titled with different issue numbers had the same pull request, and another pull request appeared on three sessions.
+- The session had a tool that archives one session at a time and can also archive the current one, which ends the conversation. Its description says that a session that is still working is not archived.
+
+## Limits of the evidence
+
+- We did not test archiving on any surface, or what it deletes.
+- We compared the sessions by title only, and did not read them to see which issues they worked on.
+- In the pages listed below, we found no way for Claude to archive a session on the web or in the terminal, and no way to find sessions by issue. We did not read the whole documentation.
+- We found no source that recommends archiving sessions when an issue is finished. That is our own choice.
+
+## Sources
+
+Read on 2026-12-27. A research subagent found the pages, and the agent that wrote this file checked each claim against their text.
+
+- Claude Code: [desktop](https://code.claude.com/docs/en/desktop#archive-a-session), [work across sessions](https://code.claude.com/docs/en/desktop#work-across-sessions), [the web](https://code.claude.com/docs/en/claude-code-on-the-web#archive-sessions) and [sessions](https://code.claude.com/docs/en/sessions#archive-a-session)
+
+## Used by
+
+- The steps for archiving sessions in [conventions/merging.md](../../conventions/merging.md#archiving-the-sessions)

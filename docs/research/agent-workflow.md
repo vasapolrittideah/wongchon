@@ -88,4 +88,5 @@ Read on 2026-12-25 and 2026-12-26 by research subagents. Another subagent checke
 
 ## Used by
 
+- The rule for [one issue in each session](../../conventions/issues.md#one-issue-in-each-session)
 - Step 3.3 and the notes for steps 3.3, 4.3 and 4.5 in [ROADMAP.md](../../ROADMAP.md)

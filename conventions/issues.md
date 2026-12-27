@@ -91,6 +91,20 @@ Large work also gets an `intent.md`, which holds what is wanted and why. The par
 
 Record it with GitHub's **Blocked by** relationship. Do not only mention it in the text.
 
+## One issue in each session
+
+A session works on one issue only. There are no exceptions, not even for small issues that change the same files. One issue can still take several sessions, such as one to plan and one to build.
+
+Working on an issue means changing the repository for it. A session may read, open and update other issues.
+
+- **The agent finds other work:** it opens an issue and leaves the work for another session.
+- **A person asks for work on another issue:** the agent opens the issue if there is none, and asks the person to start a new session for it.
+- **The session has no issue yet,** because it began with research or a discussion: it can open several issues, but works on only one of them.
+
+Subagents belong to the session that started them. When the issue is finished, the agent asks whether to [archive its sessions](merging.md#archiving-the-sessions).
+
+**Why:** an agent such as Claude Code sends the whole conversation with every request. After nine unrelated issues, the tenth would pay for the history of all nine and have it in its context without needing it. Related issues would gain from sharing a session, but "related" is hard to judge, and one fixed rule also shows when a session can be archived. The cost is that a new session reads the rules and files again and does not see the earlier conversation. We have not measured either side. See [agent-workflow.md](../docs/research/agent-workflow.md).
+
 ## Status
 
 GitHub gives every new issue a status and changes most of them by itself. The agent sets `In progress` when it starts:
