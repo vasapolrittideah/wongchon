@@ -1,6 +1,6 @@
 # Project documents
 
-Where a project keeps documents such as `AGENTS.md`, the README, a glossary and an architecture file, how it names them, and what is known about how agents read them.
+Where a project keeps documents such as `AGENTS.md`, the README, a glossary and an architecture file, how it names them, and what is known about how agents read them. It also covers knowledge kept outside the repository, such as in Claude Code's auto memory.
 
 ## What the sources say
 
