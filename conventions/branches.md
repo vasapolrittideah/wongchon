@@ -41,6 +41,8 @@ A person may work in the main checkout. Subagents that help with the same issue 
    git worktree add .claude/worktrees/42-reset-password-link feat/42-reset-password-link
    ```
 
+   The local branch can be older than the one on GitHub. Run `git status -sb` in the worktree, and if it says `behind`, run `git pull --ff-only` there.
+
    A [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from its tag instead of `origin/main`.
 3. Enter it. In Claude Code, call the `EnterWorktree` tool with the folder as `path`. Without such a tool, run every command in that folder and edit only files in it.
 

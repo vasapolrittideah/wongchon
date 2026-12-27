@@ -63,7 +63,7 @@ After either kind of merge, the agent removes the [worktree](branches.md#one-wor
 5. Delete the remote branch if it is still there.
 6. Check any acceptance criterion that was [left for after the merge](issues.md#ticking-the-acceptance-criteria).
 
-Do not update `main` in the main checkout, because a person or another session may be using that folder. New worktrees start from `origin/main` and do not need it.
+Do not update `main` in the main checkout, because a person or another session may be using that folder. Tell the person in chat to run `git pull --ff-only` there when it is on `main`. A new session that starts in that folder reads `AGENTS.md` from it, so it follows the old rules until then.
 
 If the pull request was closed without merging, delete nothing and ask.
 

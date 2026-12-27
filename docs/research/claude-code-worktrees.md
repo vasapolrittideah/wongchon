@@ -19,6 +19,7 @@ How Git worktrees keep the work of several Claude Code sessions apart: how one i
 - Ignored files are not copied, unless `.worktreeinclude` lists them.
 - In the desktop app, each session has a Worktree option, which is off by default. It can be on by default for a saved local or SSH environment, and then applies to the sessions started from that environment. We found no single setting for every session.
 - A cloud session runs in its own virtual machine, which clones the repository.
+- A session loads `CLAUDE.md` from the folder where it starts. One that starts in the main checkout reads the version there, even if `main` on GitHub is newer.
 
 **What Claude Code blocks**
 
@@ -32,7 +33,7 @@ How Git worktrees keep the work of several Claude Code sessions apart: how one i
 
 - `ExitWorktree` does not remove a worktree that was entered with `path`, according to its description.
 - Claude Code regularly removes old worktrees that it created for subagents and background sessions. It leaves alone those that a person created with `git worktree add` outside `.claude/worktrees/`.
-- The desktop app can delete a session's worktree when the session is archived. A person does that, or the app does it after a merge if the setting for auto-archiving is on. Ignored files, such as `.env`, do not count as work to keep. If the pull request that Claude opened is merged, neither do untracked files.
+- The desktop app can delete a session's worktree when the session is archived. A person does that, or the app does it after a merge if the setting for auto-archiving is on. Ignored files, such as `.env`, do not count as work to keep. If the pull request that Claude opened is merged, neither do untracked files. A worktree with other uncommitted changes stays, but for a local session the app deletes it about 30 days after the session was archived or last opened.
 - `gh pr merge --delete-branch` depends on where it runs. In the worktree of the branch, it deletes the remote branch, keeps the local one and prints how to finish. From another folder, it removes the worktree and the local branch too. This comes from the source code of `gh` 2.108.0.
 
 ## What we observed
@@ -56,7 +57,7 @@ Two sessions also shared one checkout of this repository that day. One saw files
 
 Read on 2026-12-27, mostly by research subagents.
 
-- Claude Code: [worktrees](https://code.claude.com/docs/en/worktrees), [tools reference](https://code.claude.com/docs/en/tools-reference), [desktop](https://code.claude.com/docs/en/desktop), [settings](https://code.claude.com/docs/en/settings), [hooks](https://code.claude.com/docs/en/hooks) and [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web)
+- Claude Code: [worktrees](https://code.claude.com/docs/en/worktrees), [tools reference](https://code.claude.com/docs/en/tools-reference), [desktop](https://code.claude.com/docs/en/desktop), [settings](https://code.claude.com/docs/en/settings), [hooks](https://code.claude.com/docs/en/hooks), [agent view](https://code.claude.com/docs/en/agent-view), [memory](https://code.claude.com/docs/en/memory) and [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web)
 - [git worktree](https://git-scm.com/docs/git-worktree)
 - [Source of `gh pr merge`](https://github.com/cli/cli/blob/v2.108.0/pkg/cmd/pr/merge/merge.go)
 
