@@ -39,7 +39,7 @@ No tool we found without a runtime finds mistakes in all three formats.
 
 ## What we observed
 
-Tested on 2026-12-26 and 2026-12-27 with tombi 1.12.6, rumdl 0.4.4 and mise 2026.12.17, on one Mac with Apple silicon. For the tests without a network, we sent every download to an address that does not answer.
+Tested on 2026-12-26 and 2026-12-27 with tombi 1.12.6, rumdl 0.4.4 and mise 2026.12.17, on one Mac with Apple silicon. The tests of settings files also used ryl 0.31.0, lefthook 2.3.3 and Ruff 0.17.8. For the tests without a network, we sent every download to an address that does not answer.
 
 - **Misspelled settings:** mise only warns about a misspelled `min_version`, then runs without the limit. tombi reports it as an error.
 - **Warnings:** tombi gives only a warning for some misspelled settings of rumdl, and passes. It fails with `--error-on-warnings`. rumdl needs `--deny-config-warnings` to fail for the name of a rule that does not exist.
@@ -49,6 +49,7 @@ Tested on 2026-12-26 and 2026-12-27 with tombi 1.12.6, rumdl 0.4.4 and mise 2026
 - **Without downloads:** with the built-in catalog, a copy of mise's schema, no network and no saved schemas, `mise run check` passed. A misspelled setting in each of our six TOML files made `mise run lint` fail.
 - **A file without a schema:** with the built-in catalog, tombi passed a TOML file that it had no schema for, and did not say so.
 - **Who finds a misspelling:** we misspelled 39 names of settings and tables, one at a time, in the settings files of rumdl, ryl, lefthook and Ruff. The tool that each file belongs to found 38, and tombi with the schemas from SchemaStore found 36. tombi found none that the tool itself missed. Both missed a misspelled `pre-push` in `lefthook.toml`.
+- **Who finds a wrong value:** we put 18 wrong values, one at a time, in the same four files, such as text in place of `true`. tombi with the schemas from SchemaStore found all 18. ryl, lefthook and Ruff found all 12 in their own files. rumdl found one of six in `.rumdl.toml`, even with `--deny-config-warnings`, and ignored the others without a message.
 - **Copies of the repository:** tombi and rumdl both read a Git worktree inside the project folder, and rumdl then reported errors there. Both skip it when `.gitignore` lists the folder. Claude Code [puts its worktrees](https://code.claude.com/docs/en/worktrees) in `.claude/worktrees/`.
 - **Personal settings:** without a settings file in the project, tombi uses the person's own, which changed the result of the format check.
 - **Lock file:** `mise lock` recorded a checksum for both tools on seven systems, including Linux and Windows.
@@ -70,9 +71,9 @@ Tested on 2026-12-27 with Biome 2.6.11 on the same computer, using our [biome.js
 
 ## Limits of the evidence
 
-- Only mise, rumdl, tombi, ryl and Biome were run. The rest comes from documentation and source code.
+- Only mise, rumdl, tombi, ryl, Biome, lefthook and Ruff were run. The rest comes from documentation and source code.
 - The schemas on SchemaStore can change at any time, so a file that is checked against them may pass today and fail later without a change.
-- The 39 misspellings cover only the settings that our files use, and no wrong values.
+- The 39 misspellings cover only the settings that our files use, and the 18 wrong values are only examples.
 - Biome's documentation does not say whether it sends usage data. We found no code or setting for it, but did not search everything.
 
 ## Sources
