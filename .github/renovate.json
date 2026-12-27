@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "schedule:weekly",
+    ":disableDependencyDashboard",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)",
+    ":semanticCommitScopeDisabled"
+  ],
+  "timezone": "Asia/Bangkok",
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "prConcurrentLimit": 2,
+  "packageRules": [
+    {
+      "description": "Name the tool and the exact new version in the title",
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "commitMessageTopic": "{{{depName}}}",
+      "commitMessageExtra": "to {{{newValue}}}"
+    },
+    {
+      "description": "The name in mise.toml is aqua:owenlamont/ryl. Keep it, because mise lock needs it",
+      "matchDepNames": ["aqua:owenlamont/ryl"],
+      "commitMessageTopic": "ryl"
+    },
+    {
+      "description": "Biome's Git tags look like @biomejs/biome@2.6.11",
+      "matchDepNames": ["biome"],
+      "extractVersion": "^@biomejs/biome@(?<version>.+)$"
+    },
+    {
+      "description": "Put small updates in one pull request, and each major one in its own",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "tools and actions"
+    },
+    {
+      "description": "A person raises the version of mise, because it must equal min_version in mise.toml",
+      "matchPackageNames": ["jdx/mise"],
+      "enabled": false
+    }
+  ]
+}

@@ -25,6 +25,11 @@ No tool we found without a runtime finds mistakes in all three formats.
 - ryl is below version 1.0 and still makes changes that break older settings. One person does most of the work. It has no version for a Mac with an Intel chip.
 - ryl has no rules until its settings turn some on, and then fails if there are none.
 - Biome has nine rules for YAML, and eight of them can still change in any release. It reads YAML at the top of a Markdown file only as part of its own Markdown support, which would overlap with rumdl.
+- Biome formats and checks YAML and Markdown by default. `files.includes` in its settings limits it to some files.
+- For JSON, the only one of its default rules that matters for ordinary files finds repeated keys. It does not check a file against its schema.
+- Biome allows comments in `.jsonc` files and in some well-known files, such as those in `.vscode/`. It does not know `.json5`.
+- A warning from Biome fails only with `--error-on-warnings`. If no file matches, it fails.
+- Even a patch release of Biome can change how it formats files.
 - lefthook accepts settings in TOML as well as YAML, and can check them itself.
 
 ## What we observed
@@ -45,27 +50,34 @@ Tested on the same day and computer with ryl 0.31.0:
 - **Existing files:** it changed none of our Markdown files. It ignored `.claude/worktrees/`, as the other tools do.
 - **Lock file:** `mise lock` recorded six systems. The one missing is a Mac with an Intel chip.
 
+Tested on 2026-12-27 with Biome 2.6.11 on the same computer, using our [biome.json](../../biome.json):
+
+- **Files:** it read `biome.json` and `.github/renovate.json`, and left YAML and Markdown alone. It ignored `.claude/worktrees/`, including a `biome.json` there.
+- **Mistakes:** it failed for a repeated key, and for an unknown setting in its own settings file.
+- **Files it does not know:** it passed over a `.json5` file with a repeated key and did not say so.
+- **Comments:** it removes the extra spaces that line up comments after values.
+- **Lock file:** `mise lock` recorded seven systems.
+
 ## Limits of the evidence
 
-- Only mise, rumdl, tombi and ryl were run. The rest comes from documentation and source code.
+- Only mise, rumdl, tombi, ryl and Biome were run. The rest comes from documentation and source code.
 - The schemas on SchemaStore can change at any time, so a file that passes today may fail later without a change.
-- Biome was compared from its documentation and source code. Look at it again when choosing a tool for JSON.
+- Biome's documentation does not say whether it sends usage data. We found no code or setting for it, but did not search everything.
 
 ## Sources
 
-Read on 2026-12-26 by a research subagent.
+Read on 2026-12-26, and again for Biome on 2026-12-27, by research subagents.
 
 - [mise fmt](https://github.com/jdx/mise/blob/v2026.12.17/docs/cli/fmt.md)
 - tombi: [documentation](https://github.com/tombi-toml/tombi/tree/v1.12.6/docs/src/routes/docs), [releases](https://github.com/tombi-toml/tombi/releases) and the [security advisory](https://github.com/tombi-toml/tombi/security/advisories/GHSA-6wm9-v9g6-3gfp)
 - [taplo](https://github.com/tamasfe/taplo)
 - ryl: [README](https://github.com/owenlamont/ryl/blob/v0.31.0/README.md), [YAML in Markdown](https://github.com/owenlamont/ryl/blob/v0.31.0/docs/markdown.md), [formatter](https://github.com/owenlamont/ryl/blob/v0.31.0/docs/formatter.md) and [releases](https://github.com/owenlamont/ryl/releases)
 - [yamlfmt](https://github.com/google/yamlfmt/blob/v0.21.0/README.md)
-- Biome: [supported languages](https://biomejs.dev/internals/language-support/) and [its rules for YAML](https://github.com/biomejs/biome/tree/%40biomejs/biome%402.6.12/crates/biome_yaml_analyze/src/lint)
+- Biome: [supported languages](https://biomejs.dev/internals/language-support/), [settings](https://biomejs.dev/reference/configuration/), [commands](https://biomejs.dev/reference/cli/), [rules for JSON](https://biomejs.dev/linter/json/rules/), [versions](https://biomejs.dev/internals/versioning/), [when it fails](https://github.com/biomejs/biome/blob/%40biomejs/biome%402.6.12/crates/biome_cli/src/runner/impls/finalizers/default.rs) and [its rules for YAML](https://github.com/biomejs/biome/tree/%40biomejs/biome%402.6.12/crates/biome_yaml_analyze/src/lint)
 - [oxfmt: supported languages](https://oxc.rs/docs/guide/usage/formatter/language-support.html)
 - [dprint plugins](https://dprint.dev/plugins/)
 - lefthook: [settings](https://github.com/evilmartians/lefthook/blob/v2.3.3/docs/configuration/README.md) and [validate](https://github.com/evilmartians/lefthook/blob/v2.3.3/docs/usage/commands/validate.md)
 
 ## Used by
 
-- [COMMANDS.md](../../COMMANDS.md), [tombi.toml](../../tombi.toml), [.ryl.toml](../../.ryl.toml) and [mise.toml](../../mise.toml)
-- The notes for step 1.6 in [ROADMAP.md](../../ROADMAP.md)
+- [COMMANDS.md](../../COMMANDS.md), [tombi.toml](../../tombi.toml), [.ryl.toml](../../.ryl.toml), [biome.json](../../biome.json) and [mise.toml](../../mise.toml)

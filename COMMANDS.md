@@ -52,6 +52,7 @@ A new project still has all six commands. One with nothing to run prints a messa
 | Markdown | [rumdl](https://github.com/rvben/rumdl) | [.rumdl.toml](.rumdl.toml) |
 | TOML | [tombi](https://github.com/tombi-toml/tombi) | [tombi.toml](tombi.toml) |
 | YAML, including the block at the top of a Markdown file | [ryl](https://github.com/owenlamont/ryl) | [.ryl.toml](.ryl.toml) |
+| JSON | [Biome](https://github.com/biomejs/biome) | [biome.json](biome.json) |
 | GitHub Actions workflows: does it work? | [arbitre](https://github.com/jdx/arbitre) | [.github/arbitre.yaml](.github/arbitre.yaml) |
 | GitHub Actions workflows: is it safe? | [zizmor](https://github.com/zizmorcore/zizmor) | None |
 | Python | [Ruff](https://github.com/astral-sh/ruff) | [ruff.toml](ruff.toml) |
@@ -62,10 +63,23 @@ A new project still has all six commands. One with nothing to run prints a messa
 - `format` leaves four mistakes for you to fix, because its own fix could hide a real problem: a skipped heading level, a second main heading, a code block without a language, and a table row with a missing or extra cell. `lint` reports them.
 - `format`, `format:check` and `lint` need a network connection. tombi downloads the lists of allowed settings and keeps them for a day. Without them the commands fail instead of skipping the check.
 - `lint` misses some mistakes in a workflow, so check these by eye: a misspelled input of an action that arbitre does not know, such as `jdx/mise-action`, and a version in a comment that does not match the commit ID beside it.
+- `lint` finds broken JSON and repeated keys, but not a misspelled setting in `.github/renovate.json`. To check the settings, run `npx --package renovate renovate-config-validator --strict --no-global .github/renovate.json`, which needs Node.js.
+- Biome does not read `.json5` files, so use `.json`, or `.jsonc` if the file needs comments.
 - `lint` does not check the shell commands in a workflow beyond their syntax. Keep them to a single command, such as `mise run check`. Before writing longer ones, pin shellcheck in `mise.toml` and change `--shellcheck=` in the `lint` command to `--shellcheck=shellcheck`. The empty value turns it off.
 - A Mac with an Intel chip is not supported, because ryl has no version for it.
 
 `mise.toml` pins the exact version of each tool, and `mise.lock` records a checksum for each system. After changing a version, run `mise lock` and commit both files.
+
+### Updates from Renovate
+
+[Renovate](https://docs.renovatebot.com/), a GitHub app from the company Mend, opens pull requests for new versions of the tools in `mise.toml` and of the actions in the workflows. Its settings are in [.github/renovate.json](.github/renovate.json).
+
+- It starts on Monday before 04:00, Bangkok time, and takes only versions that have been out for at least seven days.
+- Small updates come together in one pull request. Each major version gets its own. At most two are open at once.
+- It never merges. A person decides, as for [any other pull request](conventions/merging.md#who-merges).
+- It does not update [mise itself](#the-version-of-mise).
+
+**Why:** one group each week costs one review instead of many, but one bad update holds back the whole group. Seven days gives others time to find a broken or harmful release. It is a starting value, not a number from a source. See [dependency-updaters.md](docs/research/dependency-updaters.md).
 
 ## Scripts
 

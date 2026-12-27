@@ -1,24 +1,77 @@
 # Dependency updaters
 
-A dependency updater opens pull requests when a newer version of a library or tool is available.
+This covers tools that open a pull request when a newer version of a tool or GitHub Action is available: how Renovate can run, what it can update here, its pull request titles and its timing, and whether Dependabot supports mise.
 
 ## What the sources say
 
-- The options compared were Renovate and Dependabot.
-- Renovate can update the tool versions in `mise.toml` and `mise.lock`. Dependabot did not support mise.
-- The hosted version of Renovate is a third-party app that needs access to the repository, so the owner must approve it.
+**Ways to run Renovate**
+
+| | Hosted app from Mend | Our own GitHub Actions | By hand |
+|---|---|---|---|
+| Cost | Free for public and private repositories | Free in public repositories. Private ones use paid minutes after a free amount | Free |
+| Access | Mend can read and write code, workflows, pull requests, issues, checks and commit statuses | A personal token or our own GitHub App | A personal token |
+| Who sees the code | Mend, which says that it deletes its copy after each run. It keeps a list of dependencies and details of pull requests | Only GitHub | Only the person's computer and GitHub |
+
+- The workflow's own `GITHUB_TOKEN` is not enough. It has no permission to change workflow files, and a person must approve each check run on a pull request that it opens.
+
+**What Renovate updates**
+
+- It updates `mise.toml` and `mise.lock` together, by running `mise lock` itself. Support for the lock file arrived in version 43.186.0, in May 2026.
+- It uses the newest mise unless its settings name a version. It does not update `min_version`.
+- It finds new versions of Biome only with a pattern of our own, because Biome's Git tags look like `@biomejs/biome@2.6.11`.
+- For actions, it changes the commit ID and the version in the comment together. It also finds the `version` input of `jdx/mise-action` and runner images such as `ubuntu-26.04`.
+- `min_version` can be updated with a pattern of our own. If it changes in the same pull request as a tool, Renovate also runs `mise lock` for mise itself. In one project, that failed with an error.
+- mise had 20 releases from 1 to 26 December 2026.
+- Its support for GitHub's lock file for actions is experimental. When it writes that file, it replaces commit IDs in the workflow with tags.
+
+**Titles**
+
+- The default title has the scope `deps`, the word "dependency" and a `v` before the version. Settings can change all three.
+- Titles for security updates end with `[security]`. When Renovate closes a pull request itself, it adds a dash and `autoclosed`.
+- Without a settings file on `main`, Renovate first opens a pull request called `Configure Renovate`, with a capital letter. A settings file that is already there prevents it.
+
+**Timing and number**
+
+- `schedule:weekly` means Monday before 04:00. By default, ten pull requests can be open at once.
+- `minimumReleaseAge` makes Renovate wait until a version has been out for some time. It is off by default. We found no general advice on the number of days. Security updates do not wait.
+- If a ruleset requires the latest `main`, Renovate rebases its open branches after each merge.
+- Security updates need Dependabot alerts to be turned on. They ignore the schedule and the limits.
+- `config:recommended` opens an issue that lists all updates, called the dependency dashboard. It can be turned off.
+
+**Dependabot**
+
+- mise is not on its list of supported tools. An issue and a pull request to add it are open, and in November 2026 the maintainers could not say when they would continue.
+
+## What we observed
+
+Tested on 2026-12-27 with Renovate 45.54.6 and Node.js 24.24.0, on one Mac with Apple silicon.
+
+- **Settings:** `renovate-config-validator --strict` accepts [renovate.json](../../.github/renovate.json).
+- **What it finds:** `renovate --platform=local`, a dry run on the files of a folder, found every tool in `mise.toml`, both actions, the runner image and the `version` input for mise.
+- **Limits of the dry run:** it cannot look up new versions on GitHub without a token, and it never creates a branch.
 
 ## Limits of the evidence
 
-- The page behind the Dependabot finding was not recorded. Check it again in step 1.6.
-- Nothing was installed or tested.
+- The hosted app was not run. We do not know how it handles version 5 of the format of `mise.lock`, or whether `mise lock` works for arbitre there. mise's list of what works in its safe mode does not name packslip, which arbitre uses.
+- The titles and the pattern for Biome come from Renovate's source code and documentation. No pull request has shown that they work yet.
+- That `GITHUB_TOKEN` cannot change workflow files is our reading of two pages, not a direct statement.
+- Many of these facts come from the `main` branch of Renovate's source code, and the hosted app can run an older version.
 
 ## Sources
 
-Read on 2026-12-24 by a research subagent.
+Read on 2026-12-27 by a research subagent.
 
-- [Renovate: mise manager](https://docs.renovatebot.com/modules/manager/mise/)
+- Running Renovate: [hosted app](https://docs.renovatebot.com/mend-hosted/overview/), [permissions](https://docs.renovatebot.com/security-and-permissions/), [GitHub tokens](https://docs.renovatebot.com/modules/platform/github/), [the action](https://github.com/renovatebot/github-action/blob/main/README.md), [by hand](https://docs.renovatebot.com/getting-started/running/) and [the local dry run](https://docs.renovatebot.com/modules/platform/local/)
+- GitHub: [`GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token), [its permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax), [cost](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [lock files for actions](https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/)
+- Renovate and mise: [mise manager](https://docs.renovatebot.com/modules/manager/mise/), [its limits](https://github.com/renovatebot/renovate/blob/main/lib/modules/manager/mise/readme.md), [its code for the lock file](https://github.com/renovatebot/renovate/blob/main/lib/modules/manager/mise/artifacts.ts), [version 43.186.0](https://github.com/renovatebot/renovate/releases/tag/43.186.0), [how updates are collected](https://github.com/renovatebot/renovate/blob/main/lib/workers/repository/update/branch/get-updated.ts) and [the project where `mise lock` failed](https://github.com/jrv97/tag-kit-for-steam/pull/306)
+- mise: [`mise lock`](https://mise.jdx.dev/dev-tools/mise-lock.html), [safe mode](https://mise.jdx.dev/security.html) and [releases](https://github.com/jdx/mise/releases)
+- Renovate and actions: [GitHub Actions manager](https://docs.renovatebot.com/modules/manager/github-actions/)
+- Titles: [settings](https://docs.renovatebot.com/configuration-options/), [code for titles](https://github.com/renovatebot/renovate/blob/main/lib/workers/repository/updates/generate.ts), [closing a pull request](https://github.com/renovatebot/renovate/blob/main/lib/workers/repository/finalize/prune.ts) and [the first pull request](https://docs.renovatebot.com/getting-started/installing-onboarding/)
+- Timing: [schedules](https://docs.renovatebot.com/presets-schedule/), [minimum release age](https://docs.renovatebot.com/key-concepts/minimum-release-age/), [dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) and [detecting a ruleset](https://github.com/renovatebot/renovate/blob/main/lib/modules/platform/github/index.ts)
+- Dependabot: [supported tools](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories), [issue 12320](https://github.com/dependabot/dependabot-core/issues/12320) and [pull request 14500](https://github.com/dependabot/dependabot-core/pull/14500)
 
 ## Used by
 
-- Step 1.6 in [ROADMAP.md](../../ROADMAP.md), which sets up Renovate
+- [renovate.json](../../.github/renovate.json) and [COMMANDS.md](../../COMMANDS.md#updates-from-renovate)
+- The limits for bots in [branches.md](../../conventions/branches.md)
+- The note for step 1.7 on Dependabot alerts in [ROADMAP.md](../../ROADMAP.md)
