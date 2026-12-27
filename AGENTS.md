@@ -18,6 +18,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - When a scan finds a secret, when GitHub blocks a push, or before recording a false alarm: [conventions/secrets.md](conventions/secrets.md).
 - When someone reports a vulnerability in private, or before fixing one: [conventions/vulnerability-reports.md](conventions/vulnerability-reports.md).
 - Before setting up a clone, writing a script, or adding or changing a command: [COMMANDS.md](COMMANDS.md).
+- At the start of a Claude Code cloud session, where `gh pr` and `gh issue` do not work: [conventions/cloud-sessions.md](conventions/cloud-sessions.md).
 - Before any other Git or GitHub work, such as a release: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Before starting or proposing work: [ROADMAP.md](ROADMAP.md).
 - Before naming something or writing a document: [GLOSSARY.md](GLOSSARY.md).

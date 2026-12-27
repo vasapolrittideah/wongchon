@@ -49,7 +49,7 @@ On 25 December 2026, with [issue 9](https://github.com/vasapolrittideah/wongchon
 
 - The preview can change, and we do not know when it ends.
 - Outside contributors may explain many of the issues that were not In review.
-- We have not tested the command in a cloud session. The documentation suggests that it works there.
+- In a cloud session the command works, but GitHub [did not set `In review` by itself](claude-code-cloud-sessions.md#github-commands-in-a-cloud-session) there.
 - Nothing we found prevents two agents that start at the same moment from taking the same issue.
 
 ## Sources

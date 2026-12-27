@@ -19,6 +19,7 @@ Read the file for the work you are about to do.
 | Reviewing a pull request | [REVIEW.md](REVIEW.md) |
 | Merging a pull request, or cleaning up after it | [conventions/merging.md](conventions/merging.md) |
 | Setting up a repository on GitHub, or changing its settings | [conventions/repository-settings.md](conventions/repository-settings.md) |
+| Working in a Claude Code cloud session | [conventions/cloud-sessions.md](conventions/cloud-sessions.md) |
 | Handling a password or key that a scan found, or a false alarm | [conventions/secrets.md](conventions/secrets.md) |
 | Handling a private report of a vulnerability | [conventions/vulnerability-reports.md](conventions/vulnerability-reports.md) |
 

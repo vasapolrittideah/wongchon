@@ -20,6 +20,8 @@ Every project has the same six commands, whatever its language. People, agents, 
    mise run setup
    ```
 
+A Claude Code cloud session needs [other commands](conventions/cloud-sessions.md#preparing-the-clone).
+
 If you already have mise, any way of installing it is fine as long as its version is accepted. On Windows, follow [mise's own instructions](https://mise.jdx.dev/installing-mise.html). We have tested the commands in this file on a Mac, and `mise run check` also on Ubuntu in GitHub Actions. We have not tested them on Windows.
 
 ## The commands

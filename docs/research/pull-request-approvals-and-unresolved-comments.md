@@ -45,7 +45,7 @@ On 2026-12-27 we read public pull requests through GitHub's API, and changed not
 - That an outdated conversation blocks comes from one pull request.
 - We found no repository that combines `require_last_push_approval` with 0 approvals, so we do not know whether it blocks there.
 - A research subagent compared a few approvals before and after "Update branch". They stayed when the diff was the same, and were cancelled when even nearby lines had moved. We did not check these cases again.
-- We did not test whether the built-in GitHub tools of a cloud session can resolve a conversation.
+- We did not test whether the built-in GitHub tools of a cloud session can resolve a conversation. In [our test](claude-code-cloud-sessions.md#github-commands-in-a-cloud-session), the session reported no such tools, but resolved one through an address that Claude Code adds.
 
 ## Sources
 
