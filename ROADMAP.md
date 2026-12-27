@@ -107,7 +107,6 @@ Create each document when its condition is met, not before.
 
 ## Notes for later steps
 
-- **1.6:** Claude Code has an `attribution` setting for the text it adds to commits and pull requests. Test whether setting it in this repository makes agents write [our co-author line](conventions/commits.md#co-author-line) and [closing line](CONTRIBUTING.md#text-written-by-an-agent) without being told, and whether its `sessionUrl` part keeps session links out. See [commit-messages.md](docs/research/commit-messages.md).
 - **1.7:** offer an alternative setting only where a GitHub plan lacks a feature, not to suit a preference. Wongchon [decides once](README.md#why-it-exists).
 - **1.7:** the [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) was created early, in Step 1.6. Include it in the minimum settings, with a way to create it in a new project. Decide whether following it by hand is enough in a free private repository, where GitHub does not enforce it.
 - **1.7:** the squash message settings in [conventions/merging.md](conventions/merging.md) were applied early, in Step 1.3. Include them in the minimum settings.

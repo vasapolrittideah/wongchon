@@ -95,6 +95,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 
 - Do not add a model name, even if a tool suggests one. GitHub can copy the name to `main` as it is written here.
 - Keep it in the last paragraph. GitHub can lose it anywhere else.
+- [.claude/settings.json](../.claude/settings.json) makes Claude Code suggest this line. If you change the line, search the repository for the old one and change every copy.
 
 ### Pushed commits
 
