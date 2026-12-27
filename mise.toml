@@ -5,6 +5,7 @@ min_version = "2026.12.17"
 "aqua:owenlamont/ryl" = "0.31.0"
 arbitre = "3.1.0"
 betterleaks = "2.0.3"
+biome = "2.6.11"
 lefthook = "2.3.3"
 python = "3.15.3"
 ruff = "0.17.8"
@@ -18,11 +19,11 @@ run = ["mise install", "mise exec -- lefthook install"]
 
 [tasks.format]
 description = "Fix the format of files"
-run = ["rumdl fmt .", "tombi format .", "ryl format .", "ruff format ."]
+run = ["rumdl fmt .", "tombi format .", "ryl format .", "biome format --write .", "ruff format ."]
 
 [tasks."format:check"]
 description = "Report format problems without changing files"
-run = ["rumdl fmt --check .", "tombi format --check .", "ryl format --check .", "ruff format --check ."]
+run = ["rumdl fmt --check .", "tombi format --check .", "ryl format --check .", "biome format .", "ruff format --check ."]
 
 [tasks.lint]
 description = "Report mistakes without changing files"
@@ -30,6 +31,7 @@ run = [
   "rumdl check --deny-config-warnings .",
   "tombi lint --error-on-warnings .",
   "ryl check .",
+  "biome lint --error-on-warnings .",
   "ruff check .",
   "lefthook validate",
   "arbitre --strict-exit --no-online --shellcheck= --pyflakes=",
