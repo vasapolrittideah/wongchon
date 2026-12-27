@@ -49,13 +49,14 @@ We started two sessions, and one of them, the parent, started four more. Then we
 
 - Moving a session to the top level worked at once, also while it was still working. The session that started it got no report when it finished. The parent, which had stayed nested, did report.
 - The parent had ended its turn, but started working again by itself when its nested sessions finished.
-- We later archived the waiting session directly. By then someone had answered its question and it was idle, so this does not show what happens to one that is still waiting.
+- The tool refused to archive a session directly while its question from the `AskUserQuestion` tool was open, and said that the session was still working. We tested this with a seventh session, and its transcript showed no answer. The tool that stops a session refused too, and said that the session was waiting for the person.
+- After the question in the first waiting session was answered and its turn had ended, the tool archived it.
 - Unarchive brought a session back with its conversation. It did not come back to its archived parent, but moved under the session above.
 - About two minutes after archiving, the worktree folders were still there, including an ignored file, but no longer had a branch checked out. The branches were still there too. We then removed both by hand.
 
 ## Limits of the evidence
 
-- The test was one run with small sessions that did no real work. We did not test the web or the terminal, archiving a session directly while it waits for an answer, a session with uncommitted changes or an open pull request, archiving the current session, or one that a person nested by hand.
+- Each result comes from one run with small sessions that did no real work. We did not test the web or the terminal, a session with uncommitted changes or an open pull request, archiving the current session, or one that a person nested by hand.
 - We do not know when the app deletes the worktree of an archived session, because we removed ours after a few minutes.
 - A session that ends its turn with a question in plain text is probably idle to the app, like a finished one. We did not test this.
 - We compared the sessions by title only, and did not read them to see which issues they worked on.
