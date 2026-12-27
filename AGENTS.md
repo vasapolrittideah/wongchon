@@ -19,7 +19,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before any other Git or GitHub work, such as a release: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Before starting or proposing work: [ROADMAP.md](ROADMAP.md).
 - Before naming something or writing a document: [GLOSSARY.md](GLOSSARY.md).
-- Before changing a rule, or researching a topic: the matching file in [docs/research/](docs/research/). If the names do not show which one, run `awk 'FNR==1 || FNR==3' docs/research/*.md`, which prints the heading and the introduction of every file.
+- Before changing a rule, or researching a topic: the matching file in [docs/research/](docs/research/). If the names do not show which one, run `awk 'FNR==3 {print FILENAME ": " $0}' docs/research/*.md`, which prints the path and the introduction of every file.
 
 ## Language
 
