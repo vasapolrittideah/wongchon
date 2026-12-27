@@ -7,6 +7,7 @@ Squash merge is the only way to merge a pull request, so each one becomes a sing
 - The pull request has been [reviewed](pull-requests.md#review), and every `(blocking)` comment is resolved.
 - The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes on its last commit.
 - The title follows the [subject format](commits.md#subject), and the description matches the final code.
+- The [acceptance criteria in the issue are ticked](issues.md#ticking-the-acceptance-criteria), except any that can only be checked after the merge.
 - No line under Verification says `FAILED`. The one exception is a check that also fails on `main` and that this change does not make worse. The line must say so, the failure must have its own issue, and the human must accept it.
 - The human knows about every `NOT TESTED` line and accepts it.
 

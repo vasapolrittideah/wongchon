@@ -109,6 +109,8 @@ The agent can still come across a problem that this pull request added in a part
 - Any other gets its own issue. Link to it in the reply.
 - If the agent cannot tell which it is, it uses `question (blocking)`, and the human decides.
 
+When the review ends, the author agent [ticks the acceptance criteria](issues.md#ticking-the-acceptance-criteria) in the issue.
+
 ### The human's review
 
 Understand the important parts, skim the rest, and be able to explain what changed and why.
@@ -144,7 +146,7 @@ This applies once the human has started reviewing. Fixes made before that belong
 New commits cancel the earlier approval. Look only at what changed since the last review:
 
 1. The agent says in chat what changed since the commit the human last saw, with a link that shows only that part.
-2. It repeats the checks that are affected, then updates the description.
+2. It repeats the checks that are affected, then updates the description and the [ticks in the issue](issues.md#ticking-the-acceptance-criteria).
 3. A new agent looks once more only if the change goes beyond what was asked, or touches something that needs [every line read](../REVIEW.md#read-every-line). This look does not count towards the three rounds. A human decides what is left after it.
 4. After [updating the branch from `main`](branches.md#updating-from-main), wait for CI. If there was a conflict, review the resolved parts as new code.
 5. If it is no longer the same work, review the whole pull request again or move the new part to its own issue.
