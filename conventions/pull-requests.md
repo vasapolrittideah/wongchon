@@ -92,7 +92,7 @@ An agent reviews first, then a human. The human's decision to merge is the appro
 
 An agent works on GitHub with the account of the person it works for. This is the same in every project, on a computer and in a cloud session. Do not create a separate GitHub account or app for it.
 
-- The person is then the author of the agent's pull requests and cannot approve them on GitHub, so the [ruleset requires no approval](merging.md#the-ruleset-on-main).
+- The person is then the author of the agent's pull requests and cannot approve them on GitHub, so the [ruleset requires no approval](repository-settings.md#the-ruleset-on-main).
 - The [closing lines](../REVIEW.md#closing-lines) show what an agent wrote and who asked for it. The account name does not.
 - In a team, a reviewer who wants to stop a merge chooses "Request changes" on GitHub. This blocks the merge although no approval is required, if the reviewer has write access and the repository has the ruleset. Without the ruleset, such as in a private repository on GitHub's Free plan, [check for it by hand](merging.md#before-merging).
 

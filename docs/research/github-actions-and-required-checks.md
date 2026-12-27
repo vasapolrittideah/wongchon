@@ -65,5 +65,5 @@ Read on 2026-12-26 by research subagents.
 ## Used by
 
 - [pull-request-checks.yml](../../.github/workflows/pull-request-checks.yml) and [COMMANDS.md](../../COMMANDS.md)
-- [The ruleset on `main`](../../conventions/merging.md#the-ruleset-on-main) and [updating from `main`](../../conventions/branches.md#updating-from-main)
+- [The ruleset on `main`](../../conventions/repository-settings.md#the-ruleset-on-main) and [updating from `main`](../../conventions/branches.md#updating-from-main)
 - [pull-request-approvals-and-unresolved-comments.md](pull-request-approvals-and-unresolved-comments.md)
