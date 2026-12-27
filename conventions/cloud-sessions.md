@@ -89,14 +89,14 @@ To find every comment, use all three commands that read them. The addresses with
 
 ## What a cloud session cannot do
 
-It cannot delete a branch on GitHub or create a tag. It must not fix a vulnerability that was reported in private: it probably cannot reach the private fork for the fix, which we have not tested, and a branch pushed from its own clone would show the problem to everyone. Do not look for a way around this. Tell the person in chat what is left, with the exact name of any branch or tag. The person does it, or asks an agent on a computer to.
+It cannot delete a branch on GitHub or create a tag. It must not fix a vulnerability in private: it probably cannot reach the private fork for the fix, which we have not tested, and a branch pushed from its own clone would show the problem to everyone. Do not look for a way around this. Tell the person in chat what is left, with the exact name of any branch or tag. The person does it, or asks an agent on a computer to.
 
 | Step | Who does it |
 |---|---|
 | Deleting the branch after a merge | GitHub, because of the [repository settings](repository-settings.md#general-settings). Check that it is gone |
 | Deleting a branch that was not merged | The person, or an agent on a computer. It [asks first](../AGENTS.md#when-to-ask) |
 | [Releasing a version](../CONTRIBUTING.md#releases-and-fixes-to-old-versions), which needs a tag | The person, or an agent on a computer |
-| Fixing a vulnerability that was [reported in private](vulnerability-reports.md#fixing-it-in-private) | The person, or an agent on a computer |
+| Fixing a vulnerability [in private](vulnerability-reports.md#fixing-it-in-private) | The person, or an agent on a computer |
 | [Archiving the sessions](merging.md#archiving-the-sessions) | The person |
 
 A cloud session [has no worktree](branches.md#one-worktree-for-each-branch), so skip the steps for it in the [clean-up](merging.md#cleaning-up).

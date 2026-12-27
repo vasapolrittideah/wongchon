@@ -8,7 +8,7 @@ Open an issue before starting any change. There are only three exceptions:
 
 - Fixing typos, broken links or formatting, when the meaning and behaviour stay the same.
 - Dependency updates that a bot opens as a pull request.
-- Fixing a vulnerability that was [reported in private](vulnerability-reports.md#fixing-it-in-private), because an issue would make it public.
+- Fixing a vulnerability [in private](vulnerability-reports.md#fixing-it-in-private), because an issue would make it public.
 
 When unsure, open an issue.
 
@@ -98,7 +98,7 @@ A session works on one issue only. There are no exceptions, not even for small i
 
 Working on an issue means planning how to do it, or changing the repository for it. A session may still read, open and update other issues.
 
-- **The agent finds other work:** it opens an issue and leaves the work for another session.
+- **The agent finds other work:** it opens an issue and leaves the work for another session. For a vulnerability in a public repository, it [records it in private](vulnerability-reports.md#when-we-find-one-ourselves) instead.
 - **A person asks for work on another issue:** the agent opens the issue if there is none, and offers to start a new session for it. It starts the session only if the person agrees. If it has no tool for that, it asks the person to start one.
 - **The other work [needs no issue](#when-an-issue-is-required),** such as fixing a typo in an unrelated file: it still belongs in another session, whoever brought it up. The agent tells the person so.
 - **The session has no issue yet,** because it began with research or a discussion: it can open several issues, but works on only one of them.
