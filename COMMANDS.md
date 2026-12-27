@@ -62,8 +62,14 @@ A new project still has all six commands. One with nothing to run prints a messa
 - `format` can change more than spacing. For example, it renumbers lists and repairs a link whose brackets are swapped, so read what it changed before you commit.
 - `format` leaves four mistakes for you to fix, because its own fix could hide a real problem: a skipped heading level, a second main heading, a code block without a language, and a table row with a missing or extra cell. `lint` reports them.
 - After `mise run setup`, `format`, `format:check` and `lint` need no network connection, so a failure of another service cannot stop them.
-- tombi checks the settings in `mise.toml` against [a copy of mise's own list](schemas/mise/schema.json), and those in `tombi.toml` against a list built into tombi. rumdl, ryl, lefthook and Ruff each check their own settings file, so tombi checks only the TOML syntax and format there.
-- Before adding a TOML file for another tool, misspell a setting in it and run `mise run lint`. If that passes, nothing checks the settings in the file. Then add a command of that tool that checks them to `lint`, or add a copy of its schema to `tombi.toml`, as for mise.
+- tombi checks the settings in `mise.toml` and `.rumdl.toml` against copies of the lists from [mise](schemas/mise/schema.json) and [rumdl](schemas/rumdl/rumdl.schema.json), and those in `tombi.toml` against a list built into tombi. ryl, lefthook and Ruff each check their own settings file, so tombi checks only the TOML syntax and format there.
+- `lint` fails with `Schema is out of date` if the list of rumdl does not fit the version of rumdl in `mise.toml`. Run `rumdl schema generate` through mise in its folder, and commit the result:
+
+  ```bash
+  cd schemas/rumdl && mise exec -- rumdl schema generate
+  ```
+
+- Before adding a TOML file for another tool, try a misspelled setting in it, then a wrong value such as text in place of `true`, and run `mise run lint` each time. If either passes, add a command of that tool that finds it to `lint`, or add a copy of its schema to `tombi.toml`, as for mise.
 - `lint` misses some mistakes in a workflow, so check these by eye: a misspelled input of an action that arbitre does not know, such as `jdx/mise-action`, and a version in a comment that does not match the commit ID beside it.
 - `lint` finds broken JSON and repeated keys, but not a misspelled setting in `renovate.json`. To check the settings, run `npx --package renovate renovate-config-validator --strict --no-global renovate.json`, which needs Node.js.
 - Biome does not read `.json5` files, so use `.json`, or `.jsonc` if the file needs comments.
@@ -79,6 +85,7 @@ A new project still has all six commands. One with nothing to run prints a messa
 - It opens pull requests on Mondays, Bangkok time, and takes only versions that have been out for at least seven days.
 - Small updates come together in one pull request. Each major version gets its own. At most two are open at once.
 - It never merges. A person decides, as for [any other pull request](conventions/merging.md#who-merges).
+- It does not update the [list of settings of rumdl](#tools-for-each-kind-of-file). If a new version of rumdl changes that list, the check of the pull request fails until someone generates the list again on its branch.
 - It does not update [mise itself](#the-version-of-mise).
 - When installing the app, choose "Only select repositories" and pick the ones that need it, so that it cannot change the others.
 
