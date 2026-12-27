@@ -14,7 +14,7 @@ Squash merge is the only way to merge a pull request, so each one becomes a sing
 
 ## Who merges
 
-A human decides every merge. There are two ways to do it, and both must give the [same commit](#the-commit-on-main).
+A human decides every merge. There are two ways to do it, and both must give the [same commit](#the-commit-on-main). The one exception is the fix for a [vulnerability that was reported in private](vulnerability-reports.md#fixing-it-in-private). The maintainer merges it on the page of the advisory, where GitHub runs no check.
 
 ### A human merges on GitHub
 

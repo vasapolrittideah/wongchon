@@ -15,7 +15,8 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before reviewing, or posting a comment on a pull request: [REVIEW.md](REVIEW.md) and the [review rules](conventions/pull-requests.md#review).
 - Before merging, or cleaning up after a merge: [conventions/merging.md](conventions/merging.md).
 - Before changing a setting of a repository on GitHub, or setting up a new one: [conventions/repository-settings.md](conventions/repository-settings.md).
-- When a scan finds a secret, or before recording a false alarm: [conventions/secrets.md](conventions/secrets.md).
+- When a scan finds a secret, when GitHub blocks a push, or before recording a false alarm: [conventions/secrets.md](conventions/secrets.md).
+- When someone reports a vulnerability in private, or before fixing one: [conventions/vulnerability-reports.md](conventions/vulnerability-reports.md).
 - Before setting up a clone, writing a script, or adding or changing a command: [COMMANDS.md](COMMANDS.md).
 - Before any other Git or GitHub work, such as a release: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Before starting or proposing work: [ROADMAP.md](ROADMAP.md).
@@ -69,6 +70,7 @@ Ask first, and wait for the answer, before you:
 - dismiss a review in which a person chose "Request changes"
 - delete work that is not merged
 - change the settings of the repository, or treat a secret that the scan found as a false alarm, unless you made up the value yourself
+- bypass GitHub's push protection, or reply to, accept, close or publish a private report of a vulnerability
 
 `REVIEW.md` and the files in `conventions/` name a few more cases. If the human sets a limit, such as "do not push yet", follow the limit.
 

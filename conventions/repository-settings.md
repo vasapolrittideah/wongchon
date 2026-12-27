@@ -63,3 +63,73 @@ Use the same commands in a private repository on GitHub's Free plan:
 - **Projects** we have not tested there. If `has_projects` stays `true`, leave the tab unused.
 
 **Why:** GitHub allows all three merge methods in a new repository, so one wrong click could break the rule of one commit for each pull request. Settings stop that for everyone, while a written rule only asks. A page in the wiki goes live without a pull request, so nobody reviews it, and an agent that clones the repository does not see it. Turning the wiki off hides its pages without erasing them. GitHub turns on both the wiki and Projects by default. One list means that a new project can be set up, and later checked, from one place.
+
+## Security features
+
+| Feature | Public repository | Private repository on the Free plan | What it does |
+|---|---|---|---|
+| Private vulnerability reporting | On | Not available | Lets anyone [report a vulnerability](vulnerability-reports.md) without making it public |
+| Dependabot alerts | On | On | Warns about a dependency with a known vulnerability. Renovate reads these alerts |
+| Dependabot security updates | Off | Off | Would open pull requests of its own, beside those of Renovate |
+| Secret scanning | On | Not available | Looks for [secrets](secrets.md#when-github-finds-something) that are already on GitHub |
+| Push protection | On | Not available | Stops a push that contains a secret it knows |
+
+### Turning them on
+
+Run this in every repository, with an account that is an admin of it. Keep this order, so that the second command also undoes the first one if it ever turns on more than the alerts:
+
+```bash
+gh api -X PUT 'repos/{owner}/{repo}/vulnerability-alerts' --silent
+gh api -X DELETE 'repos/{owner}/{repo}/automated-security-fixes' --silent
+```
+
+Run this in a public repository too:
+
+```bash
+gh api -X PUT 'repos/{owner}/{repo}/private-vulnerability-reporting' --silent
+gh api -X PATCH 'repos/{owner}/{repo}' --silent \
+  -f 'security_and_analysis[secret_scanning][status]=enabled' \
+  -f 'security_and_analysis[secret_scanning_push_protection][status]=enabled'
+```
+
+Then ask the maintainer to [turn on the notifications](vulnerability-reports.md#who-receives-a-report).
+
+When a private repository becomes public, turn on the missing features at once.
+
+### Checking their state
+
+```bash
+gh api 'repos/{owner}/{repo}/vulnerability-alerts' --include --silent
+gh api 'repos/{owner}/{repo}/automated-security-fixes'
+gh api 'repos/{owner}/{repo}/private-vulnerability-reporting'
+gh api 'repos/{owner}/{repo}' --jq '.security_and_analysis | {secret_scanning, secret_scanning_push_protection}'
+```
+
+| Command | Correct answer |
+|---|---|
+| 1. Dependabot alerts | Status 204. Status 404 means that they are off, or that the account is not an admin |
+| 2. Dependabot security updates | `"enabled":false`, or status 404 |
+| 3. Private vulnerability reporting | `"enabled":true`. Skip this one in a private repository |
+| 4. Secret scanning and push protection | `enabled` for both. In a private repository on the Free plan, both are `null` |
+
+### Dependabot alerts and Renovate
+
+Only [Renovate](../COMMANDS.md#updates-from-renovate) opens pull requests for updates. Keep Dependabot security updates off, and do not add a `dependabot.yml`, or two tools can open a pull request for the same update.
+
+No alert does not mean that everything is safe. GitHub creates none for:
+
+- an action that is pinned to a commit ID, which is how our workflows name them
+- the tools in `mise.toml`
+
+GitHub also turns the alerts off in most repositories that have had no activity for a year. Any push turns them on again, and so does the command above.
+
+A repository without Renovate still gets the alerts, but someone has to make the updates.
+
+### Where a feature is not available
+
+In a private repository on GitHub's Free plan:
+
+- **Private vulnerability reporting** has no replacement, because outsiders cannot see the repository.
+- **Secret scanning and push protection:** rely on betterleaks, in the [Git hook](../COMMANDS.md#git-hooks) and [on GitHub](../COMMANDS.md#in-github-actions). Nothing scans the text of issues and pull requests there, so [read it for secrets](../AGENTS.md#when-to-ask) before you post it.
+
+**Why:** GitHub turns on secret scanning and push protection by itself only in new public repositories of a personal account, so other repositories can be without them. They do what betterleaks cannot: secret scanning reads the text of issues and comments, and push protection stops a commit on GitHub's website before it is saved. Alerts let Renovate fix a known vulnerability the next time it runs, instead of on its weekly day. They bring almost nothing to a repository that has only pinned actions and `mise.toml`, such as this one, but one rule for every repository means that nobody has to remember them when the first package is added. The cost is more notifications, and now and then a pull request outside the schedule. See [dependency-updaters.md](../docs/research/dependency-updaters.md), [leaked-secrets.md](../docs/research/leaked-secrets.md) and [private-vulnerability-reporting.md](../docs/research/private-vulnerability-reporting.md).
