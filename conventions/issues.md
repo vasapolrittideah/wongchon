@@ -180,6 +180,8 @@ Every repository has one board: a shared view on its Issues page that shows the 
 
 Nobody adds issues to it. It shows every issue that matches the filter. Do not put `status:` in the filter, because people who are not signed in may then see an empty board.
 
+Only a person who is signed in can check the hidden column. The board still [shows Done to a visitor who is not signed in](../docs/research/projects-and-boards.md#what-we-observed), even when the setting is correct.
+
 ## Creating an issue with `gh`
 
 `gh issue create` does not read the templates when you pass a body. Copy the sections from the template into a file, fill them in, and pass that file with an [issue type](#type):
