@@ -51,5 +51,4 @@ These rules are still open. Ask before settling one yourself.
 
 | Topic | Roadmap step |
 |---|---|
-| GitHub repository settings | 1.7 |
 | Version numbers and the release process | 4.4 |
