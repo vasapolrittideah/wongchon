@@ -1,6 +1,6 @@
 # Agent workflow
 
-How others take an agent through one task, and what is known about using several agents, sessions, notes and improvement loops. See the [glossary](../../GLOSSARY.md) for what "agent workflow" means here.
+How others take an agent through one task, and what is known about using several agents, sessions, notes and improvement loops. See the [glossary](../../GLOSSARY.md) for what "agent workflow" means here. Memory that an agent keeps between sessions is in [agent-memory.md](agent-memory.md).
 
 ## What the sources say
 
