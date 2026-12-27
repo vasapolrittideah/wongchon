@@ -76,7 +76,7 @@ A session [works on one issue only](issues.md#one-issue-in-each-session), so nob
 3. If a side session belongs to other work that is not finished, move it to the top level and leave it out. If you cannot move it, tell the human in step 5 that its work is not finished and that it may be archived too.
 4. If any of these sessions has a worktree that the clean-up did not cover, check what is left in it first. Archiving can delete the worktree, including ignored files such as `.env`.
 5. Ask the human once, in chat, whether to archive these sessions. Name each one, including the current session and the side sessions, and every file that would be lost. List separately any session that you cannot place, and say which kinds you could not see.
-6. **Archive nothing without a clear yes from the human in chat.** In some permission modes, Claude Code archives without asking. The app does not protect a session that is waiting for an answer, so check the state of each one first. Archive the current session last, because that ends it.
+6. **Archive nothing without a clear yes from the human in chat.** In some permission modes, Claude Code archives without asking. Check the state of each session first, because we do not know whether the app protects one that is waiting for an answer. Archive the current session last, because that ends it.
 
 If you have no tool for archiving, tell the human which sessions to archive by hand. If the answer is no, do not ask again.
 
