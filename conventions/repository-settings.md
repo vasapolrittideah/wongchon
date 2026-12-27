@@ -57,6 +57,9 @@ Use the same commands in a private repository on GitHub's Free plan:
 - **The wiki** [does not exist there](../docs/research/repository-settings-defaults-and-wiki.md), so nothing is lost if `has_wiki` does not change.
 - **Projects** we have not tested there. If `has_projects` stays `true`, leave the tab unused.
 
-If a merge or squash setting is still wrong after you apply it, tell the human, and follow the [merge rules](merging.md) by hand until it is fixed.
+If one of these is still wrong after you apply it, in any repository, tell the human:
+
+- **A merge method or `delete_branch_on_merge`:** follow the [merge rules](merging.md) by hand until it is fixed.
+- **A squash message setting:** do not merge until it is fixed or the human decides what to do. The merge rules [do not allow correcting the message by hand](merging.md#the-commit-on-main).
 
 **Why:** GitHub allows all three merge methods in a new repository, so one wrong click could break the rule of one commit for each pull request. Settings stop that for everyone, while a written rule only asks. A page in the wiki goes live without a pull request, so nobody reviews it, and an agent that clones the repository does not see it. Turning the wiki off hides its pages without erasing them. GitHub turns on both the wiki and Projects by default. One list means that a new project can be set up, and later checked, from one place.
