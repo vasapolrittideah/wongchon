@@ -128,4 +128,6 @@ Read on 2026-12-25 by research subagents, and the pages on the text that Claude 
 ## Used by
 
 - The commit rules in [conventions/commits.md](../../conventions/commits.md)
-- The notes for steps 1.6, 4.4 and 5.3 in [ROADMAP.md](../../ROADMAP.md)
+- The rules for [text written by an agent](../../CONTRIBUTING.md#text-written-by-an-agent)
+- The `attribution` setting in [.claude/settings.json](../../.claude/settings.json)
+- The notes for steps 4.4 and 5.3 in [ROADMAP.md](../../ROADMAP.md)
