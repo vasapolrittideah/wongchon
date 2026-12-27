@@ -127,7 +127,7 @@ This is about the scripts of this repository. The language of the Claude Code pl
 
 ## In GitHub Actions
 
-The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, and checks the title and looks for secrets with the same scripts as the Git hook. The scan for secrets reads every commit of the pull request, not only the result. The workflow runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/merging.md#the-ruleset-on-main) stops a merge until this check passes.
+The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, and checks the title and looks for secrets with the same scripts as the Git hook. The scan for secrets reads every commit of the pull request, not only the result. The workflow runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/repository-settings.md#the-ruleset-on-main) stops a merge until this check passes.
 
 ## The version of mise
 

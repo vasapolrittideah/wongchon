@@ -1,6 +1,6 @@
 # Repository settings
 
-These are the GitHub settings that every repository needs. This file holds the full list, so add any later setting here. The [ruleset on `main`](merging.md#the-ruleset-on-main) is still described with the merge rules.
+These are the GitHub settings that every repository needs. This file holds the full list, so add any later setting here.
 
 An agent [asks first](../AGENTS.md#when-to-ask) before it changes a setting of a repository.
 
@@ -63,6 +63,96 @@ Use the same commands in a private repository on GitHub's Free plan:
 - **Projects** we have not tested there. If `has_projects` stays `true`, leave the tab unused.
 
 **Why:** GitHub allows all three merge methods in a new repository, so one wrong click could break the rule of one commit for each pull request. Settings stop that for everyone, while a written rule only asks. A page in the wiki goes live without a pull request, so nobody reviews it, and an agent that clones the repository does not see it. Turning the wiki off hides its pages without erasing them. GitHub turns on both the wiki and Projects by default. One list means that a new project can be set up, and later checked, from one place.
+
+## The ruleset on `main`
+
+A GitHub ruleset named `main` applies these rules to everyone, including the owner of the repository:
+
+| Rule | Setting |
+|---|---|
+| Changes to `main` | Only through a pull request |
+| Merge methods | Squash only, the same as in the [general settings](#general-settings) |
+| Required approvals on GitHub | 0, because the [agent uses the person's account](pull-requests.md#the-account-that-the-agent-uses) and an author cannot approve their own pull request |
+| Cancel an approval after new commits | Off. GitHub requires no approval, so it would change nothing. Our own rule for [new commits](pull-requests.md#new-commits-after-a-review) still applies |
+| Approval by a code owner | Off, for the same reason as the required approvals |
+| Approval of the last push by someone else | Off, because it could stop a person who works alone from ever merging |
+| Unresolved comments on a line or a file | Block the merge |
+| Required check | `check`, from GitHub Actions |
+| Branch contains the latest `main` | Required |
+| Force pushes to `main` | Blocked |
+| Deleting `main` | Blocked |
+| Who can bypass the ruleset | Nobody |
+
+- The ruleset does not see comments on the main page of a pull request, so always check by hand that they are answered.
+- If GitHub Actions is down, wait. Turning the ruleset off is a decision for the human, never for an agent.
+
+### Creating or updating it
+
+In a new project, do this after the workflow with the job `check` has reached `main`. Before that, pull requests wait for a check that never starts.
+
+Run this in a clone of the repository, with an account that is an admin of it. It creates the ruleset, or updates the one named `main` if there is one:
+
+```bash
+id=$(gh api 'repos/{owner}/{repo}/rulesets?includes_parents=false' --jq '.[] | select(.name == "main") | .id')
+gh api -X "$([ -n "$id" ] && echo PUT || echo POST)" "repos/{owner}/{repo}/rulesets${id:+/$id}" --silent --input - <<'EOF'
+{
+  "name": "main",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "allowed_merge_methods": ["squash"],
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": false,
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": true
+      }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [{ "context": "check", "integration_id": 15368 }]
+      }
+    }
+  ]
+}
+EOF
+```
+
+- `~DEFAULT_BRANCH` is the default branch, whatever its name.
+- `15368` is the ID of GitHub Actions, so no other app or person can report the check as passed.
+- To change one setting, change it here and send everything again. An update replaces the whole list of rules. If `allowed_merge_methods` is missing, GitHub [allows all three methods](../docs/research/rulesets-force-pushes-merge-methods-and-api.md#what-we-observed) without a warning.
+
+### Checking it
+
+```bash
+id=$(gh api 'repos/{owner}/{repo}/rulesets?includes_parents=false' --jq '.[] | select(.name == "main") | .id')
+gh api "repos/{owner}/{repo}/rulesets/$id" --jq '{name, target, enforcement, bypass_actors, conditions, rules}'
+```
+
+Compare the answer with the values above. The order does not matter. GitHub adds two values of its own, which change nothing here: an empty `required_reviewers`, and `require_extra_approval_for_unattributed_changes`, which [has no effect](../docs/research/github-actions-and-required-checks.md) when no approval is required.
+
+### Without a ruleset
+
+GitHub [has no rulesets in a private repository on its Free plan](../docs/research/github-free-private-repositories.md), and answers the commands above with status 403. Leave them out there, and follow the same rules by hand:
+
+- Change `main` only through a pull request. Never push to it, force push to it or delete it.
+- Before each merge, go through the whole list under [Before merging](merging.md#before-merging). GitHub does not stop a merge when the branch is behind, the check has failed, a comment is unresolved or a reviewer's "Request changes" is open.
+
+Squash merge needs no such care, because the [general settings](#in-a-free-private-repository) work there too.
+
+When the repository becomes public or moves to a paid plan, create the ruleset at once.
+
+**Why:** two pull requests can each pass the check and still break something together. Testing each one with the latest `main` finds that before the merge. An agent often works with the owner's account, so an exception for the owner would also be one for the agent. Requiring no approval is the only number that works for both one person and a team. The cost is that GitHub does not stop someone in a team from merging without a review. Blocking on unresolved comments makes it harder to forget a finding. It does not stop an agent from resolving a comment too early, because GitHub does not check who wrote it. The rules against force pushes and deletion stopped nothing extra in our test, because the other rules and GitHub itself already did. They keep the history of `main` safe if someone loosens the other rules, and GitHub does not document that those rules stop a force push. Following the rules by hand is enough without a ruleset, because agents already work on branches of their own and a human decides every merge. The cost is that nothing stops a mistake. See [rulesets-force-pushes-merge-methods-and-api.md](../docs/research/rulesets-force-pushes-merge-methods-and-api.md) and [pull-request-approvals-and-unresolved-comments.md](../docs/research/pull-request-approvals-and-unresolved-comments.md).
 
 ## Security features
 

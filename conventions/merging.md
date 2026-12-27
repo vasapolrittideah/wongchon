@@ -12,6 +12,8 @@ Squash merge is the only way to merge a pull request, so each one becomes a sing
 - No line under Verification says `FAILED`. The one exception is a check that also fails on `main` and that this change does not make worse. The line must say so, the failure must have its own issue, and the human must accept it.
 - The human knows about every `NOT TESTED` line and accepts it.
 
+GitHub enforces only a part of this list, with the [ruleset on `main`](repository-settings.md#the-ruleset-on-main).
+
 ## Who merges
 
 A human decides every merge. There are two ways to do it, and both must give the [same commit](#the-commit-on-main). The one exception is the fix for a [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private). The maintainer merges it on the page of the advisory, where GitHub runs no check.
@@ -84,29 +86,6 @@ If you have no tool for archiving, tell the human which sessions to archive by h
 The desktop app can also archive a session by itself when its pull request merges or closes. Do not rely on that setting for this, because it does not wait for the clean-up or for a criterion that is checked after the merge.
 
 **Why:** finished sessions hide the ones that still need attention. The agent asks first because someone may still want to continue the conversation. See [claude-code-session-archiving.md](../docs/research/claude-code-session-archiving.md).
-
-## The ruleset on `main`
-
-A GitHub ruleset named `main` applies these rules to everyone, including the owner of the repository:
-
-| Rule | Setting |
-|---|---|
-| Changes to `main` | Only through a pull request |
-| Required approvals on GitHub | 0, because the [agent uses the person's account](pull-requests.md#the-account-that-the-agent-uses) and an author cannot approve their own pull request |
-| Cancel an approval after new commits | Off. GitHub requires no approval, so it would change nothing. Our own rule for [new commits](pull-requests.md#new-commits-after-a-review) still applies |
-| Approval of the last push by someone else | Off, because it could stop a person who works alone from ever merging |
-| Unresolved comments on a line or a file | Block the merge |
-| Required check | `check`, from GitHub Actions |
-| Branch contains the latest `main` | Required |
-| Who can bypass the ruleset | Nobody |
-
-- The ruleset of this repository does not block unresolved comments yet. [Issue 94](https://github.com/vasapolrittideah/wongchon/issues/94) adds the setting. Until then, check them by hand.
-- The ruleset does not see comments on the main page of a pull request, so always check by hand that they are answered.
-- If GitHub Actions is down, wait. Turning the ruleset off is a decision for the human, never for an agent.
-- In a new project, turn the ruleset on after the workflow has reached `main`. Before that, pull requests wait for a check that never starts.
-- GitHub's Free plan [has no rulesets in a private repository](../docs/research/github-free-private-repositories.md). Follow the same rules by hand there: update the branch, wait for the check, resolve every comment, then merge.
-
-**Why:** two pull requests can each pass the check and still break something together. Testing each one with the latest `main` finds that before the merge. An agent often works with the owner's account, so an exception for the owner would also be one for the agent. Requiring no approval is the only number that works for both one person and a team. The cost is that GitHub does not stop someone in a team from merging without a review. Blocking on unresolved comments makes it harder to forget a finding. It does not stop an agent from resolving a comment too early, because GitHub does not check who wrote it. See [pull-request-approvals-and-unresolved-comments.md](../docs/research/pull-request-approvals-and-unresolved-comments.md).
 
 ## The commit on `main`
 
