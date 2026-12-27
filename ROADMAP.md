@@ -32,7 +32,7 @@ These rules come first because all later work depends on them.
 
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
-| 2.1 | Source articles | A decision on what Wongchon takes from the two [articles that it is founded on](docs/research/agents/ai-native-sdlc.md), what it changes and what it leaves out | Not started |
+| 2.1 | Source articles | A decision on what Wongchon takes from the two [articles that it is founded on](docs/research/agents/ai-native-sdlc.md), what it changes and what it leaves out | In progress |
 | 2.2 | Principles and scope | Written principles and limits for Wongchon | Not started |
 | 2.3 | Similar tools | A decision to depend on agent-skills, adapt parts of it, or write our own, with a decision record, and a licence for Wongchon | Not started |
 
@@ -99,7 +99,7 @@ Create each document when its condition is met, not before. Then remove its row.
 
 ## Notes for later steps
 
-- **2.1:** a subagent has read the whole text of both articles, but not the images or the PDF. Look at those before deciding what to leave out. See [agents/ai-native-sdlc.md](docs/research/agents/ai-native-sdlc.md).
+- **2.1:** the research on both articles, their images and the PDF of the playbook is in [agents/ai-native-sdlc.md](docs/research/agents/ai-native-sdlc.md). Use it to decide what to take, change or leave out. Settle the two points where [the articles really disagree](docs/research/agents/ai-native-sdlc.md#where-the-two-articles-disagree), human approval and design documents, and look at each piece of advice that [needs more than one person or an individual plan](docs/research/agents/ai-native-sdlc.md#what-needs-more-than-one-person-or-an-individual-plan).
 - **2.2:** turn [why Wongchon exists](README.md#why-it-exists) and [which projects it fits](README.md#which-projects-it-fits) into principles. Decide whether adopters may adjust anything, such as the 400 changed lines at which a pull request is split or explained, or nothing at all.
 - **2.2:** decide whether to adopt this principle: be strict about results and approval points, and leave the way of working to the agent. The evidence is mixed, and we found no study of the newest models. Boris Cherny, who created Claude Code, describes working in a similar way: naming the goal, the data to use and how thorough to be, but not the steps. This is one person's experience, not a measurement. See [agents/rules-and-strong-models.md](docs/research/agents/rules-and-strong-models.md).
 - **2.3:** when deciding how far to rely on agent-skills, include its `constraint-driven-development` skill. Choose the format for decision records and write the first one here, unless an earlier step already needed one.
