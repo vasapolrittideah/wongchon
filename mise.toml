@@ -29,6 +29,7 @@ run = ["rumdl fmt --check .", "tombi format --check .", "ryl format --check .", 
 description = "Report mistakes without changing files"
 run = [
   "rumdl check --deny-config-warnings .",
+  "cd schemas/rumdl && rumdl schema check",
   "tombi lint --error-on-warnings .",
   "ryl check .",
   "biome lint --error-on-warnings .",

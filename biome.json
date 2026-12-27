@@ -1,5 +1,5 @@
 {
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
-  "files": { "includes": ["**/*.json", "**/*.jsonc"] },
+  "files": { "includes": ["**/*.json", "**/*.jsonc", "!schemas"] },
   "formatter": { "indentStyle": "space" }
 }

@@ -1,2 +1,17 @@
 # Settings for the TOML files. This file also stops tombi from using a person's own settings.
 toml-version = "v1.0.0"
+
+[schema]
+# The list of schemas built into tombi, so that tombi needs no network. It covers this file.
+# ryl, lefthook and Ruff check their own settings files. COMMANDS.md says what to do for a new TOML file
+catalog.paths = ["tombi://www.schemastore.org/api/json/catalog.json"]
+
+# mise only warns about a misspelled setting. The file is an exact copy from mise's own repository
+[[schemas]]
+path = "schemas/mise/schema.json"
+include = ["mise.toml"]
+
+# rumdl ignores most wrong values without a message. `lint` fails if this file does not fit the version of rumdl
+[[schemas]]
+path = "schemas/rumdl/rumdl.schema.json"
+include = [".rumdl.toml"]
