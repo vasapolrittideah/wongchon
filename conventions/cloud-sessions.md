@@ -77,7 +77,7 @@ After opening a pull request, always do two things:
 |---|---|
 | Read the comments on lines | `gh api --paginate 'repos/{owner}/{repo}/pulls/57/comments' --jq 'map({id, in_reply_to_id, path, line, body})'` |
 | Read the comments on the main page | `gh api --paginate 'repos/{owner}/{repo}/issues/57/comments' --jq 'map({id, body})'` |
-| Read what a person wrote when submitting a review | `gh api --paginate 'repos/{owner}/{repo}/pulls/57/reviews' --jq 'map({id, state, body})'` |
+| Read submitted reviews, and see whether a "Request changes" is [still open](merging.md#before-merging) | `gh api --paginate 'repos/{owner}/{repo}/pulls/57/reviews' --jq 'map({id, user: .user.login, state, body})'` |
 | See which comments on lines are resolved | `gh api 'repos/{owner}/{repo}/pulls/57/ccr/review_threads'` |
 | Comment on a line | `gh api 'repos/{owner}/{repo}/pulls/57/comments' -F body=@comment.md -f commit_id=<full-commit-id> -f path=<file> -F line=<line> -f side=RIGHT --jq .id` |
 | Comment on the main page | `gh api 'repos/{owner}/{repo}/issues/57/comments' -F body=@comment.md --jq .id` |
@@ -89,13 +89,14 @@ To find every comment, use all three commands that read them. The addresses with
 
 ## What a cloud session cannot do
 
-It cannot delete a branch on GitHub or create a tag. Do not look for a way around this. Tell the person in chat what is left, with the exact name of the branch or tag. The person does it, or asks an agent on a computer to.
+It cannot delete a branch on GitHub or create a tag. It must not fix a vulnerability that was reported in private: it probably cannot reach the private fork for the fix, which we have not tested, and a branch pushed from its own clone would show the problem to everyone. Do not look for a way around this. Tell the person in chat what is left, with the exact name of any branch or tag. The person does it, or asks an agent on a computer to.
 
 | Step | Who does it |
 |---|---|
 | Deleting the branch after a merge | GitHub, because of the [repository settings](repository-settings.md#general-settings). Check that it is gone |
 | Deleting a branch that was not merged | The person, or an agent on a computer. It [asks first](../AGENTS.md#when-to-ask) |
 | [Releasing a version](../CONTRIBUTING.md#releases-and-fixes-to-old-versions), which needs a tag | The person, or an agent on a computer |
+| Fixing a vulnerability that was [reported in private](vulnerability-reports.md#fixing-it-in-private) | The person, or an agent on a computer |
 | [Archiving the sessions](merging.md#archiving-the-sessions) | The person |
 
 A cloud session [has no worktree](branches.md#one-worktree-for-each-branch), so skip the steps for it in the [clean-up](merging.md#cleaning-up).
