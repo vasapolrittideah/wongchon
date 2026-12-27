@@ -32,9 +32,12 @@ Which general settings a new GitHub repository starts with, who can see and chan
 
 On 2026-12-27, the API returned `null` for `allow_merge_commit` and `delete_branch_on_merge` of [refarch](https://github.com/it-at-m/refarch), a public repository that we cannot write to, but returned the value of `has_projects`.
 
+On the same day we changed five settings of this repository with one `gh api` command: `allow_merge_commit`, `allow_rebase_merge`, `delete_branch_on_merge`, `has_wiki` and `has_projects`. The command succeeded, but a `GET` right after it showed the new value only for `has_wiki`. So did another one 9 seconds after the change. A third one, 25 seconds after the change, showed all five new values, and so did GraphQL.
+
 ## Limits of the evidence
 
 - We found no sentence from GitHub that says a wiki is outside pull requests and rulesets. We conclude it because the wiki is a separate repository and its documentation describes no review.
+- We saw the delay in the API once, so we do not know how long it usually lasts.
 - We do not know what `has_wiki` returns in a private repository on the Free plan.
 
 ## Sources

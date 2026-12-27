@@ -48,6 +48,8 @@ On 25 December 2026, the maintainer created the board of this repository on the 
 
 On 27 December 2026, the public boards of refarch and refarch-templates loaded and were grouped by status, although `has_projects` is `false` in both repositories.
 
+On the same day we turned off projects in this repository, which belongs to a personal account. Its board, created earlier, still loaded for a visitor who was not signed in. It showed all seven open issues in the columns that matched their statuses in the API.
+
 ## Limits of the evidence
 
 - Private projects and boards do not show, so the counts are too low by an unknown amount.
@@ -55,7 +57,7 @@ On 27 December 2026, the public boards of refarch and refarch-templates loaded a
 - The accounts from people who dropped a board are single stories from very small projects.
 - Issue 9 existed before our board did. We have not yet watched an issue that is opened later appear on it.
 - We have not tested projects from a cloud session. GitHub also has a REST API for project items, which the Claude Code documentation does not mention.
-- refarch and refarch-templates belong to an organization, and we do not know whether their boards were created before projects were turned off. We have not seen a new board created while projects are off.
+- We have not seen a new board created while projects are off, and do not know whether those of refarch and refarch-templates were.
 - We found no measurement of what a board does for a small team.
 
 ## Sources

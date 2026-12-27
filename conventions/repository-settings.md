@@ -43,9 +43,11 @@ Always check the values after a change, because GitHub [can report success witho
 gh api 'repos/{owner}/{repo}' --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, delete_branch_on_merge, squash_merge_commit_title, squash_merge_commit_message, has_wiki, has_projects}'
 ```
 
+If some values are still old, wait half a minute and read them again. The API [returned old values for a short time](../docs/research/repository-settings-defaults-and-wiki.md#what-we-observed) after we changed this repository.
+
 A value of `null` means that the account may not see the setting, not that it is off.
 
-If the repository already has a [board](issues.md#board), open it once after turning off Projects. GitHub does not say whether the setting affects boards. We found [two boards that work without Projects](../docs/research/projects-and-boards.md#what-we-observed), but both belong to an organization. If the board stops working, turn Projects on again and tell the human.
+Then open the [board](issues.md#board), if there is one. The board of this repository [still works without Projects](../docs/research/projects-and-boards.md#what-we-observed), but GitHub does not say whether the setting affects boards, and we have not created a new one while Projects is off. If a board does not work or cannot be created, tell the human and suggest turning Projects on again.
 
 ### In a free private repository
 
