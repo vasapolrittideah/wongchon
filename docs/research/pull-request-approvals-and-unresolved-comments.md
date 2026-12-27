@@ -37,7 +37,7 @@ On 2026-12-27 we read public pull requests through GitHub's API, and changed not
 - **Unresolved comments block with 0 approvals.** The repository `browseros-ai/BrowserOS` requires no approvals and no checks, but all conversations to be resolved. Pull requests [4083](https://github.com/browseros-ai/BrowserOS/pull/4083) and [4070](https://github.com/browseros-ai/BrowserOS/pull/4070) had passed their checks and were blocked, with one and two open conversations.
 - **An outdated conversation seems to count too.** In the same repository, [4085](https://github.com/browseros-ai/BrowserOS/pull/4085) was blocked with only an outdated one open. [4100](https://github.com/browseros-ai/BrowserOS/pull/4100) had none open and was not blocked. A check had failed in both.
 - **The extra approval for Copilot does not seem to cover other apps.** The setting is on in `PostHog/posthog` and `vitejs/vite`, which require one approval. The last ten merged pull requests by the `claude` app in the first, and by Renovate in the second, each had one approval.
-- **Our own comments are nearly all resolved already.** In the 30 pull requests merged last in this repository, 98 conversations were on code. One was still open, and it was `(non-blocking)`.
+- **Our own comments are nearly all resolved already.** In the 30 pull requests merged last in this repository, 97 conversations were on code. One was still open, and it was `(non-blocking)`.
 
 ## Limits of the evidence
 

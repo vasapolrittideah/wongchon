@@ -10,7 +10,7 @@ Which GitHub identity an AI agent can use: the person's own account, a separate 
 |---|---|---|---|
 | Author of the agent's pull requests | The person | The account | The app |
 | The person can approve on GitHub | No | Yes, by GitHub's general rule. We found no page about this case | Yes |
-| Name and logo on posts | The person's | The account's own | `name[bot]` with the app's logo |
+| Name and logo on posts | The person's. From a cloud session, GitHub can add "with Claude" and the app's badge, see [claude-code-cloud-sessions.md](claude-code-cloud-sessions.md) | The account's own | `name[bot]` with the app's logo |
 | Setup | None | A second email, two-factor authentication, and an invitation for each repository | Registering and installing the app, keeping a private key, and a script that makes a new token every hour |
 | Cost in a personal repository | None | None | None |
 | Cost in an organization on a paid plan | No extra | A seat, unless it works only in public repositories as an outside collaborator | None |
@@ -33,7 +33,7 @@ Which GitHub identity an AI agent can use: the person's own account, a separate 
 
 - The name must be unique on GitHub and at most 34 characters long, so adopters could not all use the same one.
 - A token with which the app acts as itself lasts one hour, and making one needs the private key. The key never expires.
-- GitHub says that an app on a person's device should not make such tokens, because it would need the key. It should use tokens that act for the person. Then the person is the author again, with the app's badge on their avatar. This advice is for apps given to others. Someone who keeps the key of their own app is a milder case.
+- GitHub says that an app on a person's device should not make such tokens, because it would need the key. It should use tokens that act for the person. Then the person is the author again, with the app's badge on their avatar.
 - `gh` cannot log in as an app. The request is open. It can use a token from `GH_TOKEN`.
 - Commits by an app count as verified only when they are made through the API, not with `git commit`.
 - **One app shared by all adopters** would open every account that installed it to whoever has the key. Wongchon would have to run a server that hands out tokens.
@@ -60,6 +60,7 @@ On 2026-12-27 we read [a public pull request](https://github.com/XYOracleNetwork
 - We created no account and no app. The comparison comes from documentation, except for the one pull request above.
 - That a separate account works in a cloud session is our conclusion from how accounts are connected.
 - A separate identity does not fully stop an agent from acting as the person. On a computer where the person is also logged in to `gh`, the agent can use that login. This is our reasoning, not a test.
+- GitHub's advice against making an app's own tokens on a person's device covers every app that runs there. We think that it matters less for someone who keeps the key of their own app than for an app given to others, but GitHub does not say so.
 - GitHub could extend the rules that it has for Copilot to other agents. We found no plan for it.
 
 ## Sources
