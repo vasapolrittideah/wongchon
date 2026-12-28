@@ -4,6 +4,7 @@ We do not use labels for now.
 
 - **Issue:** its [type](issues.md#type) shows what sort of work it is.
 - **Pull request:** the [commit type](commits.md#type) in its title shows the same, so it needs no label.
+- **Work size and risk level:** two [lines in the issue](issues.md#work-size) say them, with the reasons.
 
 Do not add a label without agreement. The [roadmap](../ROADMAP.md) lists the steps that will consider one. Write a new label as `group/name`, in lowercase and without spaces, and join words with a hyphen.
 

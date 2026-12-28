@@ -87,7 +87,7 @@ Never add the fingerprint of a password that is still used somewhere. This file 
 
 ## What the scan can miss
 
-A scan without a finding does not prove that there is no secret. Look for them in a [review](../REVIEW.md#read-every-line) as well. The scan does not read:
+A scan without a finding does not prove that there is no secret. Look for them in a [review](../REVIEW.md#what-to-judge) as well. The scan does not read:
 
 - the title, description and comments of an issue or a pull request. In a public repository, [GitHub scans them](#when-github-finds-something), but only after they are posted
 - text files saved as UTF-16

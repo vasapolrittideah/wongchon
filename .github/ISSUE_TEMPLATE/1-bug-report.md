@@ -6,7 +6,7 @@ type: Bug
 
 ## Context
 
-<!-- What is wrong, and why it matters. End with the work size and the reason, and say if the work is high risk. See conventions/issues.md. -->
+<!-- What is wrong, and why it matters. End with two lines, each with its reason: "Work size: small, because …" and "Risk: low, because …". See conventions/issues.md. -->
 
 ## Steps to reproduce
 

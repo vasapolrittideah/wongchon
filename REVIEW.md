@@ -30,19 +30,15 @@ When the same kind of problem comes back, the author agent proposes a check that
 - Try to prove yourself wrong before you report a problem. If you cannot tell, ask a `question`.
 - Say that something is correct only if you checked it, and name what you checked it against.
 - Open an outside source only when a decision depends on it: to check a statement that the pull request adds or changes, or a fact that your own finding needs.
-- An agent ends its review with what it checked, against what, and what it did not check. The author agent passes this on to the human in chat.
+- An agent ends its review with what it checked, against what, and what it did not check. What matters for the decision goes in the [decision brief](#risk-and-the-decision-brief).
 - "No problems found" is a valid result. Do not look for something to say.
 
-## Read every line
+## Risk and the decision brief
 
-Read every changed line when the change touches:
+The agent that reviews also does two things for the person who decides:
 
-- sign-in or permissions
-- secrets
-- money
-- deleting or moving data
-- CI
-- rules or instructions that agents follow
+1. **Rate the risk again** from the diff, with the [three levels](conventions/issues.md#risk-level), and compare it with the level in the issue.
+2. **Write the [decision brief](conventions/pull-requests.md#the-decision-brief)** in the language that the person uses in chat. In a later round, update the brief from the round before.
 
 ## Comments
 

@@ -91,19 +91,35 @@ The size says which documents the work gets. Two questions decide it:
 
 How to write these documents, where they live and when to delete them is in [work-documents.md](work-documents.md). The reasons for the sizes are in [ADR-0001](../docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#sizes-of-work-and-their-documents).
 
-- The agent proposes the size on the last line of the Context section, with the reason: `Work size: small, because there is only one reasonable way to do it.` If an issue has no such line, the agent adds it before it starts. A person can change the size.
+- The agent proposes the size at the end of the Context section, with the reason: `Work size: small, because there is only one reasonable way to do it.` The [risk level](#risk-level) follows on the next line. A person can change the size.
 - If the agent cannot tell small from medium, it chooses medium.
 - A vulnerability that is fixed in private has no issue. Its size and risk go in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
 - A sub-issue has no size of its own. The size is in the parent issue.
 - If the work turns out to be larger, the agent stops, tells the person, corrects the size in the issue and writes the missing document before it goes on.
 
-### High risk
+## Risk level
 
-Until Step 3.2 of the [roadmap](../ROADMAP.md) defines the risk levels, work is high risk when it touches anything on the list of changes that need [every line read](../REVIEW.md#read-every-line), except rules or instructions that agents follow. Those are left out because an agent already [asks first](../AGENTS.md#when-to-ask) before it adds or changes a rule.
+The risk level says how much harm a change could do if it is wrong. It decides [what a person approves and reads](pull-requests.md#the-humans-review). It does not depend on the work size or on the number of changed lines.
 
-The agent says so in the issue, on the line after the work size, with the reason: `High risk, because it changes who can sign in.` In work with sub-issues, each sub-issue says it for itself, on the last line of its Context section. A person can change it.
+| Level | A change belongs here when | Examples |
+|---|---|---|
+| **Low** | Nothing can behave differently, not even by mistake | A clearer explanation in a document, a comment in the code, a new test |
+| **Medium** | Behaviour changes in a contained place, and a revert puts everything back | A new filter on a list, code that is reorganised inside one feature |
+| **High** | At least one is true: a revert does not put everything back, CI cannot show that it is right, such as when that depends on real data, or it reaches beyond the part it was meant for | Moving data, changing what a user is allowed to do, changing a helper that many features share |
 
-The risk does not depend on the size. High-risk work of any size is built only after a person [approves the plan](../AGENTS.md#when-to-ask).
+- **Always High:** a change to how sign-in or permissions, secrets, money, deleting or moving data, or CI works. A corrected comment in such a file is still Low. CI means the workflows and what the checks demand, not a new test or a small update of a tool.
+- **Rules and instructions that agents follow** are High when their meaning changes, because they reach all later work. New wording with the same meaning is Low.
+- **A project can name sensitive areas of its own.** They only raise a level and never lower it.
+- **When in doubt,** choose the higher level.
+
+Who sets it:
+
+- The agent proposes the level on the line after the work size, with the reason: `Risk: high, because a revert does not bring back the deleted data.` In work with sub-issues, each sub-issue has this line instead of the parent. A change without an issue, such as an update from a bot, has its level only in the [decision brief](pull-requests.md#the-decision-brief), and no plan to approve. For a vulnerability that is fixed in private, it goes in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
+- A person can change it. An agent can propose a lower level later, but only a person can agree to it.
+- The [reviewing agent](pull-requests.md#the-agents-review) rates the finished change again. If the two differ, the higher level counts until a person decides.
+- If the risk turns out higher during the work, the agent corrects the issue and tells the person. If it becomes High before the build is finished, the agent stops and waits for a [yes to the plan](../AGENTS.md#when-to-ask) for the rest. If only the review finds that it is High, the brief says that nobody approved a plan, and the person decides at the merge.
+
+**Why:** the cost of a mistake, and not the size of a change, decides where a person's time is worth the most. The levels are close to those that GitLab uses in one of its projects. A list of areas alone would call a corrected comment risky. See [ADR-0005](../docs/decisions/0005-let-a-person-decide-from-a-brief.md) and [pull-requests/risk-levels.md](../docs/research/pull-requests/risk-levels.md).
 
 ## Parent issues and sub-issues
 
@@ -166,7 +182,7 @@ GitHub gives every new issue a status and changes most of them by itself. The ag
 
 Read the status from the issue itself, as above. Search can be a little behind.
 
-Do not set `Draft` or `Todo` yourself, because we have not given them a use yet. Never set `Done` by hand, because that closes the issue.
+Do not set `Draft` or `Todo` yourself, because they [have no use here](#starting-on-an-issue). Never set `Done` by hand, because that closes the issue.
 
 ## Ticking the acceptance criteria
 
@@ -186,6 +202,16 @@ gh issue view 42 --json body --jq .body > issue.md
 # In issue.md, change "- [ ]" to "- [x]" for each criterion that is met
 gh issue edit 42 --body-file issue.md
 ```
+
+## Starting on an issue
+
+No label or status marks an issue as ready. An agent may start when all three are true:
+
+1. **A person asked for it in chat,** by naming the issue or by agreeing when the agent proposed it. One message can name several issues. Each still gets [a session of its own](#one-issue-in-each-session).
+2. **It is free:** the [status](#status) is `Backlog` or `Todo`, and nothing that [blocks it](#work-that-waits-for-other-work) is still open.
+3. **It is complete:** someone can check the acceptance criteria, and the lines with the work size and the risk level are there. The agent adds a missing line itself. If the goal or a criterion is unclear, it asks before it starts.
+
+**Why:** an agent uses the account of the person it works for, so a mark on GitHub would not show who allowed the work.
 
 ## Choosing the next issue
 

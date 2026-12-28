@@ -47,7 +47,7 @@ Chats do not last, but files, issues, pull requests, comments and commits do. Wr
 - Work on each issue in a Git worktree of its own. Before you change the first file, [create the worktree](conventions/branches.md#one-worktree-for-each-branch) and enter it with `EnterWorktree`. The same section names the exceptions.
 - Research with a subagent before relying on outside facts, including ones you think you know. If you are a subagent, do the research yourself. List the links at the end of your reply.
 - Search however you like, but base each claim on the original source: official documentation, source code, a specification or the study itself. Use a blog post for its author's own experience, not as proof of a general fact. Open the page before citing it, and say so when the evidence is weak.
-- When a choice is open, present the options and let the human decide. Handle one topic at a time.
+- When a choice [belongs to the human](#when-to-ask), present the options and let them decide. Handle one topic at a time.
 - When you propose a rule or a way of working, weigh what it costs in tokens against what it brings. Say which numbers were measured and which are a guess.
 - Run `mise run check` before opening or updating a pull request.
 - If you do not know something, look it up before you answer. If you still cannot find it, say that you do not know and where you looked. Never fill the gap with a guess. If this or anything else blocks the work, ask.
@@ -57,10 +57,11 @@ Chats do not last, but files, issues, pull requests, comments and commits do. Wr
 When the human has asked for a piece of work or agreed to it, carry it through until its pull request is ready to merge, except where the second list says to wait. Do these without asking, and report them in chat:
 
 - Open the issue, after searching for one that already covers the work. Open one too for other work that you find, or that the review leaves for later, but do not start on it. The exception is a vulnerability in a public repository, which an issue would show to everyone: [record it in private](conventions/vulnerability-reports.md#when-we-find-one-ourselves).
-- Propose the [work size](conventions/issues.md#work-size), and say whether the work is [high risk](conventions/issues.md#high-risk).
+- Propose the [work size](conventions/issues.md#work-size) and the [risk level](conventions/issues.md#risk-level).
 - Create the branch and its worktree, commit and push.
 - Open the pull request when the work is finished.
-- Run every round of the [agent's review](conventions/pull-requests.md#the-agents-review), post the findings, fix them and reply.
+- Settle an open choice that is not on the second list, and correct `spec.md` or `plan.md` when the work differs from it in a way that is not on that list. Name each one under [Tradeoffs](conventions/pull-requests.md#description) in the pull request, because the [decision brief](conventions/pull-requests.md#the-decision-brief) takes them from there.
+- Run every round of the [agent's review](conventions/pull-requests.md#the-agents-review), post the findings, fix them and reply. What is left after the last round, and a disagreement about something that blocks the merge, go in the decision brief. The human decides them there.
 - Set the status of the issue, [tick its acceptance criteria](conventions/issues.md#ticking-the-acceptance-criteria), update the branch from `main`, and clean up after a merge.
 
 Before each push, and before posting an issue, a pull request or a comment, read the text for secrets, names and other private information. The scan for secrets does not find names, and [does not read what you post](conventions/secrets.md).
@@ -68,14 +69,13 @@ Before each push, and before posting an issue, a pull request or a comment, read
 Ask first, and wait for the answer, before you:
 
 - go on after writing `intent.md` or `spec.md`
-- build [high-risk work](conventions/issues.md#high-risk). Show the plan in `plan.md`, or sum up your approach in chat if the work is small
-- go on when the plan differs from `spec.md`, or after changing the requirements or the design in a `spec.md` that a person has accepted, whatever the risk
-- depart from the plan of high-risk work that a person approved
+- build work with the [risk level](conventions/issues.md#risk-level) High. Show the plan in `plan.md`, or sum up your approach in chat if the work is small. If the work size is medium, [send `spec.md` and `plan.md` together](conventions/work-documents.md#writing-them). A yes to what a rule will say is also the yes to the plan for changing it
+- depart from a `spec.md` that a person accepted, or from a plan for High work that a person approved, if that changes a requirement, something that users notice, a choice that a person settled, or how a risk is controlled
 - run a command that affects production, real data or the work of others. Work on your own branch, such as pushing it, does not count
 - merge a pull request or release a version
 - start work that nobody has asked for, or change what the work covers or what an acceptance criterion means
-- settle an open choice, or add or change a rule
-- decide what is left after the last round of review, or when you and the reviewer disagree on something that blocks the merge
+- settle an open choice that users will notice, that later work will follow as an example, or that is hard to undo
+- add a rule, or change what one means
 - resolve a person's comment, unless that person has [already confirmed it](conventions/pull-requests.md#comments), or close an issue without doing the work
 - dismiss a review in which a person chose "Request changes"
 - delete work that is not merged
@@ -84,7 +84,14 @@ Ask first, and wait for the answer, before you:
 
 `REVIEW.md` and the files in `conventions/` name a few more cases. If the human sets a limit, such as "do not push yet", follow the limit.
 
-**Why:** a wrong title or an unneeded issue is easy to correct, and the human still sees the result before the merge. The second list holds what is hard to undo or changes the direction of the work.
+How to ask:
+
+- Ask everything that you already know you need before the build starts, even if it takes several messages.
+- Ask about one topic at a time, and wait for the answer. Only small questions that do not depend on each other can go together, at most three.
+- Give the options, the evidence and the risk first, and your recommendation last.
+- While you wait, go on with work that does not depend on the answer.
+
+**Why:** a wrong title or an unneeded issue is easy to correct, and the human still sees the result before the merge. The second list holds what is hard to undo or changes the direction of the work. It names actions, because agents [do not reliably notice danger](docs/research/agents/when-to-ask.md) themselves. It is short, because people tend to approve without reading when they are asked often. The limit of three questions is a guess. See [ADR-0005](docs/decisions/0005-let-a-person-decide-from-a-brief.md).
 
 ## Documents
 
