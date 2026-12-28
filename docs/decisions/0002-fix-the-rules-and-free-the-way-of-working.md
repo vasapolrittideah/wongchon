@@ -28,7 +28,7 @@ The result is in [docs/principles.md](../principles.md), with the tests for an a
 - **Every rule** was not chosen, because it is the mix of processes that the [README](../../README.md#which-projects-it-fits) rules out. Prettier is sorry for some of its options, which made teams argue and are hard to remove.
 - The three tests are adapted from the questions that BMAD-METHOD asks its authors.
 
-This is how the other numbers in our rules came out on 2026-12-28. Step 6.2 of the [roadmap](../../ROADMAP.md) tests the first three, and can change them for everyone.
+This is how the main other numbers in our rules came out on 2026-12-28. Step 6.2 of the [roadmap](../../ROADMAP.md) tests the first three, and can change them for everyone. Step 4.6 looks at the rest. The numbers for [Renovate](../../COMMANDS.md#updates-from-renovate) wait for Step 4.5, which decides whether adopters get it at all.
 
 | Value | Why it is not adjustable |
 |---|---|

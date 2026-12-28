@@ -10,7 +10,8 @@ How a Claude Code plugin can ask for a setting, where Claude Code stores the val
 - Skills and agents read a value as `${user_config.KEY}`. Hooks also get it as the environment variable `CLAUDE_PLUGIN_OPTION_<KEY>`.
 - The values are saved in the settings of the person, under `pluginConfigs`. Secret ones go to a separate credential store.
 - **A repository cannot supply these values.** Claude Code ignores them in the settings of a project, because they end up in the configuration of hooks and servers, and a cloned repository must not control that.
-- A user reported this as a bug for a plugin installed for one project. The issue was closed as not planned.
+- A user reported this as a bug for a plugin installed for one project. A maintainer answered that it is intended, for security, but agreed that it is limiting when each project needs its own value, and kept the issue open as a possible improvement. A bot closed it later because nobody had written in it.
+- The same answer names a way around it: a settings file passed with `--settings` when Claude Code starts can give a project its own values. Each person then has to start it that way.
 
 **Other ways to a value that belongs to a project**
 
