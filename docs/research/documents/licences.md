@@ -94,4 +94,4 @@ Read on 2026-12-27 and 2026-12-28 by research subagents. We then checked the tex
 ## Used by
 
 - [ADR-0003](../../decisions/0003-adapt-parts-of-agent-skills.md)
-- The note on the licence for step 2.3 in [ROADMAP.md](../../../ROADMAP.md)
+- [ADR-0004](../../decisions/0004-use-mit-0-as-the-licence.md)
