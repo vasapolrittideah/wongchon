@@ -27,7 +27,7 @@ The points where the agent waits for a person are in [AGENTS.md](../AGENTS.md#wh
    - **Medium work:** commit it on the work branch, push it, give the person the link in chat and wait for a yes.
 3. **`plan.md`** is committed on the work branch before the build, once for medium work and once for each sub-issue that builds a part of large work. If the [risk level](issues.md#risk-level) is High, push it and wait for a yes. Otherwise, tell the person the plan in chat and go on.
 
-For medium work that is High, write `plan.md` straight after `spec.md`, push both and ask for one yes to the two together.
+If the work size is medium and the risk level is High, write `plan.md` straight after `spec.md`, push both and ask for one yes to the two together.
 
 Put something new where it belongs at once, such as a requirement in `spec.md`, and not only in `plan.md`.
 
@@ -37,7 +37,7 @@ When the work departs from `spec.md` or `plan.md`, correct the file in the same 
 
 - a requirement
 - something that users notice
-- a choice that a person made
+- a choice that a person settled, as opposed to a detail that the agent filled in
 - how a risk is controlled, such as the order of a migration or the way to undo it
 
 Otherwise go on, and name the difference in the [decision brief](pull-requests.md#the-decision-brief).

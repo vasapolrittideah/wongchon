@@ -69,13 +69,13 @@ Before each push, and before posting an issue, a pull request or a comment, read
 Ask first, and wait for the answer, before you:
 
 - go on after writing `intent.md` or `spec.md`
-- build work with the [risk level](conventions/issues.md#risk-level) High. Show the plan in `plan.md`, or sum up your approach in chat if the work is small. For medium work, [send `spec.md` and `plan.md` together](conventions/work-documents.md#writing-them). A yes to what a rule will say is also the yes to the plan for changing it
-- depart from a `spec.md` that a person accepted, or from a plan for High work that a person approved, if that changes a requirement, something that users notice, a choice that a person made, or how a risk is controlled
+- build work with the [risk level](conventions/issues.md#risk-level) High. Show the plan in `plan.md`, or sum up your approach in chat if the work is small. If the work size is medium, [send `spec.md` and `plan.md` together](conventions/work-documents.md#writing-them). A yes to what a rule will say is also the yes to the plan for changing it
+- depart from a `spec.md` that a person accepted, or from a plan for High work that a person approved, if that changes a requirement, something that users notice, a choice that a person settled, or how a risk is controlled
 - run a command that affects production, real data or the work of others. Work on your own branch, such as pushing it, does not count
 - merge a pull request or release a version
 - start work that nobody has asked for, or change what the work covers or what an acceptance criterion means
 - settle an open choice that users will notice, that later work will follow as an example, or that is hard to undo
-- add or change a rule
+- add a rule, or change what one means
 - resolve a person's comment, unless that person has [already confirmed it](conventions/pull-requests.md#comments), or close an issue without doing the work
 - dismiss a review in which a person chose "Request changes"
 - delete work that is not merged

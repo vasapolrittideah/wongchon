@@ -145,7 +145,7 @@ When the review ends, the author agent [ticks the acceptance criteria](issues.md
 A decision brief is a short text that a person can decide from without opening the diff. It should take about a minute to read. It has four parts, in this order:
 
 1. **What to decide.** Only what a person has to settle, such as a disagreement about a `(blocking)` comment or what is left after the last round. Each item gives the options, the evidence, the risk and, last, the agent's recommendation. If only the merge is left to decide, say so, and never make something up. Below that, write one line for each choice that the agent [made by itself](../AGENTS.md#when-to-ask) and that the person may want to change.
-2. **What changes** for the people who use the product, and the [risk level](issues.md#risk-level) with its reason. For High, link to the lines that make it High. If the reviewing agent and the issue give different levels, name both.
+2. **What changes** for the people who use the product, and the [risk level](issues.md#risk-level) with its reason. For High, link to the lines that make it High. If the reason is not in single lines, such as how far a change reaches, say what to look at instead. If the reviewing agent and the issue give different levels, name both.
 3. **Warnings,** only those that apply: data that is moved or deleted, permissions, a new dependency, an API that no longer works with older code, a default value that changes.
 4. **What was not checked,** with every `FAILED` and `NOT TESTED` line, and what the checks could have missed.
 
