@@ -6,7 +6,7 @@ We use trunk-based development with short-lived branches.
 - Start every work branch from `main`, never from another work branch. Only a [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from a tag.
 - Use one branch for one task, worked on by one agent.
 - Merge a work branch within **two days** of creating it, including review time. If the work will not fit, split it into smaller tasks.
-- Keep at most **three work branches** open in the repository at once. A project where several people work [may adjust this limit](../docs/principles.md#what-adopters-may-adjust).
+- Keep at most **three work branches** open in the repository at once. A project where several people work [may adjust this limit](../docs/principles.md#what-adopters-may-adjust). A branch that [fixes the check on `main`](merging.md#when-mise-run-check-fails-on-main) may go over it, because the others wait for that fix.
 - Branches made by a bot, such as Renovate, do not count towards these two limits. Give each bot a limit of its own in its settings. For Renovate, it is [two open pull requests](../COMMANDS.md#updates-from-renovate), not counting security updates.
 
 **Why:** small changes are easier to review and tend to conflict less. The two limits are starting values that the trial project will test. Bots are left out so that a waiting update never stops someone from starting work, and their own limit keeps updates from piling up.

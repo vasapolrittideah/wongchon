@@ -9,7 +9,7 @@ Squash merge is the only way to merge a pull request, so each one becomes a sing
 - The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes on its last commit.
 - The title follows the [subject format](commits.md#subject), and the description matches the final code.
 - The [acceptance criteria in the issue are ticked](issues.md#ticking-the-acceptance-criteria), except any that can only be checked after the merge.
-- No line under Verification says `FAILED`. The one exception is a check that is not part of the check named `check`, such as one done by hand, if it also fails on `main` and this change does not make it worse. The line must say so, the failure must have its own issue, and the human must accept it. For a failure in `mise run check`, [fix `main` first](#when-mise-run-check-fails-on-main).
+- No line under Verification says `FAILED`. The one exception is a check that is not part of the check named `check`, such as one done by hand, if it also fails on `main` and this change does not make it worse. The line must say so, the failure must have its own issue, and the human must accept it. For a failure in `mise run check`, [fix `main` first](#when-mise-run-check-fails-on-main), unless the change is a [vulnerability fixed in private](#a-vulnerability-that-is-fixed-in-private).
 - The human knows about every `NOT TESTED` line and accepts it.
 
 GitHub enforces only a part of this list, with the [ruleset on `main`](repository-settings.md#the-ruleset-on-main).
@@ -38,6 +38,19 @@ An agent that meets such a failure does this:
 Every other open branch waits for the same fix and is then updated in the same way, by whoever works on it. Leave those branches alone.
 
 **Why:** the ruleset and the Git hook let nothing through while the check fails, and an exception for old failures would also let new ones through. A fix inside other work would mix two purposes, and several branches could each fix the same thing. The cost is that all work waits for the fix, and a branch can go over its [two days](branches.md).
+
+### A vulnerability that is fixed in private
+
+A fix for a [vulnerability in private](vulnerability-reports.md#fixing-it-in-private) does not wait for `main`. The agent does this instead:
+
+1. Show that `main` fails too, as in step 1 above.
+2. Find or open the issue for the failure, as in step 2 above, and do not mention the vulnerability or the private fix there. If the failure itself would show the weakness, open no issue and tell the maintainer in chat.
+3. Run `mise run --continue-on-error check` on the branch with the fix as well, and compare the two results. Fix every failure that is not on `main`.
+4. Write the failure that is also on `main` as `FAILED` under [Verification](pull-requests.md#verification), and say that `main` has it too. The maintainer decides at the merge whether to accept it.
+
+If the check before a push stops the push to the private fork, use a `wip:` commit, as in step 4 above.
+
+**Why:** GitHub runs no check for such a fix, so nothing forces it to wait, and a vulnerability that stays open can do more harm than an old failure. The cost is that the old failure can hide a new one, even with `--continue-on-error`.
 
 ## Who merges
 
