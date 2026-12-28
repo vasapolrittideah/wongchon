@@ -46,16 +46,16 @@ You are responsible for the whole issue, including what a subagent writes.
 
 - Research on [outside facts](../AGENTS.md#how-to-work).
 - Each round of the [agent's review](pull-requests.md#the-agents-review).
-- The one further attempt at a problem [after three have failed](#after-three-attempts).
+- The attempt by a new agent [after three failed attempts at a problem](#after-three-attempts).
 
-**Only one agent at a time changes files for an issue.** While a subagent may change files, change none yourself, and start no other agent that may.
+**Only one agent at a time changes files for an issue.** While a subagent works on a task that changes files, do not change any for that issue yourself, and do not give another agent such a task.
 
 - This also applies when the agents change different files, or work in different worktrees.
 - A command that changes files, such as `mise run format`, counts too. Files that Git ignores and files outside the repository do not count.
-- Any number of agents may read at the same time.
-- If parts of the work are worth building at the same time, [split them into sub-issues](issues.md#parent-issues-and-sub-issues). Each one then has a branch and a worktree of its own.
+- Reading has no limit, even while another agent is changing files.
+- If parts of the work are worth building at the same time, [split them into sub-issues](issues.md#parent-issues-and-sub-issues). Each one then has a branch and a worktree of its own, and one agent at a time that changes files.
 
-**Everything else is up to you,** such as whether you hand over a part of the build, let a subagent explore the code, or ask another model for advice. No step asks for advice.
+**What no rule fixes is up to you,** such as whether you hand over a part of the build, let a subagent explore the code, or ask another model for advice. No step asks for advice.
 
 ## Reading before a change
 
