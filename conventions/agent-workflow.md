@@ -2,7 +2,7 @@
 
 This is the way of one issue from the start to the merge, for the agent that works on it. The table names the steps on that way and links to the rule for each. The sections below it hold the rules that are written only here. The rules in [AGENTS.md](../AGENTS.md) that apply all the time, such as those on research and on when to ask, are not repeated.
 
-What no rule fixes is up to you, such as in which order you read the code, how you split the build, and when you run the tests on the way.
+What no rule fixes is up to you, such as in which order you read the code, how you [split the build](#working-with-subagents), and when you run the tests on the way.
 
 ## The steps
 
@@ -40,6 +40,25 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 - What proves that a stage is done is in [handoffs.md](handoffs.md).
 - In work with sub-issues, each sub-issue goes through the table by itself. The [parent issue](issues.md#parent-issues-and-sub-issues) does not. The size of the parent decides which documents there are, and [work-documents.md](work-documents.md) says which sub-issue writes and deletes each.
 - A vulnerability that is fixed in private follows [its own steps](vulnerability-reports.md#fixing-it-in-private) where they differ.
+
+## Working with subagents
+
+You are responsible for the whole issue, including what a subagent writes.
+
+**Use a subagent for these jobs:**
+
+- Research on [outside facts](../AGENTS.md#how-to-work).
+- Each round of the [agent's review](pull-requests.md#the-agents-review).
+- The attempt by a new agent [after three failed attempts at a problem](#after-three-attempts).
+
+**Only one agent at a time changes files for an issue.** While a subagent works on a task that changes files, do not change any for that issue yourself, and do not give another agent such a task.
+
+- This also applies when the agents change different files, or work in different worktrees.
+- A command that changes files, such as `mise run format`, counts too. Files that Git ignores and files outside the repository do not count.
+- Reading has no limit, even while another agent is changing files.
+- If parts of the work are worth building at the same time, [split them into sub-issues](issues.md#parent-issues-and-sub-issues). Each one then has a branch and a worktree of its own, and one agent at a time that changes files.
+
+**What no rule fixes is up to you,** such as whether you hand over a part of the build, let a subagent explore the code, or ask another model for advice. No step asks for advice.
 
 ## Reading before a change
 
@@ -181,4 +200,6 @@ If you cannot tell a fact from a rule, treat it as a rule.
 
 A progress note goes in a commit because that works with and without a `plan.md` or a pull request, stays next to the code and needs no cleaning up. Every stop counts, because an agent does not know which one is the last, and work on only one computer can be lost. In one study, notes saved the next agent 20% to 46% of its steps, but some agents trusted a note too much, so you check it first. Failed attempts have no file of their own, because it would go out of date. A person decides on new rules, because files with instructions tend to grow. No study that we found tests a commit as the place for notes, so the trial project will. The cost is a commit for each stop, and that unfinished work in a public repository can be read by everyone.
 
-See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md), [agents/when-to-stop-trying.md](../docs/research/agents/when-to-stop-trying.md), [agents/workflow.md](../docs/research/agents/workflow.md) and [agents/progress-notes-and-lasting-lessons.md](../docs/research/agents/progress-notes-and-lasting-lessons.md).
+Only one agent at a time changes files because changes that are not committed can be overwritten, and Git cannot bring them back. Two agents can also make choices that do not fit together, even in different files. In one study with two requirements that contradict each other, two parallel agents met both in 16% of the cases, two agents in turn in 54%, and one agent alone in 62%. When the requirements fit together, two parallel agents met both in 57% of the cases and one agent alone in 86%. The gap to two agents in turn, 77%, could be chance. The evidence on building in parallel is mixed. On whole programs it sometimes scored higher, mostly at about three to four times the cost. In a study of single issues in existing repositories, where each run had a time limit, a mode of Claude Code that starts many subagents solved 59% instead of 83%. Two other coding agents that started only one or two on average gained nothing, but we do not know whether those subagents wrote files. That one or two that write would gain little is therefore a guess. No step asks for advice, because an advisor raised the result of a strong model by less than two points at about twice the cost. The cost is that large work takes longer unless it is split.
+
+See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md), [agents/when-to-stop-trying.md](../docs/research/agents/when-to-stop-trying.md), [agents/workflow.md](../docs/research/agents/workflow.md), [agents/progress-notes-and-lasting-lessons.md](../docs/research/agents/progress-notes-and-lasting-lessons.md) and [agents/subagents-and-advice.md](../docs/research/agents/subagents-and-advice.md).
