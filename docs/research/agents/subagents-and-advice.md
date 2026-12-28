@@ -21,7 +21,9 @@ When it helps that a coding agent hands work to subagents, builds with several a
 | The same, NL2Repo | The main agent and subagents | 94.4 | 90.5 | 1.4 times |
 | CAID, Sonnet 4.5, Commit0-Lite | Four agents, a worktree each | 53.1 | 59.1 | About 4.3 times |
 | CAID, Sonnet 4.5, PaperBench | Two agents, a worktree each | 57.2 | 63.3 | About 2.8 times |
-| STORM, Sonnet 4.6, Commit0-Lite | Four agents, a worktree each | 66.4 | 63.8 | Not compared here |
+| STORM, Sonnet 4.6, Commit0-Lite, mean of all repositories | Four agents, a worktree each | 66.4 | 63.8 | Not compared here |
+| The same, all tests counted together | Four agents, a worktree each | 20.7 | 24.6 | Not compared here |
+| STORM, Sonnet 4.6, PaperBench | Two agents, a worktree each | 68.7 | 72.7 | Not compared here |
 | ParallACT, Opus 4.8, two requirements that fit together | Two agents that do not know of each other | 86% | 57% | 1.14 times |
 | The same, two requirements that contradict each other | Two agents that do not know of each other | 62% | 16% | 1.17 times |
 
@@ -29,10 +31,22 @@ When it helps that a coding agent hands work to subagents, builds with several a
 - Its tests with three GPT models gained about 1 to 5 points at 2.6 to 3.8 times the cost on tasks drawn at random. In one of the two runs on ProgramBench with GPT-5.6 Sol, only 2 of 331 subagents wrote code of the product. At equal cost, a single agent matched or beat them.
 - The authors say that the gain shrinks with newer models. In runs extended for many hours on three hard tasks, subagents ended clearly higher at equal cost on only one. With Opus 5.5 on two of these tasks, they ended higher on both, at about twice the cost. They helped when a single agent stopped checking too early or a long session stalled.
 - Only runs with several agents ended with a program that did not build: 2 of 30, against 0 of 38 with one agent. In one of them, merging the worktree of a subagent had left conflict markers in a file.
-- In ParallACT, two agents that worked in turn passed in 77% of the cases with requirements that fit together, at 1.12 times the cost. Letting the parallel agents send each other messages raised them only from 57% to 63%. One agent that handed each requirement to a subagent and wrote nothing itself also reached 77%, at 1.18 times the cost.
+- ParallACT also tried other ways to share the same work, with Opus 4.8:
+
+  | Setup | Fit together | Contradict each other |
+  |---|---|---|
+  | One agent does both | 86% | 62% |
+  | Two agents in turn | 77%, at 1.12 times the cost | 54%, at 1.18 times |
+  | One agent that hands each requirement to a subagent and writes nothing itself | 77%, at 1.18 times | 58%, at 1.58 times |
+  | Two parallel agents that do not know of each other | 57%, at 1.14 times | 16%, at 1.17 times |
+  | Two parallel agents that send messages | 63%, at 1.43 times | 20%, at 1.42 times |
+  | Two parallel agents that also synchronise their work | 71%, at 1.43 times | 22%, at 1.63 times |
+  | The same, through the database Redis | 77%, at 1.39 times | 32%, at 2.23 times |
+
+  The step from two parallel agents to two in turn is significant for requirements that contradict each other, but not for those that fit together (p = 0.065).
 - In CooperBench, two agents that built two features together succeeded about 30% less often than one agent that built both.
-- In STORM, a shared folder with a tool that rejects an edit based on an old version of a file scored 82.5, better than one agent and than worktrees.
-- In a study from October 2026, turning on Claude Code's `ultracode` mode with Opus 5 lowered the share of solved tasks on SWE-bench Verified from 83% to 59%, at 2.1 times the tokens. On long tasks in LoopsBench it raised the share from 7.1% to 21.4%, at 1.4 times the tokens. Each run had a time limit, and some main agents were still waiting for subagents when it ended.
+- In STORM, a shared folder with a tool that rejects an edit based on an old version of a file did better than one agent and than worktrees on all three measures: 82.5, 46.2 and 74.1.
+- In a study from October 2026, turning on Claude Code's `ultracode` mode with Opus 5 lowered the share of solved tasks on SWE-bench Verified from 83% to 59%, at 2.1 times the tokens. Each of those tasks is one issue in an existing repository. Codex stayed at 71% there, and Kimi Code fell from 77% to 59%. On long tasks in LoopsBench, `ultracode` raised the share from 7.1% to 21.4%, at 1.4 times the tokens. Each run had a time limit, and some main agents were still waiting for subagents when it ended.
 - Cognition, the company behind the agent Devin, wrote in 2025 that parallel agents make choices that conflict without anyone noticing. In 2026 it wrote that several agents work best when only one of them writes and the others add knowledge, such as a reviewer.
 
 **What Claude Code's documentation says**
@@ -81,10 +95,10 @@ Four more subagents each read one file of 400 to 450 words, judged some situatio
 
 ## Limits of the evidence
 
-- We found no test with Opus 5.6, and none that compares one agent with several on one issue and one branch of an existing repository.
+- We found no test with Opus 5.6. The only test that we found in which several agents worked at the same time on single issues in existing repositories is the one with `ultracode`. We found none there with only one or two subagents that write.
 - The study of parallel subagents used ten tasks for each benchmark with Opus 5.5 and ran each once. Its tasks build whole programs from nothing. Most of its other comparisons had one to three runs.
-- CAID, STORM and ParallACT used older models. CAID and STORM disagree about worktrees on the same benchmark, but with different models and tools.
-- The `ultracode` mode starts many subagents, so its results say little about using one or two. LoopsBench had 28 tasks.
+- CAID, STORM and ParallACT used older models. On the mean of all repositories in Commit0-Lite, worktrees did better than one agent in CAID and worse in STORM, with different models and tools. On PaperBench, they did better in both.
+- The `ultracode` mode starts many subagents, so its results say little about using one or two. SWE-bench Verified had 100 tasks and LoopsBench 28, with one run each.
 - The studies are on arXiv, and we did not check whether they were peer reviewed.
 - The results for the advisor are Anthropic's own, on its own product and partly on tasks that it does not publish. We found no independent test. In the test with Sonnet 4.6, the two setups also differed in whether the main model used thinking.
 - We found no test of a second model that criticises a plan before the build in an existing repository, and none of an advisor that reads the project's notes.
