@@ -49,9 +49,9 @@ These rules come first because all later work depends on them.
 
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
-| 4.1 | Plan and Design | Formats for intent and spec. A new project states its tech stack and intended structure before Build | Not started |
+| 4.1 | Define and Design | Formats for intent and spec. A new project states its tech stack and intended structure before Build | Not started |
 | 4.2 | Build | Rules for plans, and a check that the rules we have for [worktrees](conventions/branches.md#one-worktree-for-each-branch) and for [problems that come back](REVIEW.md#who-checks-what) are enough | Not started |
-| 4.3 | Test | What counts as evidence besides the [common commands](COMMANDS.md), a definition of done, and a measurable quality bar | Not started |
+| 4.3 | Verify | What counts as evidence besides the [common commands](COMMANDS.md), a definition of done, and a measurable quality bar | Not started |
 | 4.4 | Deploy and Maintain | Versioning, releases, and how production signals become new work | Not started |
 | 4.5 | What each project needs | Which documents, settings and tools Wongchon sets up in a project, and where its own files go | Not started |
 | 4.6 | Review of phase 1 | Git and GitHub rules updated to match the later decisions | Not started |
@@ -80,7 +80,7 @@ These phases are split into steps when we reach them.
 
 | Phase | Goal | Status |
 |---|---|---|
-| 7 | Build v0.1, covering Plan to pull request, write guides for adopters such as `docs/installation.md`, and run the trial | Not started |
+| 7 | Build v0.1, covering Define to pull request, write guides for adopters such as `docs/installation.md`, and run the trial | Not started |
 | 8 | Close the cycle with Deploy and Maintain, then use Wongchon in real projects | Not started |
 | 9 | Support other agents and platforms | Not started |
 
@@ -125,7 +125,7 @@ Create each document when its condition is met, not before. Then remove its row.
 - **4.2:** decide whether an agent may first build a quick prototype to show that an idea works, and what happens to that code afterwards.
 - **4.2:** decide how much of the way of working the Build rules fix, using the answer from Step 3.3.
 - **4.2:** the rule that an agent works on each branch [in a worktree of its own](conventions/branches.md#one-worktree-for-each-branch) was written early, during Step 1.7, because two sessions had already changed files in the same folder. Check it against the other Build rules.
-- **4.3:** write the rules for tests that [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#test-and-evals) has already chosen: a failing test first for a bug, a test for every criterion about behaviour, and no weaker test to make a change pass. Decide how an agent compares a screen with its design, and whether it runs `/code-review` and `/verify` before the pull request, and `/security-review` or a GitHub Action for security reviews for high-risk work.
+- **4.3:** write the rules for tests that [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#verify-and-evals) has already chosen: a failing test first for a bug, a test for every criterion about behaviour, and no weaker test to make a change pass. Decide how an agent compares a screen with its design, and whether it runs `/code-review` and `/verify` before the pull request, and `/security-review` or a GitHub Action for security reviews for high-risk work.
 - **4.3:** decide whether work with a number as its goal, such as making something faster, gets a loop of its own: measure, change one thing, then keep or revert it. It would need a target, a fixed way of measuring and a stop condition. See [agents/workflow.md](docs/research/agents/workflow.md).
 - **4.3:** define the quality bar: thresholds, values that must not get worse, how exceptions are recorded, and a rule against weakening a check to make it pass.
 - **4.3:** decide whether a reviewer must prove a finding about code by running it, such as with a failing test. pstack's `interrogate` skill keeps only such findings. See [pull-requests/code-review.md](docs/research/pull-requests/code-review.md).

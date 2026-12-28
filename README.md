@@ -1,6 +1,6 @@
 # Wongchon
 
-Wongchon sets the rules and practices for building software with AI agents. Agents do most of the work, humans review it, and every project that adopts Wongchon works the same professional way. You define what your project needs; Wongchon defines how the work moves from plan to production.
+Wongchon sets the rules and practices for building software with AI agents. Agents do most of the work, humans review it, and every project that adopts Wongchon works the same professional way. You define what your project needs; Wongchon defines how the work moves from idea to production.
 
 *Wongchon* (วงจร, read *wong-chon*) is a Thai word. Here it means a cycle: something that comes back around, as software work does after each release.
 
@@ -23,7 +23,7 @@ Wongchon is at the design stage. There is nothing to install yet. The rules are 
 
 - **For:** solo developers and small teams.
 - **Works with:** Claude Code, as a plugin, and GitHub. Other agents and platforms may follow later.
-- **Structure:** the six stages of Anthropic's AI-native SDLC playbook: Plan, Design, Build, Test, Deploy and Maintain.
+- **Structure:** six stages, adapted from Anthropic's AI-native SDLC playbook: Define, Design, Build, Verify, Deploy and Maintain.
 - **Focus:** Git and GitHub standards that are enforced, not just recommended. The other stages stay lean.
 
 Wongchon will be tested on a trial project before any real project depends on it.
