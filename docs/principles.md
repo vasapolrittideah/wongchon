@@ -39,7 +39,7 @@ A person makes the decisions that are hard to undo or that change the direction 
 
 ### 4. Enforce with a tool before writing a rule
 
-If a tool can check something, use the tool. Write a rule only for what no tool can check yet.
+If a tool can check something, use the tool. Do not also write a reminder of what the tool finds or fixes by itself. An agreement that an agent must know before it starts stays written down, even when a tool enforces it.
 
 **Why:** a check works every time, while an agent can miss or forget a written rule. A rule also costs tokens in each session that reads it.
 
@@ -90,6 +90,8 @@ Wongchon covers Git and GitHub in full. In the other parts of the [six stages](.
 | Every criterion about the behaviour of a feature has a test | The test framework, or how to design a test |
 | A person allows every release, and the command that rolls it back has worked once before the first one | Where the product is deployed |
 | Where Wongchon's own files go | The tech stack and the structure of the code. The agent proposes them and a person approves |
+
+A rule may also reach inside another stage if it meets one of the [three tests in principle 2](#2-strict-about-results-free-in-the-way-of-working), such as running unattended agents in a sandbox. The choices in [ADR-0001](decisions/0001-adapt-the-two-ai-native-sdlc-articles.md) stay.
 
 - **It is for** solo developers and small teams that use GitHub and Claude Code and accept all the rules.
 - **It is not for** projects that want to mix it with another process, or for practices that need a large organisation.
