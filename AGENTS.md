@@ -99,7 +99,8 @@ How to ask:
 
 - Keep each fact in one file and link to it from the others.
 - Keep what you learn about this project in this repository, not in a memory of your own, such as Claude Code's auto memory. Other people cannot see or review that memory. Use it only for one person's preferences about how to work with them.
-- Put an open question in the notes of [ROADMAP.md](ROADMAP.md), and the reason for a choice in the pull request, unless it needs a [decision record](ROADMAP.md).
+- Put an open question in the notes of [ROADMAP.md](ROADMAP.md), and the reason for a choice in the pull request, unless it needs a decision record.
+- Write a decision record in [docs/decisions/](docs/decisions/) if the decision is hard to reverse, would puzzle someone who does not know the background, and involved a real trade-off.
 - Put documents used to do the work at the root, with names in capitals.
 - Put the Git and GitHub rules for one kind of work in `conventions/`, one file per topic, with lowercase names and hyphens. List each file in [CONTRIBUTING.md](CONTRIBUTING.md). `REVIEW.md` is the exception: it stays at the root, because review tools look for it there.
 - Put documents that explain the project in `docs/`, with lowercase names and hyphens.
