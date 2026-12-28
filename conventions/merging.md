@@ -9,10 +9,48 @@ Squash merge is the only way to merge a pull request, so each one becomes a sing
 - The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes on its last commit.
 - The title follows the [subject format](commits.md#subject), and the description matches the final code.
 - The [acceptance criteria in the issue are ticked](issues.md#ticking-the-acceptance-criteria), except any that can only be checked after the merge.
-- No line under Verification says `FAILED`. The one exception is a check that also fails on `main` and that this change does not make worse. The line must say so, the failure must have its own issue, and the human must accept it.
+- No line under Verification says `FAILED`. The one exception is a check that is not part of the check named `check`, such as one done by hand, if it also fails on `main` and this change does not make it worse. The line must say so, the failure must have its own issue, and the human must accept it. For a failure in `mise run check`, [fix `main` first](#when-mise-run-check-fails-on-main), unless the change is a [vulnerability fixed in private](#a-vulnerability-that-is-fixed-in-private).
 - The human knows about every `NOT TESTED` line and accepts it.
 
 GitHub enforces only a part of this list, with the [ruleset on `main`](repository-settings.md#the-ruleset-on-main).
+
+## When `mise run check` fails on `main`
+
+`mise run check` can fail for a reason that has nothing to do with the work on a branch, such as a date in a test that has passed. A branch with that failure cannot be merged until `main` is fixed, so the fix comes first, in an issue and a pull request of its own. This is the same in a repository [without a ruleset](repository-settings.md#without-a-ruleset).
+
+An agent that meets such a failure does this:
+
+1. **Show that `main` fails too.** Run the check on the latest `main` in a temporary worktree, and compare the failures. Run this in the worktree of your branch:
+
+   ```bash
+   git fetch origin main
+   git worktree add --detach ../42-main origin/main
+   mise -C ../42-main run --continue-on-error check
+   git worktree remove ../42-main
+   ```
+
+   Go on with these steps only if you see the same failure there. If `main` passes and your branch does not contain the latest `main`, [update the branch](branches.md#updating-from-main) and run the check again, because the failure may already be fixed.
+2. **Find the issue for it, or open one.** One issue covers everything that makes the check fail on `main`, because a fix for only a part could not be merged. One failure can hide another, so add any that shows up later to the same issue. Open the issue even if the fix is [only a typo or a broken link](issues.md#when-an-issue-is-required), so that other work can wait for it.
+3. **Mark your own issue as [blocked by](issues.md#work-that-waits-for-other-work) it,** with `gh issue edit 42 --add-blocked-by 43`. Tell the person, and offer to [start a new session](issues.md#one-issue-in-each-session) for the fix. Do not fix it on your branch.
+4. **Go on with your own work and commit it,** but do not ask for a review or a merge yet. The [check before a push](../COMMANDS.md#git-hooks) stops a normal push, and you must not skip it. If the work has to be on GitHub, such as in a cloud session, push it as [unfinished work](commits.md#unfinished-work). If nothing is left to commit, use `git commit --allow-empty` for the `wip:` commit.
+5. **After the fix is merged,** [update your branch from `main`](branches.md#updating-from-main) and run the check again.
+
+Every other open branch waits for the same fix and is then updated in the same way, by whoever works on it. Leave those branches alone.
+
+**Why:** the ruleset and the Git hook let nothing through while the check fails, and an exception for old failures would also let new ones through. A fix inside other work would mix two purposes, and several branches could each fix the same thing. The cost is that all work waits for the fix, and a branch can go over its [two days](branches.md).
+
+### A vulnerability that is fixed in private
+
+A fix for a [vulnerability in private](vulnerability-reports.md#fixing-it-in-private) does not wait for `main`. The agent does this instead:
+
+1. Show that `main` fails too, as in step 1 above, but take `main` from the repository itself, because the one in the private fork may be out of date. Fetch it with `git fetch https://github.com/OWNER/REPO.git main`, and use `FETCH_HEAD` in place of `origin/main`. If that `main` passes and your branch does not contain it, merge `FETCH_HEAD` into the branch and run the check again, because the failure may already be fixed.
+2. Find or open the issue for the failure, as in step 2 above, and do not mention the vulnerability or the private fix there. If the failure itself would show the weakness, open no issue. Put it in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents) instead, and tell the maintainer in chat.
+3. Run `mise run --continue-on-error check` on the branch with the fix as well, and compare the two results. A command such as `lint` can be a list that stops at the first failure, so run the rest of that list in `mise.toml` one by one. Fix every failure that is not on `main`, and write `NOT TESTED` for anything that you could not run.
+4. Write the failure that is also on `main` as `FAILED` under [Verification](pull-requests.md#verification), and say that `main` has it too. The maintainer decides at the merge whether to accept it.
+
+If the check before a push stops the push to the private fork, push the work as [unfinished work](commits.md#unfinished-work), with an empty commit if nothing is left to commit. The review goes on as usual.
+
+**Why:** GitHub runs no check for such a fix, so nothing forces it to wait, and a vulnerability that stays open can do more harm than an old failure. The cost is that the old failure can still hide a new one, such as one that comes later in the same test.
 
 ## Who merges
 

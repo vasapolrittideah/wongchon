@@ -96,7 +96,7 @@ The agent that wrote the change checks that:
 
 1. Every acceptance criterion in the issue is met, except any that [can only be checked after the merge](issues.md#ticking-the-acceptance-criteria). If one cannot be met, stop and ask the human. Then change the issue, or move that part to a new one, before asking for review.
 2. It has read the whole diff, and nothing in it is unrelated.
-3. `mise run check` passes, and so does CI, if there is CI.
+3. `mise run check` passes, and so does CI, if there is CI. If the failure is also on `main`, [fix `main` first](merging.md#when-mise-run-check-fails-on-main).
 4. The title and description are complete and match the final code.
 5. Work that a `wip:` commit left open is finished.
 6. The [documents that this pull request has to delete](work-documents.md#deleting-them) are deleted, and what still matters has moved. If the change was built from a `spec.md`, the description [links to it](#link-to-specmd).
