@@ -43,14 +43,14 @@ Every other open branch waits for the same fix and is then updated in the same w
 
 A fix for a [vulnerability in private](vulnerability-reports.md#fixing-it-in-private) does not wait for `main`. The agent does this instead:
 
-1. Show that `main` fails too, as in step 1 above.
-2. Find or open the issue for the failure, as in step 2 above, and do not mention the vulnerability or the private fix there. If the failure itself would show the weakness, open no issue and tell the maintainer in chat.
-3. Run `mise run --continue-on-error check` on the branch with the fix as well, and compare the two results. Fix every failure that is not on `main`.
+1. Show that `main` fails too, as in step 1 above, but take `main` from the repository itself, because the one in the private fork may be out of date. Fetch it with `git fetch https://github.com/OWNER/REPO.git main`, and use `FETCH_HEAD` in place of `origin/main`.
+2. Find or open the issue for the failure, as in step 2 above, and do not mention the vulnerability or the private fix there. If the failure itself would show the weakness, open no issue. Put it in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents) instead, and tell the maintainer in chat.
+3. Run `mise run --continue-on-error check` on the branch with the fix as well, and compare the two results. A command such as `lint` can be a list that stops at the first failure, so run the rest of that list in `mise.toml` one by one. Fix every failure that is not on `main`, and write `NOT TESTED` for anything that you could not run.
 4. Write the failure that is also on `main` as `FAILED` under [Verification](pull-requests.md#verification), and say that `main` has it too. The maintainer decides at the merge whether to accept it.
 
-If the check before a push stops the push to the private fork, use a `wip:` commit, as in step 4 above.
+If the check before a push stops the push to the private fork, push the work as [unfinished work](commits.md#unfinished-work), with an empty commit if nothing is left to commit. The review goes on as usual.
 
-**Why:** GitHub runs no check for such a fix, so nothing forces it to wait, and a vulnerability that stays open can do more harm than an old failure. The cost is that the old failure can hide a new one, even with `--continue-on-error`.
+**Why:** GitHub runs no check for such a fix, so nothing forces it to wait, and a vulnerability that stays open can do more harm than an old failure. The cost is that the old failure can still hide a new one, such as in another test.
 
 ## Who merges
 
