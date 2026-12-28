@@ -33,7 +33,15 @@ Not chosen: only where a rule already demands it, and after every commit.
 
 ## Failed attempts
 
-Open.
+Settled on 2026-12-28: they are recorded in the progress note while the work goes on, and summed up in the pull request when it is done.
+
+- Only an attempt that the next agent would probably repeat is recorded. A mistyped command, or a problem that was solved at once, is not.
+- The note says what was tried and what was seen. A cause that is a guess is called a guess.
+- A new progress note repeats the failed attempts that still matter, because the next session starts from the last commit.
+- At the end, only what still matters for the decision moves to Tradeoffs in the pull request. The rest stays in the old commits.
+- Code that looks wrong but broke when it was changed gets a comment in the code, which `conventions/work-documents.md` already asks for.
+
+Not chosen: no record, a comment on the issue, and a permanent file such as `NOTES.md`.
 
 ## Lasting lessons
 
