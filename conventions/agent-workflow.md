@@ -1,8 +1,8 @@
 # Agent workflow
 
-This is the way of one issue from the start to the merge, for the agent that works on it. The table names each step that is required and links to its rule. The sections below it hold the rules that are written only here.
+This is the way of one issue from the start to the merge, for the agent that works on it. The table names the steps on that way and links to the rule for each. The sections below it hold the rules that are written only here. The rules in [AGENTS.md](../AGENTS.md) that apply all the time, such as those on research and on when to ask, are not repeated.
 
-Everything else about how to work is up to you: in which order you read the code, how you split the build, and when you run the tests on the way.
+What no rule fixes is up to you, such as in which order you read the code, how you split the build, and when you run the tests on the way.
 
 ## The steps
 
@@ -30,7 +30,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Verify | Have [a new agent review it](pull-requests.md#the-agents-review) | All, unless meaning and behaviour stay the same | Evidence |
 | Verify | [Tick the acceptance criteria](issues.md#ticking-the-acceptance-criteria) | All | Evidence |
 | Deploy | [Update the branch and pass on the decision brief](merging.md#who-merges). A person decides the merge | All | Harm |
-| Deploy | [Clean up](merging.md#cleaning-up) after the merge | All | Harm |
+| Deploy | [Clean up](merging.md#cleaning-up) after the merge, then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Harm |
 
 - The rows are in the usual order. An order is fixed only where this file or a linked rule says so, such as with "before" or "after".
 - What proves that a stage is done is in [handoffs.md](handoffs.md).
@@ -82,4 +82,4 @@ Say that a failing test or check has nothing to do with your change only after y
 
 Whether a pull request with an old failure may be merged is in [merging.md](merging.md#before-merging).
 
-**Why:** Wongchon deletes the spec of a feature when its work is done, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves did worse in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. There is no step for reading your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue. See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md) and [agents/workflow.md](../docs/research/agents/workflow.md).
+**Why:** Wongchon deletes the spec of a feature when its work is done, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves gained nothing in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. Before asking for review you read the whole diff once. There is no further step for checking your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue. See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md) and [agents/workflow.md](../docs/research/agents/workflow.md).

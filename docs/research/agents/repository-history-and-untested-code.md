@@ -6,13 +6,13 @@ Whether an agent does better when it knows the history of the code that it chang
 
 **History that fits the change can help**
 
-- HAFixAgent puts information from the commit that `git blame` names into the prompt of an agent that fixes bugs. With DeepSeek-V3.2-Exp, it fixed 545 of 854 Java bugs with history and 522 without. On 501 Python bugs it fixed 374 to 377 with history and 272 without.
+- HAFixAgent puts information from the commit that `git blame` names into the prompt of an agent that fixes bugs. With DeepSeek-V3.2-Exp, it fixed 522 of 854 Java bugs without history, and 530, 536 and 545 with three ways of adding it. On 501 Python bugs it fixed 272 without and 374 to 377 with history.
 - RepoMem gives an agent past commits, their linked issues and summaries of files. The right file was among its first five in 76.5% of the cases, against 71.6% for the best earlier method. With patches by GPT-4o, 40.4% of the problems were solved, against 37.0%.
 - FixedBench has 200 tasks in which the code is already right. Five models still made changes that nobody needed in 35% to 65% of the cases. Among the runs that rightly changed nothing, 63.8% had looked at the Git history, against 31.4% of the others.
 
-**An agent that chooses the history by itself can do worse**
+**An agent that chooses the history by itself may gain nothing**
 
-- SWE-ContextBench gave an agent records of earlier tasks. On 99 tasks it solved 26.3% with no record, 34.3% with a summary of the right record, and 22.2% when it chose the summary by itself. A task cost $0.79 on average without records and $0.91 when the agent chose summaries.
+- SWE-ContextBench gave an agent records of earlier tasks. On 99 tasks it solved 26.3% with no record. With the right record it solved 27.3%, and with a summary of it 34.3%. When it chose by itself, it solved 26.3% with full records and 22.2% with summaries, which is four tasks fewer than with none. A task cost $0.79 on average without records, and $0.98 and $0.91 when the agent chose.
 
 **What published workflows advise**
 
