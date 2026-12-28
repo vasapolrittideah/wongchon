@@ -18,6 +18,7 @@ How a Claude Code plugin can depend on another plugin and fix its version, what 
 
 - The setting `skillOverrides`, which hides single skills, does not affect skills from a plugin that was installed from a marketplace. An [open issue](https://github.com/anthropics/claude-code/issues/98220) asks for this.
 - A deny rule such as `Skill(name)` blocks a skill. According to a [user's report](https://github.com/anthropics/claude-code/issues/108920), a blocked skill of a plugin stays in the list that the model reads.
+- A `PreToolUse` hook can match the `Skill` tool and block a call that Claude makes. A skill that a person types does not pass through it, but a `UserPromptExpansion` hook can block that. A plugin can bring hooks, so one plugin could block skills of another. This is our conclusion, not a documented example.
 - We found no documented way for one plugin to hide or replace single skills of another.
 
 **Two texts on the same topic**
@@ -48,7 +49,7 @@ How a Claude Code plugin can depend on another plugin and fix its version, what 
 
 Read on 2026-12-27 and 2026-12-28 by two research subagents. We then checked these claims against the text of the pages.
 
-- Claude Code: [plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [the plugin manifest](https://code.claude.com/docs/en/plugins/manifest-reference), [marketplaces](https://code.claude.com/docs/en/plugins/marketplace-reference), [installing plugins](https://code.claude.com/docs/en/plugins/install), [measuring a plugin](https://code.claude.com/docs/en/plugins/measure), [skills](https://code.claude.com/docs/en/skills), [features](https://code.claude.com/docs/en/features-overview) and the [changelog](https://code.claude.com/docs/en/changelog)
+- Claude Code: [plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [the plugin manifest](https://code.claude.com/docs/en/plugins/manifest-reference), [marketplaces](https://code.claude.com/docs/en/plugins/marketplace-reference), [installing plugins](https://code.claude.com/docs/en/plugins/install), [measuring a plugin](https://code.claude.com/docs/en/plugins/measure), [skills](https://code.claude.com/docs/en/skills), [features](https://code.claude.com/docs/en/features-overview), [hooks](https://code.claude.com/docs/en/hooks) and the [changelog](https://code.claude.com/docs/en/changelog)
 - Claude Code issues: [98220](https://github.com/anthropics/claude-code/issues/98220) on hiding single skills of a plugin, and [108920](https://github.com/anthropics/claude-code/issues/108920) on deny rules
 
 ## Used by

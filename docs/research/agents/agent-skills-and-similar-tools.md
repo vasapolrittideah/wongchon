@@ -42,7 +42,7 @@ This is what each skill covers, with its advice on process where it has some. Al
 | `accessibility-engineering` | Finding and fixing accessibility problems | |
 | `api-and-interface-design` | APIs and other interfaces that stay stable | |
 | `browser-testing-with-devtools` | Checks in a real browser with Chrome DevTools | |
-| `ci-cd-and-automation` | Pipelines and deployment | At least one approval. Merge automatically once the checks pass and the change is approved. Its sample for updates of dependencies uses Dependabot |
+| `ci-cd-and-automation` | Pipelines and deployment | At least one approval. Merge automatically once the checks pass and the change is approved. For updates of dependencies it names Dependabot and Renovate, with a sample for Dependabot |
 | `code-review-and-quality` | Review on several axes | A verdict that can be "Approve", labels such as `Nit:`, and a change that may start from another unmerged one. The reviewer changes one condition in the code to see whether a test fails. Check a finding against the callers and the tests before reporting it, and accept a review without findings |
 | `code-simplification` | Making code clearer without changing what it does | |
 | `constraint-driven-development` | A [quality bar](quality-bar.md) in `CONSTRAINTS.md` | An interview with the user about which qualities matter |
@@ -62,7 +62,7 @@ This is what each skill covers, with its advice on process where it has some. Al
 | `security-and-hardening` | Vulnerabilities, privacy and dependencies | After a leaked secret, replace it and then remove it from the history |
 | `shipping-and-launch` | Launch, gradual release and rollback | A template for a rollback plan, which uses `git revert` and `git push` |
 | `source-driven-development` | Code based on official documentation | |
-| `spec-driven-development` | A spec before the code | A spec for work over 30 minutes or in several files, approved by a person and kept up to date after the work. Turn a vague request into criteria that can be tested, and say what must not change |
+| `spec-driven-development` | A spec before the code | A spec for work over 30 minutes or in several files, approved by a person and kept up to date after the work, in `SPEC.md` or `spec/`. Turn a vague request into criteria that can be tested, and say what must not change |
 | `test-driven-development` | A failing test first, for every change of behaviour | |
 | `using-agent-skills` | Choosing among the other skills | Follow the steps of a skill in order. Start with a spec when in doubt |
 
