@@ -93,6 +93,7 @@ How to write these documents, where they live and when to delete them is in [wor
 
 - The agent proposes the size on the last line of the Context section, with the reason: `Work size: small, because there is only one reasonable way to do it.` If an issue has no such line, the agent adds it before it starts. A person can change the size.
 - If the agent cannot tell small from medium, it chooses medium.
+- A vulnerability that is fixed in private has no issue. Its size and risk go in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
 - A sub-issue has no size of its own. The size is in the parent issue.
 - If the work turns out to be larger, the agent stops, tells the person, corrects the size in the issue and writes the missing document before it goes on.
 
