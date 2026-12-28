@@ -160,7 +160,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | One worktree for each session | Take | [Already a rule](../../conventions/branches.md#one-worktree-for-each-branch) |
 | Two or three sessions at the same time | Change | Our limit is [three open branches](../../conventions/branches.md) |
 | Split parallel work by files, and run tasks that share files one after another | Take | With Blocked by between the sub-issues |
-| Subagents for jobs that come back | Take | For research and checking. Other uses: Step 3.3 |
+| Subagents for jobs that come back | Take | For research, for checking, and for a problem that three attempts did not solve. The agent chooses other uses, but [only one agent at a time changes files](../../conventions/agent-workflow.md#working-with-subagents) |
 
 **Why auto mode for all work:** a change on a branch can be undone. High-risk work already has a plan that a person approved and a person who decides the merge. What that person reads is in [ADR-0005](0005-let-a-person-decide-from-a-brief.md). What agents may do [without asking](../../AGENTS.md#when-to-ask), such as pushing their own branch, stays allowed.
 
