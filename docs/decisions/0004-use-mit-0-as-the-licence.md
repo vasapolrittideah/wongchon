@@ -15,7 +15,7 @@ The option in bold was chosen.
 | Question | Options |
 |---|---|
 | Which licence? | **MIT-0 for everything** · MIT for everything · MIT, with MIT-0 for the files that setup copies · Apache-2.0 · CC BY 4.0 · CC0 · GPL-3.0 |
-| Where do the notices of other projects go? | **One file at the root, and in a copied file itself** · A `LICENSES/` folder and tags in every file, as REUSE asks |
+| Where do the notices of other projects go? | **One file at the root for adapted text, in the file itself if setup copies it, and beside a whole file that we copied** · A `LICENSES/` folder and tags in every file, as REUSE asks |
 
 ## Decision outcome
 
@@ -36,8 +36,8 @@ If this turns out wrong, new versions can move to MIT. That looks easier than th
 MIT-0 covers only what is ours. The rule for the rest is in [AGENTS.md](../../AGENTS.md#documents).
 
 - **A file at the root** is enough inside this repository, because it stays with the text.
-- **A copied file** leaves that file behind, so it holds no adapted text, or carries the notice itself.
-- **The schemas of mise and rumdl** are whole files that were copied unchanged before this decision. Each keeps the licence file of its project beside it, in [schemas/](../../schemas/), and stays that way.
+- **A file that setup copies** into an adopter's repository leaves the one at the root behind, so it holds no adapted text, or carries the notice itself.
+- **A whole copied file** keeps the licence file of its project beside it. The schemas of mise and rumdl in [schemas/](../../schemas/) already did so before this decision.
 - **Not the way of REUSE,** because it is a lot of work for a project with few sources.
 
 ### Consequences
