@@ -38,7 +38,7 @@ The three rounds of the agent's review stay as they are: the next round covers a
 
 ## Details that the agent filled in
 
-Nobody has chosen these yet. A yes to this spec accepts them.
+[@vasapolrittideah](https://github.com/vasapolrittideah) accepted them on 2026-12-28, with a yes to this spec and to `plan.md`.
 
 - **The brief names its commit.** One line above its four parts gives the full ID of the commit that it fits. Without it, nobody can see that a brief is out of date.
 - **The description counts.** A fix in the description of the pull request is treated like a fix in a file, because most of the new blocking findings that we counted were there.
