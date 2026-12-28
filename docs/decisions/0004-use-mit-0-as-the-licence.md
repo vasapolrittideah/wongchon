@@ -46,5 +46,6 @@ MIT-0 covers only what is ours. The rule for the rest is in [AGENTS.md](../../AG
 - Good, because one licence covers both text and scripts, and GitHub recognises it.
 - Bad, because nobody has to name Wongchon.
 - Bad, because copies that people already have keep MIT-0, even if a later version has another licence.
+- Bad, because the Free Software Foundation [warns](../research/documents/licences.md#what-the-sources-say) that someone who gets a copy without the notice cannot safely rely on the licence. An adopter who wants to be safe can keep the notice.
 - Bad, because MIT-0 is less known than MIT and does not mention patents.
 - Bad, because an agent has to notice when it adapts text, and no tool checks this.

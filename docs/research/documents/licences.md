@@ -22,15 +22,16 @@ What others may do with a public GitHub repository that has no licence, how six 
 | Approved by the Open Source Initiative (OSI) | Yes | Yes | Yes | No | No | Yes |
 
 - MIT-0 is the text of MIT without the condition to keep the notice.
+- The Free Software Foundation calls MIT-0 a free licence, but warns against licences of this kind. Once someone has removed the notice from a copy, the people who get that copy cannot safely rely on the licence, and might even face liability. It recommends that developers choose a licence that keeps the notice, and that people leave the notice in place when they use such work.
 - Creative Commons recommends against its licences for software, because they have no terms for source code and none that grant patents. It accepts CC0 for software. OSI does not recommend CC0 for software, mainly because one clause says that it gives no patent rights.
 - choosealicense.com, which GitHub curates, says that a software licence also works for other material, and is often the best choice when that material is edited and versioned like source code. A project may use several licences if it says which part each one covers.
 
 **Files that are copied into someone else's project**
 
 - The Free Software Foundation recommends simple permissive terms for the templates of a website system, because they are combined with the data of the people who use them. It says that copyleft, as in the GPL, is not worth it there.
-- Some projects give copied files lighter terms than the rest. Autoconf has an exception to the GPL for its output, and Pylons has a second licence for its templates that does not ask to keep the notice.
+- Some projects give copied files lighter terms than the rest. Autoconf has an exception to the GPL for its output, Pylons has a second licence for its templates that does not ask to keep the notice, and create-vite has MIT for the tool and CC0 for its templates and the files made from them.
 - [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows), a development process for AI agents whose files are copied into a project, has MIT-0 for everything. We found no reason given. github/gitignore, a collection of templates, has CC0.
-- create-vite and actions/starter-workflows have MIT, and their licence files have no exception for the files that they create.
+- actions/starter-workflows, a collection of workflows to copy, has MIT, and its licence file has no exception for the copies.
 
 **Material from a project with the MIT licence**
 
@@ -52,7 +53,7 @@ What others may do with a public GitHub repository that has no licence, how six 
 | agent-skills, spec-kit, superpowers, mattpocock/skills | MIT |
 | BMAD-METHOD | MIT, with text of its own added |
 | anthropics/claude-plugins-official | Apache-2.0 |
-| anthropics/skills | None for the whole repository. Each skill has its own |
+| anthropics/skills | None for the whole repository. Almost every skill has its own |
 
 - The `plugin.json` of a Claude Code plugin has an optional field `license`, which takes the short name of a licence from the SPDX list, such as `MIT`.
 
