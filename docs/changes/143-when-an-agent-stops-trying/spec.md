@@ -20,14 +20,14 @@ For [issue #143](https://github.com/vasapolrittideah/wongchon/issues/143). Work 
 
 ### Two reasons to stop
 
-1. **Someone else has to solve it.** There is evidence that the agent cannot remove the obstacle within what it is allowed to do, such as a missing permission, a missing secret or a service that is down. It stops at once and asks. If the obstacle may be temporary, such as a lost connection, it tries the same thing once more first.
+1. **Someone else has to solve it.** There is evidence that the agent cannot remove the obstacle within what it is allowed to do, such as a missing permission, a missing secret or a service that is down. It stops at once and asks. If the obstacle may be temporary, such as a lost connection, it tries the same thing once more first, and asks if it fails again.
 2. **Three attempts in a row failed without progress.** This covers every problem that the agent could solve itself.
 
 ### Counting
 
-- **The problem** is one check that does not pass, whatever error it shows. A check is anything that can be repeated with a clear result, such as a test, a command or a look at a page.
-- **One attempt** is one or more changes meant to solve the problem, followed by the same check, which still fails. Reading code, adding a log, or running the check again without such a change is not an attempt.
-- **Progress** means that the check gives a better result than the best one so far: fewer failures, or it gets further than before. Everything that passed before must still pass. A different error by itself is not progress, and neither is a new idea about the cause.
+- **The problem** is one check that does not pass, whatever error it shows. One command is one check, however many tests it runs. A check is anything that can be repeated with a clear result, such as a test, a command or a look at a page.
+- **One attempt** is one or more changes meant to solve the problem, followed by the same check. Reading code, adding a log, going back to an earlier state, or running the check again without a new change is not an attempt. Neither is the change after which the check failed for the first time.
+- **Progress** means that the check gives a better result than the best one so far, starting from the one before the first attempt: it gets further, or as far with fewer failures. Everything that passed at the best result must still pass. A different error by itself is not progress, and neither is a new idea about the cause.
 - After progress, the count starts again at zero.
 - The count belongs to the problem. It goes on in a new session or a subagent.
 
@@ -59,9 +59,9 @@ A person has not chosen these yet. A yes to this spec accepts them.
 
 - Progress is compared with the **best** result so far, not the last one. Otherwise a check that goes from five failures to three, back to five and to three again would never reach the limit.
 - The new agent is used only **once for each problem**, so that it cannot put off the question again and again.
-- After the person answers, the count starts at zero.
+- After the person says how to go on, the count starts at zero. The new agent stays used up.
 - The issue keeps the status `In progress` while the agent waits.
-- A round of the agent's review is not an attempt, and this rule never adds a round. If a fix for a finding fails its check, that check is counted like any other.
+- A round of the agent's review is not an attempt, and this rule never adds a round. If a check fails after the fix for a finding, that is a new problem with a count of zero.
 - Work with a number as its goal, such as making something faster, is not covered. It belongs to Step 4.3.
 
 ## Design

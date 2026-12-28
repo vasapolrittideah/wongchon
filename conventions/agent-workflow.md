@@ -87,28 +87,28 @@ Whether a pull request with an old failure may be merged is in [merging.md](merg
 
 Stop trying to solve a problem in either of these cases:
 
-- **Someone else has to solve it.** You have evidence that you cannot remove the obstacle within what you are allowed to do, such as a missing permission or a missing secret. Ask at once. If the obstacle may be temporary, such as a lost connection, try the same thing once more first.
+- **Someone else has to solve it.** You have evidence that you cannot remove the obstacle within what you are allowed to do, such as a missing permission or a missing secret. Ask at once. If the obstacle may be temporary, such as a lost connection, try the same thing once more first, and ask if it fails again.
 - **Three attempts in a row failed without progress.** This covers every problem that you could solve yourself. Go on with [the new agent](#after-three-attempts).
 
 Count like this:
 
-- **A problem** is one check that does not pass, whatever error it shows. A check is anything that you can repeat and that gives a clear result, such as a test, a command or a look at a page.
-- **An attempt** is one or more changes meant to solve the problem, after which the same check still does not pass. Reading code, adding a log, or running the check again without such a change is not an attempt.
-- **Progress** is a better result than the best one so far: fewer failures, or the check gets further than before. What passed before must still pass. A different error alone is not progress, and neither is a new idea about the cause.
-- After an attempt with progress, the count is zero again. It is also zero after a person has answered.
+- **A problem** is one check that does not pass, whatever error it shows. A check is anything that you can repeat and that gives a clear result, such as a command or a look at a page. One command is one check, however many tests or steps it runs.
+- **An attempt** is one or more changes meant to solve the problem, and then the same check. It has failed if the check still does not pass. These are not attempts: the change after which the check failed for the first time, reading code, adding a log, going back to an earlier state, and running the check again without a new change.
+- **Progress** is a better result than the best one so far, starting from the one before the first attempt. Better means that the check gets further, or that it gets as far with fewer failures. Everything that passed at the best result must still pass. A different error alone is not progress, and neither is a new idea about the cause.
+- After an attempt with progress, the count is zero again. It is also zero after a person has said how to go on.
 - The count belongs to the problem. It goes on in a subagent and in a new session.
 
-A round of the [agent's review](pull-requests.md#rounds) is not an attempt. If the fix for a finding fails a check, count that check like any other.
+A round of the [agent's review](pull-requests.md#rounds) is not an attempt. If a check fails after the fix for a finding, that is a new problem with a count of zero.
 
 This does not cover work with a number as its goal, such as making something faster.
 
 ### After three attempts
 
 1. Start one new agent that has not seen your conversation. It works in the same worktree and keeps the changed code, but may undo your changes. Tell it the goal, the check, and for each attempt what was changed and what the check showed. Do not tell it what you think the cause is.
-2. It makes one attempt. If the check passes or there is progress, go on with the work.
+2. It makes one attempt and reports back. If the check passes, or there is progress and the count is zero again, you go on with the work.
 3. If not, ask the person.
 
-A problem gets a new agent only once. If its count reaches three again, or if you cannot start a new agent, ask the person at once.
+A problem gets a new agent only once, even after a person has answered. If its count reaches three again, or if you cannot start a new agent, ask the person at once.
 
 ### What to tell the person
 
@@ -121,7 +121,7 @@ Write a message in chat from which the person can decide without reading the ses
 
 ### While nobody answers
 
-- Make no further attempt at that problem, and do not get around it, such as by turning off a test or making a check weaker.
+- Go on with work that does not depend on the answer. Make no further attempt at that problem, and do not get around it, such as by turning off a test or making a check weaker.
 - When no work is left that does not depend on the answer, commit what you have as [`wip:`](commits.md#unfinished-work) and wait. The issue stays `In progress`.
 - Silence is not a yes.
 
