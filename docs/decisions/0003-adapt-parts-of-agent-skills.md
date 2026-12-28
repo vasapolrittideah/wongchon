@@ -1,0 +1,77 @@
+# ADR-0003: Adapt parts of agent-skills, and do not depend on it
+
+The maintainer of Wongchon decided this on 2026-12-28, in [issue #128](https://github.com/vasapolrittideah/wongchon/issues/128).
+
+## Context and problem statement
+
+[agent-skills](https://github.com/addyosmani/agent-skills) is an open source Claude Code plugin with 26 skills for the whole development cycle. The maintainer has used it in other projects. Its stages and content worked well, but it recommends some Git and review rules without fixing them, so each project still had to settle its own.
+
+Wongchon has no skills yet. Does it depend on agent-skills, adapt parts of it or write its own? The later steps of the [roadmap](../../ROADMAP.md), which define the stages, their standards and the plugin, build on the answer.
+
+## Considered options
+
+The option in bold was chosen.
+
+- Depend on agent-skills, unchanged
+- Depend on our own copy of it, without the parts that conflict with our rules
+- **Adapt parts of it into our own skills, without depending on it**
+- Write everything ourselves
+
+## Decision outcome
+
+Wongchon does not depend on agent-skills. It writes its own skills for what it decides itself, and reuses ideas and passages from agent-skills where they fit.
+
+- **Not unchanged,** because 12 of the 26 skills conflict with our rules. According to the documentation, Wongchon could block them with a hook, and probably hide them with a [mod](../research/agents/claude-code-plugin-dependencies-and-updates.md#what-the-sources-say). We tested neither. Wongchon would then have to maintain code that filters the skills of another plugin, and check with each new version which skills to filter. By default, such a mod does not work for everyone, such as people who sign in with a Team or Enterprise plan.
+- **Not unchanged, also because of the context.** The names and descriptions of its skills and agents take about 3,000 tokens, which is an estimate. The list of skills may use only 1% of the context window. In a window of 200,000 tokens, Claude Code would drop some descriptions instead, and Wongchon's own skills share that limit.
+- **Not our own copy,** because each new version would have to be merged by hand. All 5 skills on Wongchon's own topics would have to be cut or rewritten, and 10 others are about topics that our [scope](../principles.md#scope) leaves to others.
+- **Not everything ourselves,** because the content has worked well for the maintainer, and its [MIT licence](../research/documents/licences.md) allows reuse. Text that we adapt has to keep the copyright notice and the text of the licence.
+
+### How the skills compare with our rules
+
+This is about version 0.6.21, read on 2026-12-28. What each skill covers is in the [research file](../research/agents/agent-skills-and-similar-tools.md#the-26-skills). A conflict means that an agent cannot follow both texts, at least in the case that the skill describes.
+
+| Relation to our [scope](../principles.md#scope) | Skills with a conflict | Skills without one |
+|---|---|---|
+| Wongchon decides this itself | `git-workflow-and-versioning`, `interview-me`, `planning-and-task-breakdown`, `spec-driven-development`, `using-agent-skills` | None |
+| Mixed | `ci-cd-and-automation`, `code-review-and-quality`, `debugging-and-error-recovery`, `doubt-driven-development`, `security-and-hardening`, `shipping-and-launch` | `constraint-driven-development`, `context-engineering`, `documentation-and-adrs`, `incremental-implementation`, `test-driven-development` |
+| Knowledge that Wongchon leaves to others | `idea-refine` | `accessibility-engineering`, `api-and-interface-design`, `browser-testing-with-devtools`, `code-simplification`, `deprecation-and-migration`, `frontend-ui-engineering`, `observability-and-instrumentation`, `performance-optimization`, `source-driven-development` |
+
+These are the conflicts that we found, with the most harmful first. The order is our own judgement.
+
+| agent-skills | Wongchon |
+|---|---|
+| `ci-cd-and-automation` advises auto-merge once the checks pass and the change is approved | An agent asks before each merge and [never uses `--auto`](../../conventions/merging.md#an-agent-merges-after-a-clear-yes) |
+| `security-and-hardening` purges the history after a secret was pushed | [Pushed commits are not rewritten](../../conventions/secrets.md#after-a-push) |
+| `shipping-and-launch` rolls back at once, with `git revert` and `git push` | [A person orders a rollback](0001-adapt-the-two-ai-native-sdlc-articles.md#maintain), and every change to `main` [goes through a pull request](../../conventions/branches.md) |
+| `spec-driven-development` keeps the spec as the source of truth, and prefers an outdated one to none | [Tests say what a feature must do](0001-adapt-the-two-ai-native-sdlc-articles.md#where-each-document-lives), and the spec is deleted |
+| `code-review-and-quality` ends with a verdict that can be "Approve" | [An agent's review is never an approval](../../conventions/pull-requests.md#review) |
+| `ci-cd-and-automation` requires at least one approval before a merge | [No approval is required](../../conventions/repository-settings.md#the-ruleset-on-main), because a person who works alone cannot approve their own pull request |
+| `spec-driven-development` asks for a spec when work touches several files or takes more than 30 minutes, and `using-agent-skills` for anything that is not trivial | Work that needs no design [has no spec](../../conventions/issues.md#work-size) |
+| `planning-and-task-breakdown` saves to `tasks/`, and `spec-driven-development` to `SPEC.md` or `spec/`. `interview-me` offers `docs/intent/`, and `idea-refine` offers `docs/ideas/` | Documents live in [`docs/changes/`](../../conventions/work-documents.md#where-they-live), and tasks [only in GitHub Issues](../../conventions/issues.md#where-work-is-tracked) |
+| `planning-and-task-breakdown` makes one item in the tracker for each task | [One issue leads to one pull request](../../conventions/issues.md#splitting-the-work) |
+| `debugging-and-error-recovery` fixes the cause, then writes the test | For a bug, [the failing test comes first](../../conventions/commits.md#a-failing-test-for-a-bug) |
+| `planning-and-task-breakdown` and `spec-driven-development` wait for approval of every plan | A person approves a plan [only for high-risk work](0001-adapt-the-two-ai-native-sdlc-articles.md#human-approval-and-risk) |
+| `doubt-driven-development` asks about a second model in every interactive round | An agent [carries the work through](../../AGENTS.md#when-to-ask) and asks only at the points listed there |
+| `git-workflow-and-versioning` uses other branch names and puts worktrees next to the repository. `code-review-and-quality` allows a branch that starts from another one | [Our names](../../conventions/branches.md#names) and [our place for worktrees](../../conventions/branches.md#starting), and every branch starts from `main` |
+| `git-workflow-and-versioning` allows a release branch to stabilise a release | A release branch is [only for a fix to an older version](../../CONTRIBUTING.md#releases-and-fixes-to-old-versions) |
+| `code-review-and-quality` has labels such as `Nit:`, and lets the reviewer change code for an experiment | [Our labels](../../REVIEW.md#comments), and a reviewer [does not edit files](../../conventions/pull-requests.md#the-agents-review) |
+| `using-agent-skills` says that skills are "workflows, not suggestions" | [Free in the way of working](../principles.md#2-strict-about-results-free-in-the-way-of-working) |
+
+`git-workflow-and-versioning` also argues against squashing. That is not a conflict in practice, because clean commits that are [squashed at the merge](../../conventions/merging.md) satisfy both.
+
+### The skill `constraint-driven-development`
+
+Wongchon does not take this skill, but reuses its ideas. The skill settles where the quality bar lives and which numbers it starts with. Steps 4.3 and 4.5 of the [roadmap](../../ROADMAP.md) decide that for Wongchon. The skill does not say whether its numbers were measured or guessed, as [principle 6](../principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess) asks. The parts worth reusing are in [agents/quality-bar.md](../research/agents/quality-bar.md).
+
+### Adopters who also install agent-skills
+
+Wongchon neither needs nor supports agent-skills. An adopter may install it, but gets the conflicts above. Wongchon's rules apply where the two disagree, but we cannot promise that a model follows them. The guide for adopters, which Phase 7 of the roadmap writes, will name the conflicts.
+
+### Consequences
+
+- Good, because agent-skills brings no text into Wongchon that goes against Wongchon's rules.
+- Good, because a new version of agent-skills cannot change how Wongchon behaves.
+- Good, because Wongchon's skills do not share the limited space for skill descriptions with 26 others.
+- Bad, because adopters get no skills about engineering from Wongchon and have to find them elsewhere.
+- Bad, because we do not get improvements of agent-skills unless we look for them.
+- Bad, because we did not install agent-skills or test which text a model follows when the two disagree. That the conflicts do harm is our own conclusion. The list may also miss some.
