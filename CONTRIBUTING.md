@@ -11,6 +11,7 @@ Read the file for the work you are about to do.
 | Work | Rules |
 |---|---|
 | Opening, splitting, choosing or starting an issue | [conventions/issues.md](conventions/issues.md) |
+| Taking an issue from the start to the merge, as an agent | [conventions/agent-workflow.md](conventions/agent-workflow.md) |
 | Moving work from one stage to the next, or going back to an earlier one | [conventions/handoffs.md](conventions/handoffs.md) |
 | Writing or deleting `intent.md`, `spec.md` or `plan.md` | [conventions/work-documents.md](conventions/work-documents.md) |
 | Planning a version with a milestone | [conventions/milestones.md](conventions/milestones.md) |

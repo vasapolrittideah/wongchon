@@ -44,7 +44,7 @@ It starts with one table that takes an issue from the start to the merge. Each r
 
 ### 2. Reading before a change
 
-This applies when the work changes or removes the behaviour of a feature that exists. The order of reading is free.
+This applies when the work adds to, changes or removes the behaviour of a feature that exists. The order of reading is free.
 
 - Read the tests of the part that will change. They say what it must do now.
 - Read the issue and the pull request behind the lines that will change or go away. They say why.

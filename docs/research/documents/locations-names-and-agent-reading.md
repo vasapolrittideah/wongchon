@@ -1,6 +1,6 @@
 # Project documents
 
-Where a project keeps documents such as `AGENTS.md`, the README, a glossary, an architecture file and its principles, how it names them, and what is known about how agents read them.
+Where a project keeps documents such as `AGENTS.md`, the README, a glossary, an architecture file and its principles, how it names them, where instructions for one kind of work go, and what is known about how agents read them.
 
 ## What the sources say
 
@@ -48,6 +48,12 @@ Where a project keeps documents such as `AGENTS.md`, the README, a glossary, an 
 - One study found that context files brought no general gain in success, although agents did follow them. Its numbers are in [agents/rules-and-strong-models.md](../agents/rules-and-strong-models.md#what-the-sources-say). The authors advise including only what the repository does not already say.
 - Claude loads a file at the start only if it is `CLAUDE.md`, or `AGENTS.md` when there is no `CLAUDE.md`, or is imported by one of them. Other files are read when needed, wherever they are.
 
+**Where to put instructions for one kind of work**
+
+- Claude Code's documentation says that `CLAUDE.md` is for what the agent needs in every session. It advises moving a procedure with several steps to a skill, or to a rule that loads only with matching files. An imported file loads at the start too, so it saves nothing.
+- Vercel tested ways to give an agent facts about Next.js 16. With an index of 8 KB in `AGENTS.md` that pointed to files, it passed all the tests. With a skill it passed 53%, as with no documentation, and in 56% of the cases it never used the skill. With an instruction to use the skill it passed 79%.
+- In a study with GPT-5.4, one flat file of instructions passed 42.0% of the runs. A short main file with links to the details passed 46.1%, with the same content.
+
 **Plugins**
 
 - `docs/` does not clash with a Claude Code plugin's own folders.
@@ -59,13 +65,15 @@ Where a project keeps documents such as `AGENTS.md`, the README, a glossary, an 
 - We did not test lowercase names for agent files on Linux.
 - Cherny calls the files for principles an experiment and gives no results. The thread does not show what the files contain.
 - That GitHub would show `docs/SECURITY.md` as the reporting instructions follows from its general rule on folders. We did not test it.
+- We found no test of whether agents open a file that `AGENTS.md` tells them to read before a kind of work, compared with the same rule written in `AGENTS.md`. Vercel tested facts, not rules for working, and sells products around Next.js. We did not find the name of the model in its article.
+- In the study with GPT-5.4, the 95% interval of the difference reaches 6.0 points to each side, so it includes no difference at all.
 - Nobody appears to have tested a glossary file inside a coding agent. The 2026 test of formats has one author and was not peer reviewed.
 - The purpose of OpenAI's `docs/references/` is inferred from its file names.
 - The study of context files used only Python projects, with one run for each agent.
 
 ## Sources
 
-Read on 2026-12-24 by a research subagent. The page on Claude Code's memory and the study of context files were read on 2026-12-26. The sources on files for principles were read on 2026-12-27, and we checked the claims against the original pages. Boris Cherny's thread was read on X without signing in, so we did not see the replies from other people.
+Read on 2026-12-24 by a research subagent. The page on Claude Code's memory and the study of context files were read on 2026-12-26. The sources on files for principles were read on 2026-12-27, and those on where to put instructions on 2026-12-28. We checked the claims of both against the original pages. Boris Cherny's thread was read on X without signing in, so we did not see the replies from other people.
 
 - [AGENTS.md](https://agents.md/)
 - [How Claude remembers your project](https://code.claude.com/docs/en/memory)
@@ -88,10 +96,13 @@ Read on 2026-12-24 by a research subagent. The page on Claude Code's memory and 
 - [Which table format do LLMs understand best?](https://www.improvingagents.com/blog/best-input-data-format-for-llms) and [TabularMath](https://aclanthology.org/2026.findings-acl.759.pdf), on numeric data and maths
 - [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988), version 3
 - [Plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference), [Add components to a plugin](https://code.claude.com/docs/en/plugins/components) and [Publish and distribute a plugin](https://code.claude.com/docs/en/plugins/publish)
+- [AGENTS.md outperforms skills in our agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals), by Vercel
+- [SkillJuror](https://arxiv.org/html/2606.11543), the study with GPT-5.4
 - Repositories counted: [agent-skills](https://github.com/addyosmani/agent-skills), [spec-kit](https://github.com/github/spec-kit), [OpenSpec](https://github.com/Fission-AI/OpenSpec), [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) and [superpowers](https://github.com/obra/superpowers)
 
 ## Used by
 
 - The document rules in [AGENTS.md](../../../AGENTS.md)
+- The place of [conventions/agent-workflow.md](../../../conventions/agent-workflow.md)
 - [GLOSSARY.md](../../../GLOSSARY.md)
 - The list of documents created when needed, and the notes for steps 4.5 and 5.3, in [ROADMAP.md](../../../ROADMAP.md)
