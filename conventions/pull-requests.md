@@ -17,7 +17,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 | Section | When | What it says |
 |---|---|---|
 | Summary | Always | Why the change is needed, then what is different as a result. One to three sentences, with no list of files |
-| Tradeoffs | Only when needed | Options you did not take, or departures from the issue or `spec.md` that a person has [approved](handoffs.md#going-back-to-an-earlier-stage), with the reason |
+| Tradeoffs | Only when needed | Options you did not take, or what changed in the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
 | Risks | Only when needed | What could go wrong after the merge, and when. Never only a rating such as "Low" |
 | Verification | Always | What you checked that CI cannot show, and what you could not check |
 
