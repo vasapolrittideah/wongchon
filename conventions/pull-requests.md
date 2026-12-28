@@ -127,7 +127,7 @@ An agent works on GitHub with the account of the person it works for. This is th
 
 #### Rounds
 
-One agent does each round, whatever the change touches. Start a new one every time, so that it is not tied to the view of an earlier round. Stop after three rounds, or earlier if nothing has changed since the last one. What is left goes in the [decision brief](#the-decision-brief), and a human decides it.
+One agent does each round, whatever the change touches. Start a new one every time, so that it is not tied to the view of an earlier round. Stop after three rounds, or earlier if nothing has changed since the last one, in the files or in the description. A fix after the third round is a [late fix](#late-fixes). What is left goes in the [decision brief](#the-decision-brief), and a human decides it.
 
 1. **First round:** the whole pull request.
 2. **Second and third rounds:** only the changes made since the round before, and the earlier comments. The agent does not search the unchanged parts for new problems.
@@ -140,20 +140,48 @@ The agent can still come across a problem that this pull request added in a part
 
 When the review ends, the author agent [ticks the acceptance criteria](issues.md#ticking-the-acceptance-criteria) in the issue.
 
+#### Late fixes
+
+A late fix is a fix that no [round](#rounds) is left to cover. It comes after the third round, or after the [look at new commits](#new-commits-after-a-review). A fix in the description counts too.
+
+| The late fix | Who checks it | Who updates the brief |
+|---|---|---|
+| The change is [High](issues.md#risk-level), the finding was `(blocking)`, or the fix makes anything else in the brief wrong, such as the risk level | A new agent, once | That agent |
+| Any other | Nobody | The author agent [marks the finding](#marking-a-fix-that-nobody-checked) |
+
+The new agent reads only the late fixes and the earlier comments. Its findings are posted like those of a round, but the check does not count towards the three rounds. One check covers all late fixes, so make them first.
+
+**After the check, the author agent fixes nothing more by itself:**
+
+- A `(blocking)` finding of the check stays open and goes in the brief, and the person decides.
+- Any other finding gets a reply with the reason why it is not fixed, or an issue of its own.
+- If the person asks for a fix, it is a new late fix, under the same table.
+
 ### The decision brief
 
-A decision brief is a short text that a person can decide from without opening the diff. It should take about a minute to read. It has four parts, in this order:
+A decision brief is a short text that a person can decide from without opening the diff. It should take about a minute to read. Its first line gives the full ID of the commit that it fits. Then it has four parts, in this order:
 
 1. **What to decide.** Only what a person has to settle, such as a disagreement about a `(blocking)` comment or what is left after the last round. Each item gives the options, the evidence, the risk and, last, the agent's recommendation. If only the merge is left to decide, say so, and never make something up. Below that, write one line for each choice that the agent [made by itself](../AGENTS.md#when-to-ask) and that the person may want to change. Take them from Tradeoffs, and add any other that the diff shows.
 2. **What changes** for the people who use the product, and the [risk level](issues.md#risk-level) with its reason. For High, link to the lines that make it High. If the reason is not in single lines, such as how far a change reaches, say what to look at instead. If the reviewing agent and the issue give different levels, name both.
 3. **Warnings,** only those that apply: data that is moved or deleted, permissions, a new dependency, an API that no longer works with older code, a default value that changes.
 4. **What was not checked,** with every `FAILED` and `NOT TESTED` line, and what the checks could have missed.
 
-- **The reviewing agent writes it,** not the agent that wrote the change. The agent of the first [round](#rounds) reads the whole pull request and writes the brief. The agent of each later round updates it. If the agent's review is skipped, the author agent writes it.
+- **The reviewing agent writes it,** not the agent that wrote the change. The agent of the first [round](#rounds) reads the whole pull request and writes the brief. The agent of each later round, of a look at new commits and of a check of [late fixes](#late-fixes) updates it. If the agent's review is skipped, the author agent writes it.
 - It compares the description of the pull request with the diff first, and names every place where they disagree.
 - Every claim links to a line or to the result of a run.
-- The author agent passes the brief on in chat [before the merge](merging.md#who-merges), unchanged. It can add a note below it, such as a fix made since.
-- **In a team,** the author agent also posts the brief on the main page of the pull request, because the person who reviews does not see that chat. The posted copy is in the language of the pull request. It asks for nothing, so it needs no reply.
+- **It fits the last commit of the pull request** when the person gets it. A finding that has been fixed never appears in it as open, not even with a note beside it that says so.
+- The author agent passes the brief on in chat [before the merge](merging.md#who-merges). It changes only two things in it: the [mark for a fix that nobody checked](#marking-a-fix-that-nobody-checked), and the commit in the first line. It changes the commit only after such a mark, or after an [update from `main`](branches.md#updating-from-main) without a conflict once CI has passed.
+- **In a team,** the author agent also posts the brief on the main page of the pull request, because the person who reviews does not see that chat. The posted copy is in the language of the pull request, and changes whenever the brief does. It asks for nothing, so it needs no reply.
+
+#### Marking a fix that nobody checked
+
+When the rules ask no other agent to check a fix, the author agent takes the finding out of "What to decide" and adds a line under "What was not checked":
+
+```markdown
+- Fixed by the author agent in <commit>, and not checked by another agent: the error message names the wrong field.
+```
+
+It marks a new commit that [no agent looked at](#new-commits-after-a-review) in the same way.
 
 ### The human's review
 
@@ -222,10 +250,10 @@ New commits cancel the earlier approval. Look only at what changed since the las
 
 1. The agent says in chat what changed since the commit the human last saw, with a link that shows only that part.
 2. It repeats the checks that are affected, then updates the description and the [ticks in the issue](issues.md#ticking-the-acceptance-criteria).
-3. A new agent looks once more only if the change goes beyond what was asked, or if the change is [High](issues.md#risk-level). This look does not count towards the three rounds. That agent also updates the [decision brief](#the-decision-brief), and a human decides what is left.
-4. After [updating the branch from `main`](branches.md#updating-from-main), wait for CI. If there was a conflict, review the resolved parts as new code.
+3. A new agent looks once more only if the change goes beyond what was asked, or if the change is [High](issues.md#risk-level). This look does not count towards the three rounds. That agent also updates the [decision brief](#the-decision-brief). A fix for what it finds is a [late fix](#late-fixes), and a human decides what is left. Without such a look, the author agent [marks the new commits](#marking-a-fix-that-nobody-checked) in the brief. If the new commits hold only late fixes, the table there decides instead of this step.
+4. After [updating the branch from `main`](branches.md#updating-from-main), wait for CI. Without a conflict, no agent needs to look again. If there was a conflict, a new agent looks at the resolved parts as new code, whatever the risk, in the same way as in step 3. This also applies before the human has started reviewing, if no round is left.
 5. If it is no longer the same work, review the whole pull request again or move the new part to its own issue.
 
 When the review is done, follow [merging.md](merging.md).
 
-**Why:** an author, human or agent, tends to miss their own mistakes, so a fresh reader looks first. The human still decides, but from a brief, so that reading does not hold up the work. The reviewing agent writes the brief because a description by the author can [disagree with the code](../docs/research/pull-requests/human-reading-and-decision-briefs.md). The cost is that a problem that the agents and CI all miss is more likely to reach `main`. See [ADR-0005](../docs/decisions/0005-let-a-person-decide-from-a-brief.md). An agent does not find the same problems each time, and no number of agents finds them all. A second agent found more in [our test](../docs/research/pull-requests/code-review.md#what-we-observed), but doubled the tokens, so only one agent does each round, and the later rounds read only what changed. The rule for late findings lets a review end without ignoring an important problem. A link to a commit of a pull request still opened after the merge had deleted the branch, when we tried it on [pull request #118](https://github.com/vasapolrittideah/wongchon/pull/118) on 2026-12-28. The 400 lines, the single agent, the three rounds and the minute for a brief are starting values that the trial project will test.
+**Why:** an author, human or agent, tends to miss their own mistakes, so a fresh reader looks first. The human still decides, but from a brief, so that reading does not hold up the work. The reviewing agent writes the brief because a description by the author can [disagree with the code](../docs/research/pull-requests/human-reading-and-decision-briefs.md). The cost is that a problem that the agents and CI all miss is more likely to reach `main`. See [ADR-0005](../docs/decisions/0005-let-a-person-decide-from-a-brief.md). An agent does not find the same problems each time, and no number of agents finds them all. A second agent found more in [our test](../docs/research/pull-requests/code-review.md#what-we-observed), but doubled the tokens, so only one agent does each round, and the later rounds read only what changed. The rule for late findings lets a review end without ignoring an important problem. A link to a commit of a pull request still opened after the merge had deleted the branch, when we tried it on [pull request #118](https://github.com/vasapolrittideah/wongchon/pull/118) on 2026-12-28. A brief that still lists a problem that has been fixed misleads the person, so it has to fit the last commit. Another agent checks a late fix only where a mistake costs more, because agents [often misreport their own work](../docs/research/pull-requests/code-review.md#what-the-sources-say) but each check costs tokens. In [15 of our own pull requests](../docs/research/pull-requests/code-review.md#what-we-observed), 1 of 10 third rounds found something new that blocked the merge, so one check is probably enough. The cost is about as much as a third round, and that a small fix in other work can be wrong without anyone seeing it. The 400 lines, the single agent, the three rounds, the one check of late fixes and the minute for a brief are starting values that the trial project will test.

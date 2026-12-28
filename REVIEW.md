@@ -38,7 +38,7 @@ When the same kind of problem comes back, the author agent proposes a check that
 The agent that reviews also does two things for the person who decides:
 
 1. **Rate the risk again** from the diff, with the [three levels](conventions/issues.md#risk-level), and compare it with the level in the issue.
-2. **Write the [decision brief](conventions/pull-requests.md#the-decision-brief)** in the language that the person uses in chat. In a later round, update the brief from the round before.
+2. **Write the [decision brief](conventions/pull-requests.md#the-decision-brief)** in the language that the person uses in chat. In a later round, or when you look at new commits or [late fixes](conventions/pull-requests.md#late-fixes), update the brief from the time before: take out every finding that you saw is fixed, and name the commit that you reviewed in the first line.
 
 ## Comments
 
