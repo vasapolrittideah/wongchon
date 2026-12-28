@@ -9,10 +9,35 @@ Squash merge is the only way to merge a pull request, so each one becomes a sing
 - The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes on its last commit.
 - The title follows the [subject format](commits.md#subject), and the description matches the final code.
 - The [acceptance criteria in the issue are ticked](issues.md#ticking-the-acceptance-criteria), except any that can only be checked after the merge.
-- No line under Verification says `FAILED`. The one exception is a check that also fails on `main` and that this change does not make worse. The line must say so, the failure must have its own issue, and the human must accept it.
+- No line under Verification says `FAILED`. The one exception is a check that is not part of the check named `check`, such as one done by hand, if it also fails on `main` and this change does not make it worse. The line must say so, the failure must have its own issue, and the human must accept it. For a failure in `mise run check`, [fix `main` first](#when-mise-run-check-fails-on-main).
 - The human knows about every `NOT TESTED` line and accepts it.
 
 GitHub enforces only a part of this list, with the [ruleset on `main`](repository-settings.md#the-ruleset-on-main).
+
+## When `mise run check` fails on `main`
+
+`mise run check` can fail for a reason that has nothing to do with the work on a branch, such as a date in a test that has passed. A branch with that failure cannot be merged until `main` is fixed, so the fix comes first, in an issue and a pull request of its own. This is the same in a repository [without a ruleset](repository-settings.md#without-a-ruleset).
+
+An agent that meets such a failure does this:
+
+1. **Show that `main` fails too.** Run the check on the latest `main` in a temporary worktree, and compare the failures. Run this in the worktree of your branch:
+
+   ```bash
+   git fetch origin main
+   git worktree add --detach ../42-main origin/main
+   mise -C ../42-main run --continue-on-error check
+   git worktree remove ../42-main
+   ```
+
+   Go on with these steps only if you see the same failure there.
+2. **Find the issue for it, or open one.** One issue covers everything that makes the check fail on `main`, because a fix for only a part could not be merged. One failure can hide another, so add any that shows up later to the same issue. Open the issue even if the fix is [only a typo or a broken link](issues.md#when-an-issue-is-required), so that other work can wait for it.
+3. **Mark your own issue as [blocked by](issues.md#work-that-waits-for-other-work) it,** with `gh issue edit 42 --add-blocked-by 43`. Tell the person, and offer to [start a new session](issues.md#one-issue-in-each-session) for the fix. Do not fix it on your branch.
+4. **Go on with your own work and commit it,** but do not ask for a review or a merge yet. The [check before a push](../COMMANDS.md#git-hooks) stops a normal push, and you must not skip it. If the work has to be on GitHub, such as in a cloud session, push it as [unfinished work](commits.md#unfinished-work). If nothing is left to commit, use `git commit --allow-empty` for the `wip:` commit.
+5. **After the fix is merged,** [update your branch from `main`](branches.md#updating-from-main) and run the check again.
+
+Every other open branch waits for the same fix and is then updated in the same way, by whoever works on it. Leave those branches alone.
+
+**Why:** the ruleset and the Git hook let nothing through while the check fails, and an exception for old failures would also let new ones through. A fix inside other work would mix two purposes, and several branches could each fix the same thing. The cost is that all work waits for the fix, and a branch can go over its [two days](branches.md).
 
 ## Who merges
 

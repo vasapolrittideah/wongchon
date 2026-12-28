@@ -114,7 +114,7 @@ This is about the scripts of this repository. The language of the Claude Code pl
 |---|---|---|
 | Before a commit is saved | [scripts/check_subject.py](scripts/check_subject.py) checks the message against the [subject rules](conventions/commits.md#subject) | There is no commit. Fix the message and commit again |
 | Before a commit is saved | [scripts/scan_secrets.py](scripts/scan_secrets.py) looks for passwords and keys in the staged changes and the message, with [betterleaks](https://github.com/betterleaks/betterleaks) | There is no commit. Follow [conventions/secrets.md](conventions/secrets.md#when-the-scan-finds-something) |
-| Before a push | `mise run check` | Nothing is pushed. Fix the problem, commit and push again |
+| Before a push | `mise run check` | Nothing is pushed. Fix the problem, commit and push again. If the failure is also on `main`, [fix `main` first](conventions/merging.md#when-mise-run-check-fails-on-main) |
 
 - Before a commit, a hook looks only for secrets in files, so work can be saved while `mise run check` still fails.
 - The check before a push reads the files in the folder, including changes that are not committed. The result on GitHub is the one that counts.
