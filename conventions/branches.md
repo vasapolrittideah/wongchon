@@ -22,7 +22,7 @@ There are two exceptions:
 - Work that changes no files in the repository, such as research or a review.
 - A cloud session, which already has a clone of its own.
 
-A person may work in the main checkout. Subagents that help with the same issue use the same worktree.
+A person may work in the main checkout. Subagents that help with the same issue use the same worktree, and [only one agent at a time](agent-workflow.md#working-with-subagents) changes files.
 
 ### Starting
 

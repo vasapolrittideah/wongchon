@@ -2,7 +2,7 @@
 
 This is the way of one issue from the start to the merge, for the agent that works on it. The table names the steps on that way and links to the rule for each. The sections below it hold the rules that are written only here. The rules in [AGENTS.md](../AGENTS.md) that apply all the time, such as those on research and on when to ask, are not repeated.
 
-What no rule fixes is up to you, such as in which order you read the code, how you split the build, and when you run the tests on the way.
+What no rule fixes is up to you, such as in which order you read the code, how you [split the build](#working-with-subagents), and when you run the tests on the way.
 
 ## The steps
 
@@ -37,6 +37,25 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 - What proves that a stage is done is in [handoffs.md](handoffs.md).
 - In work with sub-issues, each sub-issue goes through the table by itself. The [parent issue](issues.md#parent-issues-and-sub-issues) does not. The size of the parent decides which documents there are, and [work-documents.md](work-documents.md) says which sub-issue writes and deletes each.
 - A vulnerability that is fixed in private follows [its own steps](vulnerability-reports.md#fixing-it-in-private) where they differ.
+
+## Working with subagents
+
+You are responsible for the whole issue, including what a subagent writes.
+
+**Use a subagent for these jobs:**
+
+- Research on [outside facts](../AGENTS.md#how-to-work).
+- Each round of the [agent's review](pull-requests.md#the-agents-review).
+- The one further attempt at a problem [after three have failed](#after-three-attempts).
+
+**Only one agent at a time changes files for an issue.** While a subagent may change files, change none yourself, and start no other agent that may.
+
+- This also applies when the agents change different files, or work in different worktrees.
+- A command that changes files, such as `mise run format`, counts too. Files that Git ignores and files outside the repository do not count.
+- Any number of agents may read at the same time.
+- If parts of the work are worth building at the same time, [split them into sub-issues](issues.md#parent-issues-and-sub-issues). Each one then has a branch and a worktree of its own.
+
+**Everything else is up to you,** such as whether you hand over a part of the build, let a subagent explore the code, or ask another model for advice. No step asks for advice.
 
 ## Reading before a change
 
@@ -126,3 +145,5 @@ Write a message in chat from which the person can decide without reading the ses
 - Silence is not a yes, and neither is an answer that decides nothing. Then ask again, with a clearer question.
 
 **Why:** Wongchon deletes the spec of a feature when its work is done, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves gained nothing in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. An agent stops after three attempts because more of them bring less and less in studies of small tasks, and only without progress because a long run is not a sign of failure by itself. A model cannot guess when a person wants to be asked. A new agent gets the code and a short list of the attempts, but not the conversation. The studies point both ways: with the same model, keeping the code was better than starting from nothing, but a stronger model did best without it, and in another study the full log helped more than notes. We keep the code and the same model, because the first of these results is the closest to this case and the new agent may still undo the changes. The three attempts, the second try for a temporary obstacle and the one attempt by a new agent are guesses, and the trial project will test them. The cost is that an agent can ask too early about a bug with a single test, which shows no progress until it passes. Before asking for review you read the whole diff once. There is no further step for checking your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue. See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md), [agents/when-to-stop-trying.md](../docs/research/agents/when-to-stop-trying.md) and [agents/workflow.md](../docs/research/agents/workflow.md).
+
+Only one agent at a time changes files because changes that are not committed can be overwritten, and Git cannot bring them back. Two agents can also make choices that do not fit together, even in different files. In one study, two parallel agents met two requirements that fit together in 57% of the cases, two agents in turn in 77%, and one agent alone in 86%. The evidence on building in parallel is mixed: it sometimes scored higher, mostly at about three to four times the cost. We found no test on one issue in an existing repository, so it is a guess that such an issue gains little from it. No step asks for advice, because an advisor raised the result of a strong model by less than two points at about twice the cost. The cost is that large work takes longer unless it is split. See [agents/subagents-and-advice.md](../docs/research/agents/subagents-and-advice.md).
