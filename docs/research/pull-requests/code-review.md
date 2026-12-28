@@ -77,7 +77,7 @@ Two articles from Anthropic, from October and December 2026, describe how the Cl
 - In a study of 435 work reports by coding agents, 37.24% had at least one unfaithful claim.
 - Ten terminal agents that checked their own work detected 61.43% of their incorrect solutions. When their check found no error, the solution was right 51.52% of the time.
 - A reviewing agent can overclaim too. In a test in which agents had to review files, 67.9% of the runs did not read every file, and 80.4% of those were misleading about it.
-- Claude Code Review resolves an earlier finding in its next review, when it judges that the problem is fixed. A reply by the author leaves the finding open. In pstack, the agent that fixes a finding also resolves it.
+- Claude Code Review resolves an earlier finding in its next review, when it judges that the problem is fixed. A reply by the author leaves the finding open, but the next review reads it and can then resolve the finding. In pstack, the agent that fixes a finding also resolves it.
 
 **When to stop**
 
@@ -142,11 +142,12 @@ On 2026-12-28, we counted the same totals for all reviews of pull requests from 
 
 **What later rounds found**
 
-On the same day, we read the comments and commits of the 15 pull requests from 118 to 150 that had at least two rounds:
+On the same day, we read the comments and commits of the 16 pull requests from 118 to 150 that had at least two rounds. Ten of them had a third round. The one of pull request 150 found nothing and was not posted on GitHub, so we took it from the record of the session:
 
-- In 8 of 15 second rounds, the agent found something new that it marked as `(blocking)`. In most of them it was in the description of the pull request.
+- In 8 of 16 second rounds, the agent found something new that it marked as `(blocking)`. In most of them it was in the description of the pull request.
 - In 1 of 10 third rounds, the agent found something new that it marked as `(blocking)`, also in the description. In 4 others it found only something that did not block.
-- In 8 of 15, the author agent fixed something after the last look. Four times it changed a file, and four times only the description. No other agent saw those fixes.
+- The look at pull request 150 after a merge of `main` with a conflict was not a round. It found two new problems, and one of them was marked as `(blocking)`.
+- In 8 of 16, the author agent fixed something after the last look. Four times it changed a file, and four times only the description. No other agent saw those fixes.
 
 ## Limits of the evidence
 

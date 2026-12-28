@@ -68,7 +68,7 @@ The agent keeps watching the pull request while its session is open. When a sess
 
 1. Check that the local branch has nothing that was not pushed, with the two `git` commands under [Cleaning up](#cleaning-up).
 2. If `main` has moved, [update the branch](branches.md#updating-from-main) and wait for the check. If `main` moves again after the yes, do the same and ask again, because the last commit has changed.
-3. Check that the commit in the first line of the [decision brief](pull-requests.md#the-decision-brief) is the last commit of the pull request (`headRefOid`). If it is not, bring the brief up to date first, as that section says. Then give the person the brief in chat, with the link and title of the pull request. Settle anything else that it asks first. Then ask whether to merge it.
+3. Check that the commit in the first line of the [decision brief](pull-requests.md#the-decision-brief) is the last commit of the pull request (`headRefOid`), and that the brief calls no finding open that has been fixed since, such as in the description, where a fix makes no commit. If either is wrong, bring the brief up to date first, as that section says. Then give the person the brief in chat, with the link and title of the pull request. Settle anything else that it asks first. Then ask whether to merge it.
 4. Wait for the answer. A yes covers one pull request in its current state. "OK" or "carry on" counts only as the answer to that question.
 5. Merge the commit named in that brief. Do not look it up again, because it may have changed. GitHub does not accept a short ID here. Run the command in the [worktree](branches.md#one-worktree-for-each-branch) of the branch, where it deletes only the remote branch:
 
