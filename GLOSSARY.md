@@ -7,6 +7,7 @@ Add a term when its meaning is agreed and people could misread it. Say what the 
 | Term | Meaning | Watch out for |
 |---|---|---|
 | **ADR** | Architecture decision record: a file in [docs/decisions/](docs/decisions/) that says what we chose and why. Each one is called by its number, such as ADR-0001. | Not a research file, which says what outside sources say. |
+| **Adjustable value** | A value in a rule that an adopter may change, within limits. The [list](docs/principles.md#what-adopters-may-adjust) names every one. | Not a fact that each project fills in, such as its commit scopes, and not an exception to a rule. |
 | **Adopter** | A person, team or project that uses Wongchon. | Do not say "user", which could also mean someone who uses the adopter's product. |
 | **Agent workflow** | The steps an agent follows to take one issue from start to finish. One run covers one issue. | Not one workflow for each stage: a single run can pass through several. Not a GitHub Actions workflow. |
 | **Board** | The one [shared view](conventions/issues.md#board) on a repository's Issues page that shows open issues by status. | Not a GitHub Project, which we do not use. |
@@ -14,6 +15,7 @@ Add a term when its meaning is agreed and people could misread it. Say what the 
 | **Cloud session** | A Claude Code [session](conventions/cloud-sessions.md) that runs on a machine of Anthropic, with a clone of its own. | Not a session in the desktop app or the terminal that works on a person's computer. |
 | **Draft advisory** | A [private record of a vulnerability](conventions/vulnerability-reports.md#recording-it-in-a-draft-advisory) on GitHub, which only admins and the people added to it can read. | Not a draft pull request, which everyone who can see the repository can read. |
 | **Eval** | A test of an agent: a piece of work with a known correct result, which shows how well the agent does it. | Not a test of the code. |
+| **Handoff** | What one stage gives to the next, who approves it, and what proves that it is done. See the [scope](docs/principles.md#scope). | Not an agent that stops and gives a step to a person. |
 | **Intent** | What is wanted and why, for one piece of large work. It is written in `intent.md`. See [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#sizes-of-work-and-their-documents). | Not the spec, which adds the requirements and the design. |
 | **Issue status** | How far an issue has come, such as `Backlog` or `In progress`. It is [GitHub's own field](conventions/issues.md#status). | Not the status of a step in the [roadmap](ROADMAP.md), such as Done. |
 | **Issue type** | What sort of work an issue is: `Bug`, `Feature` or `Task`. It is [GitHub's own field](conventions/issues.md#type), not a label. | Not the commit type, such as `feat` or `docs`. Do not say "type" alone where either could be meant. |

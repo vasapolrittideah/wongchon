@@ -8,12 +8,12 @@ Wongchon sets the rules and practices for building software with AI agents. Agen
 
 Good tools for building software with agents already exist, but they can leave the process open. Every new project then has to settle the same questions again: how to merge, how to write commits, issues and pull requests, and whether a second agent reviews the work.
 
-Wongchon settles these questions once. It gives one decided rule instead of a list of options, so it leaves little freedom on purpose.
+Wongchon settles these questions once. It gives one decided rule instead of a list of options. Its [principles](docs/principles.md) say how strict that is, and what is left to the agent and to other tools.
 
 ## Which projects it fits
 
 - **New projects** are the best fit, because they have no process to replace.
-- **Existing projects** can use it too. If your process differs from Wongchon's, there are two choices: change to Wongchon's rules, or do not use Wongchon. It does not support a mix of the two.
+- **Existing projects** can use it too. If your process differs from Wongchon's, there are two choices: change to Wongchon's rules, or do not use Wongchon. It does not support a mix of the two. Only a [short list of values](docs/principles.md#what-adopters-may-adjust) can be adjusted.
 
 ## Status
 
@@ -24,7 +24,7 @@ Wongchon is at the design stage. There is nothing to install yet. The rules are 
 - **For:** solo developers and small teams.
 - **Works with:** Claude Code, as a plugin, and GitHub. Other agents and platforms may follow later.
 - **Structure:** six stages, adapted from Anthropic's AI-native SDLC playbook: Define, Design, Build, Verify, Deploy and Maintain.
-- **Focus:** Git and GitHub standards that are enforced, not just recommended. The other stages stay lean.
+- **Focus:** Git and GitHub standards that are enforced, not just recommended. The other stages stay lean: Wongchon mainly covers [what is handed over between them](docs/principles.md#scope).
 
 Wongchon will be tested on a trial project before any real project depends on it.
 
@@ -38,5 +38,6 @@ Wongchon will be tested on a trial project before any real project depends on it
 | [AGENTS.md](AGENTS.md) | Instructions for AI agents working in this repository |
 | [ROADMAP.md](ROADMAP.md) | Phases, steps and current status |
 | [GLOSSARY.md](GLOSSARY.md) | Words with a fixed meaning in this project |
+| [docs/principles.md](docs/principles.md) | The principles behind the rules, what adopters may adjust, and what Wongchon does not cover |
 | [docs/decisions/](docs/decisions/) | What we chose and why, one file per decision |
 | [docs/research/](docs/research/) | What outside sources say, with one folder per subject |
