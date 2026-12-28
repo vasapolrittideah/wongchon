@@ -24,6 +24,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | Commit a [failing test](commits.md#a-failing-test-for-a-bug) before the fix | Bugs that a test can show | Evidence |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
 | Build | [Prove that a failure is old](#a-failure-that-was-there-before) before you say so | All | Evidence |
+| Build and later | [Stop trying and ask](#when-a-problem-does-not-give-way) when a problem does not give way | All | Agreement |
 | Verify | [Delete the documents](work-documents.md#deleting-them), after moving what still matters | Medium and large | Agreement |
 | Verify | [Check your own work](pull-requests.md#before-asking-for-review) | All | Evidence |
 | Verify | Open the [pull request](pull-requests.md#description), and check the [status](issues.md#status) of the issue | All | Agreement |
@@ -82,4 +83,46 @@ Say that a failing test or check has nothing to do with your change only after y
 
 Whether a pull request with an old failure may be merged is in [merging.md](merging.md#before-merging).
 
-**Why:** Wongchon deletes the spec of a feature when its work is done, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves gained nothing in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. Before asking for review you read the whole diff once. There is no further step for checking your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue. See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md) and [agents/workflow.md](../docs/research/agents/workflow.md).
+## When a problem does not give way
+
+Stop trying to solve a problem in either of these cases:
+
+- **Someone else has to solve it.** You have evidence that you cannot remove the obstacle within what you are allowed to do, such as a missing permission or a missing secret. Ask at once. If the obstacle may be temporary, such as a lost connection, try the same thing once more first.
+- **Three attempts in a row failed without progress.** This covers every problem that you could solve yourself. Go on with [the new agent](#after-three-attempts).
+
+Count like this:
+
+- **A problem** is one check that does not pass, whatever error it shows. A check is anything that you can repeat and that gives a clear result, such as a test, a command or a look at a page.
+- **An attempt** is one or more changes meant to solve the problem, after which the same check still does not pass. Reading code, adding a log, or running the check again without such a change is not an attempt.
+- **Progress** is a better result than the best one so far: fewer failures, or the check gets further than before. What passed before must still pass. A different error alone is not progress, and neither is a new idea about the cause.
+- After an attempt with progress, the count is zero again. It is also zero after a person has answered.
+- The count belongs to the problem. It goes on in a subagent and in a new session.
+
+A round of the [agent's review](pull-requests.md#rounds) is not an attempt. If the fix for a finding fails a check, count that check like any other.
+
+This does not cover work with a number as its goal, such as making something faster.
+
+### After three attempts
+
+1. Start one new agent that has not seen your conversation. It works in the same worktree and keeps the changed code, but may undo your changes. Tell it the goal, the check, and for each attempt what was changed and what the check showed. Do not tell it what you think the cause is.
+2. It makes one attempt. If the check passes or there is progress, go on with the work.
+3. If not, ask the person.
+
+A problem gets a new agent only once. If its count reaches three again, or if you cannot start a new agent, ask the person at once.
+
+### What to tell the person
+
+Write a message in chat from which the person can decide without reading the session:
+
+1. **The problem:** the goal, the check and the error.
+2. **What you tried:** one line for each attempt, with its result. Keep causes that you have proven apart from guesses.
+3. **Where the work is:** what is done and checked, and what is left.
+4. **What you need:** the options, the risk and, last, your recommendation. If the person has to solve it, say how you will know that you can go on.
+
+### While nobody answers
+
+- Make no further attempt at that problem, and do not get around it, such as by turning off a test or making a check weaker.
+- When no work is left that does not depend on the answer, commit what you have as [`wip:`](commits.md#unfinished-work) and wait. The issue stays `In progress`.
+- Silence is not a yes.
+
+**Why:** Wongchon deletes the spec of a feature when its work is done, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves gained nothing in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. An agent stops after three attempts because more of them bring less and less in studies of small tasks, and only without progress because a long run is not a sign of failure by itself. A model cannot guess when a person wants to be asked. A new agent gets the code but not the conversation, because that worked better than passing on everything or starting from nothing in the studies that we found. The three attempts, the second try for a temporary obstacle and the one attempt by a new agent are guesses, and the trial project will test them. The cost is that an agent can ask too early about a bug with a single test, which shows no progress until it passes. Before asking for review you read the whole diff once. There is no further step for checking your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue. See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md), [agents/when-to-stop-trying.md](../docs/research/agents/when-to-stop-trying.md) and [agents/workflow.md](../docs/research/agents/workflow.md).

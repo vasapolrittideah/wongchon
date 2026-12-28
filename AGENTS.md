@@ -51,7 +51,7 @@ Chats do not last, but files, issues, pull requests, comments and commits do. Wr
 - When a choice [belongs to the human](#when-to-ask), present the options and let them decide. Handle one topic at a time.
 - When you propose a rule or a way of working, weigh what it costs in tokens against what it brings. Say which numbers were measured and which are a guess.
 - Run `mise run check` before opening or updating a pull request.
-- If you do not know something, look it up before you answer. If you still cannot find it, say that you do not know and where you looked. Never fill the gap with a guess. If this or anything else blocks the work, ask.
+- If you do not know something, look it up before you answer. If you still cannot find it, say that you do not know and where you looked. Never fill the gap with a guess. If this or anything else blocks the work, ask. When a problem counts as blocking is in [conventions/agent-workflow.md](conventions/agent-workflow.md#when-a-problem-does-not-give-way).
 
 ## When to ask
 
