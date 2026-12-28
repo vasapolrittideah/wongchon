@@ -10,6 +10,8 @@ When a problem appears after a merge, its issue has to say what the [decision br
 
 @vasapolrittideah decided on 2026-12-28 that the brief of a person who works alone is not kept. The issue for the later problem relies on the pull request instead.
 
+@vasapolrittideah accepted this spec and the plan on 2026-12-28.
+
 The option that was not chosen is to post the brief on every pull request, as in a team. It would keep the words of the reviewing agent and let the trial count what the brief missed. It would cost tokens for each pull request, about one to two thousand by a guess that nobody measured, and in a public repository everyone could read the brief.
 
 The second open choice in the issue, where a kept brief goes and in which language, falls away.
@@ -34,6 +36,10 @@ In the same file, under The decision brief, after the point on teams:
 In `ROADMAP.md`, in the note for Step 6.2 on the decision brief:
 
 > Count the problems found after a merge that neither Risks nor Verification in the pull request mentioned. This measures the pull request and not the brief, which is not kept when one person works alone.
+
+At the end of the same note, because the risk level that the reviewing agent gives is only in the brief too:
+
+> Write down each number that comes from the brief at the merge, such as the two risk levels, because the chat may be gone later.
 
 ## Other changes
 
