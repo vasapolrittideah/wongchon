@@ -46,9 +46,10 @@ A command that prints a message such as `No tests yet` has checked nothing, so n
 
 ### Link to `spec.md`
 
-A pull request that builds medium work, or a part of large work, links to the `spec.md` that it was built from, on the line after `Closes #42`. The reviewers can then compare the two:
+A pull request that builds medium work, or a part of large work, links to the `spec.md` that it was built from. The reviewers can then compare the two. Put the link directly under `Closes #42`, without a blank line between them. GitHub still shows them on separate lines:
 
 ```markdown
+Closes #42
 Spec: [42-reset-password-link/spec.md](https://github.com/OWNER/REPO/blob/<full-commit-id>/docs/changes/42-reset-password-link/spec.md)
 ```
 
