@@ -20,7 +20,16 @@ Not chosen: a comment on the issue, a file such as `progress.md`, and the descri
 
 ## When work is pushed
 
-Open.
+Settled on 2026-12-28: an agent pushes the branch at three points.
+
+1. Before the build, if there is a `plan.md`, whatever the risk level.
+2. Each time it stops with unfinished work, which includes waiting for a person's answer. It writes the progress note first. If nothing is new since the last push, it does nothing.
+3. When it opens the pull request, as before.
+
+- The first two points need no draft pull request. The rule for drafts in `conventions/pull-requests.md` has to say so.
+- If a person says not to push yet, that comes first.
+
+Not chosen: only where a rule already demands it, and after every commit.
 
 ## Failed attempts
 
