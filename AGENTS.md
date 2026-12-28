@@ -60,7 +60,7 @@ When the human has asked for a piece of work or agreed to it, carry it through u
 - Propose the [work size](conventions/issues.md#work-size) and the [risk level](conventions/issues.md#risk-level).
 - Create the branch and its worktree, commit and push.
 - Open the pull request when the work is finished.
-- Settle an open choice that is not on the second list, and correct `spec.md` or `plan.md` when the work differs from it in a way that is not on that list. Name each one in the [decision brief](conventions/pull-requests.md#the-decision-brief).
+- Settle an open choice that is not on the second list, and correct `spec.md` or `plan.md` when the work differs from it in a way that is not on that list. Name each one under [Tradeoffs](conventions/pull-requests.md#description) in the pull request, because the [decision brief](conventions/pull-requests.md#the-decision-brief) takes them from there.
 - Run every round of the [agent's review](conventions/pull-requests.md#the-agents-review), post the findings, fix them and reply. What is left after the last round, and a disagreement about something that blocks the merge, go in the decision brief. The human decides them there.
 - Set the status of the issue, [tick its acceptance criteria](conventions/issues.md#ticking-the-acceptance-criteria), update the branch from `main`, and clean up after a merge.
 

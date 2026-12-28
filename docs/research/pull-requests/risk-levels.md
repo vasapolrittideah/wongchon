@@ -65,4 +65,4 @@ Read on 2026-12-28. Research subagents found the pages, and the agent that wrote
 
 - [ADR-0005](../../decisions/0005-let-a-person-decide-from-a-brief.md)
 - The [risk levels](../../../conventions/issues.md#risk-level) in `conventions/issues.md`
-- The notes for steps 5.3 and 6.2 in [ROADMAP.md](../../../ROADMAP.md)
+- The note for step 4.5 in [ROADMAP.md](../../../ROADMAP.md)

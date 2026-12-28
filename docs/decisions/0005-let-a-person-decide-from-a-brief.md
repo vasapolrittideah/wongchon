@@ -6,7 +6,7 @@
 
 A person decides every merge. Agents can write more than one person can read, so that person easily becomes the bottleneck. Yet a decision without knowing the change is worth little. What does a person approve and read, and when does an agent stop to ask?
 
-[ADR-0001](0001-adapt-the-two-ai-native-sdlc-articles.md#human-approval-and-risk) chose risk levels but not what they are. This record adds them and replaces two parts of ADR-0001: that a person reads every line of high-risk work, and that an agent asks at every difference between its plan and the spec.
+[ADR-0001](0001-adapt-the-two-ai-native-sdlc-articles.md#human-approval-and-risk) chose risk levels but not what they are. This record adds them and replaces three parts of ADR-0001: that a person reads every line of high-risk work, that an agent asks at every difference between its plan and the spec, and that it asks again before every departure from a high-risk plan that a person approved.
 
 ## Considered options
 
@@ -36,7 +36,7 @@ The reasons:
 - **Three levels,** because Low has to be a group of its own for the [goal](0001-adapt-the-two-ai-native-sdlc-articles.md#the-goal-for-low-risk-work) that low-risk work merges without a person. Not a list of areas alone, because a corrected comment in a sensitive file would count as risky.
 - **No label,** because the reason has to be in the issue anyway, and a second copy can disagree with it.
 - **A brief,** because it asks a person only for what a person has to decide. The idea comes from the `ketchup` skill of pstack. Not a brief alone, because one team that stopped reading code [later rewrote it from scratch](../research/pull-requests/human-reading-and-decision-briefs.md).
-- **The reviewing agent writes it,** because descriptions by the author can disagree with the code.
+- **The reviewing agent writes it,** because an author tends to miss their own mistakes, and a description by the author sometimes [disagrees with the code](../research/pull-requests/human-reading-and-decision-briefs.md). In the one study we found, that was rare.
 - **No second reviewer,** because a team of two could not follow the rule.
 - **Named cases,** because agents [act about as often when the possible damage is large](../research/agents/when-to-ask.md), so they cannot be left to sense it.
 - **One topic at a time,** because an answer often changes the next question.

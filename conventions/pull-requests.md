@@ -17,7 +17,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 | Section | When | What it says |
 |---|---|---|
 | Summary | Always | Why the change is needed, then what is different as a result. One to three sentences, with no list of files |
-| Tradeoffs | Only when needed | Options you did not take, or what changed in the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
+| Tradeoffs | Only when needed | Options you did not take, each choice that you [made by yourself](../AGENTS.md#when-to-ask) and that a person may want to change, or what changed in the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
 | Risks | Only when needed | What could go wrong after the merge, and when. Never only a rating such as "Low" |
 | Verification | Always | What you checked that CI cannot show, and what you could not check |
 
@@ -144,7 +144,7 @@ When the review ends, the author agent [ticks the acceptance criteria](issues.md
 
 A decision brief is a short text that a person can decide from without opening the diff. It should take about a minute to read. It has four parts, in this order:
 
-1. **What to decide.** Only what a person has to settle, such as a disagreement about a `(blocking)` comment or what is left after the last round. Each item gives the options, the evidence, the risk and, last, the agent's recommendation. If only the merge is left to decide, say so, and never make something up. Below that, write one line for each choice that the agent [made by itself](../AGENTS.md#when-to-ask) and that the person may want to change.
+1. **What to decide.** Only what a person has to settle, such as a disagreement about a `(blocking)` comment or what is left after the last round. Each item gives the options, the evidence, the risk and, last, the agent's recommendation. If only the merge is left to decide, say so, and never make something up. Below that, write one line for each choice that the agent [made by itself](../AGENTS.md#when-to-ask) and that the person may want to change. Take them from Tradeoffs, and add any other that the diff shows.
 2. **What changes** for the people who use the product, and the [risk level](issues.md#risk-level) with its reason. For High, link to the lines that make it High. If the reason is not in single lines, such as how far a change reaches, say what to look at instead. If the reviewing agent and the issue give different levels, name both.
 3. **Warnings,** only those that apply: data that is moved or deleted, permissions, a new dependency, an API that no longer works with older code, a default value that changes.
 4. **What was not checked,** with every `FAILED` and `NOT TESTED` line, and what the checks could have missed.
@@ -153,7 +153,7 @@ A decision brief is a short text that a person can decide from without opening t
 - It compares the description of the pull request with the diff first, and names every place where they disagree.
 - Every claim links to a line or to the result of a run.
 - The author agent passes the brief on in chat [before the merge](merging.md#who-merges), unchanged. It can add a note below it, such as a fix made since.
-- **In a team,** the author agent also posts the brief on the main page of the pull request, because the person who reviews does not see that chat. It asks for nothing, so it needs no reply.
+- **In a team,** the author agent also posts the brief on the main page of the pull request, because the person who reviews does not see that chat. The posted copy is in the language of the pull request. It asks for nothing, so it needs no reply.
 
 ### The human's review
 

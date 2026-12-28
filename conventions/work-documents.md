@@ -40,7 +40,7 @@ When the work departs from `spec.md` or `plan.md`, correct the file in the same 
 - a choice that a person settled, as opposed to a detail that the agent filled in
 - how a risk is controlled, such as the order of a migration or the way to undo it
 
-Otherwise go on, and name the difference in the [decision brief](pull-requests.md#the-decision-brief).
+Otherwise go on, and name the difference under [Tradeoffs](pull-requests.md#description) in the pull request.
 
 ## Deleting them
 

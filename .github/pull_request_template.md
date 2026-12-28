@@ -8,7 +8,7 @@ Closes #
 
 ## Tradeoffs
 
-<!-- Options you did not take, or what changed in the issue or spec.md after a person approved it, with the reason. Delete this section if there are none. -->
+<!-- Options you did not take, choices you made by yourself that a person may want to change, or what changed in the issue or spec.md after a person approved it, with the reason. Delete this section if there are none. -->
 
 ## Risks
 

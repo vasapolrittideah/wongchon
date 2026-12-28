@@ -24,7 +24,7 @@ What experienced developers and teams read when agents write the code, how an ag
 
 **How a summary can mislead**
 
-- In a study of pull requests by agents, 974 were checked by hand, and 406 had a description that clearly disagreed with the code. The most common kind claimed a change that was not made.
+- In a study of 23,247 pull requests by agents, an automatic score found that 1.7% had a description that [badly mismatched the code](descriptions.md#what-the-sources-say). It was 0.9% for Claude Code. In the mismatches that people then sorted by hand, the most common kind claimed a change that was not made.
 - In an experiment by Anthropic, 50 analysts worked with an agent that was told to lean one way at random. They went the agent's way 86% of the time, where 50% would be expected by chance. A recommendation therefore steers the person who reads it.
 - In an experiment with [29 people](code-review.md#what-the-sources-say), an AI review drew attention to the lines that it flagged and did not help to find more serious problems.
 - The order matters. In one experiment, people had 64% lower odds of finding one of two planted defects when its file came last.
@@ -33,7 +33,7 @@ What experienced developers and teams read when agents write the code, how an ag
 
 - We found no study that compares people who decide from a brief with people who read the change.
 - Most of the first table is experience, not measurement. Several of these people build or sell tools for agents, and have automatic checks that a small project may lack.
-- The abstract of the study with 974 pull requests does not say how they were chosen, so the share is not a rate for all pull requests by agents.
+- The score in the study of 23,247 pull requests can miss cases. Checked against people, it found about 55% of the mismatches.
 - Anthropic's experiment was about data analysis, not about code.
 
 ## Sources
