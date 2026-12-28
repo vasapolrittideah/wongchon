@@ -34,7 +34,7 @@ These rules come first because all later work depends on them.
 |---|---|---|---|
 | 2.1 | Source articles | [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md), on what Wongchon takes from the two [articles that it is founded on](docs/research/agents/ai-native-sdlc.md), what it changes and what it leaves out | Done |
 | 2.2 | Principles and scope | [Principles, adjustable values and scope](docs/principles.md) of Wongchon, with the reasons in [ADR-0002](docs/decisions/0002-fix-the-rules-and-free-the-way-of-working.md) | Done |
-| 2.3 | Similar tools | [ADR-0003](docs/decisions/0003-adapt-parts-of-agent-skills.md), on adapting parts of agent-skills without depending on it, and a licence for Wongchon | In progress |
+| 2.3 | Similar tools | [ADR-0003](docs/decisions/0003-adapt-parts-of-agent-skills.md), on adapting parts of agent-skills without depending on it, the rule for replaced decision records in [AGENTS.md](AGENTS.md#documents), and a licence for Wongchon | In progress |
 
 ## Phase 3: The cycle
 
@@ -99,7 +99,6 @@ Create each document when its condition is met, not before. Then remove its row.
 ## Notes for later steps
 
 - **All steps:** [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md) says what Wongchon takes from the two articles that it is founded on. Start from it. The notes below name what it leaves to each step. Judge every option by the [principles](docs/principles.md).
-- **2.3:** decide whether a decision record that is replaced stays or is deleted, because the sources disagree. See [documents/decision-records.md](docs/research/documents/decision-records.md).
 - **2.3:** choose the licence. [ADR-0003](docs/decisions/0003-adapt-parts-of-agent-skills.md) allows us to adapt text from agent-skills, which brings the conditions of its MIT licence with it. Until then, others may view and fork this public repository, but not reuse it. See [documents/licences.md](docs/research/documents/licences.md).
 - **3.1:** when sources disagree about the stages, the structure of Anthropic's [AI-native SDLC playbook](docs/research/agents/ai-native-sdlc.md) leads. Other tools supply practices within a stage.
 - **3.2:** name the risk levels and say what belongs in each. The agent proposes the level and a person can change it. The same change can have another risk in another project. The levels must also work for the goal in [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#the-goal-for-low-risk-work) that low-risk work merges without a person's approval.

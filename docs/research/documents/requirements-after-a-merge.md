@@ -62,3 +62,4 @@ Read on 2026-12-27 by a research subagent. The author agent checked the numbers 
 ## Used by
 
 - Where requirements live, in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md)
+- The rule for a decision record that is replaced, in [AGENTS.md](../../../AGENTS.md#documents)
