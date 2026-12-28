@@ -229,7 +229,7 @@ For a feature, every criterion about behaviour has a test before the pull reques
 | The levels Crawl, Walk and Run | Change | One way of working, closest to Walk, with Run as the direction |
 | Start with the practices that need nothing first, or with the slowest stage | Change | Adopters get all the rules at once. We build them in the order of the roadmap |
 | By hand, then in shadow, then automated | Take | For everything that will later run without a person, such as merging low-risk work |
-| Teams share the formats and approval points, and choose the rest | Change | All adopters use the same rules. What they may adjust: Step 2.2 |
+| Teams share the formats and approval points, and choose the rest | Change | All adopters use the same rules. What they may adjust: [ADR-0002](0002-fix-the-rules-and-free-the-way-of-working.md) |
 | The team uses Claude Code on real work every week before it starts | Leave out | Our rules do not depend on it |
 | Limit what agents can reach before giving them more freedom | Take | |
 | Claude can query at least one internal system | Change | GitHub is enough. Others when they are needed |

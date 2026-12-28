@@ -1,0 +1,56 @@
+# ADR-0002: Fix the rules, and leave the way of working to the agent
+
+The maintainer of Wongchon decided this on 2026-12-28, one topic at a time, in [issue #124](https://github.com/vasapolrittideah/wongchon/issues/124).
+
+## Context and problem statement
+
+Wongchon gives one decided rule instead of a list of options. Nothing said how strict that is. May a project change a number in a rule? Does a rule say how an agent works, or only what must come out? And how far does Wongchon reach beyond Git and GitHub?
+
+The three questions are in one record because the answers depend on each other. Little freedom for the project is acceptable only if the rules leave out what does not have to be fixed.
+
+## Considered options
+
+The option in bold was chosen.
+
+| Question | Options |
+|---|---|
+| What may adopters adjust? | Nothing · **Only values on a short list** · Every rule, with a recorded reason |
+| How much freedom does an agent get? | Detailed steps · **Strict results and approval points, with three kinds of exceptions** · Full freedom |
+| How far does the scope reach? | Only Git and GitHub · **Git and GitHub in full, and only the handoffs elsewhere** · Every stage, with knowledge about engineering |
+
+## Decision outcome
+
+The result is in [docs/principles.md](../principles.md), with the tests for an adjustable value and for a rule about the way of working. This record holds only the reasons.
+
+### What adopters may adjust
+
+- **Nothing** was not chosen, because a limit of three open branches in a repository cannot work for a team of five. A user of agent-skills asked for settings for each project because copies of the rules drift away from the original.
+- **Every rule** was not chosen, because it is the mix of processes that the [README](../../README.md#which-projects-it-fits) rules out. Prettier is sorry for some of its options, which made teams argue and are hard to remove.
+- The three tests are adapted from the questions that BMAD-METHOD asks its authors.
+
+The sources are in [tooling/adjustable-and-fixed-rules.md](../research/tooling/adjustable-and-fixed-rules.md).
+
+### Freedom of the agent
+
+- **Detailed steps** were not chosen, because they can hold a strong model back. They may help weaker models.
+- **Full freedom** was not chosen, because the rules that prevent harm, such as a worktree for each branch, would go too.
+
+The evidence is mixed and is in [agents/rules-and-strong-models.md](../research/agents/rules-and-strong-models.md).
+
+### Scope
+
+- **Only Git and GitHub** was not chosen, because [ADR-0001](0001-adapt-the-two-ai-native-sdlc-articles.md) keeps six stages.
+- **Every stage with knowledge about engineering** was not chosen, because it would be large, go out of date quickly and repeat other tools.
+
+Whether Wongchon depends on agent-skills, adapts it or has skills of its own stays open until Step 2.3 of the [roadmap](../../ROADMAP.md).
+
+### Consequences
+
+- Good, because a new rule or option can be judged by the same few questions each time.
+- Good, because the rules do not have to change each time a model gets better at working alone.
+- Good, because projects stay alike, and the few differences are written down with a reason.
+- Bad, because a project that needs one other rule has to convince Wongchon or do without it.
+- Bad, because an adjustable value is a promise: later versions have to keep accepting it.
+- Bad, because weaker models may do worse without detailed steps.
+- Bad, because some existing rules may not fit. Step 4.6 compares each of them with the principles.
+- Bad, because we found no comparison of fixed and adjustable rules, so this is a judgement that the trial has to test.
