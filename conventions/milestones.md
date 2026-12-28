@@ -23,8 +23,8 @@ A project that has no version planned has no milestones.
 
 Add an issue when it is chosen for that version, and only if it has a pull request of its own:
 
-- **Small work:** the issue.
-- **[Large work](issues.md#large-work):** each sub-issue, never the parent. The sub-issues can then go into different versions.
+- **Work with one pull request:** the issue.
+- **[Work with sub-issues](issues.md#parent-issues-and-sub-issues):** each sub-issue, never the parent. The sub-issues can then go into different versions.
 - **Pull requests:** never. GitHub counts a pull request as a separate item, so the work would count twice.
 
 ```bash

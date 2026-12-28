@@ -274,10 +274,10 @@ Adopters do not have to measure anything, unless they want low-risk work to merg
 
 ### Rules that change
 
-Some choices differ from the rules that this repository has now. [Issue #117](https://github.com/vasapolrittideah/wongchon/issues/117) changes these:
+Some choices differed from the rules that this repository had on 2026-12-27. [Issue #117](https://github.com/vasapolrittideah/wongchon/issues/117) changed these:
 
-- [Large work](../../conventions/issues.md#large-work) gets an `intent.md` whenever it needs several pull requests, and has no step for a spec.
-- [When to ask](../../AGENTS.md#when-to-ask) lets the agent go from an issue to a finished pull request without waiting for a yes to the spec, or to the plan of high-risk work.
-- [Checkpoint commits](../../conventions/commits.md#checkpoint-commits) are made only when nothing is broken. The failing test for a bug becomes a second exception, besides `wip:` commits.
+- [Work that needs several pull requests](../../conventions/issues.md#parent-issues-and-sub-issues) always got an `intent.md`, and there was no step for a spec.
+- [When to ask](../../AGENTS.md#when-to-ask) let the agent go from an issue to a finished pull request without waiting for a yes to the spec, or to the plan of high-risk work.
+- [Checkpoint commits](../../conventions/commits.md#checkpoint-commits) were made only when nothing was broken. The failing test for a bug became a second exception, besides `wip:` commits.
 
 These rules stay although an article advises something else, for the reasons in the tables: the limit of three branches, `(blocking)` findings, issues as the only tracker, and no output from CI in a pull request.
