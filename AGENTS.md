@@ -67,7 +67,7 @@ Ask first, and wait for the answer, before you:
 
 - go on after writing `intent.md` or `spec.md`
 - build [high-risk work](conventions/issues.md#high-risk). Show the plan in `plan.md`, or sum up your approach in chat if the work is small
-- go on when the plan differs from `spec.md`, whatever the risk
+- go on when the plan differs from `spec.md`, or after changing the requirements or the design in a `spec.md` that a person has accepted, whatever the risk
 - depart from the plan of high-risk work that a person approved
 - run a command that affects production, real data or the work of others. Work on your own branch, such as pushing it, does not count
 - merge a pull request or release a version

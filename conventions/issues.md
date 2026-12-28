@@ -100,7 +100,7 @@ How to write these documents, where they live and when to delete them is in [wor
 
 Until Step 3.2 of the [roadmap](../ROADMAP.md) defines the risk levels, work is high risk when it touches anything on the list of changes that need [every line read](../REVIEW.md#read-every-line), except rules or instructions that agents follow. Those are left out because an agent already [asks first](../AGENTS.md#when-to-ask) before it adds or changes a rule.
 
-The agent says so in the issue, on the line after the work size, with the reason: `High risk, because it changes who can sign in.` In large work, each sub-issue says it for itself. A person can change it.
+The agent says so in the issue, on the line after the work size, with the reason: `High risk, because it changes who can sign in.` In work with sub-issues, each sub-issue says it for itself, on the last line of its Context section. A person can change it.
 
 The risk does not depend on the size. High-risk work of any size is built only after a person [approves the plan](../AGENTS.md#when-to-ask).
 

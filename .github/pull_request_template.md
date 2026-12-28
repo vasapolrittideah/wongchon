@@ -1,6 +1,6 @@
 Closes #
 
-<!-- If this pull request deletes a spec.md, replace this comment with a link to its last version. See conventions/pull-requests.md. -->
+<!-- If this change was built from a spec.md, replace this comment with a link to it. See conventions/pull-requests.md. -->
 
 ## Summary
 

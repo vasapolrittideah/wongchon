@@ -44,22 +44,22 @@ Write only results you saw, never ones you expect. Do not use checkboxes, use an
 
 A command that prints a message such as `No tests yet` has checked nothing, so never count it as `PASSED`. Write `NOT TESTED` if it should have checked something in this change, such as new code in a project that has no tests yet. Otherwise leave it out.
 
-### Link to a deleted `spec.md`
+### Link to `spec.md`
 
-A pull request that [deletes a `spec.md`](work-documents.md#deleting-them) links to its last version, on the line after `Closes #42`. The reviewers can then compare it with the code:
+A pull request that builds medium work, or a part of large work, links to the `spec.md` that it was built from, on the line after `Closes #42`. The reviewers can then compare the two:
 
 ```markdown
-Spec: [last version](https://github.com/OWNER/REPO/blob/<full-commit-id>/docs/active-work/42-reset-password-link/spec.md)
+Spec: [spec.md](https://github.com/OWNER/REPO/blob/<full-commit-id>/docs/active-work/42-reset-password-link/spec.md)
 ```
 
-This prints the ID of the last commit that still has the file, before or after you delete it:
+This prints the ID of the last commit that changed the file, even if the file has been [deleted](work-documents.md#deleting-them) since:
 
 ```bash
 git log -1 --format=%H --diff-filter=d -- docs/active-work/42-reset-password-link/spec.md
 ```
 
-- Use this full ID, never the name of the branch, because the branch is deleted after the merge. Push the commit, then open the link to check it.
-- For large work, also change the links to `intent.md` and `spec.md` in the parent issue, in the same way.
+- Use this full ID, never the name of a branch. The work branch is deleted after the merge, and the file leaves `main` when the work is done. Push the commit, then open the link to check it.
+- The pull request that deletes the documents of large work also changes the links to `intent.md` and `spec.md` in the parent issue, in the same way.
 
 ### Creating it with `gh`
 
@@ -98,7 +98,7 @@ The agent that wrote the change checks that:
 3. `mise run check` passes, and so does CI, if there is CI.
 4. The title and description are complete and match the final code.
 5. Work that a `wip:` commit left open is finished.
-6. The [documents of the work](work-documents.md#deleting-them) are deleted, what still matters has moved, and the description links to the last `spec.md`.
+6. The [documents that this pull request has to delete](work-documents.md#deleting-them) are deleted, and what still matters has moved. If the change was built from a `spec.md`, the description [links to it](#link-to-specmd).
 
 ## Review
 

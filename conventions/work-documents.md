@@ -31,6 +31,7 @@ During the build:
 
 - When the work departs from `plan.md`, update the file in the same commit. Check first whether this is a point where the agent waits.
 - Put something new where it belongs at once, such as a requirement in `spec.md`, and not only in `plan.md`.
+- A change to the requirements or the design in a `spec.md` that a person has accepted needs a new yes before the work goes on.
 
 ## Deleting them
 
@@ -50,6 +51,6 @@ Before you delete `spec.md`, go through it point by point and move what still ma
 
 In large work, most of this moves in the pull request that builds each part. The last one checks that nothing is left.
 
-Then say in one bullet under [Verification](pull-requests.md#verification) where each point went, and [link to the last version](pull-requests.md#link-to-a-deleted-specmd) of the deleted files.
+Then say in one bullet under [Verification](pull-requests.md#verification) where each point went, and [link to the last version](pull-requests.md#link-to-specmd) of the deleted `spec.md`.
 
 **Why:** after the work, tests say what a feature must do. A spec that stays on `main` goes out of date, and agents tend to follow it anyway. One folder for each piece of work keeps two large ones apart and can be deleted in one go. A folder that is still there after its work has ended shows that someone forgot to delete it. The cost is that no single document describes a whole feature. See [ADR-0001](../docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#where-each-document-lives).
