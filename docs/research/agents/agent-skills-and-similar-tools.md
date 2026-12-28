@@ -43,7 +43,7 @@ This is what each skill covers, with its advice on process where it has some. Al
 | `api-and-interface-design` | APIs and other interfaces that stay stable | |
 | `browser-testing-with-devtools` | Checks in a real browser with Chrome DevTools | |
 | `ci-cd-and-automation` | Pipelines and deployment | At least one approval. Merge automatically once the checks pass and the change is approved. Its sample for updates of dependencies uses Dependabot |
-| `code-review-and-quality` | Review on several axes | A verdict that can be "Approve", labels such as `Nit:`, and a change that may start from another unmerged one. Check a finding against the callers and the tests before reporting it, and accept a review without findings |
+| `code-review-and-quality` | Review on several axes | A verdict that can be "Approve", labels such as `Nit:`, and a change that may start from another unmerged one. The reviewer changes one condition in the code to see whether a test fails. Check a finding against the callers and the tests before reporting it, and accept a review without findings |
 | `code-simplification` | Making code clearer without changing what it does | |
 | `constraint-driven-development` | A [quality bar](quality-bar.md) in `CONSTRAINTS.md` | An interview with the user about which qualities matter |
 | `context-engineering` | Rules files and what an agent has in context | What to save before a session ends: scope and decisions, the state of the tasks, changed files, results of checks and open questions |
@@ -52,8 +52,8 @@ This is what each skill covers, with its advice on process where it has some. Al
 | `documentation-and-adrs` | Decision records and documents that fall behind the code | Keep old decision records |
 | `doubt-driven-development` | A reviewer with a fresh context for each important decision | In every interactive round, ask the user whether to use a second model |
 | `frontend-ui-engineering` | User interfaces | |
-| `git-workflow-and-versioning` | Commits, branches, versions and changelogs | Branches of one to three days, named `feature/<short-description>`. No squashing. The tag decides the version |
-| `idea-refine` | Turning a vague idea into a clear one | A list of what will not be done, with reasons |
+| `git-workflow-and-versioning` | Commits, branches, versions and changelogs | Branches of one to three days, named `feature/<short-description>`, with worktrees next to the repository. A release branch may stabilise a release. No squashing. The tag decides the version |
+| `idea-refine` | Turning a vague idea into a clear one | A list of what will not be done, with reasons. The result can be saved in `docs/ideas/` |
 | `incremental-implementation` | Building in small slices | |
 | `interview-me` | Finding out what the user really wants | One question at a time, then a summary that the user confirms. It can be saved in `docs/intent/` |
 | `observability-and-instrumentation` | Logs, measurements and alerts | A runbook of three lines for each alert |

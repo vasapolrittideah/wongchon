@@ -23,4 +23,5 @@ Read on 2026-12-27. A research subagent read GitHub's page, and we then checked 
 
 ## Used by
 
+- [ADR-0003](../../decisions/0003-adapt-parts-of-agent-skills.md)
 - The note on the licence for step 2.3 in [ROADMAP.md](../../../ROADMAP.md)
