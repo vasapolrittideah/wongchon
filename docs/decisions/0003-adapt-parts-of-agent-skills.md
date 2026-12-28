@@ -1,6 +1,6 @@
 # ADR-0003: Adapt parts of agent-skills, and do not depend on it
 
-The maintainer of Wongchon decided this on 2026-12-28, in [issue #128](https://github.com/vasapolrittideah/wongchon/issues/128).
+[@vasapolrittideah](https://github.com/vasapolrittideah) decided this on 2026-12-28, in [issue #128](https://github.com/vasapolrittideah/wongchon/issues/128).
 
 ## Context and problem statement
 

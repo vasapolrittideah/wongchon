@@ -1,6 +1,6 @@
 # ADR-0004: Use MIT-0 as the licence, and keep the notices of other projects
 
-The maintainer of Wongchon decided this on 2026-12-28, in [issue #130](https://github.com/vasapolrittideah/wongchon/issues/130).
+[@vasapolrittideah](https://github.com/vasapolrittideah) decided this on 2026-12-28, in [issue #130](https://github.com/vasapolrittideah/wongchon/issues/130).
 
 ## Context and problem statement
 
