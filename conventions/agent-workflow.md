@@ -19,8 +19,8 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Design, or Build if the work is small | [Read why the feature is as it is](#reading-before-a-change), before you design or change it | A feature that exists | Agreement |
 | Design | Write [`intent.md` and `spec.md`](work-documents.md#writing-them), and wait for a yes | `intent.md`: large. `spec.md`: medium and large | Agreement |
 | Build | Write [`plan.md`](work-documents.md#writing-them) | Medium and large | Agreement |
-| Build | Wait for a [yes to the plan](../AGENTS.md#when-to-ask) | Risk level High, whatever the size | Harm |
 | Build | [Push the branch](work-documents.md#writing-them) with `plan.md` | Medium and large | Harm |
+| Build | Wait for a [yes to the plan](../AGENTS.md#when-to-ask) | Risk level High, whatever the size | Harm |
 | Build | [Test the current behaviour](#behaviour-that-no-test-covers) before you change the code | Behaviour that must stay the same and that no test covers | Evidence |
 | Build | Commit a [failing test](commits.md#a-failing-test-for-a-bug) before the fix | Bugs that a test can show | Evidence |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
@@ -87,16 +87,16 @@ Whether a pull request with an old failure may be merged is in [merging.md](merg
 
 ## Stopping with unfinished work
 
-Each time you stop while the work on the issue is not finished, do this before you end your turn. Waiting for a person's answer counts as stopping, because you cannot know whether that person comes back to the same session. Waiting for a subagent or a command that starts you again by itself does not.
+Each time you stop while the work on the issue is not finished, do this before you end your turn. Waiting for a person's answer counts as stopping, because you cannot know whether that person comes back to the same session. Waiting for a subagent or a command that starts you again by itself does not. This is for the agent that is responsible for the issue. A subagent reports to that agent instead, and commits or pushes only if it was told to.
 
 1. Put what a person has decided where it belongs, if it is not there yet: in `spec.md`, or in the issue if the work has no `spec.md`.
 2. Commit the work with a [progress note](commits.md#unfinished-work). This includes a `spec.md` or `plan.md` that waits for a yes.
-3. Push the branch. This needs no draft pull request.
+3. Push the branch. This needs no draft pull request. If the name of the branch has no issue number, as in some [cloud sessions](cloud-sessions.md#pull-requests), write the name at the end of the issue.
 
 - **If nothing is new** since the last note, do nothing.
 - **If a person said not to push yet,** follow that, and say in chat that the work is only on this computer.
 - **With an open pull request,** do the same, but do not repeat what the pull request or its comments show. When only the decision to merge is left, the work is finished and needs no note.
-- **For a vulnerability that is fixed in private,** the note is a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
+- **For a vulnerability that is fixed in private,** the note is a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents), and so is what a person has decided.
 
 ### Failed attempts
 
@@ -109,7 +109,7 @@ Each time you stop while the work on the issue is not finished, do this before y
 
 When a person asks you to go on with an issue, the status `In progress` does not stop you.
 
-1. Find the branch by the number of the issue, with `git fetch origin` and `git branch -a --list '*/42-*'`. [Enter its worktree](branches.md#starting) and get its newest commits.
+1. Find the branch by the number of the issue, with `git fetch origin` and `git branch -a --list '*/42-*'`. If there is none, look for a name in the issue. [Enter its worktree](branches.md#starting) and get its newest commits.
 2. Read the issue, the commits of the branch from the last one back, and `spec.md`, `plan.md` and the pull request if they exist:
 
    ```bash
@@ -119,6 +119,8 @@ When a person asks you to go on with an issue, the status `In progress` does not
 
 3. Treat a note as a claim. Compare it with the files and with `git status`, and run the checks that it names again before you rely on them.
 4. Count a yes from a person only if `spec.md`, the issue or the pull request records it. Otherwise ask that person.
+
+For a vulnerability that is fixed in private, the [comments on the advisory](vulnerability-reports.md#work-size-risk-and-documents) take the place of the issue, `spec.md` and `plan.md` in these steps. Find the branch in the private fork.
 
 ## Lasting lessons
 

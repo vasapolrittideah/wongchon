@@ -176,7 +176,7 @@ GitHub gives every new issue a status and changes most of them by itself. The ag
    gh api -X PATCH 'repos/{owner}/{repo}/issues/42' -f status="In progress"
    ```
 
-   For any other status, ask the human first, unless that person asked you to [continue the work](agent-workflow.md#continuing-unfinished-work). `In progress` can mean that someone else is working on it, and `In review` that it already has a pull request. Setting a status on a closed issue would reopen it.
+   For any other status, ask the human first. The one exception is `In progress` when that person asked you to [continue the work](agent-workflow.md#continuing-unfinished-work). Then leave the status as it is. `In progress` can mean that someone else is working on it, and `In review` that it already has a pull request. Setting a status on a closed issue would reopen it.
 2. **After opening a pull request that is ready for review,** or marking a draft as ready, check that the status is `In review`. GitHub can take a few seconds to change it. If it has not changed by then, set it the same way. While the pull request is a draft, leave the issue `In progress`.
 3. **If the work stops** and nobody is continuing it, set the status back to `Backlog`.
 
@@ -208,7 +208,7 @@ gh issue edit 42 --body-file issue.md
 No label or status marks an issue as ready. An agent may start when all three are true:
 
 1. **A person asked for it in chat,** by naming the issue or by agreeing when the agent proposed it. One message can name several issues. Each still gets [a session of its own](#one-issue-in-each-session).
-2. **It is free:** the [status](#status) is `Backlog` or `Todo`, and nothing that [blocks it](#work-that-waits-for-other-work) is still open.
+2. **It is free:** the [status](#status) is `Backlog` or `Todo`, or `In progress` if the person asked you to [continue the work](agent-workflow.md#continuing-unfinished-work), and nothing that [blocks it](#work-that-waits-for-other-work) is still open.
 3. **It is complete:** someone can check the acceptance criteria, and the lines with the work size and the risk level are there. The agent adds a missing line itself. If the goal or a criterion is unclear, it asks before it starts.
 
 **Why:** an agent uses the account of the person it works for, so a mark on GitHub would not show who allowed the work.
