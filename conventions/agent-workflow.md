@@ -87,7 +87,7 @@ Whether a pull request with an old failure may be merged is in [merging.md](merg
 
 ## Stopping with unfinished work
 
-Each time you stop while the work on the issue is not finished, do this before you end your turn. Waiting for a person's answer counts as stopping, because you cannot know whether that person comes back to the same session.
+Each time you stop while the work on the issue is not finished, do this before you end your turn. Waiting for a person's answer counts as stopping, because you cannot know whether that person comes back to the same session. Waiting for a subagent or a command that starts you again by itself does not.
 
 1. Put what a person has decided where it belongs, if it is not there yet: in `spec.md`, or in the issue if the work has no `spec.md`.
 2. Commit the work with a [progress note](commits.md#unfinished-work). This includes a `spec.md` or `plan.md` that waits for a yes.
