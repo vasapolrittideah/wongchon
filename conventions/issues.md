@@ -110,8 +110,8 @@ The risk does not depend on the size. High-risk work of any size is built only a
 Work that needs several pull requests gets a parent issue with sub-issues, one level deep. The parent states the overall goal and has no branch or pull request of its own.
 
 1. Open the parent issue. If the work [needs no design](#work-size), go to step 4.
-2. Open a first sub-issue for writing `intent.md`. The parent issue sums the file up briefly and links to it.
-3. When `intent.md` is merged, open a sub-issue for writing `spec.md`, and link to that file in the parent issue too.
+2. Open a first sub-issue for writing `intent.md`. The parent issue sums the file up briefly and links to it, [showing the folder and the file name](pull-requests.md#link-to-specmd), such as `42-reset-password-link/intent.md`.
+3. When `intent.md` is merged, open a sub-issue for writing `spec.md`, and link to that file in the parent issue in the same way.
 4. Split the work into sub-issues, after `spec.md` is merged if there is one.
 5. Give each sub-issue its own branch and pull request. The last one [deletes the documents](work-documents.md#deleting-them).
 6. When every sub-issue is closed, a human checks the parent's acceptance criteria and then closes it. The agent [ticks them](#ticking-the-acceptance-criteria) once the human confirms in chat that they are met.

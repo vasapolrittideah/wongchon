@@ -49,7 +49,7 @@ A command that prints a message such as `No tests yet` has checked nothing, so n
 A pull request that builds medium work, or a part of large work, links to the `spec.md` that it was built from, on the line after `Closes #42`. The reviewers can then compare the two:
 
 ```markdown
-Spec: [spec.md](https://github.com/OWNER/REPO/blob/<full-commit-id>/docs/changes/42-reset-password-link/spec.md)
+Spec: [42-reset-password-link/spec.md](https://github.com/OWNER/REPO/blob/<full-commit-id>/docs/changes/42-reset-password-link/spec.md)
 ```
 
 This prints the ID of the last commit that changed the file, even if the file has been [deleted](work-documents.md#deleting-them) since:
@@ -58,6 +58,7 @@ This prints the ID of the last commit that changed the file, even if the file ha
 git log -1 --format=%H --diff-filter=d -- docs/changes/42-reset-password-link/spec.md
 ```
 
+- Show the folder and the file name as the text of the link. The file name alone is the same in every pull request, so it does not say which spec is meant.
 - Use this full ID, never the name of a branch. The work branch is deleted after the merge, and the file leaves `main` when the work is done. Push the commit, then open the link to check it.
 - The pull request that deletes the documents of large work also changes the links to `intent.md` and `spec.md` in the parent issue, in the same way.
 
