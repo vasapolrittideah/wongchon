@@ -4,10 +4,15 @@ For [issue #152](https://github.com/vasapolrittideah/wongchon/issues/152). Work 
 
 ## What a person decided
 
-Nothing yet. These choices are open, and a person settles them one topic at a time:
+[@vasapolrittideah](https://github.com/vasapolrittideah) chose this in chat on 2026-12-28, one topic at a time.
 
-1. Who makes sure that the brief fits the last commit when a finding is fixed after the brief was written?
-2. When does the checking end?
+| Question | Chosen | Not chosen |
+|---|---|---|
+| Who makes sure that the brief fits the last commit when a finding is fixed after the brief was written? | It depends on the risk, as described below | Another agent checks every fix. The author agent marks every fix by itself |
+
+**By risk:** another agent checks the fix and updates the brief if the risk level is High, or if the finding blocked the merge. For any other fix, the author agent marks it in the brief as fixed, but not checked by another agent.
+
+Still open: when does the checking end?
 
 ## What we observed
 
