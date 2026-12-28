@@ -4,7 +4,7 @@
 
 ## Context and problem statement
 
-[agent-skills](https://github.com/addyosmani/agent-skills) is an open source Claude Code plugin with 26 skills for the whole development cycle. The maintainer has used it in other projects. Its stages and content worked well, but it recommends some Git and review rules without fixing them, so each project still had to settle its own.
+[agent-skills](https://github.com/addyosmani/agent-skills) is an open source Claude Code plugin with 26 skills for the whole development cycle. @vasapolrittideah has used it in other projects. Its stages and content worked well, but it recommends some Git and review rules without fixing them, so each project still had to settle its own.
 
 Wongchon has no skills yet. Does it depend on agent-skills, adapt parts of it or write its own? The later steps of the [roadmap](../../ROADMAP.md), which define the stages, their standards and the plugin, build on the answer.
 
@@ -24,7 +24,7 @@ Wongchon does not depend on agent-skills. It writes its own skills for what it d
 - **Not unchanged,** because 12 of the 26 skills conflict with our rules. According to the documentation, Wongchon could block them with a hook, and probably hide them with a [mod](../research/agents/claude-code-plugin-dependencies-and-updates.md#what-the-sources-say). We tested neither. Wongchon would then have to maintain code that filters the skills of another plugin, and check with each new version which skills to filter. By default, such a mod does not work for everyone, such as people who sign in with a Team or Enterprise plan.
 - **Not unchanged, also because of the context.** The names and descriptions of its skills and agents take about 3,000 tokens, which is an estimate. The list of skills may use only 1% of the context window. In a window of 200,000 tokens, Claude Code would drop some descriptions instead, and Wongchon's own skills share that limit.
 - **Not our own copy,** because each new version would have to be merged by hand. All 5 skills on Wongchon's own topics would have to be cut or rewritten, and 10 others are about topics that our [scope](../principles.md#scope) leaves to others.
-- **Not everything ourselves,** because the content has worked well for the maintainer, and its [MIT licence](../research/documents/licences.md) allows reuse. Text that we adapt has to keep the copyright notice and the text of the licence. [ADR-0004](0004-use-mit-0-as-the-licence.md) says where they go.
+- **Not everything ourselves,** because the content has worked well for @vasapolrittideah, and its [MIT licence](../research/documents/licences.md) allows reuse. Text that we adapt has to keep the copyright notice and the text of the licence. [ADR-0004](0004-use-mit-0-as-the-licence.md) says where they go.
 
 ### How the skills compare with our rules
 

@@ -45,7 +45,7 @@ GitHub has two kinds of board. A **project** belongs to an account and can cover
 
 ## What we observed
 
-On 25 December 2026, the maintainer created the board of this repository on the website, with the settings in [conventions/issues.md](../../../conventions/issues.md#board). [Issue 9](https://github.com/vasapolrittideah/wongchon/issues/9) was in the In progress column. Nobody had added it to the board.
+On 25 December 2026, [@vasapolrittideah](https://github.com/vasapolrittideah) created the board of this repository on the website, with the settings in [conventions/issues.md](../../../conventions/issues.md#board). [Issue 9](https://github.com/vasapolrittideah/wongchon/issues/9) was in the In progress column. Nobody had added it to the board.
 
 On 27 December 2026, the public boards of refarch and refarch-templates loaded and were grouped by status, although `has_projects` is `false` in both repositories.
 
@@ -54,7 +54,7 @@ On the same day we turned off projects in this repository, which belongs to a pe
 Also on 27 December 2026, we compared the hidden Done column of [our board](https://github.com/vasapolrittideah/wongchon/issues/views/MDQ6VmlldzQ1MzMw):
 
 - **Not signed in:** an agent saw all five columns: Backlog, Todo, In progress, In review and Done. The data in the page had `"hiddenGroups":[]`, so it did not list a hidden column.
-- **Signed in:** the maintainer, who created the board, said that Done is hidden. No agent saw this.
+- **Signed in:** @vasapolrittideah, who created the board, said that Done is hidden. No agent saw this.
 
 The boards of refarch, refarch-templates and macromapper also showed Done and had the same empty list when an agent opened them without signing in. We do not know whether their owners hide it.
 
@@ -66,8 +66,8 @@ The boards of refarch, refarch-templates and macromapper also showed Done and ha
 - Issue 9 existed before our board did. We have not yet watched an issue that is opened later appear on it.
 - We have not tested projects from a cloud session. GitHub also has a REST API for project items, which the Claude Code documentation does not mention.
 - We have not seen a new board created while projects are off, and do not know whether those of refarch and refarch-templates were.
-- Only our board was compared signed in and not signed in, on one day, and the signed-in side is what the maintainer told us. We do not know why the two differ. GitHub may ignore the setting for visitors who are not signed in, or the column may be hidden only for the maintainer.
-- We do not know what a signed-in person other than the maintainer sees.
+- Only our board was compared signed in and not signed in, on one day, and the signed-in side is what @vasapolrittideah told us. We do not know why the two differ. GitHub may ignore the setting for visitors who are not signed in, or the column may be hidden only for @vasapolrittideah.
+- We do not know what a signed-in person other than @vasapolrittideah sees.
 - We found no measurement of what a board does for a small team.
 
 ## Sources

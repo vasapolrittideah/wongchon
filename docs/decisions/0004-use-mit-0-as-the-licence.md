@@ -23,7 +23,7 @@ The option in bold was chosen.
 
 ### The licence
 
-- **Not MIT,** because every adopter would have to keep our notice with the files that they copied. It is the best known, and agent-skills has it, but the maintainer prefers no duty for adopters to required credit.
+- **Not MIT,** because every adopter would have to keep our notice with the files that they copied. It is the best known, and agent-skills has it, but @vasapolrittideah prefers no duty for adopters to required credit.
 - **Not two licences,** because every file would have to belong clearly to one of them.
 - **Not Apache-2.0,** because it asks for a copy of the licence and a note in changed files. It is the only one of the first four options that grants patents.
 - **Not CC BY 4.0 or CC0,** because Wongchon will also have scripts. Creative Commons advises against CC BY for software, and the Open Source Initiative does not recommend CC0 for it.
