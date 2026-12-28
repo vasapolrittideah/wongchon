@@ -10,7 +10,7 @@ Each step covers its topics one at a time: research, compare the options, let th
 
 - Summarise what was agreed, and add any new term to the [glossary](GLOSSARY.md).
 - Record the research in [docs/research/](docs/research/).
-- Write a decision record in [docs/decisions/](docs/decisions/) if the decision is hard to reverse, would puzzle someone who does not know the background, and involved a real trade-off.
+- Write a decision record in [docs/decisions/](docs/decisions/) if the decision meets the [test for one](AGENTS.md#documents).
 
 Status is one of **Done**, **In progress** or **Not started**.
 

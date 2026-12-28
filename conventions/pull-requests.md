@@ -23,7 +23,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 
 - An effect that is certain, such as everyone having to sign in again, belongs in Summary. Risks is for what might happen.
 - Do not add other sections. Open an issue for other work you found, comment on the line for a note about one place in the code, and leave out the rest.
-- If a choice meets the [test for a decision record](../ROADMAP.md), write the record in the same pull request and only link to it here.
+- If a choice meets the [test for a decision record](../AGENTS.md#documents), write the record in the same pull request and only link to it here.
 - Before the merge, update the description to match the final code.
 - When an agent writes the description, add the [closing line](../CONTRIBUTING.md#text-written-by-an-agent) at the end.
 

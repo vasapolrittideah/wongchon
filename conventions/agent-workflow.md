@@ -95,9 +95,11 @@ If no test covers the behaviour that the change could affect and that must stay 
 2. Run it on the code that you have not changed yet. It must pass.
 3. Commit it before the change.
 
-If the current behaviour looks wrong and no old issue explains it, say in a comment in the test that nobody has confirmed it, and open an issue. For a vulnerability, follow [vulnerability-reports.md](vulnerability-reports.md) instead.
+If the current behaviour looks wrong and no old issue explains it, say in a comment in the test that nobody has confirmed it, and open an issue.
 
 If you cannot write such a test, such as because the behaviour depends on a system that you cannot reach, go on. Write `NOT TESTED` with the reason under [Verification](pull-requests.md#verification).
+
+**If the current behaviour may be a vulnerability, do none of this in public.** A test, a comment, an issue or a `NOT TESTED` line would show the weakness to everyone. Follow the rules for [a vulnerability that we find ourselves](vulnerability-reports.md#when-we-find-one-ourselves) instead.
 
 ## A failure that was there before
 

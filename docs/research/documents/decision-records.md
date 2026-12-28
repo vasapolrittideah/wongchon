@@ -39,4 +39,4 @@ Read on 2026-12-26 by a research subagent.
 
 ## Used by
 
-- The format of the records in [docs/decisions/](../../decisions/), and the rule for a record that is replaced, both set in [AGENTS.md](../../../AGENTS.md#documents)
+- The test for when to write a record, the format of the records in [docs/decisions/](../../decisions/), and the rule for a record that is replaced, all set in [AGENTS.md](../../../AGENTS.md#documents)

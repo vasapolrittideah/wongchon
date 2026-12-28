@@ -52,7 +52,7 @@ Before you delete `spec.md`, go through it point by point and move what still ma
 |---|---|
 | Behaviour that must stay true | A test |
 | A number for quality that must be kept | The quality bar. Until Step 4.3 of the roadmap defines it, a test or another check |
-| The reason for an important choice | A decision record, if it meets the [test](../ROADMAP.md) |
+| The reason for an important choice | A decision record, if it meets the [test](../AGENTS.md#documents) |
 | The reason for a small choice, or something left out on purpose | A comment in the code, and a test if possible |
 | The structure of the system | `ARCHITECTURE.md`. Create it if it does not exist yet |
 | A word with a special meaning | [GLOSSARY.md](../GLOSSARY.md) |
