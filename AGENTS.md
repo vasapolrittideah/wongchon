@@ -8,6 +8,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 
 - Before changing anything, or opening an issue: [conventions/issues.md](conventions/issues.md).
 - Before starting on an issue: [conventions/agent-workflow.md](conventions/agent-workflow.md), which takes it from the start to the merge.
+- Each time you stop with unfinished work, even only to wait for an answer, and when you continue such work: [Stopping with unfinished work](conventions/agent-workflow.md#stopping-with-unfinished-work) and the section after it.
 - Before moving work to the next stage, and when you find a mistake from an earlier one: [conventions/handoffs.md](conventions/handoffs.md).
 - Before starting medium or large work, or writing or deleting an `intent.md`, `spec.md` or `plan.md`: [conventions/work-documents.md](conventions/work-documents.md).
 - Before creating or changing a milestone, adding an issue to one, or releasing a version: [conventions/milestones.md](conventions/milestones.md).

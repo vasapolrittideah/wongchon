@@ -77,6 +77,8 @@ On 2026-12-28, two subagents with Claude Opus 5.6 did the research for this file
 
 Each returned a report of about two pages, so most of what they read never entered the main conversation. We did not measure what the same research would have cost without a subagent.
 
+Four more subagents each read one file of 400 to 450 words, judged some situations by it and answered on less than a page. Two of the type `general-purpose` used about 64,000 tokens each, and two of the type `Explore` about 47,000 each. Most of a small job is therefore the cost of starting a subagent.
+
 ## Limits of the evidence
 
 - We found no test with Opus 5.6, and none that compares one agent with several on one issue and one branch of an existing repository.

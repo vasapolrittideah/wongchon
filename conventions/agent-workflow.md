@@ -19,6 +19,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Design, or Build if the work is small | [Read why the feature is as it is](#reading-before-a-change), before you design or change it | A feature that exists | Agreement |
 | Design | Write [`intent.md` and `spec.md`](work-documents.md#writing-them), and wait for a yes | `intent.md`: large. `spec.md`: medium and large | Agreement |
 | Build | Write [`plan.md`](work-documents.md#writing-them) | Medium and large | Agreement |
+| Build | [Push the branch](work-documents.md#writing-them) with `plan.md` | Medium and large | Harm |
 | Build | Wait for a [yes to the plan](../AGENTS.md#when-to-ask) | Risk level High, whatever the size | Harm |
 | Build | [Test the current behaviour](#behaviour-that-no-test-covers) before you change the code | Behaviour that must stay the same and that no test covers | Evidence |
 | Build | Commit a [failing test](commits.md#a-failing-test-for-a-bug) before the fix | Bugs that a test can show | Evidence |
@@ -26,12 +27,14 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | [Prove that a failure is old](#a-failure-that-was-there-before) before you say so | All | Evidence |
 | Build and later | [Stop trying and ask](#when-a-problem-does-not-give-way) when a problem does not give way | All | Agreement |
 | Verify | [Delete the documents](work-documents.md#deleting-them), after moving what still matters | Medium and large | Agreement |
+| Verify | Look once for a [lasting lesson](#lasting-lessons) | All | Agreement |
 | Verify | [Check your own work](pull-requests.md#before-asking-for-review) | All | Evidence |
 | Verify | Open the [pull request](pull-requests.md#description), and check the [status](issues.md#status) of the issue | All | Agreement |
 | Verify | Have [a new agent review it](pull-requests.md#the-agents-review) | All, unless meaning and behaviour stay the same | Evidence |
 | Verify | [Tick the acceptance criteria](issues.md#ticking-the-acceptance-criteria) | All | Evidence |
 | Deploy | [Update the branch and pass on the decision brief](merging.md#who-merges). A person decides the merge | All | Harm |
 | Deploy | [Clean up](merging.md#cleaning-up) after the merge, then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Harm |
+| Any | [Write a progress note and push it](#stopping-with-unfinished-work) each time you stop | Unfinished | Harm |
 
 - The rows are in the usual order. An order is fixed only where this file or a linked rule says so, such as with "before" or "after".
 - What proves that a stage is done is in [handoffs.md](handoffs.md).
@@ -141,9 +144,62 @@ Write a message in chat from which the person can decide without reading the ses
 ### Until the person has decided
 
 - Go on with work that does not depend on the answer. Make no further attempt at that problem, and do not get around it, such as by turning off a test or making a check weaker.
-- When no work is left that does not depend on the answer, commit what you have as [`wip:`](commits.md#unfinished-work) and wait. The issue stays `In progress`.
+- When no work is left that does not depend on the answer, [stop as with any unfinished work](#stopping-with-unfinished-work) and wait. The issue stays `In progress`.
 - Silence is not a yes, and neither is an answer that decides nothing. Then ask again, with a clearer question.
 
-**Why:** Wongchon deletes the spec of a feature when its work is done, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves gained nothing in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. An agent stops after three attempts because more of them bring less and less in studies of small tasks, and only without progress because a long run is not a sign of failure by itself. A model cannot guess when a person wants to be asked. A new agent gets the code and a short list of the attempts, but not the conversation. The studies point both ways: with the same model, keeping the code was better than starting from nothing, but a stronger model did best without it, and in another study the full log helped more than notes. We keep the code and the same model, because the first of these results is the closest to this case and the new agent may still undo the changes. The three attempts, the second try for a temporary obstacle and the one attempt by a new agent are guesses, and the trial project will test them. The cost is that an agent can ask too early about a bug with a single test, which shows no progress until it passes. Before asking for review you read the whole diff once. There is no further step for checking your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue. See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md), [agents/when-to-stop-trying.md](../docs/research/agents/when-to-stop-trying.md) and [agents/workflow.md](../docs/research/agents/workflow.md).
+## Stopping with unfinished work
 
-Only one agent at a time changes files because changes that are not committed can be overwritten, and Git cannot bring them back. Two agents can also make choices that do not fit together, even in different files. In one study, two parallel agents met two requirements that fit together in 57% of the cases, two agents in turn in 77%, and one agent alone in 86%. The evidence on building in parallel is mixed: it sometimes scored higher, mostly at about three to four times the cost. We found no test on one issue in an existing repository, so it is a guess that such an issue gains little from it. No step asks for advice, because an advisor raised the result of a strong model by less than two points at about twice the cost. The cost is that large work takes longer unless it is split. See [agents/subagents-and-advice.md](../docs/research/agents/subagents-and-advice.md).
+Each time you stop while the work on the issue is not finished, do this before you end your turn. Waiting for a person's answer counts as stopping, because you cannot know whether that person comes back to the same session. Waiting for a subagent or a command that starts you again by itself does not. This is for the agent that is responsible for the issue. A subagent reports to that agent instead, and commits or pushes only if it was told to.
+
+1. Put what a person has decided where it belongs, if it is not there yet: in `spec.md`, or in the issue if the work has no `spec.md`.
+2. Commit the work with a [progress note](commits.md#unfinished-work). This includes a `spec.md` or `plan.md` that waits for a yes.
+3. Push the branch. This needs no draft pull request. If the name of the branch has no issue number, as in some [cloud sessions](cloud-sessions.md#pull-requests), add the name to the description of the issue, above the closing line.
+
+- **If nothing is new** since the last note, do nothing.
+- **If a person said not to push yet,** follow that, and say in chat that the work is only on this computer.
+- **With an open pull request,** do the same, but do not repeat what the pull request or its comments show. When only the decision to merge is left, the work is finished and needs no note.
+- **For a vulnerability that is fixed in private,** the note is a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents), and so is what a person has decided.
+
+### Failed attempts
+
+- **While a problem is open,** the note names every failed attempt at it. It also says [how far the count is](#when-a-problem-does-not-give-way) and whether the new agent has already tried. Once it is solved, name only an attempt that the next agent would probably repeat.
+- Say what you tried and what you saw. Call a cause that you did not prove a guess.
+- Repeat what still matters from the note before, because the next session starts from the last one.
+- **When the work is done,** put an attempt under [Tradeoffs](pull-requests.md#description) only if a person needs it for the decision or later work would probably repeat it. The others stay in the old commits.
+
+## Continuing unfinished work
+
+When a person asks you to go on with an issue, the status `In progress` does not stop you.
+
+1. Find the branch by the number of the issue, with `git fetch origin` and `git branch -a --list '*/42-*'`. If there is none, look for a name in the description of the issue. [Enter its worktree](branches.md#starting) and get its newest commits.
+2. Read the issue, the commits of the branch from the last one back, and `spec.md`, `plan.md` and the pull request if they exist:
+
+   ```bash
+   git log origin/main..HEAD
+   gh api 'repos/{owner}/{repo}/pulls?head={owner}:<branch>&state=all' --jq '.[] | [.number, .state, .title] | @tsv'
+   ```
+
+3. Treat a note as a claim. Compare it with the files and with `git status`, and run the checks that it names again before you rely on them.
+4. Count a yes from a person only if `spec.md`, the issue or the pull request records it. Otherwise ask that person.
+
+For a vulnerability that is fixed in private, the [comments on the advisory](vulnerability-reports.md#work-size-risk-and-documents) take the place of the issue, `spec.md` and `plan.md` in these steps. Find the branch in the private fork.
+
+## Lasting lessons
+
+Before you ask for review, ask yourself once: did this work show something that later work needs, and that the code, the tests and the tools do not already say? Often there is nothing. Then write nothing.
+
+| What it is | Where it goes | Who decides |
+|---|---|---|
+| A fact that belongs to this work | The document that already covers the subject, in the same pull request | A person, at the merge |
+| Any other fact | A new issue | A person, by asking for the work |
+| A new rule, or a rule whose meaning changes | A proposal in chat, and an issue if the person agrees. If a tool can check it, propose the check instead | A person, before you open the issue |
+
+If you cannot tell a fact from a rule, treat it as a rule.
+
+**Why:** Wongchon deletes the spec of a feature when its work is done, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves gained nothing in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. An agent stops after three attempts because more of them bring less and less in studies of small tasks, and only without progress because a long run is not a sign of failure by itself. A model cannot guess when a person wants to be asked. A new agent gets the code and a short list of the attempts, but not the conversation. The studies point both ways: with the same model, keeping the code was better than starting from nothing, but a stronger model did best without it, and in another study the full log helped more than notes. We keep the code and the same model, because the first of these results is the closest to this case and the new agent may still undo the changes. The three attempts, the second try for a temporary obstacle and the one attempt by a new agent are guesses, and the trial project will test them. The cost is that an agent can ask too early about a bug with a single test, which shows no progress until it passes. Before asking for review you read the whole diff once. There is no further step for checking your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue.
+
+A progress note goes in a commit because that works with and without a `plan.md` or a pull request, stays next to the code and needs no cleaning up. Every stop counts, because an agent does not know which one is the last, and work on only one computer can be lost. In one study, notes saved the next agent 20% to 46% of its steps, but some agents trusted a note too much, so you check it first. Failed attempts have no file of their own, because it would go out of date. A person decides on new rules, because files with instructions tend to grow. No study that we found tests a commit as the place for notes, so the trial project will. The cost is a commit for each stop, and that unfinished work in a public repository can be read by everyone.
+
+Only one agent at a time changes files because changes that are not committed can be overwritten, and Git cannot bring them back. Two agents can also make choices that do not fit together, even in different files. In one study, two parallel agents met two requirements that fit together in 57% of the cases, two agents in turn in 77%, and one agent alone in 86%. The evidence on building in parallel is mixed: it sometimes scored higher, mostly at about three to four times the cost. We found no test on one issue in an existing repository, so it is a guess that such an issue gains little from it. No step asks for advice, because an advisor raised the result of a strong model by less than two points at about twice the cost. The cost is that large work takes longer unless it is split.
+
+See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md), [agents/when-to-stop-trying.md](../docs/research/agents/when-to-stop-trying.md), [agents/workflow.md](../docs/research/agents/workflow.md), [agents/progress-notes-and-lasting-lessons.md](../docs/research/agents/progress-notes-and-lasting-lessons.md) and [agents/subagents-and-advice.md](../docs/research/agents/subagents-and-advice.md).

@@ -1,6 +1,6 @@
 # Agent workflow
 
-How others take an agent through one task, and what is known about sessions, notes and improvement loops. See the [glossary](../../../GLOSSARY.md) for what "agent workflow" means here. When to use several agents or an advisor is in [agents/subagents-and-advice.md](subagents-and-advice.md). Memory that an agent keeps between sessions is in [agents/memory.md](memory.md).
+How others take an agent through one task, and what is known about sessions and improvement loops. See the [glossary](../../../GLOSSARY.md) for what "agent workflow" means here. Notes for the next session, failed attempts and lasting lessons are in [agents/progress-notes-and-lasting-lessons.md](progress-notes-and-lasting-lessons.md). When to use several agents or an advisor is in [agents/subagents-and-advice.md](subagents-and-advice.md). Memory that an agent keeps between sessions is in [agents/memory.md](memory.md).
 
 ## What the sources say
 
@@ -36,17 +36,6 @@ How others take an agent through one task, and what is known about sessions, not
 - A new session does not see the earlier conversation. Claude Code loads `CLAUDE.md` and its own saved memory again when a session starts and after `/clear`.
 - Two other sources size a task by what fits in one session or context window. See [work-tracking/issue-content.md](../work-tracking/issue-content.md).
 
-**Notes and failed attempts**
-
-- Anthropic describes a `NOTES.md` file outside the context window as a memory that costs little to keep.
-- The AI-native SDLC playbook updates `plan.md` when the work departs from it. We found no record of failed attempts in the playbook.
-- agent-skills records failed attempts only for performance work: the idea, the result, the verdict and the reason, in the pull request or in `PERF.md`.
-- pstack has a decision log that only grows and is not committed by default.
-- In one test, notes that included failures moved the share of solved tasks from 53% to 54.4%. In another, a full memory system beat the baseline on every benchmark. Only storing the records, without the rest of the system, raised the score on one benchmark and lowered it on another.
-- In the same second study, 57% of the eligible records linked to a file later saw that file change, so old notes can go out of date.
-- After Claude Code compacts a conversation, it reads the `CLAUDE.md` at the project root again. Instructions given only in the conversation can be lost.
-- What a `SessionStart` hook prints is added to the context. Without a matcher, the hook also runs after a resume, `/clear` and compaction. The text is limited to 10,000 characters. Above that, Claude gets a file path and a short preview.
-
 **Improvement loops with a number as the goal**
 
 - pstack's Hillclimb playbook uses one metric and a fixed way of measuring it. It makes one change at a time, keeps or reverts it, and stops on a set condition after a minimum number of attempts. Every attempt is logged, and the log is read before the next one.
@@ -61,8 +50,6 @@ How others take an agent through one task, and what is known about sessions, not
 - We found no test with Opus 5.6, Sonnet 5.6 or Fable 5.2 of whether an instruction to check its own work helps an agent. We also found none of whether running the tests before the first change leads to better work.
 - MergeReady-Bench used seven tasks from one project for the four setups, and improved the setups on the same tasks. Its written rules changed more than one thing at a time.
 - The studies are on arXiv, and we did not confirm that any was peer reviewed.
-- Both studies of notes test the authors' own tool. The first ran the same tasks a second time, which favours notes.
-- We found no study of notes kept by hand.
 - None of the pages we read about sessions says to use one session for each issue. The closest is Anthropic's setup with one feature for each session. The Claude Code pages separate unrelated tasks, and do not say when related issues should share a session.
 - The advice on sessions comes from Anthropic and gives no measured comparison. We did not measure the tokens that each choice uses.
 
@@ -70,16 +57,15 @@ How others take an agent through one task, and what is known about sessions, not
 
 Read on 2026-12-25 and 2026-12-26 by research subagents. Another subagent checked these claims against the sources, except those on when to start a new session and on pstack's skills for proving that work is done. The agents that wrote those two parts checked them against the text of the original pages. The parts on `verify` were read on 2026-12-27 and checked in the same way, and so were the three studies of how agents check their work, on 2026-12-28. Boris Cherny's thread was read on X without signing in, so we did not see the replies from other people.
 
-- Anthropic: [building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps), [context engineering for agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and [the AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
-- Claude Code: [best practices](https://code.claude.com/docs/en/best-practices), [`/goal`](https://code.claude.com/docs/en/goal), [memory](https://code.claude.com/docs/en/memory), [hooks](https://code.claude.com/docs/en/hooks), [context window](https://code.claude.com/docs/en/context-window), [costs](https://code.claude.com/docs/en/costs), [prompt caching](https://code.claude.com/docs/en/prompt-caching), [skills](https://code.claude.com/docs/en/skills) and [the skills that a scheduled prompt cannot start](https://code.claude.com/docs/en/scheduled-tasks)
+- Anthropic: [building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) and [context engineering for agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- Claude Code: [best practices](https://code.claude.com/docs/en/best-practices), [`/goal`](https://code.claude.com/docs/en/goal), [memory](https://code.claude.com/docs/en/memory), [context window](https://code.claude.com/docs/en/context-window), [costs](https://code.claude.com/docs/en/costs), [prompt caching](https://code.claude.com/docs/en/prompt-caching), [skills](https://code.claude.com/docs/en/skills) and [the skills that a scheduled prompt cannot start](https://code.claude.com/docs/en/scheduled-tasks)
 - Boris Cherny: [how I use Claude Code today](https://x.com/bcherny/status/2135821781680509089), a thread on X from December 24, 2026, post 4
 - agent-skills: [the build command](https://github.com/addyosmani/agent-skills/blob/main/.claude/commands/build.md) and [performance optimization](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/SKILL.md)
-- pstack: [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [Hillclimb](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md), [the decision log](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md), [prove it works](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md), [creating](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md) and [maintaining](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md) a verification skill, and [the authors' test of it](https://github.com/cursor/plugins/pull/150)
-- Research: [Confucius](https://arxiv.org/abs/2512.10398) and [MemTrace](https://arxiv.org/abs/2610.04838), the two studies of notes
+- pstack: [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [Hillclimb](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md), [prove it works](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md), [creating](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md) and [maintaining](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md) a verification skill, and [the authors' test of it](https://github.com/cursor/plugins/pull/150)
 - Research on checking: [ways to make an agent check its work](https://arxiv.org/html/2610.34577), [MergeReady-Bench](https://arxiv.org/html/2612.02506) and [FeatureArc](https://arxiv.org/html/2610.37434)
 
 ## Used by
 
 - The rule for [one issue in each session](../../../conventions/issues.md#one-issue-in-each-session)
 - [A failure that was there before](../../../conventions/agent-workflow.md#a-failure-that-was-there-before) in `conventions/agent-workflow.md`
-- Step 3.3 and the notes for steps 3.3, 4.3 and 4.5 in [ROADMAP.md](../../../ROADMAP.md)
+- Step 3.3 and the notes for steps 4.3 and 4.5 in [ROADMAP.md](../../../ROADMAP.md)

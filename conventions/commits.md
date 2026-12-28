@@ -74,7 +74,7 @@ Put backticks around code, and around names and values that must match exactly. 
 
 ## Checkpoint commits
 
-Commit after each finished piece of work, when nothing is broken. There are two exceptions: [unfinished work](#unfinished-work) and [a failing test for a bug](#a-failing-test-for-a-bug). In the body, say what was done and why, in one to three sentences. Do not list check results. They belong in CI and the pull request.
+Commit after each finished piece of work, when nothing is broken. There are two exceptions: [unfinished work](#unfinished-work) and [a failing test for a bug](#a-failing-test-for-a-bug). In the body, say what was done and why, in one to three sentences. Do not list check results, except in a [progress note](#unfinished-work). They belong in CI and the pull request.
 
 ```text
 feat: send the password reset email
@@ -103,16 +103,28 @@ Never amend or rebase a commit that has been pushed. Add a new commit instead. A
 
 ### Unfinished work
 
-If you have to stop partway, commit the work with `wip:` in place of the type and scope. Say in the body what is missing or broken.
+If you have to stop partway, commit the work with `wip:` in place of the type and scope. The body is the **progress note**, from which a session that has not seen the conversation goes on. [agent-workflow.md](agent-workflow.md#stopping-with-unfinished-work) says when to write one. Leave out a part with nothing to say:
+
+- **State:** what is done, and what comes next.
+- **Checks:** which commands checked the work and with what result, and what has not been checked.
+- **Doubts:** what is uncertain, and which [attempts failed](agent-workflow.md#failed-attempts).
+- **Waiting:** which answer the work waits for, and from whom.
 
 ```text
 wip: add the password reset page
 
-The page shows the form but does not save the new password yet.
-Stopped because the password rules are not agreed.
+Done: the page shows the form.
+Next: save the new password, then test a link that is too old.
+
+Checked: `mise run test` passes. Nobody has tried the page in a browser.
+Tried: saving with the old `updateUser()` signs the person out. The
+cause is a guess: it also deletes the session.
+Waiting for: @account-name to choose the shortest password length.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 ```
+
+Do not list the changed files, because Git shows them. If you stop just after a finished piece of work, one `wip:` commit for both is enough. If there is nothing to commit, use `git commit --allow-empty`.
 
 To continue, add a new commit. The `wip:` commit can stay, because only the pull request title reaches `main`.
 

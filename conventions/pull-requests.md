@@ -17,7 +17,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 | Section | When | What it says |
 |---|---|---|
 | Summary | Always | Why the change is needed, then what is different as a result. One to three sentences, with no list of files |
-| Tradeoffs | Only when needed | Options you did not take, each choice that you [made by yourself](../AGENTS.md#when-to-ask) and that a person may want to change, or what changed in the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
+| Tradeoffs | Only when needed | Options you did not take, a [failed attempt](agent-workflow.md#failed-attempts) that still matters, each choice that you [made by yourself](../AGENTS.md#when-to-ask) and that a person may want to change, or what changed in the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
 | Risks | Only when needed | What could go wrong after the merge, and when. Never only a rating such as "Low" |
 | Verification | Always | What you checked that CI cannot show, and what you could not check |
 
@@ -85,7 +85,7 @@ Over **400 changed lines**, split the work or explain why not. This is not a cap
 
 ## Drafts
 
-Open a pull request when the work is finished, ready for review. Use a draft only when unfinished work has to be pushed:
+Open a pull request when the work is finished, ready for review. [Pushing unfinished work](agent-workflow.md#stopping-with-unfinished-work) needs none. Use a draft only when unfinished work needs something that only a pull request gives, such as a run of the check on GitHub:
 
 - Commit it as [`wip:`](commits.md#unfinished-work), but give the pull request a normal title.
 - A draft counts towards the [two-day and three-branch limits](branches.md).
