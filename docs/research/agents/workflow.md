@@ -64,7 +64,7 @@ How others take an agent through one task, and what is known about using several
 
 ## Limits of the evidence
 
-- The first ideas came from the maintainer's notes on a talk. We did not find the original, so nothing here relies on it.
+- The first ideas came from the notes of [@vasapolrittideah](https://github.com/vasapolrittideah) on a talk. We did not find the original, so nothing here relies on it.
 - Advice from Anthropic, agent-skills and pstack is experience, not a measured comparison.
 - Cherny's advice is one person's experience, without a measurement, and Cherny works on Claude Code. We did not try `/verify` or a project skill with that name.
 - pstack's authors report that `create-verification-skill` worked in four real repositories. We found no comparison with work done without the skill.

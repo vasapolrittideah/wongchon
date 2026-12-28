@@ -1,6 +1,6 @@
 # ADR-0002: Fix the rules, and leave the way of working to the agent
 
-The maintainer of Wongchon decided this on 2026-12-28, one topic at a time, in [issue #124](https://github.com/vasapolrittideah/wongchon/issues/124).
+[@vasapolrittideah](https://github.com/vasapolrittideah) decided this on 2026-12-28, one topic at a time, in [issue #124](https://github.com/vasapolrittideah/wongchon/issues/124).
 
 ## Context and problem statement
 

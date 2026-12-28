@@ -1,6 +1,6 @@
 # ADR-0001: Adapt the two AI-native SDLC articles to one person
 
-The maintainer of Wongchon decided this on 2026-12-27, one topic at a time, in [issue #115](https://github.com/vasapolrittideah/wongchon/issues/115).
+[@vasapolrittideah](https://github.com/vasapolrittideah) decided this on 2026-12-27, one topic at a time, in [issue #115](https://github.com/vasapolrittideah/wongchon/issues/115).
 
 ## Context and problem statement
 
@@ -34,9 +34,9 @@ The option in bold was chosen.
 
 Wongchon keeps the six stages of the playbook and people's decisions between them. It leaves out what needs several people or a Team or Enterprise plan. It uses fewer documents than the playbook, and deletes them when the work is done.
 
-Two stages have other names than in the playbook: Plan is **Define**, and Test is **Verify**. The maintainer changed them on 2026-12-28, in [issue #119](https://github.com/vasapolrittideah/wongchon/issues/119), because the old names were easy to confuse with `plan.md`, with the tests in the code and with the commit type `test`. The new names did not change what happens in each stage.
+Two stages have other names than in the playbook: Plan is **Define**, and Test is **Verify**. @vasapolrittideah changed them on 2026-12-28, in [issue #119](https://github.com/vasapolrittideah/wongchon/issues/119), because the old names were easy to confuse with `plan.md`, with the tests in the code and with the commit type `test`. The new names did not change what happens in each stage.
 
-The agent's review of a pull request belongs to Verify, while the text of the playbook puts it in Deploy. The maintainer decided this on 2026-12-28, in [issue #134](https://github.com/vasapolrittideah/wongchon/issues/134), and the five rows about review moved to the table for Verify. The reason is in [conventions/handoffs.md](../../conventions/handoffs.md), which says what each stage gives to the next.
+The agent's review of a pull request belongs to Verify, while the text of the playbook puts it in Deploy. @vasapolrittideah decided this on 2026-12-28, in [issue #134](https://github.com/vasapolrittideah/wongchon/issues/134), and the five rows about review moved to the table for Verify. The reason is in [conventions/handoffs.md](../../conventions/handoffs.md), which says what each stage gives to the next.
 
 In the tables below, **Take** means as the article says, **Change** means in another form, **Leave out** means not at all, and **Later** names the step of the [roadmap](../../ROADMAP.md) that decides.
 
