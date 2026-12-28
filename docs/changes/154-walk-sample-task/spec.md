@@ -95,7 +95,7 @@ Only `ROADMAP.md` changes:
 ## Left out on purpose
 
 - **A third agent.** In our own [test with reviews](../../research/pull-requests/code-review.md#what-we-observed), two agents found on average 85% of what three found together. That was a review of changes, not a walk through rules, so it is only a hint.
-- **Vulnerabilities, cloud sessions, work that stops partway and problems that do not give way.** Each has steps of its own, and putting all of them in one story would make it unreal. The coverage names them as not reached.
+- **Vulnerabilities, cloud sessions, work that stops partway and problems that do not give way.** Each has steps of its own, and putting all of them in one story would make it unreal. The coverage names them as not reached. One part is reached after all: the agent stops with a progress note each time it waits for a yes.
 
 ## Concerns
 
