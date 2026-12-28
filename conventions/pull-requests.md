@@ -173,7 +173,7 @@ A decision brief is a short text that a person can decide from without opening t
 - **It fits the last commit of the pull request** when the person gets it. A finding that has been fixed never appears in it as open, not even with a note beside it that says so.
 - The author agent passes the brief on in chat [before the merge](merging.md#who-merges). It changes only two things in it: the [mark for a fix that nobody checked](#marking-a-fix-that-nobody-checked), and the commit in the first line. It changes the commit only after such a mark, or after an [update from `main`](branches.md#updating-from-main) without a conflict once CI has passed.
 - **In a team,** the author agent also posts the brief on the main page of the pull request, because the person who reviews does not see that chat. The posted copy is in the language of the pull request, and changes whenever the brief does. It asks for nothing, so it needs no reply.
-- **For one person who works alone,** the brief is only in the chat, and nothing later may rely on it.
+- **For one person who works alone,** the brief is only in the chat, and nothing after the merge may rely on it.
 
 #### Marking a fix that nobody checked
 

@@ -53,7 +53,7 @@ An agent does not [wait for a yes](../AGENTS.md#when-to-ask) to the title. After
 
 Start from a template. Each one explains its own sections.
 
-- [Bug report](../.github/ISSUE_TEMPLATE/1-bug-report.md): something does not work as agreed.
+- [Bug report](../.github/ISSUE_TEMPLATE/1-bug-report.md): something does not work as agreed. If a merged pull request caused it, the issue also says [what that pull request said about the problem](pull-requests.md#the-humans-review).
 - [Work item](../.github/ISSUE_TEMPLATE/2-work-item.md): any other work.
 
 ### Sources
