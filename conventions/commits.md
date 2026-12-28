@@ -124,7 +124,7 @@ Waiting for: @account-name to choose the shortest password length.
 Co-Authored-By: Claude <noreply@anthropic.com>
 ```
 
-Do not list the changed files, because Git shows them. If there is nothing to commit, use `git commit --allow-empty`.
+Do not list the changed files, because Git shows them. If you stop just after a finished piece of work, one `wip:` commit for both is enough. If there is nothing to commit, use `git commit --allow-empty`.
 
 To continue, add a new commit. The `wip:` commit can stay, because only the pull request title reaches `main`.
 
