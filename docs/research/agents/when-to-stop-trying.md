@@ -53,7 +53,7 @@ The studies do not agree on what the next agent should get.
 **What a person or the next agent needs**
 
 - In the study with obstacles, a model rated 3,149 messages from blocked agents. Nearly all named the obstacle, the help that was needed and the condition for going on. In 35.7%, the agent's own progress was incomplete: what was done, what was left and what had been checked.
-- In 2,172 cases in which one agent took over from another, the full log cut the median number of its actions by 57% to 59%, and notes by 20% to 46%, compared with the repository alone. The full log raised the share of solved tasks with all three models, by 6.1 to 14.9 percentage points. The gain from notes was significant with only one of them.
+- What the full log or notes bring to an agent that takes over from another is in [agents/progress-notes-and-lasting-lessons.md](progress-notes-and-lasting-lessons.md).
 - superpowers has a stuck agent say what it is stuck on, what it has tried and what help it needs.
 - One team at Google declares an incident when a problem is still unsolved after an hour of concentrated work.
 
@@ -79,7 +79,7 @@ Read on 2026-12-28. A research subagent found the pages, and the agent that wrot
 
 - Studies of attempts and length: [repair loops](https://arxiv.org/html/2607.05197), [short Python problems](https://arxiv.org/html/2604.10508), [19 agents](https://arxiv.org/html/2604.02547), [stopping early](https://arxiv.org/html/2610.35971), [tasks of 12 hours](https://arxiv.org/html/2607.05155) and [limits on turns](https://arxiv.org/html/2510.16786)
 - Studies of blocked agents and loops: [obstacles](https://arxiv.org/html/2610.31895) and [loops at one company](https://arxiv.org/html/2602.17037)
-- Studies of a new start: [passing on the edits](https://arxiv.org/html/2608.03222), [handing over to a stronger model](https://arxiv.org/html/2608.24358), [parallel subagents, with new sessions](https://arxiv.org/html/2611.33893) and [taking over from another agent](https://arxiv.org/html/2606.02875)
+- Studies of a new start: [passing on the edits](https://arxiv.org/html/2608.03222), [handing over to a stronger model](https://arxiv.org/html/2608.24358) and [parallel subagents, with new sessions](https://arxiv.org/html/2611.33893)
 - superpowers: [debugging](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md), [fixes after a review](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/references/fix-loop.md) and [the instructions for a subagent](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/implementer-prompt.md)
 - agent-skills: [`/build`](https://github.com/addyosmani/agent-skills/blob/main/.claude/commands/build.md)
 - pstack: [autonomous run](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autonomous-run.md), [Hillclimb](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md) and [never block on the human](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-never-block-on-the-human/SKILL.md)

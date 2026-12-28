@@ -1,6 +1,6 @@
 # Progress notes and lasting lessons
 
-What others write down so that a new session can continue unfinished work, what is known about notes and failed attempts, what happens to work that was not pushed, and how a lesson from one task reaches the documents of a project. Memory that an agent keeps outside the repository is in [agents/memory.md](memory.md).
+What others write down so that a new session can continue unfinished work, what is known about notes, full logs and failed attempts, what happens to work that was not pushed, and how a lesson from one task reaches the documents of a project. Memory that an agent keeps outside the repository is in [agents/memory.md](memory.md).
 
 ## What the sources say
 
@@ -23,7 +23,7 @@ What others write down so that a new session can continue unfinished work, what 
 
 **Whether notes help the next agent**
 
-- Handoff Debt stopped 75 tasks at 181 points and let another agent go on, in 2,172 runs with three models. Compared with only the repository, notes cut the median number of the agent's steps by 20% to 46%. They raised the share of solved tasks significantly for one of the three, by 9.4 and 10.5 percentage points.
+- Handoff Debt stopped 75 tasks at 181 points and let another agent go on, in 2,172 runs with three models. Compared with only the repository, notes cut the median number of the agent's steps by 20% to 46%, and the full log of the agent before it by 57% to 59%. Notes raised the share of solved tasks significantly for one of the three, by 9.4 and 10.5 percentage points. The full log raised it for all three, by 6.1 to 14.9 points.
 - No form of note was best for all three models. The authors saw two ways in which a note did harm: it left out the exact command for a check, or the next agent trusted its interpretation too much.
 - In SWE-Residual, five agents took over wrong work that had been submitted as complete, without notes. On one of two benchmarks they solved 20.6 to 53.5 percentage points less than from a clean start. In 58.9% to 88.2% of their failed runs there, exactly the same tests failed at the end as at the start.
 - One person describes a session in Claude Code whose summary recorded the output of a stopped command as confirmed.
@@ -74,5 +74,6 @@ Read on 2026-12-28 by a research subagent. We then compared the numbers of the s
 
 ## Used by
 
+- [When a problem does not give way](../../../conventions/agent-workflow.md#when-a-problem-does-not-give-way) in `conventions/agent-workflow.md`, for the full log
 - [Stopping with unfinished work](../../../conventions/agent-workflow.md#stopping-with-unfinished-work), [continuing it](../../../conventions/agent-workflow.md#continuing-unfinished-work) and [lasting lessons](../../../conventions/agent-workflow.md#lasting-lessons) in `conventions/agent-workflow.md`
 - [Unfinished work](../../../conventions/commits.md#unfinished-work) in `conventions/commits.md`

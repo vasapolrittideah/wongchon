@@ -143,7 +143,7 @@ Each time you stop while the work on the issue is not finished, do this before y
 
 ### Failed attempts
 
-- **While a problem is open,** the note names every failed attempt at it. Once it is solved, name only an attempt that the next agent would probably repeat.
+- **While a problem is open,** the note names every failed attempt at it. It also says [how far the count is](#when-a-problem-does-not-give-way) and whether the new agent has already tried. Once it is solved, name only an attempt that the next agent would probably repeat.
 - Say what you tried and what you saw. Call a cause that you did not prove a guess.
 - Repeat what still matters from the note before, because the next session starts from the last one.
 - **When the work is done,** put an attempt under [Tradeoffs](pull-requests.md#description) only if a person needs it for the decision or later work would probably repeat it. The others stay in the old commits.
