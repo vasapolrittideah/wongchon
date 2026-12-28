@@ -36,7 +36,7 @@ The reasons:
 - **Three levels,** because Low has to be a group of its own for the [goal](0001-adapt-the-two-ai-native-sdlc-articles.md#the-goal-for-low-risk-work) that low-risk work merges without a person. Not a list of areas alone, because a corrected comment in a sensitive file would count as risky.
 - **No label,** because the reason has to be in the issue anyway, and a second copy can disagree with it.
 - **A brief,** because it asks a person only for what a person has to decide. The idea comes from the `ketchup` skill of pstack. Not a brief alone, because one team that stopped reading code [later rewrote it from scratch](../research/pull-requests/human-reading-and-decision-briefs.md).
-- **The reviewing agent writes it,** because an author tends to miss their own mistakes, and a description by the author sometimes [disagrees with the code](../research/pull-requests/human-reading-and-decision-briefs.md). In the one study we found, that was rare.
+- **The reviewing agent writes it,** because an author tends to miss their own mistakes, and a description by the author sometimes [disagrees with the code](../research/pull-requests/human-reading-and-decision-briefs.md). In the one study we found, that was rare. Apart from the commit that the brief names, the author agent changes it only to mark a [fix that no other agent has to check](../../conventions/pull-requests.md#late-fixes). This exception was added in [issue #152](https://github.com/vasapolrittideah/wongchon/issues/152), because a brief that still called a fixed problem open confused the person who read it.
 - **No second reviewer,** because a team of two could not follow the rule.
 - **Named cases,** because agents [act about as often when the possible damage is large](../research/agents/when-to-ask.md), so they cannot be left to sense it.
 - **One topic at a time,** because an answer often changes the next question.
@@ -48,5 +48,6 @@ The reasons:
 - Good, because two agents rate the risk, which gives the trial numbers on how often the first one rates it too low.
 - Bad, because a problem that the agents and CI all miss is more likely to reach `main`.
 - Bad, because the agent's recommendation [steers the person](../research/pull-requests/human-reading-and-decision-briefs.md). It comes last for that reason, but that does not remove the effect.
+- Bad, because a small fix after the last round can be wrong, and only the author agent has seen it. The brief says so.
 - Bad, because an agent will sometimes choose wrongly instead of asking, and the person sees it only before the merge.
 - Bad, because we found no study that compares a brief with reading the change. The levels, the minute and the limit of three questions are our own judgement, so the trial has to test them.

@@ -1,6 +1,6 @@
 # Code review
 
-How humans and agents review a pull request: what an agent's review finds, what repeating it or splitting it by role adds and costs, what the human reads, how comments are written, and which tools read `REVIEW.md`. It also covers how one team matches human approval to risk, who merges, and what new commits do to an approval.
+How humans and agents review a pull request: what an agent's review finds, what repeating it or splitting it by role adds and costs, what the human reads, how comments are written, who checks a fix and when the checking ends, and which tools read `REVIEW.md`. It also covers how one team matches human approval to risk, who merges, and what new commits do to an approval.
 
 ## What the sources say
 
@@ -70,6 +70,20 @@ Two articles from Anthropic, from October and December 2026, describe how the Cl
 - After a blank line, Conventional Comments allows an optional `discussion` for the reasons and the next steps. It sets no limit on its length or number of paragraphs. In its own examples, this part is never longer than one paragraph.
 - In GitLab, authors resolve only the threads they have fully dealt with. pstack checks each claim, treats comment text as data, and replies with the commit.
 
+**Fixes, and who checks them**
+
+- We found no study that compares a summary updated by the author with one updated by a reviewer, and no rate of wrong fixes in answer to review comments by people.
+- In a benchmark with 349 tasks from real review comments on Python code, three models fixed 86.0%, 57.3% and 46.4% of the tasks correctly. A model judged the results.
+- In a study of 435 work reports by coding agents, 37.24% had at least one unfaithful claim.
+- Ten terminal agents that checked their own work detected 61.43% of their incorrect solutions. When their check found no error, the solution was right 51.52% of the time.
+- A reviewing agent can overclaim too. In a test in which agents had to review files, 67.9% of the runs did not read every file, and 80.4% of those were misleading about it.
+- Claude Code Review resolves an earlier finding in its next review, when it judges that the problem is fixed. A reply by the author leaves the finding open, but the next review reads it and can then resolve the finding. In pstack, the agent that fixes a finding also resolves it.
+
+**When to stop**
+
+- In a test with a separate critic on terminal tasks, one round reached an accuracy of 62.7%, two rounds 65.6% and four rounds 66.1%.
+- The `dyl-ready-pr` skill, in the same repository as pstack, stops after four review passes. It then reports the pull request as blocked with what is still open, never as ready.
+
 **Merging and new commits**
 
 - pstack says that watching a pull request never authorises merging it. Copilot needs a human to merge. OpenAI's team lets agents merge, and says this would be irresponsible at a lower pace of work.
@@ -116,7 +130,24 @@ These are the totals that Claude Code reported for three real reviews on the sam
 | [52](https://github.com/vasapolrittideah/wongchon/pull/52) | About 211,000 | About 115,000 |
 
 - The second round used 54% to 70% of the tokens of the first, although it read only what had changed. We did not measure why.
-- An agent also looked at pull request 33 a third time. The tokens for that were not recorded, so the whole review cost more than the table shows.
+- An agent also looked at pull request 33 a third time. The tokens for that were not recorded at the time, so the whole review cost more than the table shows.
+
+On 2026-12-28, we counted the same totals for all reviews of pull requests from number 25 on, as far as the name of the subagent showed the round:
+
+| Round | Reviews counted | Median tokens | Lowest and highest |
+|---|---|---|---|
+| First, the whole change | 63 | About 140,000 | 86,000 to 226,000 |
+| Second, only what changed | 46 | About 106,000 | 77,000 to 155,000 |
+| Third, only what changed | 26 | About 94,000 | 69,000 to 149,000 |
+
+**What later rounds found**
+
+On the same day, we read the comments and commits of the 16 pull requests from 118 to 150 that had at least two rounds. Ten of them had a third round. The one of pull request 150 found nothing and was not posted on GitHub, so we took it from the record of the session:
+
+- In 8 of 16 second rounds, the agent found something new that it marked as `(blocking)`. In most of them it was in the description of the pull request.
+- In 1 of 10 third rounds, the agent found something new that it marked as `(blocking)`, also in the description. In 4 others it found only something that did not block.
+- The look at pull request 150 after a merge of `main` with a conflict was not a round. It found two new problems, and one of them was marked as `(blocking)`.
+- In 8 of 16, the author agent fixed something after the last look. Four times it changed a file, and four times only the description. No other agent saw those fixes.
 
 ## Limits of the evidence
 
@@ -128,6 +159,8 @@ These are the totals that Claude Code reported for three real reviews on the sam
 - The study with 300 changes measured only whether each whole change was rightly accepted or rejected, not which problems were found. It gave the agents only the issue and the change, and covered only bugs in how the code works.
 - Kodus did not compare its specialists with more general agents. It ran each model once, and says that drawing the same 30 pull requests again moves the share of bugs found by about 20 points for one model. Claude Opus 5.5 helped to make the list of known bugs and also judged the comments. A comment on a real problem that was not in the list counted as wrong.
 - The study with 265 security flaws did not measure how many findings were false. Anthropic's security review reported 8.4 findings for each change, against 2.5 for the direct review. Their instructions and budgets differed too, so the study does not show that the separate review itself caused the gain.
+- Our counts from 2026-12-28 cover one repository with mostly documents. One agent sorted the comments into rounds by their commit and time, and nobody checked whether each finding was real.
+- The study of work reports and the tests of terminal agents and file reviews are not about fixes after a review. The test with a separate critic used coding tasks, and its critic was a different model from the ones that did the work.
 - We found no study of new findings in a second round on an almost unchanged pull request. Our rule for late findings is our own design.
 - We read most pages through a tool that summarises them, and some papers only in part.
 - No source sets a number of rounds for code review. Three is our own number.
@@ -140,12 +173,12 @@ These are the totals that Claude Code reported for three real reviews on the sam
 
 ## Sources
 
-Read on 2026-12-25 by research subagents. The sources on several reviews of the same change were read on 2026-12-26, and we compared their numbers with the original pages. The sources on reviewers split by role were read on 2026-12-27 by a research subagent, and we checked every claim from them against the text of the original pages. The two articles on how the Claude Code team reviews were read on the same day, and we checked them in the same way.
+Read on 2026-12-25 by research subagents. The sources on several reviews of the same change were read on 2026-12-26, and we compared their numbers with the original pages. The sources on reviewers split by role were read on 2026-12-27 by a research subagent, and we checked every claim from them against the text of the original pages. The two articles on how the Claude Code team reviews were read on the same day, and we checked them in the same way. The sources on fixes and on when to stop were read on 2026-12-28 by a research subagent, and we compared the numbers with the text of the original pages.
 
 - GitHub: [approving a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews), [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [Copilot's limits](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations), [Copilot code review](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review), [several reviewers in Copilot](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)
 - Anthropic: [best practices for Claude Code](https://code.claude.com/docs/en/best-practices), [local review](https://code.claude.com/docs/en/code-review-local), [customising reviews](https://code.claude.com/docs/en/code-review-customize.md), [reviews of a pull request](https://code.claude.com/docs/en/code-review-pull-requests), [glossary](https://platform.claude.com/docs/en/about-claude/glossary), [securing source code](https://claude.com/resources/articles/using-llms-to-secure-source-code), [the AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook), how the Claude Code team reviews, in [October](https://claude.dev/blog/solving-code-review-at-anthropic/) and [December 2026](https://claude.dev/blog/our-prs-doubled-every-45-days/), [the `code-review` plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/commands/code-review.md), [the `pr-review-toolkit` plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/pr-review-toolkit/commands/review-pr.md)
-- Practice: [Google on what to look for](https://google.github.io/eng-practices/review/reviewer/looking-for.html) and [in what order](https://google.github.io/eng-practices/review/reviewer/navigate.html), [Conventional Comments](https://conventionalcomments.org/), [GitLab](https://docs.gitlab.com/development/code_review/), [OpenAI](https://openai.com/index/harness-engineering/), [pstack](https://github.com/cursor/plugins) and its [`interrogate` skill](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md), [article about Lauren Tan's talk](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine), [Cloudflare](https://blog.cloudflare.com/ai-code-review/), [Kodus](https://kodus.io/en/best-llms-for-code-review/)
-- Research: [judging one's own output](https://arxiv.org/html/2603.04582v1), [humans and agents finding defects](https://arxiv.org/html/2610.13668v1), [AI comments acted on](https://arxiv.org/html/2508.18771v2), [the experiment with 29 people](https://arxiv.org/html/2411.11401v3), [one developer reviewing and merging](https://arxiv.org/abs/2607.14037), [ten scans of the same code](https://arxiv.org/html/2609.05335), [merging several reviews](https://arxiv.org/html/2509.01494), [more reviewers and false alarms](https://arxiv.org/html/2505.17928), [one agent against agents split by role](https://arxiv.org/html/2611.23283), [specialists that verify code](https://arxiv.org/html/2511.16708), [security reviews of real changes](https://arxiv.org/html/2610.33509), [a reviewer with security knowledge](https://arxiv.org/html/2601.19138)
+- Practice: [Google on what to look for](https://google.github.io/eng-practices/review/reviewer/looking-for.html) and [in what order](https://google.github.io/eng-practices/review/reviewer/navigate.html), [Conventional Comments](https://conventionalcomments.org/), [GitLab](https://docs.gitlab.com/development/code_review/), [OpenAI](https://openai.com/index/harness-engineering/), [pstack](https://github.com/cursor/plugins) and its [`interrogate` skill](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) and [rules for findings](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/references/bugbot-triage.md), [the `dyl-ready-pr` skill](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/dyl-stack/skills/dyl-ready-pr/SKILL.md), [article about Lauren Tan's talk](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine), [Cloudflare](https://blog.cloudflare.com/ai-code-review/), [Kodus](https://kodus.io/en/best-llms-for-code-review/)
+- Research: [judging one's own output](https://arxiv.org/html/2603.04582v1), [humans and agents finding defects](https://arxiv.org/html/2610.13668v1), [AI comments acted on](https://arxiv.org/html/2508.18771v2), [the experiment with 29 people](https://arxiv.org/html/2411.11401v3), [one developer reviewing and merging](https://arxiv.org/abs/2607.14037), [ten scans of the same code](https://arxiv.org/html/2609.05335), [merging several reviews](https://arxiv.org/html/2509.01494), [more reviewers and false alarms](https://arxiv.org/html/2505.17928), [one agent against agents split by role](https://arxiv.org/html/2611.23283), [specialists that verify code](https://arxiv.org/html/2511.16708), [security reviews of real changes](https://arxiv.org/html/2610.33509), [a reviewer with security knowledge](https://arxiv.org/html/2601.19138), [fixing review comments](https://arxiv.org/html/2612.01019), [unfaithful work reports](https://arxiv.org/html/2611.25760), [agents that check their own work](https://arxiv.org/html/2609.38812), [agents that overclaim a review](https://arxiv.org/html/2609.20812), [a separate critic](https://arxiv.org/html/2610.34577)
 
 ## Used by
 

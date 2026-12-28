@@ -48,7 +48,7 @@ You are responsible for the whole issue, including what a subagent writes.
 **Use a subagent for these jobs:**
 
 - Research on [outside facts](../AGENTS.md#how-to-work).
-- Each round of the [agent's review](pull-requests.md#the-agents-review).
+- Each round of the [agent's review](pull-requests.md#the-agents-review), and each look at new commits or check of [late fixes](pull-requests.md#late-fixes) that the rules ask for.
 - The attempt by a new agent [after three failed attempts at a problem](#after-three-attempts).
 
 **Only one agent at a time changes files for an issue.** While a subagent works on a task that changes files, do not change any for that issue yourself, and do not give another agent such a task.

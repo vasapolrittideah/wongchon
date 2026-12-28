@@ -63,7 +63,7 @@ When the human has asked for a piece of work or agreed to it, carry it through u
 - Create the branch and its worktree, commit and push.
 - Open the pull request when the work is finished.
 - Settle an open choice that is not on the second list, and correct `spec.md` or `plan.md` when the work differs from it in a way that is not on that list. Name each one under [Tradeoffs](conventions/pull-requests.md#description) in the pull request, because the [decision brief](conventions/pull-requests.md#the-decision-brief) takes them from there.
-- Run every round of the [agent's review](conventions/pull-requests.md#the-agents-review), post the findings, fix them and reply. What is left after the last round, and a disagreement about something that blocks the merge, go in the decision brief. The human decides them there.
+- Run every round of the [agent's review](conventions/pull-requests.md#the-agents-review), post the findings, fix them and reply. Have a [late fix](conventions/pull-requests.md#late-fixes) checked where the rules ask for it. What is left after that, and a disagreement about something that blocks the merge, go in the decision brief. The human decides them there.
 - Set the status of the issue, [tick its acceptance criteria](conventions/issues.md#ticking-the-acceptance-criteria), update the branch from `main`, and clean up after a merge.
 
 Before each push, and before posting an issue, a pull request or a comment, read the text for secrets, names and other private information. The scan for secrets does not find names, and [does not read what you post](conventions/secrets.md).
