@@ -1,5 +1,4 @@
 Closes #
-
 <!-- If this change was built from a spec.md, replace this comment with a link to it. See conventions/pull-requests.md. -->
 
 ## Summary
