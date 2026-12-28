@@ -2,6 +2,8 @@
 
 This is the spec for [issue #154](https://github.com/vasapolrittideah/wongchon/issues/154), which says why the work is done, what a person has decided so far, and which criteria it must meet.
 
+@vasapolrittideah accepted this spec on 2026-12-28.
+
 ## Requirements
 
 1. Two new agents each take the same sample task from Define to Maintain on paper, and the bug that follows from Maintain back to Define and to its own merge.
