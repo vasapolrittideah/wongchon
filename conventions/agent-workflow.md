@@ -91,7 +91,7 @@ Each time you stop while the work on the issue is not finished, do this before y
 
 1. Put what a person has decided where it belongs, if it is not there yet: in `spec.md`, or in the issue if the work has no `spec.md`.
 2. Commit the work with a [progress note](commits.md#unfinished-work). This includes a `spec.md` or `plan.md` that waits for a yes.
-3. Push the branch. This needs no draft pull request. If the name of the branch has no issue number, as in some [cloud sessions](cloud-sessions.md#pull-requests), write the name at the end of the issue.
+3. Push the branch. This needs no draft pull request. If the name of the branch has no issue number, as in some [cloud sessions](cloud-sessions.md#pull-requests), add the name to the description of the issue, above the closing line.
 
 - **If nothing is new** since the last note, do nothing.
 - **If a person said not to push yet,** follow that, and say in chat that the work is only on this computer.
@@ -109,7 +109,7 @@ Each time you stop while the work on the issue is not finished, do this before y
 
 When a person asks you to go on with an issue, the status `In progress` does not stop you.
 
-1. Find the branch by the number of the issue, with `git fetch origin` and `git branch -a --list '*/42-*'`. If there is none, look for a name in the issue. [Enter its worktree](branches.md#starting) and get its newest commits.
+1. Find the branch by the number of the issue, with `git fetch origin` and `git branch -a --list '*/42-*'`. If there is none, look for a name in the description of the issue. [Enter its worktree](branches.md#starting) and get its newest commits.
 2. Read the issue, the commits of the branch from the last one back, and `spec.md`, `plan.md` and the pull request if they exist:
 
    ```bash
