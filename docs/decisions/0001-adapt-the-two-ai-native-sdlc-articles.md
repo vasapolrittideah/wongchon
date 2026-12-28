@@ -34,6 +34,8 @@ The option in bold was chosen.
 
 Wongchon keeps the six stages of the playbook and people's decisions between them. It leaves out what needs several people or a Team or Enterprise plan. It uses fewer documents than the playbook, and deletes them when the work is done.
 
+Two stages have other names than in the playbook: Plan is **Define**, and Test is **Verify**. The maintainer changed them on 2026-12-28, in [issue #119](https://github.com/vasapolrittideah/wongchon/issues/119), because the old names were easy to confuse with `plan.md`, with the tests in the code and with the commit type `test`. What happens in each stage did not change.
+
 In the tables below, **Take** means as the article says, **Change** means in another form, **Leave out** means not at all, and **Later** names the step of the [roadmap](../../ROADMAP.md) that decides.
 
 ### Where the two articles disagree
@@ -98,7 +100,7 @@ Most of this moves in the pull request that builds each part. The last one goes 
 
 **Why:** in a study of specs that were kept, [code and tests changed together while the spec stayed behind](../research/documents/requirements-after-a-merge.md). Agents tend to follow a document that is out of date. The playbook commits these files, and we found nothing in it on what happens to them later, so the deletion is our own design.
 
-### Plan and Design
+### Define and Design
 
 | Practice | Choice | What Wongchon does |
 |---|---|---|
@@ -161,7 +163,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 
 **Why auto mode for all work:** a change on a branch can be undone. High-risk work already has a plan that a person approved, a person who reads every line and a person who decides the merge. What agents may do [without asking](../../AGENTS.md#when-to-ask), such as pushing their own branch, stays allowed.
 
-### Test and evals
+### Verify and evals
 
 | Practice | Choice | What Wongchon does |
 |---|---|---|
