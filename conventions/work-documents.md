@@ -4,7 +4,7 @@
 
 ## Where they live
 
-Keep all documents of one piece of work in one folder, `docs/active-work/<issue-number>-<short-description>/`, such as `docs/active-work/42-reset-password-link/`. For large work, use the number of the parent issue.
+Keep all documents of one piece of work in one folder, `docs/changes/<issue-number>-<short-description>/`, such as `docs/changes/42-reset-password-link/`. For large work, use the number of the parent issue.
 
 | Document | Holds | Place | Deleted |
 |---|---|---|---|
