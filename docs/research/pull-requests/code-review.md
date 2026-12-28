@@ -101,7 +101,7 @@ Eight of the 29 were marked `(blocking)` by at least one agent or by the origina
 | Three | 100%, because their results are the baseline | 100% | About 510,000 |
 
 - All three missed two real problems that the original review of pull request 25 had found. Two of them had even said that one of the wrong statements was correct.
-- All three agents found five of the eight, but all three marked only two as `(blocking)`. They agreed less on how serious a problem is than on whether it exists.
+- All three agents found five of the eight, but all three marked only two as `(blocking)`. They agreed less on how serious a problem is than on whether it exists. The eight problems are in [pull-requests/severity-of-findings.md](severity-of-findings.md#what-we-observed).
 - We saw no finding that was clearly false, but did not confirm three of them in their sources.
 - The smallest change used the most tokens, 206,000 to 245,000 for each agent. It was about research, and the agents opened many outside sources, which is probably why.
 
@@ -151,6 +151,6 @@ Read on 2026-12-25 by research subagents. The sources on several reviews of the 
 
 - The [review rules](../../../conventions/pull-requests.md#review) in `conventions/pull-requests.md`
 - [REVIEW.md](../../../REVIEW.md)
-- The notes for steps 3.2, 4.3 and 6.2 in [ROADMAP.md](../../../ROADMAP.md)
+- The notes for steps 4.3 and 6.2 in [ROADMAP.md](../../../ROADMAP.md)
 - [Who merges](../../../conventions/merging.md#who-merges) in `conventions/merging.md`
 - [conventions/vulnerability-reports.md](../../../conventions/vulnerability-reports.md#when-we-find-one-ourselves)

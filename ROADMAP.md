@@ -2,7 +2,7 @@
 
 This is a living plan. When work on one step shows that something is missing or in the wrong place, propose the change, say why, and update this file once it is agreed.
 
-**Current step:** 3.2
+**Current step:** 3.3
 
 Phase, step, stage and other terms are defined in the [glossary](GLOSSARY.md).
 
@@ -41,7 +41,7 @@ These rules come first because all later work depends on them.
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
 | 3.1 | Stages | The six stages of Anthropic's [AI-native SDLC playbook](docs/research/agents/ai-native-sdlc.md) adapted to solo developers and small teams, with [handoffs](conventions/handoffs.md) | Done |
-| 3.2 | Human checkpoints | Where a human must decide, based on the [risk level](conventions/issues.md#risk-level), with a [decision brief](conventions/pull-requests.md#the-decision-brief) in place of the whole diff. The reasons are in [ADR-0005](docs/decisions/0005-let-a-person-decide-from-a-brief.md) | In progress |
+| 3.2 | Human checkpoints | Where a human must decide, based on the [risk level](conventions/issues.md#risk-level), with a [decision brief](conventions/pull-requests.md#the-decision-brief) in place of the whole diff. The reasons are in [ADR-0005](docs/decisions/0005-let-a-person-decide-from-a-brief.md). Clearer criteria for [which findings block a merge](REVIEW.md#comments) | Done |
 | 3.3 | Agent workflow | The steps an agent follows for one issue, from start to finish, including when it stops and asks | Not started |
 | 3.4 | Sample task | One task walked through the whole cycle on paper | Not started |
 
@@ -99,7 +99,6 @@ Create each document when its condition is met, not before. Then remove its row.
 ## Notes for later steps
 
 - **All steps:** [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md) says what Wongchon takes from the two articles that it is founded on. Start from it. The notes below name what it leaves to each step. Judge every option by the [principles](docs/principles.md).
-- **3.2:** decide whether [REVIEW.md](REVIEW.md#comments) needs clearer criteria for which findings block a merge. In [our test](docs/research/pull-requests/code-review.md#what-we-observed), agents agreed less on how serious a problem is than on whether it exists.
 - **3.3:** the Git and GitHub rules cover the start and the end of a task. Decide what happens in between: how the agent studies the issue and the code, and how it checks its work. A human approves the plan only for high risk, as [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#human-approval-and-risk) says. The agent also has to read the tests and the related issues before it changes a feature that exists, because no spec is kept. See [agents/workflow.md](docs/research/agents/workflow.md).
 - **3.3:** decide when an agent stops trying and asks. Compare a number of failed attempts, a time limit and no progress on a measured result.
 - **3.3:** decide whether to record attempts that failed, and where. Compare a note for each issue, the pull request and one permanent file such as `NOTES.md`, which can go out of date and repeat the pull request or a decision record. Decide too how lasting lessons move into the documents.
@@ -165,6 +164,7 @@ Create each document when its condition is met, not before. Then remove its row.
 - **6.2:** build the evals of the review from problems found in the trial, with some changes that have no problem. Decide how many cases are enough. Consider `/eval-builder`, which was in beta when we looked.
 - **6.2:** test the sizes of work in [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#sizes-of-work-and-their-documents), and count how often an agent misses the reason for something, or something left out on purpose, because no spec is kept. If it does so often, add a short file for each feature.
 - **6.2:** test our starting values: two days per branch, three open branches, 400 changed lines per pull request, one reviewing agent and three rounds of agent review. Compare the important problems that each round finds, and that a second agent would add, with the tokens they use. See [our first test and the tokens in each round](docs/research/pull-requests/code-review.md#what-we-observed).
+- **6.2:** test whether agents that review the same pull request agree on which findings [block the merge](REVIEW.md#comments), and compare their labels with the decision of a person. We tested the wording only on a list of problems, not in whole reviews. See [pull-requests/severity-of-findings.md](docs/research/pull-requests/severity-of-findings.md#what-we-observed).
 - **6.2:** decide whether to split the agent's review by role. Compare four setups on the same pull requests: one general agent, one general agent with a security agent only for risky changes, two general agents, and three agents that check the description, the code and the security. Count the important problems found, the false alarms and the tokens. Decide too whether roles may overlap, with duplicates merged before posting, or must not. The evidence is thin and does not favour a split at the same cost. See [pull-requests/code-review.md](docs/research/pull-requests/code-review.md).
 - **6.2:** decide whether to compare results with and without our rules, taking away one at a time, and whether to repeat this when a new model comes out. Measure how easy the work is to review and how consistent it is, not only whether the task succeeds. See [agents/rules-and-strong-models.md](docs/research/agents/rules-and-strong-models.md).
 - **6.2:** consider the issues and pull requests of this repository, made before there was a plugin, as a starting point for comparison. Most of them change documents, so they may say little about work on code.
