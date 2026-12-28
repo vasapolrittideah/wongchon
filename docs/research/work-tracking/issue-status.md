@@ -7,6 +7,7 @@ How GitHub's issue statuses work, when GitHub changes one by itself, and how oth
 **GitHub's issue statuses**
 
 - They have been in public preview since 23 November 2026. The values are fixed: Draft, Backlog, Todo, In progress, In review, Done, Not planned and Duplicate.
+- `Draft` came on 21 December 2026. GitHub describes it for an issue that is still being refined, so that others know not to pick it up yet. It says that agents can create draft issues for a person to review before the work begins. Boards collapse its column.
 - We found no limit by plan and no way to turn them off. A user reports the same.
 - GitHub changes the status by itself in these cases:
 
@@ -67,4 +68,4 @@ Boards that show these statuses are in [work-tracking/projects-and-boards.md](pr
 ## Used by
 
 - The status rules in [conventions/issues.md](../../../conventions/issues.md#status)
-- The note on issues that are ready for an agent, for step 3.2 in [ROADMAP.md](../../../ROADMAP.md)
+- [Starting on an issue](../../../conventions/issues.md#starting-on-an-issue) in `conventions/issues.md`, and the note for Phase 8 in [ROADMAP.md](../../../ROADMAP.md)

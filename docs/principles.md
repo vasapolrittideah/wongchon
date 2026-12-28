@@ -75,7 +75,7 @@ So far, one value meets all three:
 
 Other numbers do not pass. For example, a pull request of more than [400 changed lines](../conventions/pull-requests.md#size) is allowed if the author explains why it was not split, so nobody has to break that rule.
 
-**Facts about a project are not adjustments.** Every project fills in things such as its commit scopes and the linters for its languages. They do not change a rule.
+**Facts about a project are not adjustments.** Every project fills in things such as its commit scopes, the linters for its languages and the areas that are [sensitive](../conventions/issues.md#risk-level) in it. They do not change a rule. A sensitive area can only raise the risk level of a change.
 
 **Why:** a team of five cannot work with three branches, so a fixed limit would make it break the rule. The list starts short because a value is easier to add than to take away. The limit of three for each person is a guess that extends the limit for one person.
 

@@ -42,7 +42,7 @@ In the tables below, **Take** means as the article says, **Change** means in ano
 
 ### Where the two articles disagree
 
-- **Human approval:** Wongchon follows the playbook. A person decides every merge. From the second article it takes risk levels, which say how closely the person reads. Its lighter approval stays a [goal](#the-goal-for-low-risk-work).
+- **Human approval:** Wongchon follows the playbook. A person decides every merge. From the second article it takes risk levels, which say what the person [reads](0005-let-a-person-decide-from-a-brief.md). Its lighter approval stays a [goal](#the-goal-for-low-risk-work).
 - **Design documents:** Wongchon follows neither fully. Work that needs design gets a `spec.md`, as in the playbook. Work that does not gets none, and no spec is kept after the work.
 
 They stress different things on four other points:
@@ -121,17 +121,16 @@ Most of this moves in the pull request that builds each part. The last one goes 
 
 | Practice | Choice | What Wongchon does |
 |---|---|---|
-| Risk levels for changes | Take | The size decides the documents, and the risk decides how closely a person reads. Names and criteria: Step 3.2 |
+| Risk levels for changes | Take | The size decides the documents, and the risk decides what a person approves and reads. Names and criteria: [ADR-0005](0005-let-a-person-decide-from-a-brief.md) |
 | A senior engineer and the person responsible for controls sort the changes | Change | The agent proposes the level with the reason, and a person can change it |
-| The same change can have another risk in another codebase | Take | Step 3.2 |
+| The same change can have another risk in another codebase | Take | [ADR-0005](0005-let-a-person-decide-from-a-brief.md) |
 | A person accepts the plan | Change | Only for high risk. Otherwise the agent tells the person the plan in chat and goes on |
 | The agent that wrote the code cannot approve it | Take | Our rule is stricter: [no agent's review is an approval](../../conventions/pull-requests.md#review) |
 | Separate roles, from product owner to release manager | Change | One person can hold all of them |
 | Claude Approvals decides who must approve | Leave out | Needs a Team or Enterprise plan and is in beta |
 
 - The agent waits for the person after writing `intent.md` and `spec.md`.
-- It always stops and asks if the plan differs from the spec, whatever the risk.
-- For high-risk work, it also asks again before it departs from the plan that the person approved.
+- When it asks again because the work departs from the spec, or from a high-risk plan that the person approved: [ADR-0005](0005-let-a-person-decide-from-a-brief.md).
 - High-risk work that is small has no `plan.md`. The agent sums up its approach in chat and waits.
 
 #### The goal for low-risk work
@@ -149,7 +148,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | Practice | Choice | What Wongchon does |
 |---|---|---|
 | Start in plan mode and commit `plan.md` | Change | Only for medium and large work, and the file never reaches `main` |
-| Update `plan.md` in the same commit when the work departs from it | Take | The agent stops and asks first if the work would depart from the spec, or from a high-risk plan that a person approved |
+| Update `plan.md` in the same commit when the work departs from it | Take | When the agent asks first: [ADR-0005](0005-let-a-person-decide-from-a-brief.md) |
 | Ask what could break, what is riskiest and which options were left out. The plan is ready when someone who never saw the conversation could follow it | Later | Step 4.2 decides where the answers go, such as `spec.md` or the chat, and when a plan is ready. `plan.md` still holds only the plan |
 | Auto mode for routine work only | Change | Allowed for all work, but not required. A command that affects production, real data or the work of others always asks first |
 | `CLAUDE.md` of less than a page | Change | Short, with links to the details, and no fixed length, because the [evidence on length conflicts](../research/agents/rules-and-strong-models.md) |
@@ -163,7 +162,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | Split parallel work by files, and run tasks that share files one after another | Take | With Blocked by between the sub-issues |
 | Subagents for jobs that come back | Take | For research and checking. Other uses: Step 3.3 |
 
-**Why auto mode for all work:** a change on a branch can be undone. High-risk work already has a plan that a person approved, a person who reads every line and a person who decides the merge. What agents may do [without asking](../../AGENTS.md#when-to-ask), such as pushing their own branch, stays allowed.
+**Why auto mode for all work:** a change on a branch can be undone. High-risk work already has a plan that a person approved and a person who decides the merge. What that person reads is in [ADR-0005](0005-let-a-person-decide-from-a-brief.md). What agents may do [without asking](../../AGENTS.md#when-to-ask), such as pushing their own branch, stays allowed.
 
 ### Verify and evals
 
