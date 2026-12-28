@@ -41,3 +41,7 @@ Wongchon will be tested on a trial project before any real project depends on it
 | [docs/principles.md](docs/principles.md) | The principles behind the rules, what adopters may adjust, and what Wongchon does not cover |
 | [docs/decisions/](docs/decisions/) | What we chose and why, one file per decision |
 | [docs/research/](docs/research/) | What outside sources say, with one folder per subject |
+
+## Licence
+
+Wongchon has the [MIT-0 licence](LICENSE). You may use, change and pass it on, also in a private or commercial project, and you do not have to keep our copyright notice. Material from other projects keeps its own licence, such as the files in [schemas/](schemas/). [ADR-0004](docs/decisions/0004-use-mit-0-as-the-licence.md) says why we chose it.

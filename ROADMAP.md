@@ -2,7 +2,7 @@
 
 This is a living plan. When work on one step shows that something is missing or in the wrong place, propose the change, say why, and update this file once it is agreed.
 
-**Current step:** 2.3
+**Current step:** 3.1
 
 Phase, step, stage and other terms are defined in the [glossary](GLOSSARY.md).
 
@@ -34,7 +34,7 @@ These rules come first because all later work depends on them.
 |---|---|---|---|
 | 2.1 | Source articles | [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md), on what Wongchon takes from the two [articles that it is founded on](docs/research/agents/ai-native-sdlc.md), what it changes and what it leaves out | Done |
 | 2.2 | Principles and scope | [Principles, adjustable values and scope](docs/principles.md) of Wongchon, with the reasons in [ADR-0002](docs/decisions/0002-fix-the-rules-and-free-the-way-of-working.md) | Done |
-| 2.3 | Similar tools | [ADR-0003](docs/decisions/0003-adapt-parts-of-agent-skills.md), on adapting parts of agent-skills without depending on it, the rule for replaced decision records in [AGENTS.md](AGENTS.md#documents), and a licence for Wongchon | In progress |
+| 2.3 | Similar tools | [ADR-0003](docs/decisions/0003-adapt-parts-of-agent-skills.md), on adapting parts of agent-skills without depending on it, the rule for replaced decision records in [AGENTS.md](AGENTS.md#documents), and the MIT-0 [licence](LICENSE), with the reasons in [ADR-0004](docs/decisions/0004-use-mit-0-as-the-licence.md) | Done |
 
 ## Phase 3: The cycle
 
@@ -90,16 +90,15 @@ Create each document when its condition is met, not before. Then remove its row.
 
 | Document | Create it when | Expected |
 |---|---|---|
-| `LICENSE` | The licence is chosen | Step 2.3 |
 | `CONSTRAINTS.md` | We decide to use it, and there is code to measure | After Step 4.5 |
 | `ARCHITECTURE.md` | There is a system structure to describe | After Step 5.3 |
 | `docs/installation.md` | There is a plugin to install | Phase 7 |
+| `THIRD_PARTY_NOTICES.md` | The first text or code [adapted from another project](AGENTS.md#documents) is added | Not known |
 | `SECURITY.md` | The first version that people can install is about to be released | Phase 7 |
 
 ## Notes for later steps
 
 - **All steps:** [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md) says what Wongchon takes from the two articles that it is founded on. Start from it. The notes below name what it leaves to each step. Judge every option by the [principles](docs/principles.md).
-- **2.3:** choose the licence. [ADR-0003](docs/decisions/0003-adapt-parts-of-agent-skills.md) allows us to adapt text from agent-skills, which brings the conditions of its MIT licence with it. Until then, others may view and fork this public repository, but not reuse it. See [documents/licences.md](docs/research/documents/licences.md).
 - **3.1:** when sources disagree about the stages, the structure of Anthropic's [AI-native SDLC playbook](docs/research/agents/ai-native-sdlc.md) leads. Other tools supply practices within a stage.
 - **3.2:** name the risk levels and say what belongs in each. The agent proposes the level and a person can change it. The same change can have another risk in another project. The levels must also work for the goal in [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#the-goal-for-low-risk-work) that low-risk work merges without a person's approval.
 - **3.2:** decide how to mark an issue as ready for an agent to start, together with the points where a human must approve. Compare a label with GitHub's issue statuses `Draft` and `Todo`, which [have no use here yet](conventions/issues.md#status).
@@ -158,6 +157,7 @@ Create each document when its condition is met, not before. Then remove its row.
 - **5.3:** once the folder structure is known, decide whether to add an `area/` label group, and add commit scopes for the parts of the code. Use the same names for both. If this or an earlier step adds the first label, keep the definitions in a file and add a command that applies them with `gh label create --force` and never deletes.
 - **5.3:** a `CLAUDE.md` at a plugin's root fails `claude plugin validate --strict`. If this repository's root becomes the plugin's root, move the file or put the plugin in a subfolder.
 - **5.3:** decide whether a hook blocks an agent from changing files in the main checkout. Until then, only the written rule in [conventions/branches.md](conventions/branches.md#one-worktree-for-each-branch) prevents it. A hook on the editing tools does not see files written by a shell command. See [agents/claude-code-worktrees.md](docs/research/agents/claude-code-worktrees.md).
+- **5.3:** put `MIT-0` in the `license` field of the plugin's `plugin.json`. Check that [LICENSE](LICENSE), and `THIRD_PARTY_NOTICES.md` if it exists by then, reach the people who install the plugin, above all if the plugin is in a subfolder.
 - **5.4:** decide how a changed rule reaches a project that already uses Wongchon, and what happens to a file that the project has changed itself. An update of a Claude Code plugin replaces the plugin's own files, and the pages that we read do not mention files that a plugin wrote into a project. See [agents/claude-code-plugin-dependencies-and-updates.md](docs/research/agents/claude-code-plugin-dependencies-and-updates.md).
 - **5.4:** an adjustable value that cannot be read must stop the work with an error, not fall back to the default in silence. BMAD-METHOD had that problem. See [tooling/adjustable-and-fixed-rules.md](docs/research/tooling/adjustable-and-fixed-rules.md).
 - **5.4:** for a project with very old code, consider starting with one small task, as the [second article](docs/research/agents/ai-native-sdlc.md#answers-to-frequent-questions) advises.
