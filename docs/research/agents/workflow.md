@@ -1,6 +1,6 @@
 # Agent workflow
 
-How others take an agent through one task, and what is known about using several agents, sessions, notes and improvement loops. See the [glossary](../../../GLOSSARY.md) for what "agent workflow" means here. Memory that an agent keeps between sessions is in [agents/memory.md](memory.md).
+How others take an agent through one task, and what is known about sessions, notes and improvement loops. See the [glossary](../../../GLOSSARY.md) for what "agent workflow" means here. When to use several agents or an advisor is in [agents/subagents-and-advice.md](subagents-and-advice.md). Memory that an agent keeps between sessions is in [agents/memory.md](memory.md).
 
 ## What the sources say
 
@@ -25,19 +25,6 @@ How others take an agent through one task, and what is known about using several
 - In FeatureArc, 367 pieces of work ended with a failing test. In 321 of them the agent said that the failure had nothing to do with its work or was there before. It had run the same test on the code it started from in only 23 of the 321.
 - Anthropic advises stop conditions, such as a maximum number of rounds.
 - Claude Code's `/goal` keeps a session working until a small model judges that a condition is met or impossible. It also ends on an error that the person must fix, and pauses after several turns without any tool use. The small model runs no tools and sees only what the conversation shows.
-
-**One agent or several**
-
-- Anthropic advises the simplest solution that works, and testing each part of a setup again when a new model arrives.
-- It reports that, in its own data, multi-agent systems use about 15 times the tokens of a chat. It also says that most coding work has fewer parts that can run in parallel than research has.
-- In a controlled comparison from December 2026, an optimised single agent matched or beat every multi-agent setup on the newest models tested, usually at a lower cost.
-- In a study of parallel subagents for coding from November 2026, they scored 1 to 5 points higher at up to 3.8 times the cost on tasks drawn at random. At equal cost, a single agent matched or beat them on those tasks. The gain was larger on hard tasks, but the authors say that it shrinks with newer models. In runs extended for many hours on three hard tasks, subagents ended clearly higher at equal cost on only one. They helped when a single agent stopped checking too early or a long session stalled.
-
-**An agent that only advises**
-
-- Anthropic describes an advisor as a stronger model that guides the agent doing the work. It uses no tools and writes nothing for the person.
-- Anthropic reports that Sonnet with Opus 4.6 as its advisor scored 2.7 percentage points higher than Sonnet alone on a coding benchmark, SWE-bench Multilingual, at 11.9% lower cost per task.
-- Claude Code has this built in as `/advisor`. It is deprecated and turns off in January 2027, unless `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` is set to `1`. The documentation says that Claude Code is now tuned to run without it, and recommends one strong model instead.
 
 **When to start a new session**
 
@@ -73,23 +60,22 @@ How others take an agent through one task, and what is known about using several
 - pstack's authors report that `create-verification-skill` worked in four real repositories. We found no comparison with work done without the skill.
 - We found no test with Opus 5.6, Sonnet 5.6 or Fable 5.2 of whether an instruction to check its own work helps an agent. We also found none of whether running the tests before the first change leads to better work.
 - MergeReady-Bench used seven tasks from one project for the four setups, and improved the setups on the same tasks. Its written rules changed more than one thing at a time.
-- The studies are on arXiv, and we did not confirm that any was peer reviewed. Most comparisons in the study of parallel subagents had only one to three runs, on projects built from nothing.
+- The studies are on arXiv, and we did not confirm that any was peer reviewed.
 - Both studies of notes test the authors' own tool. The first ran the same tasks a second time, which favours notes.
 - We found no study of notes kept by hand.
 - None of the pages we read about sessions says to use one session for each issue. The closest is Anthropic's setup with one feature for each session. The Claude Code pages separate unrelated tasks, and do not say when related issues should share a session.
 - The advice on sessions comes from Anthropic and gives no measured comparison. We did not measure the tokens that each choice uses.
-- The result for the advisor is Anthropic's own test on older models, averaged over five trials of 300 problems. We found no independent test, and none of an advisor that reads the project's notes.
 
 ## Sources
 
 Read on 2026-12-25 and 2026-12-26 by research subagents. Another subagent checked these claims against the sources, except those on when to start a new session and on pstack's skills for proving that work is done. The agents that wrote those two parts checked them against the text of the original pages. The parts on `verify` were read on 2026-12-27 and checked in the same way, and so were the three studies of how agents check their work, on 2026-12-28. Boris Cherny's thread was read on X without signing in, so we did not see the replies from other people.
 
-- Anthropic: [building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps), [the multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [context engineering for agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [the advisor strategy](https://claude.com/blog/the-advisor-strategy) and [the AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
-- Claude Code: [best practices](https://code.claude.com/docs/en/best-practices), [`/goal`](https://code.claude.com/docs/en/goal), [memory](https://code.claude.com/docs/en/memory), [hooks](https://code.claude.com/docs/en/hooks), [context window](https://code.claude.com/docs/en/context-window), [costs](https://code.claude.com/docs/en/costs), [prompt caching](https://code.claude.com/docs/en/prompt-caching), [advisor](https://code.claude.com/docs/en/advisor), [skills](https://code.claude.com/docs/en/skills) and [the skills that a scheduled prompt cannot start](https://code.claude.com/docs/en/scheduled-tasks)
+- Anthropic: [building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps), [context engineering for agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and [the AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
+- Claude Code: [best practices](https://code.claude.com/docs/en/best-practices), [`/goal`](https://code.claude.com/docs/en/goal), [memory](https://code.claude.com/docs/en/memory), [hooks](https://code.claude.com/docs/en/hooks), [context window](https://code.claude.com/docs/en/context-window), [costs](https://code.claude.com/docs/en/costs), [prompt caching](https://code.claude.com/docs/en/prompt-caching), [skills](https://code.claude.com/docs/en/skills) and [the skills that a scheduled prompt cannot start](https://code.claude.com/docs/en/scheduled-tasks)
 - Boris Cherny: [how I use Claude Code today](https://x.com/bcherny/status/2135821781680509089), a thread on X from December 24, 2026, post 4
 - agent-skills: [the build command](https://github.com/addyosmani/agent-skills/blob/main/.claude/commands/build.md) and [performance optimization](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/SKILL.md)
 - pstack: [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [Hillclimb](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md), [the decision log](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md), [prove it works](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md), [creating](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md) and [maintaining](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md) a verification skill, and [the authors' test of it](https://github.com/cursor/plugins/pull/150)
-- Research: [single agent against multi-agent](https://arxiv.org/abs/2612.28759), [parallel subagents for coding](https://arxiv.org/abs/2611.33893), [Confucius](https://arxiv.org/abs/2512.10398) and [MemTrace](https://arxiv.org/abs/2610.04838), the two studies of notes
+- Research: [Confucius](https://arxiv.org/abs/2512.10398) and [MemTrace](https://arxiv.org/abs/2610.04838), the two studies of notes
 - Research on checking: [ways to make an agent check its work](https://arxiv.org/html/2610.34577), [MergeReady-Bench](https://arxiv.org/html/2612.02506) and [FeatureArc](https://arxiv.org/html/2610.37434)
 
 ## Used by
