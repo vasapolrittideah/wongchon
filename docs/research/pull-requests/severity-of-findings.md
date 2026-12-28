@@ -30,20 +30,20 @@ How guides and tools decide which review findings are serious enough to block a 
 
 **Where the agents disagreed**
 
-In [our test of 2026-12-26](code-review.md#what-we-observed), three agents reviewed each of three pull requests. An agent or the original review marked eight problems `(blocking)`. On 2026-12-28 we compared them with the five cases in the `REVIEW.md` of that time. B is blocking, n is non-blocking, and – is not found:
+In [our test of 2026-12-26](code-review.md#what-we-observed), three agents reviewed each of three pull requests. An agent or the original review marked eight problems `(blocking)`. On 2026-12-28 we compared them with the five cases in the `REVIEW.md` of that time. B is blocking, n is non-blocking, and – is not found. The last column is our own reading, except where it says that an agent wrote it:
 
 | Problem | Pull request | Original review | Three agents | Where the case left doubt |
 |---|---|---|---|---|
 | An agent takes over an issue that is in review or closed | 10 | B | B B B | None |
 | The name of a research file does not cover its content | 24 | B | B B B | None |
-| An agent sets `In review` for a draft | 10 | B | B B n | The agent gave no reason |
+| An agent sets `In review` for a draft | 10 | B | B B n | Unclear |
 | A study is summarised wrongly | 24 | B | B B n | Is it wrong if it is partly right? |
 | "We found no evidence", but there is some | 24 | B | – B n | Is it wrong or only incomplete? |
-| A file says that all claims were checked, but some were not | 24 | – | B n B | The agent gave no reason |
-| A command stops when an agent runs it | 25 | – | – – B | Is it wrong if the error message says what to do? |
-| The same rule is written in two files | 25 | B | n n – | Does a broken rule block if nothing goes wrong yet? |
+| A file says that all claims were checked, but some were not | 24 | – | B n B | Unclear |
+| A command stops when an agent runs it | 25 | – | – – B | Is it wrong if the error message says what to do? An agent wrote this |
+| The same rule is written in two files | 25 | B | n n – | Does a broken rule block if nothing goes wrong yet? An agent wrote this |
 
-The cases named kinds of problem, but not how bad one has to be. Some agents added a limit of their own. One wrote that the repeated rule breaks a written rule and could block, but that it did not mark it so because the copies agreed.
+The cases named kinds of problem, but not how bad one has to be. At least one agent added a limit of its own. It wrote that the repeated rule breaks a written rule and could block, but that it did not mark it so because the copies agreed. Another called its `(blocking)` label for the command a judgement, because the error message names the fix. For the other four problems, the agents gave no reason for the label that differed.
 
 **Sorting the problems with other criteria**
 
