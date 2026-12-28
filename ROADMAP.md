@@ -2,7 +2,7 @@
 
 This is a living plan. When work on one step shows that something is missing or in the wrong place, propose the change, say why, and update this file once it is agreed.
 
-**Current step:** 3.1
+**Current step:** 3.2
 
 Phase, step, stage and other terms are defined in the [glossary](GLOSSARY.md).
 
@@ -40,7 +40,7 @@ These rules come first because all later work depends on them.
 
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
-| 3.1 | Stages | The six stages of Anthropic's [AI-native SDLC playbook](docs/research/agents/ai-native-sdlc.md) adapted to solo developers and small teams, with handoffs | Not started |
+| 3.1 | Stages | The six stages of Anthropic's [AI-native SDLC playbook](docs/research/agents/ai-native-sdlc.md) adapted to solo developers and small teams, with [handoffs](conventions/handoffs.md) | Done |
 | 3.2 | Human checkpoints | Where a human must decide, based on risk level. Starts from the list that agents [follow now](AGENTS.md#when-to-ask) | Not started |
 | 3.3 | Agent workflow | The steps an agent follows for one issue, from start to finish, including when it stops and asks | Not started |
 | 3.4 | Sample task | One task walked through the whole cycle on paper | Not started |
@@ -99,7 +99,6 @@ Create each document when its condition is met, not before. Then remove its row.
 ## Notes for later steps
 
 - **All steps:** [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md) says what Wongchon takes from the two articles that it is founded on. Start from it. The notes below name what it leaves to each step. Judge every option by the [principles](docs/principles.md).
-- **3.1:** when sources disagree about the stages, the structure of Anthropic's [AI-native SDLC playbook](docs/research/agents/ai-native-sdlc.md) leads. Other tools supply practices within a stage.
 - **3.2:** name the risk levels and say what belongs in each. The agent proposes the level and a person can change it. The same change can have another risk in another project. The levels must also work for the goal in [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#the-goal-for-low-risk-work) that low-risk work merges without a person's approval.
 - **3.2:** decide how to mark an issue as ready for an agent to start, together with the points where a human must approve. Compare a label with GitHub's issue statuses `Draft` and `Todo`, which [have no use here yet](conventions/issues.md#status).
 - **3.2:** replace the fixed list of changes that need every line read, in [REVIEW.md](REVIEW.md#read-every-line), with the risk levels chosen here. Replace the [definition of high risk](conventions/issues.md#high-risk) that depends on the same list too.

@@ -325,4 +325,5 @@ For plans and beta features, read in part on 2026-12-27:
 - [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md), on what Wongchon takes from both articles
 - The purpose and structure in [README.md](../../../README.md)
 - The rules for large work in [conventions/issues.md](../../../conventions/issues.md)
+- The handoffs between stages in [conventions/handoffs.md](../../../conventions/handoffs.md)
 - Phases 2 to 4 of [ROADMAP.md](../../../ROADMAP.md)

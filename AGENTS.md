@@ -7,6 +7,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 ## Read before you start
 
 - Before changing anything, or opening an issue: [conventions/issues.md](conventions/issues.md).
+- Before starting on an issue, and when you find a mistake from an earlier stage: [conventions/handoffs.md](conventions/handoffs.md).
 - Before starting medium or large work, or writing or deleting an `intent.md`, `spec.md` or `plan.md`: [conventions/work-documents.md](conventions/work-documents.md).
 - Before creating or changing a milestone, adding an issue to one, or releasing a version: [conventions/milestones.md](conventions/milestones.md).
 - Before adding or deleting a label, or closing an issue without doing the work: [conventions/labels.md](conventions/labels.md).
@@ -72,7 +73,7 @@ Ask first, and wait for the answer, before you:
 - depart from the plan of high-risk work that a person approved
 - run a command that affects production, real data or the work of others. Work on your own branch, such as pushing it, does not count
 - merge a pull request or release a version
-- start work that nobody has asked for, or change what the work covers
+- start work that nobody has asked for, or change what the work covers or what an acceptance criterion means
 - settle an open choice, or add or change a rule
 - decide what is left after the last round of review, or when you and the reviewer disagree on something that blocks the merge
 - resolve a person's comment, unless that person has [already confirmed it](conventions/pull-requests.md#comments), or close an issue without doing the work

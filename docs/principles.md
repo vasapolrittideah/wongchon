@@ -81,7 +81,7 @@ Other numbers do not pass. For example, a pull request of more than [400 changed
 
 ## Scope
 
-Wongchon covers Git and GitHub in full. In the other parts of the [six stages](../GLOSSARY.md) it covers only the handoff: what one stage gives to the next, who approves it, and what proves that it is done.
+Wongchon covers Git and GitHub in full. In the other parts of the [six stages](../GLOSSARY.md) it covers only the [handoff](../conventions/handoffs.md): what one stage gives to the next, who approves it, and what proves that it is done.
 
 | Wongchon decides | Wongchon does not decide |
 |---|---|
