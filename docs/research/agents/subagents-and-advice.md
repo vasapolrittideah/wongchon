@@ -43,10 +43,10 @@ When it helps that a coding agent hands work to subagents, builds with several a
   | Two parallel agents that also synchronise their work | 71%, at 1.43 times | 22%, at 1.63 times |
   | The same, through the database Redis | 77%, at 1.39 times | 32%, at 2.23 times |
 
-  The step from two parallel agents to two in turn is significant for requirements that contradict each other, but not for those that fit together (p = 0.065).
+  The drop from one agent to two parallel agents is significant for both kinds of requirements. The step from two parallel agents to two in turn is significant for requirements that contradict each other, but not for those that fit together (p = 0.065).
 - In CooperBench, two agents that built two features together succeeded about 30% less often than one agent that built both.
 - In STORM, a shared folder with a tool that rejects an edit based on an old version of a file did better than one agent and than worktrees on all three measures: 82.5, 46.2 and 74.1.
-- In a study from October 2026, turning on Claude Code's `ultracode` mode with Opus 5 lowered the share of solved tasks on SWE-bench Verified from 83% to 59%, at 2.1 times the tokens. Each of those tasks is one issue in an existing repository. Codex stayed at 71% there, and Kimi Code fell from 77% to 59%. On long tasks in LoopsBench, `ultracode` raised the share from 7.1% to 21.4%, at 1.4 times the tokens. Each run had a time limit, and some main agents were still waiting for subagents when it ended.
+- In a study from October 2026, turning on Claude Code's `ultracode` mode with Opus 5 lowered the share of solved tasks on SWE-bench Verified from 83% to 59%, at 2.1 times the tokens. Each of those tasks is one issue in an existing repository. Claude Code started about 12 subagents for each of them on average. Codex started about 1.5 and stayed at 71%, at 2.5 times the tokens. Kimi Code started about one and fell from 77% to 59%, at about the same tokens. We read the numbers of subagents from a bar chart. On long tasks in LoopsBench, `ultracode` raised the share from 7.1% to 21.4%, at 1.4 times the tokens. Each run had a time limit, and some main agents were still waiting for subagents when it ended.
 - Cognition, the company behind the agent Devin, wrote in 2025 that parallel agents make choices that conflict without anyone noticing. In 2026 it wrote that several agents work best when only one of them writes and the others add knowledge, such as a reviewer.
 
 **What Claude Code's documentation says**
@@ -95,7 +95,7 @@ Four more subagents each read one file of 400 to 450 words, judged some situatio
 
 ## Limits of the evidence
 
-- We found no test with Opus 5.6. The only test that we found in which several agents worked at the same time on single issues in existing repositories is the one with `ultracode`. We found none there with only one or two subagents that write.
+- We found no test with Opus 5.6. The only test that we found in which several agents worked at the same time on single issues in existing repositories is the study with `ultracode`. It does not say whether the one or two subagents of Codex and Kimi Code wrote files there.
 - The study of parallel subagents used ten tasks for each benchmark with Opus 5.5 and ran each once. Its tasks build whole programs from nothing. Most of its other comparisons had one to three runs.
 - CAID, STORM and ParallACT used older models. On the mean of all repositories in Commit0-Lite, worktrees did better than one agent in CAID and worse in STORM, with different models and tools. On PaperBench, they did better in both.
 - The `ultracode` mode starts many subagents, so its results say little about using one or two. SWE-bench Verified had 100 tasks and LoopsBench 28, with one run each.
