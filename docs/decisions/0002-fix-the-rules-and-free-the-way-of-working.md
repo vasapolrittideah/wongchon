@@ -28,6 +28,15 @@ The result is in [docs/principles.md](../principles.md), with the tests for an a
 - **Every rule** was not chosen, because it is the mix of processes that the [README](../../README.md#which-projects-it-fits) rules out. Prettier is sorry for some of its options, which made teams argue and are hard to remove.
 - The three tests are adapted from the questions that BMAD-METHOD asks its authors.
 
+This is how the other numbers in our rules came out on 2026-12-28. Step 6.2 of the [roadmap](../../ROADMAP.md) tests the first three, and can change them for everyone.
+
+| Value | Why it is not adjustable |
+|---|---|
+| [400 changed lines](../../conventions/pull-requests.md#size) in a pull request | The author can explain why the work was not split |
+| [Two days](../../conventions/branches.md) for a branch | The work can be split |
+| [Three rounds](../../conventions/pull-requests.md#rounds) of the agent's review | A person decides what is left |
+| [72 characters](../../conventions/commits.md#subject) in a commit subject | Nothing about a project makes it need another number |
+
 The sources are in [tooling/adjustable-and-fixed-rules.md](../research/tooling/adjustable-and-fixed-rules.md).
 
 ### Freedom of the agent
