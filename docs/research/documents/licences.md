@@ -31,7 +31,7 @@ What others may do with a public GitHub repository that has no licence, how six 
 - The Free Software Foundation recommends simple permissive terms for the templates of a website system, because they are combined with the data of the people who use them. It says that copyleft, as in the GPL, is not worth it there.
 - Some projects give copied files lighter terms than the rest. Autoconf has an exception to the GPL for its output, Pylons has a second licence for its templates that does not ask to keep the notice, and create-vite has MIT for the tool and CC0 for its templates and the files made from them.
 - [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows), a development process for AI agents whose files are copied into a project, has MIT-0 for everything. We found no reason given. github/gitignore, a collection of templates, has CC0.
-- actions/starter-workflows, a collection of workflows to copy, has MIT, and its licence file has no exception for the copies.
+- actions/starter-workflows, a collection of workflows to copy, has MIT with a sentence on trademarks added, and its licence file has no exception for the copies.
 
 **Material from a project with the MIT licence**
 
