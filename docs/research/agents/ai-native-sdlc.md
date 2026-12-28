@@ -282,7 +282,7 @@ The roles, the numbers and the other examples are the same.
 - Code Review, PR Steward and Claude Approvals together are Claude Ship. It needs GitHub, is paid by use on top of the plan, and is not available with some privacy settings.
 - Claude Approvals can let a pull request merge without a human review. Its example policies need two people with write access.
 - The playbook lists more conditions for Claude Security than the support page does now, such as a premium seat and a repository on github.com.
-- For teams without the managed products, the second article suggests `/security-review` and an open source GitHub Action.
+- For teams without the managed products, the second article suggests `/security-review` and an open source GitHub Action for security reviews.
 
 ## What we observed
 
@@ -306,7 +306,7 @@ We started the scripts by hand, not from Claude Code. The page itself warns that
 - The page and the PDF were compared by script, and each difference was then checked by eye. Differences in indentation or text style inside the examples may have been missed.
 - Plans and the status of beta features change often. The table shows what the documentation said on 2026-12-27.
 
-What Wongchon takes from the articles is not decided here. It is the subject of Step 2.1 in the [roadmap](../../../ROADMAP.md).
+What Wongchon takes from the articles is in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md).
 
 ## Sources
 
@@ -322,6 +322,7 @@ For plans and beta features, read in part on 2026-12-27:
 
 ## Used by
 
+- [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md), on what Wongchon takes from both articles
 - The purpose and structure in [README.md](../../../README.md)
 - The rules for large work in [conventions/issues.md](../../../conventions/issues.md)
 - Phases 2 to 4 of [ROADMAP.md](../../../ROADMAP.md)

@@ -39,4 +39,5 @@ Read on 2026-12-26 by a research subagent.
 
 ## Used by
 
+- The format of the records in [docs/decisions/](../../decisions/), set in [AGENTS.md](../../../AGENTS.md)
 - The notes for step 2.3 in [ROADMAP.md](../../../ROADMAP.md)
