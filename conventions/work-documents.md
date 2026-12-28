@@ -4,7 +4,7 @@
 
 ## Where they live
 
-Keep all documents of one piece of work in one folder, `docs/changes/<issue-number>-<short-description>/`, such as `docs/changes/42-reset-password-link/`. For large work, use the number of the parent issue.
+Keep all documents of one piece of work in one folder, `docs/changes/<issue-number>-<short-description>/`, such as `docs/changes/42-reset-password-link/`. For large work, use the number of the parent issue. The exception is a vulnerability that is fixed in private: it gets no files, and its spec and plan are [comments on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
 
 | Document | Holds | Place | Deleted |
 |---|---|---|---|
