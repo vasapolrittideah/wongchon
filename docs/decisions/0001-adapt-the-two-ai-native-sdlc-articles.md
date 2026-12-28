@@ -34,7 +34,9 @@ The option in bold was chosen.
 
 Wongchon keeps the six stages of the playbook and people's decisions between them. It leaves out what needs several people or a Team or Enterprise plan. It uses fewer documents than the playbook, and deletes them when the work is done.
 
-Two stages have other names than in the playbook: Plan is **Define**, and Test is **Verify**. The maintainer changed them on 2026-12-28, in [issue #119](https://github.com/vasapolrittideah/wongchon/issues/119), because the old names were easy to confuse with `plan.md`, with the tests in the code and with the commit type `test`. What happens in each stage did not change.
+Two stages have other names than in the playbook: Plan is **Define**, and Test is **Verify**. The maintainer changed them on 2026-12-28, in [issue #119](https://github.com/vasapolrittideah/wongchon/issues/119), because the old names were easy to confuse with `plan.md`, with the tests in the code and with the commit type `test`. The new names did not change what happens in each stage.
+
+The agent's review of a pull request belongs to Verify, while the text of the playbook puts it in Deploy. The maintainer decided this on 2026-12-28, in [issue #134](https://github.com/vasapolrittideah/wongchon/issues/134), and the five rows about review moved to the table for Verify. The reason is in [conventions/handoffs.md](../../conventions/handoffs.md), which says what each stage gives to the next.
 
 In the tables below, **Take** means as the article says, **Change** means in another form, **Leave out** means not at all, and **Later** names the step of the [roadmap](../../ROADMAP.md) that decides.
 
@@ -174,6 +176,11 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | Compare a screenshot with the design | Take | For work with screens. Step 4.3 |
 | Done means that the checks ran and their output is shown | Take | [Verification](../../conventions/pull-requests.md#verification) in the pull request, without the output of CI |
 | A subagent with a fresh context does the last check | Take | [The agent's review](../../conventions/pull-requests.md#the-agents-review) |
+| Claude reviews every pull request with `REVIEW.md` | Take | With a subagent, not the managed Code Review, which needs a Team or Enterprise plan |
+| `/security-review` and an open source GitHub Action for security reviews, for teams without the managed products | Later | Step 4.3, for high-risk work |
+| Review findings do not block by themselves | Change | A `(blocking)` one is [settled before the merge](../../REVIEW.md#comments) |
+| A limit on small remarks | Leave out | They are marked `(non-blocking)`, and the reviewer is told not to look for something to say |
+| Adjust the review once a month | Change | When the same kind of problem comes back |
 | A faster set when tests take more than two minutes | Change | The idea without the number, because the article gives no reason for it |
 | Run `/code-review` and `/verify` before the pull request | Later | Step 4.3 |
 | Test the reviewer on a small set of past problems | Take | Collected from the start of the trial, with some changes that have no problem. Runs when the review rules or the model change |
@@ -198,11 +205,6 @@ For a feature, every criterion about behaviour has a test before the pull reques
 | Agent jobs run in a sandbox, with short-lived access and no production credentials | Take | For jobs that run without a person |
 | Agents in CI only read at first, and write later | Take | Whether there are any: Step 5.2 |
 | Everything an agent writes arrives as a pull request | Take | Already a rule |
-| Claude reviews every pull request with `REVIEW.md` | Take | With a subagent, not the managed Code Review, which needs a Team or Enterprise plan |
-| `/security-review` and an open source GitHub Action for security reviews, for teams without the managed products | Later | Step 4.3, for high-risk work |
-| Review findings do not block by themselves | Change | A `(blocking)` one is [settled before the merge](../../REVIEW.md#comments) |
-| A limit on small remarks | Leave out | They are marked `(non-blocking)`, and the reviewer is told not to look for something to say |
-| Adjust the review once a month | Change | When the same kind of problem comes back |
 | CI runs only the tests that a change affects | Later | Step 5.2, if the tests are too slow |
 | PR Steward works on comments and failed checks | Leave out | Needs a Team or Enterprise plan and is in beta |
 
