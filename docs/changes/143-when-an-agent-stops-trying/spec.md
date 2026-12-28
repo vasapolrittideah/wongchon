@@ -25,7 +25,7 @@ For [issue #143](https://github.com/vasapolrittideah/wongchon/issues/143). Work 
 
 ### Counting
 
-- **The problem** is one check that does not pass, whatever error it shows. One command is one check, however many tests it runs. A check is anything that can be repeated with a clear result, such as a test, a command or a look at a page.
+- **The problem** is one check that does not pass, whatever error it shows. One command is one check, however many tests it runs, and running a part of it is the same problem. A check is anything that can be repeated with a clear result, such as a test, a command or a look at a page.
 - **One attempt** is one or more changes meant to solve the problem, followed by the same check. Reading code, adding a log, going back to an earlier state, or running the check again without a new change is not an attempt. Neither is the change after which the check failed for the first time.
 - **Progress** means that the check gives a better result than the best one so far, starting from the one before the first attempt: it gets further, or as far with fewer failures. Everything that passed at the best result must still pass. A different error by itself is not progress, and neither is a new idea about the cause.
 - After progress, the count starts again at zero.
@@ -50,7 +50,7 @@ A problem gets a new agent only once. If the count reaches three again, or if no
 
 - The agent makes no further attempt at that problem.
 - It goes on with work that does not depend on the answer, as `AGENTS.md` already says. When there is none left, it commits the work as `wip:` and waits.
-- Silence is not a yes.
+- Silence is not a yes, and neither is an answer that decides nothing.
 - It does not get around the problem, such as by turning off a test or making a check weaker.
 
 ## Details that the agent filled in
@@ -59,9 +59,9 @@ A person has not chosen these yet. A yes to this spec accepts them.
 
 - Progress is compared with the **best** result so far, not the last one. Otherwise a check that goes from five failures to three, back to five and to three again would never reach the limit.
 - The new agent is used only **once for each problem**, so that it cannot put off the question again and again.
-- After the person says how to go on, the count starts at zero. The new agent stays used up.
+- After the person says how to go on, the count starts at zero, and the next result is the one to compare with. The new agent stays used up.
 - The issue keeps the status `In progress` while the agent waits.
-- A round of the agent's review is not an attempt, and this rule never adds a round. If a check fails after the fix for a finding, that is a new problem with a count of zero.
+- A round of the agent's review is not an attempt, and this rule never adds a round. If a check fails for the first time after the fix for a finding, that is a new problem with a count of zero.
 - Work with a number as its goal, such as making something faster, is not covered. It belongs to Step 4.3.
 
 ## Design

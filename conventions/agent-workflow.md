@@ -92,13 +92,13 @@ Stop trying to solve a problem in either of these cases:
 
 Count like this:
 
-- **A problem** is one check that does not pass, whatever error it shows. A check is anything that you can repeat and that gives a clear result, such as a command or a look at a page. One command is one check, however many tests or steps it runs.
+- **A problem** is one check that does not pass, whatever error it shows. A check is anything that you can repeat and that gives a clear result, such as a command or a look at a page. One command is one check, however many tests or steps it runs. Running only a part of it, such as a single test, is still the same problem.
 - **An attempt** is one or more changes meant to solve the problem, and then the same check. It has failed if the check still does not pass. These are not attempts: the change after which the check failed for the first time, reading code, adding a log, going back to an earlier state, and running the check again without a new change.
 - **Progress** is a better result than the best one so far, starting from the one before the first attempt. Better means that the check gets further, or that it gets as far with fewer failures. Everything that passed at the best result must still pass. A different error alone is not progress, and neither is a new idea about the cause.
-- After an attempt with progress, the count is zero again. It is also zero after a person has said how to go on.
+- After an attempt with progress, the count is zero again. It is also zero after a person has said how to go on, and the next result is then the one to compare with.
 - The count belongs to the problem. It goes on in a subagent and in a new session.
 
-A round of the [agent's review](pull-requests.md#rounds) is not an attempt. If a check fails after the fix for a finding, that is a new problem with a count of zero.
+A round of the [agent's review](pull-requests.md#rounds) is not an attempt. If a check fails for the first time after the fix for a finding, that is a new problem with a count of zero.
 
 This does not cover work with a number as its goal, such as making something faster.
 
@@ -119,10 +119,10 @@ Write a message in chat from which the person can decide without reading the ses
 3. **Where the work is:** what is done and checked, and what is left.
 4. **What you need:** the options, the risk and, last, your recommendation. If the person has to solve it, say how you will know that you can go on.
 
-### While nobody answers
+### Until the person has decided
 
 - Go on with work that does not depend on the answer. Make no further attempt at that problem, and do not get around it, such as by turning off a test or making a check weaker.
 - When no work is left that does not depend on the answer, commit what you have as [`wip:`](commits.md#unfinished-work) and wait. The issue stays `In progress`.
-- Silence is not a yes.
+- Silence is not a yes, and neither is an answer that decides nothing. Then ask again, with a clearer question.
 
 **Why:** Wongchon deletes the spec of a feature when its work is done, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves gained nothing in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. An agent stops after three attempts because more of them bring less and less in studies of small tasks, and only without progress because a long run is not a sign of failure by itself. A model cannot guess when a person wants to be asked. A new agent gets the code but not the conversation, because that worked better than passing on everything or starting from nothing in the studies that we found. The three attempts, the second try for a temporary obstacle and the one attempt by a new agent are guesses, and the trial project will test them. The cost is that an agent can ask too early about a bug with a single test, which shows no progress until it passes. Before asking for review you read the whole diff once. There is no further step for checking your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue. See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md), [agents/when-to-stop-trying.md](../docs/research/agents/when-to-stop-trying.md) and [agents/workflow.md](../docs/research/agents/workflow.md).
