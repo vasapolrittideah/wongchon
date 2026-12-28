@@ -154,8 +154,8 @@ The new agent reads only the late fixes and the earlier comments. Its findings a
 **After the check, the author agent fixes nothing more by itself:**
 
 - A `(blocking)` finding of the check stays open and goes in the brief, and the person decides.
-- Any other finding gets a reply with the reason why it is not fixed, or an issue of its own.
-- If the person asks for a fix, it is a new late fix, under the same table.
+- Any other finding gets a reply with the reason why it is not fixed, or an issue of its own. It does not go in the brief.
+- If the person asks for a fix, it is a new late fix, under the same table, with one new check if the table asks for it.
 
 ### The decision brief
 
@@ -181,7 +181,7 @@ When the rules ask no other agent to check a fix, the author agent takes the fin
 - Fixed by the author agent in <commit>, and not checked by another agent: the error message names the wrong field.
 ```
 
-It marks a new commit that [no agent looked at](#new-commits-after-a-review) in the same way.
+If nothing else is left under "What to decide", it writes there that only the merge is left. It marks a new commit that [no agent looked at](#new-commits-after-a-review) in the same way, except an update from `main` without a conflict, which needs no mark.
 
 ### The human's review
 
@@ -251,7 +251,7 @@ New commits cancel the earlier approval. Look only at what changed since the las
 1. The agent says in chat what changed since the commit the human last saw, with a link that shows only that part.
 2. It repeats the checks that are affected, then updates the description and the [ticks in the issue](issues.md#ticking-the-acceptance-criteria).
 3. A new agent looks once more only if the change goes beyond what was asked, or if the change is [High](issues.md#risk-level). This look does not count towards the three rounds. That agent also updates the [decision brief](#the-decision-brief). A fix for what it finds is a [late fix](#late-fixes), and a human decides what is left. Without such a look, the author agent [marks the new commits](#marking-a-fix-that-nobody-checked) in the brief. If the new commits hold only late fixes, the table there decides instead of this step.
-4. After [updating the branch from `main`](branches.md#updating-from-main), wait for CI. Without a conflict, no agent needs to look again. If there was a conflict, a new agent looks at the resolved parts as new code, whatever the risk, in the same way as in step 3. This also applies before the human has started reviewing, if no round is left.
+4. After [updating the branch from `main`](branches.md#updating-from-main), wait for CI. Without a conflict, no agent needs to look again. If there was a conflict, a new agent looks at the resolved parts as new code, whatever the risk, in the same way as in step 3. This also applies before the human has started reviewing, if no round will cover it.
 5. If it is no longer the same work, review the whole pull request again or move the new part to its own issue.
 
 When the review is done, follow [merging.md](merging.md).
