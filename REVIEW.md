@@ -5,6 +5,7 @@ These criteria apply to every review of a pull request, by a human or an agent. 
 ## What to judge
 
 - Does the change meet the acceptance criteria in the issue?
+- If the pull request links to a `spec.md`, does the change match it?
 - Is it correct and safe?
 - Does it follow the rules in `AGENTS.md`, `CONTRIBUTING.md` and `conventions/`?
 - Do the [type](conventions/commits.md#type) and [scope](conventions/commits.md#scope) of the title fit the change? CI checks only that they are allowed, not that they fit or that a scope is missing.

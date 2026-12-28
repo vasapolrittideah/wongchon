@@ -7,6 +7,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 ## Read before you start
 
 - Before changing anything, or opening an issue: [conventions/issues.md](conventions/issues.md).
+- Before starting medium or large work, or writing or deleting an `intent.md`, `spec.md` or `plan.md`: [conventions/work-documents.md](conventions/work-documents.md).
 - Before creating or changing a milestone, adding an issue to one, or releasing a version: [conventions/milestones.md](conventions/milestones.md).
 - Before adding or deleting a label, or closing an issue without doing the work: [conventions/labels.md](conventions/labels.md).
 - Before creating a branch, pushing one for the first time, or updating one from `main`: [conventions/branches.md](conventions/branches.md).
@@ -51,9 +52,10 @@ Chats do not last, but files, issues, pull requests, comments and commits do. Wr
 
 ## When to ask
 
-When the human has asked for a piece of work or agreed to it, carry it through until its pull request is ready to merge. Do these without asking, and report them in chat:
+When the human has asked for a piece of work or agreed to it, carry it through until its pull request is ready to merge, except where the second list says to wait. Do these without asking, and report them in chat:
 
 - Open the issue, after searching for one that already covers the work. Open one too for other work that you find, or that the review leaves for later, but do not start on it. The exception is a vulnerability in a public repository, which an issue would show to everyone: [record it in private](conventions/vulnerability-reports.md#when-we-find-one-ourselves).
+- Propose the [work size](conventions/issues.md#work-size), and say whether the work is [high risk](conventions/issues.md#high-risk).
 - Create the branch and its worktree, commit and push.
 - Open the pull request when the work is finished.
 - Run every round of the [agent's review](conventions/pull-requests.md#the-agents-review), post the findings, fix them and reply.
@@ -63,6 +65,11 @@ Before each push, and before posting an issue, a pull request or a comment, read
 
 Ask first, and wait for the answer, before you:
 
+- go on after writing `intent.md` or `spec.md`
+- build [high-risk work](conventions/issues.md#high-risk). Show the plan in `plan.md`, or sum up your approach in chat if the work is small
+- go on when the plan differs from `spec.md`, whatever the risk
+- depart from the plan of high-risk work that a person approved
+- run a command that affects production, real data or the work of others. Work on your own branch, such as pushing it, does not count
 - merge a pull request or release a version
 - start work that nobody has asked for, or change what the work covers
 - settle an open choice, or add or change a rule
@@ -90,4 +97,5 @@ Ask first, and wait for the answer, before you:
 - Name the file after the part of the subject that it covers: everything in it, and nothing more, however long the name gets. Do not repeat the folder, except in the name of a product: `pull-requests/descriptions.md`, not `pull-requests/pull-request-descriptions.md`. Add the name of a product when the file name is unclear without it, such as `agents/claude-code-worktrees.md`.
 - Start every file in `docs/research/` with a heading on line 1 and an introduction on line 3: one paragraph, on a single line, that says what the file covers. Update it when the file covers something new.
 - [docs/decisions/](docs/decisions/) holds what we chose and why. Link to the research file instead of repeating it. Use the sections of [MADR's short template](https://github.com/adr/madr/blob/4.0.0/template/adr-template-minimal.md), with the options that were not chosen, and name the file with the next number, such as `0002-short-title.md`. In text and in links, call a record only by its number, such as ADR-0002, and never anything else, such as "record 0002" or a description of what it says.
+- `docs/active-work/` holds the [documents of work that is still being done](conventions/work-documents.md), with one folder for each piece of work. Delete the folder when the work is done.
 - Create a document when there is something to put in it. Do not add empty placeholders.

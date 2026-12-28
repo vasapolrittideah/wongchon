@@ -7,7 +7,7 @@ about: Any work other than fixing a bug, such as a feature, a document or a tool
 
 ## Context
 
-<!-- What is missing or needs to change, and why it matters. -->
+<!-- What is missing or needs to change, and why it matters. End with the work size and the reason, and say if the work is high risk. See conventions/issues.md. -->
 
 ## Acceptance criteria
 

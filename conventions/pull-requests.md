@@ -17,7 +17,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 | Section | When | What it says |
 |---|---|---|
 | Summary | Always | Why the change is needed, then what is different as a result. One to three sentences, with no list of files |
-| Tradeoffs | Only when needed | Options you did not take, or departures from the issue, with the reason |
+| Tradeoffs | Only when needed | Options you did not take, or departures from the issue or `spec.md`, with the reason |
 | Risks | Only when needed | What could go wrong after the merge, and when. Never only a rating such as "Low" |
 | Verification | Always | What you checked that CI cannot show, and what you could not check |
 
@@ -43,6 +43,23 @@ Write one bullet for each check. Start it with a result, and put problems first:
 Write only results you saw, never ones you expect. Do not use checkboxes, use an emoji in place of the word, or paste output from CI.
 
 A command that prints a message such as `No tests yet` has checked nothing, so never count it as `PASSED`. Write `NOT TESTED` if it should have checked something in this change, such as new code in a project that has no tests yet. Otherwise leave it out.
+
+### Link to a deleted `spec.md`
+
+A pull request that [deletes a `spec.md`](work-documents.md#deleting-them) links to its last version, on the line after `Closes #42`. The reviewers can then compare it with the code:
+
+```markdown
+Spec: [last version](https://github.com/OWNER/REPO/blob/<full-commit-id>/docs/active-work/42-reset-password-link/spec.md)
+```
+
+This prints the ID of the last commit that still has the file, before or after you delete it:
+
+```bash
+git log -1 --format=%H --diff-filter=d -- docs/active-work/42-reset-password-link/spec.md
+```
+
+- Use this full ID, never the name of the branch, because the branch is deleted after the merge. Push the commit, then open the link to check it.
+- For large work, also change the links to `intent.md` and `spec.md` in the parent issue, in the same way.
 
 ### Creating it with `gh`
 
@@ -81,6 +98,7 @@ The agent that wrote the change checks that:
 3. `mise run check` passes, and so does CI, if there is CI.
 4. The title and description are complete and match the final code.
 5. Work that a `wip:` commit left open is finished.
+6. The [documents of the work](work-documents.md#deleting-them) are deleted, what still matters has moved, and the description links to the last `spec.md`.
 
 ## Review
 
@@ -188,4 +206,4 @@ New commits cancel the earlier approval. Look only at what changed since the las
 
 When the review is done, follow [merging.md](merging.md).
 
-**Why:** an author, human or agent, tends to miss their own mistakes, so a fresh reader looks first. The human still decides, and spends the most time where a mistake would cost the most. An agent does not find the same problems each time, and no number of agents finds them all. A second agent found more in [our test](../docs/research/pull-requests/code-review.md#what-we-observed), but doubled the tokens, so only one agent does each round, and the later rounds read only what changed. The rule for late findings lets a review end without ignoring an important problem. The 400 lines, the single agent and the three rounds are starting values that the trial project will test.
+**Why:** an author, human or agent, tends to miss their own mistakes, so a fresh reader looks first. The human still decides, and spends the most time where a mistake would cost the most. An agent does not find the same problems each time, and no number of agents finds them all. A second agent found more in [our test](../docs/research/pull-requests/code-review.md#what-we-observed), but doubled the tokens, so only one agent does each round, and the later rounds read only what changed. The rule for late findings lets a review end without ignoring an important problem. A link to a commit of a pull request still opened after the merge had deleted the branch, when we tried it on [pull request #118](https://github.com/vasapolrittideah/wongchon/pull/118) on 2026-12-28. The 400 lines, the single agent and the three rounds are starting values that the trial project will test.

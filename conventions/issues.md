@@ -69,24 +69,51 @@ End an issue with a Sources section only when it relies on facts from outside th
 - [Claude Code: costs](https://code.claude.com/docs/en/costs): what the conversation history costs on each request
 ```
 
-## Size
+## Splitting the work
 
 - One issue leads to one pull request.
 - Split the work if it will not fit within the [branch time limit](branches.md), or if the title needs "and" to join two pieces of work.
 - Make each issue something that can be checked on its own.
 
-## Large work
+## Work size
+
+The size says which documents the work gets. Two questions decide it:
+
+1. **Does the work need design first?** Yes, if there is more than one reasonable way with real trade-offs, or if it changes something that other parts rely on, such as an API, the structure of the data, a new service or a main dependency.
+2. **Does it need several pull requests?**
+
+| Size | Needs design | Pull requests | Issue | `intent.md` | `spec.md` | `plan.md` |
+|---|---|---|---|---|---|---|
+| **Small** | No | One | Yes | No | No | No |
+| **Small, in several pieces**, such as a new name everywhere | No | Several | Parent and sub-issues | No | No | No |
+| **Medium** | Yes | One | Yes | No | Yes | Yes |
+| **Large** | Yes | Several | Parent and sub-issues | Yes | Yes | One for each sub-issue that builds a part |
+
+How to write these documents, where they live and when to delete them is in [work-documents.md](work-documents.md). The reasons for the sizes are in [ADR-0001](../docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#sizes-of-work-and-their-documents).
+
+- The agent proposes the size on the last line of the Context section, with the reason: `Work size: small, because there is only one reasonable way to do it.` If an issue has no such line, the agent adds it before it starts. A person can change the size.
+- If the agent cannot tell small from medium, it chooses medium.
+- A sub-issue has no size of its own. The size is in the parent issue.
+- If the work turns out to be larger, the agent stops, tells the person, corrects the size in the issue and writes the missing document before it goes on.
+
+### High risk
+
+Until Step 3.2 of the [roadmap](../ROADMAP.md) defines the risk levels, work is high risk when it touches anything on the list of changes that need [every line read](../REVIEW.md#read-every-line), except rules or instructions that agents follow. Those are left out because an agent already [asks first](../AGENTS.md#when-to-ask) before it adds or changes a rule.
+
+The agent says so in the issue, on the line after the work size, with the reason: `High risk, because it changes who can sign in.` In large work, each sub-issue says it for itself. A person can change it.
+
+The risk does not depend on the size. High-risk work of any size is built only after a person [approves the plan](../AGENTS.md#when-to-ask).
+
+## Parent issues and sub-issues
 
 Work that needs several pull requests gets a parent issue with sub-issues, one level deep. The parent states the overall goal and has no branch or pull request of its own.
 
-Large work also gets an `intent.md`, which holds what is wanted and why. The parent issue sums it up briefly and links to it. Smaller work does not need one, because the Context section does that job.
-
-**Until Step 4.1 of the [roadmap](../ROADMAP.md) is done, large work does not need an `intent.md`,** because its format is not chosen yet. Write what is wanted and why in the Context section of the parent issue, then go straight to splitting the work into sub-issues.
-
-1. Open the parent issue, and a first sub-issue for writing `intent.md`.
-2. When `intent.md` is merged, split the rest of the work into sub-issues.
-3. Give each sub-issue its own branch and pull request.
-4. When every sub-issue is closed, a human checks the parent's acceptance criteria and then closes it. The agent [ticks them](#ticking-the-acceptance-criteria) once the human confirms in chat that they are met.
+1. Open the parent issue. If the work [needs no design](#work-size), go to step 4.
+2. Open a first sub-issue for writing `intent.md`. The parent issue sums the file up briefly and links to it.
+3. When `intent.md` is merged, open a sub-issue for writing `spec.md`, and link to that file in the parent issue too.
+4. Split the work into sub-issues, after `spec.md` is merged if there is one.
+5. Give each sub-issue its own branch and pull request. The last one [deletes the documents](work-documents.md#deleting-them).
+6. When every sub-issue is closed, a human checks the parent's acceptance criteria and then closes it. The agent [ticks them](#ticking-the-acceptance-criteria) once the human confirms in chat that they are met.
 
 ## Work that waits for other work
 
@@ -144,7 +171,7 @@ Do not set `Draft` or `Todo` yourself, because we have not given them a use yet.
 
 The author agent ticks the acceptance criteria in the issue after the [agent's review](pull-requests.md#the-agents-review) ends, and before it tells the human that the pull request is ready to merge. If the change skips that review, it ticks them after its own check.
 
-A tick means that an agent checked the criterion and saw that it is met. In a [parent issue](#large-work), it means that a human checked the criterion and confirmed it in chat. A tick is not an approval. That is still the human's decision to merge.
+A tick means that an agent checked the criterion and saw that it is met. In a [parent issue](#parent-issues-and-sub-issues), it means that a human checked the criterion and confirmed it in chat. A tick is not an approval. That is still the human's decision to merge.
 
 - Tick only what you checked on the latest commit, or what the human confirmed in a parent issue. Never tick a box because the work should have met it.
 - If a criterion is not met, [stop and ask the human](pull-requests.md#before-asking-for-review).
