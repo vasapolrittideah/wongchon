@@ -14,14 +14,14 @@ One person can hold every role here. Where the table says "a person", it can be 
 | Design → Build | [`spec.md`](work-documents.md#writing-them) | A person: with a yes in chat for medium work, by deciding to merge it for large work | The person has settled every concern that the agent marked in it |
 | Build → Verify | The complete change with its tests, committed on the work branch | Nobody. The agent goes on by itself | No work is left open by a [`wip:` commit](commits.md#unfinished-work), and `plan.md`, if there is one, matches what was done |
 | Verify → Deploy | A pull request that is [ready to merge](merging.md#before-merging) | A person, by deciding to merge | The check passes, the results are under [Verification](pull-requests.md#verification), the [agent's review](pull-requests.md#the-agents-review) has ended and the acceptance criteria are [ticked](issues.md#ticking-the-acceptance-criteria) |
-| Deploy → Maintain, with releases | A [released version](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) and the command that rolls it back | A person, for each release | There is a tag on `main`, and a rollback worked once before the first release to production |
+| Deploy → Maintain, with releases | A [released version](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) and the command that rolls it back | A person, for each release | There is a tag on `main`, or on the release branch for a fix to an older version, and a rollback worked once before the first release to production |
 | Deploy → Maintain, without releases | The commit on `main` | A person, by deciding to merge | The pull request is merged and the issue is closed |
 | Maintain → Define | An issue with the problem and its cause | A person, by asking for the fix | The issue has acceptance criteria that someone can check |
 
 - **Small work skips Design.** If it turns out to need design, follow the rule for work that [turns out larger](issues.md#work-size).
-- **Work with sub-issues:** Define, and Design if there is one, happen once for the parent issue. Build, Verify and the merge happen for each [sub-issue](issues.md#parent-issues-and-sub-issues) that builds a part.
-- **An issue ends at the merge.** A release is a separate part of Deploy. It holds everything merged since the release before it, so it can cover several issues. A closed issue may therefore not have reached users yet. The release or its [milestone](milestones.md) shows whether it has.
-- **A vulnerability in a public repository** is [recorded in private](vulnerability-reports.md#when-we-find-one-ourselves), not in an issue.
+- **Work with sub-issues:** Define, and Design if there is one, happen once for the parent issue. Build, Verify and the merge happen for each [sub-issue](issues.md#parent-issues-and-sub-issues) that builds a part. The parent issue has no merge of its own, so a person closes it after every sub-issue is closed and its criteria are met.
+- **An issue with a pull request ends at the merge.** A release is a separate part of Deploy. A release from `main` holds everything merged since the one before it, so it can cover several issues. A closed issue may therefore not have reached users yet. The release or its [milestone](milestones.md) shows whether it has.
+- **A vulnerability on `main` or in a released version of a public repository** is [recorded in private](vulnerability-reports.md#when-we-find-one-ourselves), not in an issue.
 - **High-risk work** also needs a yes to its [plan](issues.md#high-risk) during Build.
 
 ## Going back to an earlier stage
@@ -31,7 +31,7 @@ One person can hold every role here. Where the table says "a person", it can be 
 | What is wrong | Go back to | Ask a person first? |
 |---|---|---|
 | The code or a test | Build | No |
-| `plan.md` | Build | Only for high-risk work. Otherwise, [update the file](work-documents.md#writing-them) in the same commit |
+| `plan.md` | Build | Only for high-risk work, or when the plan no longer fits `spec.md`. Otherwise, [update the file](work-documents.md#writing-them) in the same commit |
 | A `spec.md` that a person has accepted | Design | Yes |
 | The meaning of an acceptance criterion, or `intent.md` | Define | Yes |
 
