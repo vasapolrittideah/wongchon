@@ -20,16 +20,19 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Design | Write [`intent.md` and `spec.md`](work-documents.md#writing-them), and wait for a yes | `intent.md`: large. `spec.md`: medium and large | Agreement |
 | Build | Write [`plan.md`](work-documents.md#writing-them) | Medium and large | Agreement |
 | Build | Wait for a [yes to the plan](../AGENTS.md#when-to-ask) | Risk level High, whatever the size | Harm |
+| Build | [Push the branch](work-documents.md#writing-them) with `plan.md` | Medium and large | Harm |
 | Build | [Test the current behaviour](#behaviour-that-no-test-covers) before you change the code | Behaviour that must stay the same and that no test covers | Evidence |
 | Build | Commit a [failing test](commits.md#a-failing-test-for-a-bug) before the fix | Bugs that a test can show | Evidence |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
 | Build | [Prove that a failure is old](#a-failure-that-was-there-before) before you say so | All | Evidence |
 | Verify | [Delete the documents](work-documents.md#deleting-them), after moving what still matters | Medium and large | Agreement |
+| Verify | Look once for a [lasting lesson](#lasting-lessons) | All | Agreement |
 | Verify | [Check your own work](pull-requests.md#before-asking-for-review) | All | Evidence |
 | Verify | Open the [pull request](pull-requests.md#description), and check the [status](issues.md#status) of the issue | All | Agreement |
 | Verify | Have [a new agent review it](pull-requests.md#the-agents-review) | All, unless meaning and behaviour stay the same | Evidence |
 | Verify | [Tick the acceptance criteria](issues.md#ticking-the-acceptance-criteria) | All | Evidence |
 | Deploy | [Update the branch and pass on the decision brief](merging.md#who-merges). A person decides the merge | All | Harm |
+| Any | [Write a progress note and push it](#stopping-with-unfinished-work) each time you stop | Unfinished | Harm |
 | Deploy | [Clean up](merging.md#cleaning-up) after the merge, then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Harm |
 
 - The rows are in the usual order. An order is fixed only where this file or a linked rule says so, such as with "before" or "after".
@@ -82,4 +85,55 @@ Say that a failing test or check has nothing to do with your change only after y
 
 Whether a pull request with an old failure may be merged is in [merging.md](merging.md#before-merging).
 
-**Why:** Wongchon deletes the spec of a feature when its work is done, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves gained nothing in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. Before asking for review you read the whole diff once. There is no further step for checking your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue. See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md) and [agents/workflow.md](../docs/research/agents/workflow.md).
+## Stopping with unfinished work
+
+Each time you stop while the work on the issue is not finished, do this before you end your turn. Waiting for a person's answer counts as stopping, because you cannot know whether that person comes back to the same session.
+
+1. Put what a person has decided where it belongs, if it is not there yet: in `spec.md`, or in the issue if the work has no `spec.md`.
+2. Commit the work with a [progress note](commits.md#unfinished-work). This includes a `spec.md` or `plan.md` that waits for a yes.
+3. Push the branch. This needs no draft pull request.
+
+- **If nothing is new** since the last note, do nothing.
+- **If a person said not to push yet,** follow that, and say in chat that the work is only on this computer.
+- **With an open pull request,** do the same, but do not repeat what the pull request or its comments show. When only the decision to merge is left, the work is finished and needs no note.
+- **For a vulnerability that is fixed in private,** the note is a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
+
+### Failed attempts
+
+- **While a problem is open,** the note names every failed attempt at it. Once it is solved, name only an attempt that the next agent would probably repeat.
+- Say what you tried and what you saw. Call a cause that you did not prove a guess.
+- Repeat what still matters from the note before, because the next session starts from the last one.
+- **When the work is done,** put an attempt under [Tradeoffs](pull-requests.md#description) only if a person needs it for the decision or later work would probably repeat it. The others stay in the old commits.
+
+## Continuing unfinished work
+
+When a person asks you to go on with an issue, the status `In progress` does not stop you.
+
+1. Find the branch by the number of the issue, with `git fetch origin` and `git branch -a --list '*/42-*'`. [Enter its worktree](branches.md#starting) and get its newest commits.
+2. Read the issue, the commits of the branch from the last one back, and `spec.md`, `plan.md` and the pull request if they exist:
+
+   ```bash
+   git log origin/main..HEAD
+   gh api 'repos/{owner}/{repo}/pulls?head={owner}:<branch>&state=all' --jq '.[] | [.number, .state, .title] | @tsv'
+   ```
+
+3. Treat a note as a claim. Compare it with the files and with `git status`, and run the checks that it names again before you rely on them.
+4. Count a yes from a person only if `spec.md`, the issue or the pull request records it. Otherwise ask that person.
+
+## Lasting lessons
+
+Before you ask for review, ask yourself once: did this work show something that later work needs, and that the code, the tests and the tools do not already say? Often there is nothing. Then write nothing.
+
+| What it is | Where it goes | Who decides |
+|---|---|---|
+| A fact that belongs to this work | The document that already covers the subject, in the same pull request | A person, at the merge |
+| Any other fact | A new issue | A person, by asking for the work |
+| A new rule, or a rule whose meaning changes | A proposal in chat, and an issue if the person agrees. If a tool can check it, propose the check instead | A person, before you open the issue |
+
+If you cannot tell a fact from a rule, treat it as a rule.
+
+**Why:** Wongchon deletes the spec of a feature when its work is done, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves gained nothing in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. Before asking for review you read the whole diff once. There is no further step for checking your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue.
+
+A progress note goes in a commit because that works with and without a `plan.md` or a pull request, stays next to the code that it describes and needs no cleaning up. Each stop counts, because work that is only on one computer can be lost and an agent does not know which stop is the last. In one study, notes saved the next agent 20% to 46% of its steps, but rarely led to more solved tasks, and some agents trusted a note too much. That is why a note separates what was checked from what was not, and why you check it first. Failed attempts have no file of their own, because it would go out of date. A person decides on new rules because instruction files tend to grow, and those that a model wrote did not help in one study. No study that we found tests a commit as the place for notes. The cost is one commit for each stop, and that unfinished work is public in a public repository. The trial project will test this.
+
+See [agents/repository-history-and-untested-code.md](../docs/research/agents/repository-history-and-untested-code.md) and [agents/workflow.md](../docs/research/agents/workflow.md).

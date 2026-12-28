@@ -64,7 +64,7 @@ If the agent cannot tell a fact from a rule, it is a rule. The last row is the s
 
 ## Details that the agent filled in
 
-A person has not chosen these yet. A yes to this spec accepts them.
+[@vasapolrittideah](https://github.com/vasapolrittideah) accepted them on 2026-12-28, with a yes to this spec and to `plan.md`.
 
 - **An open pull request changes little.** The note still goes in a `wip:` commit, but does not repeat what the pull request or its comments already show. When only the decision to merge is left, the work is finished and needs no note.
 - **A `spec.md` that waits for a yes** is committed as `wip:`, because the note says that it waits.

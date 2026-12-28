@@ -176,7 +176,7 @@ GitHub gives every new issue a status and changes most of them by itself. The ag
    gh api -X PATCH 'repos/{owner}/{repo}/issues/42' -f status="In progress"
    ```
 
-   For any other status, ask the human first. `In progress` can mean that someone else is working on it, and `In review` that it already has a pull request. Setting a status on a closed issue would reopen it.
+   For any other status, ask the human first, unless that person asked you to [continue the work](agent-workflow.md#continuing-unfinished-work). `In progress` can mean that someone else is working on it, and `In review` that it already has a pull request. Setting a status on a closed issue would reopen it.
 2. **After opening a pull request that is ready for review,** or marking a draft as ready, check that the status is `In review`. GitHub can take a few seconds to change it. If it has not changed by then, set it the same way. While the pull request is a draft, leave the issue `In progress`.
 3. **If the work stops** and nobody is continuing it, set the status back to `Backlog`.
 
