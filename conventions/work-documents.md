@@ -25,7 +25,7 @@ The points where the agent waits for a person are in [AGENTS.md](../AGENTS.md#wh
 2. **`spec.md`** comes before any other part of the build:
    - **Large work:** it gets a sub-issue and a pull request of its own, after `intent.md` is merged. It is accepted in the same way.
    - **Medium work:** commit it on the work branch, push it, give the person the link in chat and wait for a yes.
-3. **`plan.md`** is committed on the work branch before the build, once for medium work and once for each sub-issue that builds a part of large work. If the [risk level](issues.md#risk-level) is High, push it and wait for a yes. Otherwise, tell the person the plan in chat and go on.
+3. **`plan.md`** is committed on the work branch before the build, once for medium work and once for each sub-issue that builds a part of large work. Push it, whatever the risk, because until then it is only on one computer. If the [risk level](issues.md#risk-level) is High, wait for a yes. Otherwise, tell the person the plan in chat and go on.
 
 If the work size is medium and the risk level is High, write `plan.md` straight after `spec.md`, push both and ask for one yes to the two together.
 

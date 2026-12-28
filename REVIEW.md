@@ -22,7 +22,7 @@ Do not judge by taste. Do not comment on what CI or a formatter already checks.
 | Something with one right answer that takes understanding | An agent, with evidence | Whether a summary matches the study |
 | Something people could reasonably disagree about | A human. An agent only recommends | Whether a trade-off is worth it |
 
-When the same kind of problem comes back, the author agent proposes a check that would catch it, or a rule if no tool can check it. It does this in chat after the review, and opens an issue if the human agrees.
+When the same kind of problem comes back, the author agent proposes a check that would catch it, or a rule if no tool can check it. It does this in chat after the review, and opens an issue if the human agrees. This is the way for every new rule, and [other lasting lessons](conventions/agent-workflow.md#lasting-lessons) have theirs.
 
 ## Evidence
 

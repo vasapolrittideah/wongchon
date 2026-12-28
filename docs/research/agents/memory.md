@@ -1,6 +1,6 @@
 # Agent memory
 
-What an agent keeps outside the repository between sessions: how Claude Code's auto memory works and what belongs in it, and how Andrej Karpathy's LLM Wiki is built. Notes that an agent keeps during a task are in [agents/workflow.md](workflow.md).
+What an agent keeps outside the repository between sessions: how Claude Code's auto memory works and what belongs in it, and how Andrej Karpathy's LLM Wiki is built. Notes that an agent keeps during a task are in [agents/progress-notes-and-lasting-lessons.md](progress-notes-and-lasting-lessons.md).
 
 ## What the sources say
 
