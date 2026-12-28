@@ -1,6 +1,6 @@
 # When agents stop and ask
 
-When an agent should stop for a person and when it should go on, how carefully people answer, and how questions are asked. How agents behave when they do not know something is in [agents/guessing-and-uncertainty.md](guessing-and-uncertainty.md).
+When an agent should stop for a person and when it should go on, how carefully people answer, and how questions are asked. How agents behave when they do not know something is in [agents/guessing-and-uncertainty.md](guessing-and-uncertainty.md), and when they stop trying to solve a problem is in [agents/when-to-stop-trying.md](when-to-stop-trying.md).
 
 ## What the sources say
 
