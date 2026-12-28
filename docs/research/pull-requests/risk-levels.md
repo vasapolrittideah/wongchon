@@ -42,7 +42,7 @@ These studies look at how likely a change is to cause a problem. Most levels abo
 **How well raters agree**
 
 - At Rootly, the agent that wrote a change and the one that reviewed it both gave a level to 1,865 pull requests. They agreed on 77%. The reviewer chose a higher level in 22% and a lower one in 2%. Pull requests that the reviewer raised from low to medium needed a later fix more often. Rootly proposes to keep the higher level.
-- In a study of CVSS, a score for how severe a vulnerability is, 59 people rated the same vulnerabilities again after nine months. For 68% of them, the severity changed.
+- In a study of CVSS, a score for how severe a vulnerability is, 59 people rated the same vulnerabilities again after nine months. For 68% of them, a severity changed. For any one vulnerability, that was 35% to 55% of the people who rated it.
 
 ## Limits of the evidence
 
