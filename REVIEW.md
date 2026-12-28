@@ -66,7 +66,7 @@ Use `(blocking)` only when:
 - the description does not match the code
 - the answer is needed before deciding to merge
 
-Use `(non-blocking)` for everything else. Something that is right but incomplete, unclear or out of date elsewhere is `(non-blocking)`. The author can decide not to make the change, but still has to [reply and resolve the comment](conventions/pull-requests.md#comments) before the merge. A `(blocking)` problem has to be settled first. A problem that was there before this pull request is also `(non-blocking)`, and gets its own issue. The exception is a vulnerability that is already on `main` or in a released version of a public repository. [Do not post it](conventions/vulnerability-reports.md#in-a-review) on a public pull request.
+Use `(non-blocking)` for everything else. Something that is right but incomplete, unclear or out of date elsewhere is `(non-blocking)`, unless it fits a case above. The author can decide not to make the change, but still has to [reply and resolve the comment](conventions/pull-requests.md#comments) before the merge. A `(blocking)` problem has to be settled first. A problem that was there before this pull request is also `(non-blocking)`, and gets its own issue. The exception is a vulnerability that is already on `main` or in a released version of a public repository. [Do not post it](conventions/vulnerability-reports.md#in-a-review) on a public pull request.
 
 **Why:** in [our test](docs/research/pull-requests/severity-of-findings.md#what-we-observed), agents found the same problem but disagreed on whether a small mistake or a broken rule without harm blocks. The wording settles both. We have not shown that it makes whole reviews agree more.
 

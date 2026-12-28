@@ -50,7 +50,7 @@ The cases named kinds of problem, but not how bad one has to be. At least one ag
 On 2026-12-28, nine new agents with Claude Opus 5.6 sorted 18 problems from the same test: these eight, and ten that nobody had marked `(blocking)`. They read a short description of each problem, not the pull requests. Three agents used each set of criteria:
 
 - **Old:** the five cases of that time.
-- **Clarified:** the same five cases, with the wording that is now in [REVIEW.md](../../../REVIEW.md#comments).
+- **Clarified:** the same five cases, with the wording that is now in [REVIEW.md](../../../REVIEW.md#comments), but without "unless it fits a case above", which was added after the test.
 - **Consequence only:** the acceptance criteria are not met, someone would do, get or decide something wrong, or an answer is needed before the merge. A broken rule alone does not block.
 
 | Criteria | Problems on which all three agreed | Blocking, of 18 | Blocking, of the eight |
