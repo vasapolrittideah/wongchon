@@ -7,7 +7,7 @@ When an agent that cannot solve a problem should give up trying, how tools count
 **More attempts bring less and less**
 
 - In a study of repair loops with three low-cost models, the first three to four repairs brought most of the gain. After five to seven, it was close to zero.
-- In another, with seven models and short Python problems, two repairs brought 76% to 95% of the gain. Wrong results were repaired about 45% of the time, less often than any other kind of error.
+- In another, with seven models and short Python problems, two repairs brought 76% to 95% of the gain. Wrong results were repaired about 45% of the time in one of its two sets of problems, HumanEval, and about 63% in the other, MBPP.
 
 **A long run is not a sign of failure by itself**
 
@@ -43,15 +43,17 @@ These numbers are defaults and conventions. We found no measurement behind them.
 
 **Whether a new start helps**
 
+The studies do not agree on what the next agent should get.
+
 - In one study, a run that looked likely to fail was replaced by a new one. With the earlier edits passed on, Qwen3.6-27B solved 71.8% of the tasks instead of 66.6%, and used about 44% more tokens. Without them, it reached 66.8%.
-- Another handed the work of Haiku 4.5 to Opus 4.7. With the whole conversation, this brought 47% of the advantage that Opus has when it works alone. With only the changed code, it brought 64%. From GPT-5.6 Luna to Sol, the figures were 36% and 84%.
+- Another handed the work of Haiku 4.5 to Opus 4.7. With the whole conversation, this brought 47% of the advantage that Opus has when it works alone. With only the changed code, it brought 64%. From GPT-5.6 Luna to Sol, the figures were 36% and 84%. Starting again without either was best: it brings the whole advantage, because the stronger model then works alone. For Claude, it was also cheaper than passing on the conversation, at $0.90 against $1.61 for each task. The authors put these figures together from other runs.
 - In long runs on three hard tasks, a new session on the same code was faster at first than one that was resumed. Later the two usually ended close to each other.
-- Throwing everything away tends to be worse. Going on beat two ways of starting again in 216 of 224 settings of one study. In the study with tasks of 12 hours, Opus 4.8 scored 43.0 with its experience and 36.1 with independent restarts.
+- With the same model, going on tends to beat throwing everything away. It beat two ways of starting again in 216 of 224 settings of one study. In the study with tasks of 12 hours, Opus 4.8 scored 43.0 with its experience and 36.1 with independent restarts.
 
 **What a person or the next agent needs**
 
 - In the study with obstacles, a model rated 3,149 messages from blocked agents. Nearly all named the obstacle, the help that was needed and the condition for going on. In 35.7%, the agent's own progress was incomplete: what was done, what was left and what had been checked.
-- In 2,172 cases in which one agent took over from another, notes or logs cut the median number of its actions by 20% to 59%, compared with the repository alone. The gain in solved tasks was smaller and differed by model.
+- In 2,172 cases in which one agent took over from another, the full log cut the median number of its actions by 57% to 59%, and notes by 20% to 46%, compared with the repository alone. The full log raised the share of solved tasks with all three models, by 6.1 to 14.9 percentage points. The gain from notes was significant with only one of them.
 - superpowers has a stuck agent say what it is stuck on, what it has tried and what help it needs.
 - One team at Google declares an incident when a problem is still unsolved after an hour of concentrated work.
 
@@ -68,7 +70,7 @@ These numbers are defaults and conventions. We found no measurement behind them.
 - The two studies of repairs used small tasks and mostly cheap or older models. The authors of the first say that the result may not hold for larger and newer ones.
 - The obstacles in the study of blocked agents were faults that the researchers put into the environment, not hard bugs. A model rated the messages, not people.
 - The studies of a new start did not start it after a number of failed attempts. In the first, a small model decided when. The second used one benchmark, and changed to a stronger model at the same time.
-- The studies are on arXiv, and we did not confirm that any was peer reviewed.
+- The studies are on arXiv. The one on limits on turns names a conference, ICSE '26, on its page. We did not confirm that any of the others was peer reviewed.
 - Anthropic tested its own product. The advice of superpowers, agent-skills, pstack and the team at Google is experience.
 
 ## Sources
