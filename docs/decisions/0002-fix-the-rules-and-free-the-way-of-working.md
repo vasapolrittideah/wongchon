@@ -53,7 +53,7 @@ The evidence is mixed and is in [agents/rules-and-strong-models.md](../research/
 
 Outside Git and GitHub, a rule may still reach inside a stage if it meets one of the three tests in [principle 2](../principles.md#2-strict-about-results-free-in-the-way-of-working). The choices in ADR-0001 stay, such as running unattended agents in a sandbox and scanning for security problems on a schedule.
 
-Whether Wongchon depends on agent-skills, adapts it or has skills of its own stays open until Step 2.3 of the [roadmap](../../ROADMAP.md).
+Whether Wongchon depends on agent-skills, adapts it or has skills of its own was still open here. [ADR-0003](0003-adapt-parts-of-agent-skills.md) decides it.
 
 ### Consequences
 
