@@ -1,0 +1,70 @@
+# Evidence that a change works
+
+What agents and tools count as evidence that a finished change works, what happens when the product cannot be started, and whether a project needs instructions of its own for starting and using it. How to order the steps of a task is in [agents/workflow.md](workflow.md).
+
+## What the sources say
+
+**What counts and what does not**
+
+- pstack's `principle-prove-it-works` counts running the feature, reading the actual value and looking at the change. It rejects the time a file was changed, the agent's own report, saved output and code that only compiles. It names no exception for any kind of change.
+- superpowers' `verification-before-completion` counts only the full command, run again now, whose output the agent has read. It rejects an earlier run, a check of only a part and another agent's report of success. It says that passing tests do not show that the requirements are met. It does not ask to start the product.
+- agent-skills' definition of done asks that behaviour is checked while the code runs, not only compiled or checked for types. Its skill for tests leaves out settings, documents and static content that do not change behaviour.
+- OpenHands' `verify-openhands` asks for real actions in the interface with screenshots. A state that was set up through the API is no proof. A bug fix must fail twice on the old version and pass twice on the new one.
+- An older copy of Claude Code's `/verify`, from version 2.1.246, counts only output from the running app, at the place where a user meets it. It rejects tests, type checks and calling a function directly. For instructions to an agent it runs the agent, and for a CI workflow it starts the workflow. It skips a change that touches only documents, types or tests, and says why.
+
+**When the product cannot be started**
+
+- OpenHands and the copy of `/verify` report the check as blocked, with the step where it stopped and what was missing. Neither counts it as a pass.
+- pstack allows a stand-in only for an outside system that the product already keeps separate. What was seen only with a stand-in stays unverified. OpenHands allows a stand-in server for an outside service if the evidence says so.
+
+**Claude Code's skills for running the product**
+
+- `/run` starts and uses the app. `/verify` builds and runs it to confirm a change, without falling back on tests. Since version 2.1.215, Claude no longer runs `/verify` by itself, so a person has to start it.
+- `/run-skill-generator` starts the app from a clean environment and saves what worked in `.claude/skills/run-<name>/`. `/run`, `/verify` and other agents then follow it. The documentation advises running it once, and again when the way to build or start the app changes.
+- Without such a recipe, the skills guess from files such as the `README`. The documentation says that this gets unreliable when the start needs a database, a file with variables, a graphical session or several build steps.
+- `/verify` can also save what worked, as a project skill named `verify`. At the root of the repository, that skill replaces the one that comes with Claude Code. From version 2.1.286, Claude is told to run it before each commit, except for changes to documents or tests. This does not apply to a skill in a plugin.
+
+**How often agents are wrong about their own work**
+
+- OverclaimBench ran 12 models on reviews of files. In 67.9% of the runs, the agent did not open every file that it was asked to read. In 80.4% of those, its final answer was misleading about that.
+- In Spec2Repo, six models built programs from a description. Agents checked their code with tests that they wrote from the same reading of the description, so they stopped when those tests passed and not when the program was right. In 79.2% of the runs all of the agent's own tests passed at the end, but those runs delivered only 60% of the capabilities.
+- Microsoft had two agents build a component without showing them the 222 browser tests that it would be judged by. The result was unfinished, and the agents did not check by themselves what a user would get.
+
+**Whether running the product helps**
+
+- Anthropic saw Claude mark features as complete that did not work from end to end. It says that tools for using a browser improved the results dramatically, but gives no number.
+- In WatchPoint, agents that failed a first attempt at a web task got a second one. With observations from the running app, 57.6% of 66 tasks were then solved, against 45.1% with only the errors of the tests. With a stronger model, the overall result fell from 44.5% to 37.7%.
+- In CATTest, models looked for known bugs in 102 web apps by using a browser. All did poorly, and the best scored 42.57 of 100. An agent that sees no problem is therefore weak evidence that there is none.
+
+**Instructions of its own for each project**
+
+- In BootstrapAgent, a tested recipe for setting up a repository lowered the tokens that Claude Code used later by 25.9%. Making one took about 43,800 tokens, the median of 212 repositories. It covers the setup, not the use of the product.
+- In SkillsBench, skills written by people raised the share of solved tasks by 16.6 points. Skills that the agent wrote by itself lowered it by 8.1 to 11.5 points.
+- In a study of `AGENTS.md` files, the files did not raise success significantly. Files written by a model raised the cost by 20% to 23%.
+- In a study of outdated files, agents followed the file and not the code in 90.1% of 320 runs. It tested conventions, not commands that start a product.
+- Anthropic says that skills for verifying had the most measurable effect on the quality of its own results, but gives no numbers.
+
+## Limits of the evidence
+
+- The skills are advice, not measurements. We ran none of them.
+- The text of `/verify` comes from a copy that others made of an older version. The current text can differ.
+- We found no controlled test of `/verify`, of a project skill for verifying, or of using the product compared with only running tests, with a current Claude model. None of the results covers Opus 5.6, Sonnet 5.6 or Fable 5.2.
+- We found nothing measured about evidence for documents or settings.
+- OverclaimBench was built to provoke wrong claims, and is about reviews. The Microsoft study has 18 runs of one task. WatchPoint has 66 tasks. Most of the studies build new apps and do not make a small change to an existing one.
+- The papers are on arXiv, and we read them only in part.
+
+## Sources
+
+Read on 2026-12-29 by a research subagent. The author agent checked the documentation and the changelog of Claude Code, the skills of pstack and superpowers, the definition of done of agent-skills, and the abstracts of OverclaimBench, Spec2Repo, WatchPoint, CATTest and the Microsoft study.
+
+- Claude Code: [skills](https://code.claude.com/docs/en/skills#run-and-verify-your-app), [changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) and [a copy of the text of `/verify`](https://github.com/Piebald-AI/claude-code-system-prompts/blob/467bbfc%5E/system-prompts/skill-verify-skill.md)
+- pstack: [prove it works](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) and [creating a verification skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md)
+- agent-skills: [definition of done](https://github.com/addyosmani/agent-skills/blob/main/references/definition-of-done.md) and [test-driven development](https://github.com/addyosmani/agent-skills/blob/main/skills/test-driven-development/SKILL.md)
+- superpowers: [verification before completion](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md)
+- OpenHands: [`verify-openhands`](https://github.com/OpenHands/OpenHands/blob/main/.agents/skills/verify-openhands/SKILL.md)
+- Anthropic: [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) and [lessons from skills](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills)
+- Research: [OverclaimBench](https://arxiv.org/abs/2609.20812), [Spec2Repo](https://arxiv.org/abs/2612.13254), [Building to the Test](https://arxiv.org/abs/2606.28430) by Microsoft, [WatchPoint](https://arxiv.org/abs/2609.26204), [CATTest](https://arxiv.org/abs/2609.00081), [BootstrapAgent](https://arxiv.org/abs/2605.15815), [SkillsBench](https://arxiv.org/abs/2602.12670), [the study of `AGENTS.md` files](https://arxiv.org/abs/2602.11988) and [the study of outdated files](https://arxiv.org/abs/2610.30571)
+
+## Used by
+
+- [Issue #188](https://github.com/vasapolrittideah/wongchon/issues/188), on what evidence shows that a finished change works
