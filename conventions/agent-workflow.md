@@ -37,6 +37,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | [Scan for secrets](secrets.md) before you push a cherry-pick, a revert, a rebase or a `git am` | All | Harm |
 | Build | Have a new agent [try a changed rule](work-documents.md#planmd) on made-up cases | Medium and large work that changes the meaning of a rule or instruction for agents | Evidence |
 | Build and later | [Stop trying and ask](#when-a-problem-does-not-give-way) when a problem does not give way | All | Agreement |
+| Verify | [Use the product and collect the evidence](evidence.md) that the finished change works | All. The product only for a change to it that is not Low | Evidence |
 | Verify | [Delete the documents](work-documents.md#deleting-them), after moving what still matters | Medium and large | Agreement |
 | Verify | Look once for a [lasting lesson](#lasting-lessons) | All | Agreement |
 | Verify | [Check your own work](pull-requests.md#before-asking-for-review) | All | Evidence |

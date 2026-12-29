@@ -90,6 +90,7 @@ Never add the fingerprint of a password that is still used somewhere. This file 
 A scan without a finding does not prove that there is no secret. Look for them in a [review](../REVIEW.md#what-to-judge) as well. The scan does not read:
 
 - the title, description and comments of an issue or a pull request. In a public repository, [GitHub scans them](#when-github-finds-something), but only after they are posted
+- a picture [attached to a pull request](evidence.md#what-to-show). We found nothing that says that GitHub scans pictures either. If one shows a secret, removing the link may not delete the file, so the person also asks GitHub Support to delete it
 - text files saved as UTF-16
 - files that betterleaks skips by default: images, fonts, `node_modules/`, some folders in `vendor/`, some lock files such as `package-lock.json` and `go.sum`, and copies of some JavaScript libraries such as `jquery.js`. The `prefilter` in [its settings](https://github.com/betterleaks/betterleaks/blob/v2.0.3/config/betterleaks.toml) has the full list
 - files with a zero byte near the start, which are mostly binary files. The scan on GitHub and the `history` scan on your computer both skip them. Only the hook reads them

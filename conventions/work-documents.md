@@ -86,6 +86,8 @@ Medium work and a sub-issue of large work use the same format. Above the section
 - a comparison with a named source
 - something that must be seen when it is opened
 
+A proof that you have carried out on the finished change is [evidence](evidence.md).
+
 "Read it again" does not count unless the plan says what is compared with what. If something cannot be proven, say so in the plan, with the reason. In two cases, the proof is fixed:
 
 - **A settings file:** run the real tool on a case that must pass and on one that must be refused, such as a right and a wrong commit subject for a check on commit messages.

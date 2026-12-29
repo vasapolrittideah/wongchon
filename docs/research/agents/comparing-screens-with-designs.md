@@ -59,4 +59,4 @@ Read on 2026-12-29 by a research subagent. The author agent checked the numbers 
 
 ## Used by
 
-- [Issue #188](https://github.com/vasapolrittideah/wongchon/issues/188), on what evidence shows that a finished change works
+- The rules for [screens](../../../conventions/evidence.md#screens) in `conventions/evidence.md`

@@ -7,6 +7,7 @@ What agents and tools count as evidence that a finished change works, what happe
 **What counts and what does not**
 
 - pstack's `principle-prove-it-works` counts running the feature, reading the actual value and looking at the change. It rejects the time a file was changed, the agent's own report, saved output and code that only compiles. It names no exception for any kind of change.
+- pstack's `create-verification-skill` counts the action and its result, not only the last screen.
 - superpowers' `verification-before-completion` counts only the full command, run again now, whose output the agent has read. It rejects an earlier run, a check of only a part and another agent's report of success. It says that passing tests do not show that the requirements are met. It does not ask to start the product.
 - agent-skills' definition of done asks that behaviour is checked while the code runs, not only compiled or checked for types. Its skill for tests leaves out settings, documents and static content that do not change behaviour.
 - OpenHands' `verify-openhands` asks for real actions in the interface with screenshots. A state that was set up through the API is no proof. A bug fix must fail twice on the old version and pass twice on the new one.
@@ -39,6 +40,8 @@ What agents and tools count as evidence that a finished change works, what happe
 
 **Instructions of its own for each project**
 
+- pstack's `create-verification-skill` studies a project and writes a skill that starts the product, checks that it is ready, uses it as a person would, and cleans up. The new skill must be run once from start to end before it counts as finished. Another skill, `maintain-verification-skill`, keeps it up to date.
+- Boris Cherny, who created Claude Code, and the team that builds it advise a project skill named `verify` that says how to start and use the app, as close to the code as possible. A project can have several.
 - In BootstrapAgent, a tested recipe for setting up a repository lowered the tokens that Claude Code used later by 25.9%. Making one took about 43,800 tokens, the median of 212 repositories. It covers the setup, not the use of the product.
 - In SkillsBench, skills written by people raised the share of solved tasks by 16.6 points. Skills that the agent wrote by itself lowered it by 8.1 to 11.5 points. The agent wrote those before it solved the task, not from a run that had worked. Short skills did better than exhaustive ones.
 - In a study of `AGENTS.md` files, the files did not raise success in general. Agents followed the instructions in them well, but overviews of the repository did not help. Files written by a model raised the cost by 20% to 23%.
@@ -51,15 +54,17 @@ What agents and tools count as evidence that a finished change works, what happe
 - The text of `/verify` comes from a copy that others made of an older version. The current text can differ.
 - We found no controlled test of `/verify`, of a project skill for verifying, or of using the product compared with only running tests, with a current Claude model. None of the results covers Opus 5.6, Sonnet 5.6 or Fable 5.2.
 - We found nothing measured about evidence for documents or settings.
+- The advice of Cherny and the Claude Code team is their own experience with their own product, without a measurement. pstack's authors report that `create-verification-skill` worked in four real repositories, but we found no comparison with work done without it.
 - OverclaimBench was built to provoke wrong claims, and is about reviews. The Microsoft study has 18 runs of one task. WatchPoint has 66 tasks. Most of the studies build new apps and do not make a small change to an existing one.
 - The papers are on arXiv, and we read them only in part.
 
 ## Sources
 
-Read on 2026-12-29 by a research subagent. The author agent checked the documentation and the changelog of Claude Code, the skills of pstack and superpowers, the definition of done of agent-skills, the numbers of WatchPoint and of Anthropic's build, and the abstracts of all the studies except the numbers that are not in them.
+Read on 2026-12-29 by a research subagent. The parts on pstack's skills for verifying and on Cherny's thread were read on 2026-12-26 and 2026-12-27, the thread without signing in, so we did not see the replies from other people. The author agent checked the documentation and the changelog of Claude Code, the skills of pstack and superpowers, the definition of done of agent-skills, the numbers of WatchPoint and of Anthropic's build, and the abstracts of all the studies except the numbers that are not in them.
 
-- Claude Code: [skills](https://code.claude.com/docs/en/skills#run-and-verify-your-app), [changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) and [a copy of the text of `/verify`](https://github.com/Piebald-AI/claude-code-system-prompts/blob/467bbfc%5E/system-prompts/skill-verify-skill.md)
-- pstack: [prove it works](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) and [creating a verification skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md)
+- Claude Code: [skills](https://code.claude.com/docs/en/skills#run-and-verify-your-app), [the skills that a scheduled prompt cannot start](https://code.claude.com/docs/en/scheduled-tasks), [how the team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), [changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) and [a copy of the text of `/verify`](https://github.com/Piebald-AI/claude-code-system-prompts/blob/467bbfc%5E/system-prompts/skill-verify-skill.md)
+- pstack: [prove it works](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md), [creating](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md) and [maintaining](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md) a verification skill, and [the authors' test of it](https://github.com/cursor/plugins/pull/150)
+- Boris Cherny: [how I use Claude Code today](https://x.com/bcherny/status/2135821781680509089), a thread on X from December 24, 2026, post 4
 - agent-skills: [definition of done](https://github.com/addyosmani/agent-skills/blob/main/references/definition-of-done.md) and [test-driven development](https://github.com/addyosmani/agent-skills/blob/main/skills/test-driven-development/SKILL.md)
 - superpowers: [verification before completion](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md)
 - OpenHands: [`verify-openhands`](https://github.com/OpenHands/OpenHands/blob/main/.agents/skills/verify-openhands/SKILL.md)
@@ -68,4 +73,6 @@ Read on 2026-12-29 by a research subagent. The author agent checked the document
 
 ## Used by
 
-- [Issue #188](https://github.com/vasapolrittideah/wongchon/issues/188), on what evidence shows that a finished change works
+- The rules for [evidence](../../../conventions/evidence.md)
+- The row on `/verify` in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#verify-and-evals)
+- A note for step 4.5 in [ROADMAP.md](../../../ROADMAP.md)

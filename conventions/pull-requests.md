@@ -29,6 +29,8 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 
 ### Verification
 
+What counts as evidence, and when you have to use the product or attach a picture, is in [evidence.md](evidence.md). This section says how to write it down.
+
 Write one bullet for each check. Start it with a result, and put problems first:
 
 1. `FAILED`: what you did, and what went wrong.
@@ -43,6 +45,8 @@ Write one bullet for each check. Start it with a result, and put problems first:
 Write only results you saw, never ones you expect. Do not use checkboxes, use an emoji in place of the word, or paste output from CI.
 
 A command that prints a message such as `No tests yet` has checked nothing, so never count it as `PASSED`. Write `NOT TESTED` if it should have checked something in this change, such as new code in a project that has no tests yet. Otherwise leave it out.
+
+If an automated test took the place of [using the product](evidence.md#using-the-product), name that test in a `PASSED` line once you have seen it pass, although CI runs it too.
 
 ### Link to `spec.md`
 
@@ -104,8 +108,9 @@ The agent that wrote the change checks that:
 6. If a person accepted the `spec.md` that the change was built from, [Tradeoffs](#description) names everything that was added or is different since that yes, with the reason. Compare the finished change with the version that the person accepted. The last version is not enough, because later corrections no longer stand out in it.
 7. Work that a `wip:` commit left open is finished.
 8. The [documents that this pull request has to delete](work-documents.md#deleting-them) are deleted, and what still matters has moved. If the change was built from a `spec.md`, the description [links to it](#link-to-specmd).
+9. The [evidence](evidence.md) is there and still fits the change: no later change could have made a result or a picture wrong.
 
-**After a fix for a finding of the [agent's review](#the-agents-review),** repeat points 3 and 6 for what the fix changed, before the next [round](#rounds) starts. A [late fix](#late-fixes) does not need this, because no round follows it.
+**After a fix for a finding of the [agent's review](#the-agents-review),** repeat points 3, 6 and 9 for what the fix changed, before the next [round](#rounds) starts. A [late fix](#late-fixes) needs only point 9, because no round follows it.
 
 ### Searching for outdated statements
 

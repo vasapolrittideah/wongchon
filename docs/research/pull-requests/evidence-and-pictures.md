@@ -55,4 +55,4 @@ Read on 2026-12-29 by a research subagent. The author agent checked the option i
 
 ## Used by
 
-- [Issue #188](https://github.com/vasapolrittideah/wongchon/issues/188), on what evidence shows that a finished change works
+- The rules on [what to show](../../../conventions/evidence.md#what-to-show) in `conventions/evidence.md`
