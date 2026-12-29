@@ -16,7 +16,7 @@ How Git worktrees keep the work of several Claude Code sessions apart: how one i
 - The `EnterWorktree` tool moves a running session. With `name` it creates a worktree. With `path` it enters one that exists, and asks for approval if that is outside `.claude/worktrees/`.
 - The tool's own description, in version 2.1.358, tells Claude to use it only when the person or project instructions such as `CLAUDE.md` ask for a worktree. The documentation does not mention this.
 - A new worktree starts from the default branch on the remote. Claude Code fetches first only if the last fetch was more than 24 hours ago.
-- Ignored files are not copied, unless `.worktreeinclude` lists them.
+- Ignored files are not copied, unless `.worktreeinclude` lists them. How they get into a worktree is in [version-control/ignored-files-in-worktrees.md](../version-control/ignored-files-in-worktrees.md).
 - In the desktop app, each session has a Worktree option, which is off by default. It can be on by default for a saved local or SSH environment, and then applies to the sessions started from that environment. We found no single setting for every session.
 - A cloud session runs in its own virtual machine, which clones the repository.
 - A session loads `CLAUDE.md` from the folder where it starts. One that starts in the main checkout reads the version there, even if `main` on GitHub is newer.
@@ -65,4 +65,4 @@ Read on 2026-12-27, mostly by research subagents.
 
 - The worktree rule in [conventions/branches.md](../../../conventions/branches.md#one-worktree-for-each-branch)
 - The cleanup steps in [conventions/merging.md](../../../conventions/merging.md#cleaning-up)
-- The notes on worktrees for steps 4.2 and 5.3 in [ROADMAP.md](../../../ROADMAP.md)
+- The note on worktrees for Step 5.3 in [ROADMAP.md](../../../ROADMAP.md)

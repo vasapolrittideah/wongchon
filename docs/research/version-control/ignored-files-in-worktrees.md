@@ -67,4 +67,5 @@ Read on 2026-12-29 by a research subagent. The author agent then compared the cl
 
 ## Used by
 
-- [Issue #170](https://github.com/vasapolrittideah/wongchon/issues/170), for the rule on worktrees
+- [Files that Git ignores](../../../conventions/branches.md#files-that-git-ignores) in `conventions/branches.md`
+- The note on ignored files for Step 6.2 in [ROADMAP.md](../../../ROADMAP.md)

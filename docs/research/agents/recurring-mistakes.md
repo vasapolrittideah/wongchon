@@ -64,4 +64,5 @@ Read on 2026-12-29 by a research subagent. The author agent then compared the cl
 
 ## Used by
 
-- [Issue #170](https://github.com/vasapolrittideah/wongchon/issues/170), for the rule on problems that come back
+- [Finding out whether a problem has come back](../../../REVIEW.md#finding-out-whether-a-problem-has-come-back) in `REVIEW.md`
+- The notes on "Used by" for Step 5.2 and on the search for Step 6.2 in [ROADMAP.md](../../../ROADMAP.md)
