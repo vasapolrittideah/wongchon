@@ -4,8 +4,7 @@ The spec for [issue #168](https://github.com/vasapolrittideah/wongchon/issues/16
 
 ## To confirm
 
-1. **How far a yes reaches.** What does a yes cover, and what does the agent show when it asks?
-2. **Place.** Where is the rule on auto mode written?
+1. **Place.** Where is the rule on auto mode written?
 
 ## What a person decided
 
@@ -22,3 +21,15 @@ The owner of the repository decided these on 2026-12-29:
   - What counts as proof is the real value that the command will use, such as the name of the host, the cloud account or the full path. A name that sounds safe, memory, or a name without `prod` does not count.
   - The check only reads, and does not show a secret. For example, it shows the host in `DATABASE_URL` but not the password.
   - The check is for commands that change, delete or send something, or that read real data or secrets. Ordinary commands, such as editing files in the agent's own worktree, need none.
+- **What a yes covers:** only the commands and targets that the agent showed. One question can hold several commands if it shows them all. Not chosen: one question for each command, because many questions in a row are approved without reading, and one yes for the whole issue, because reading an approval too widely was the main cause when auto mode missed a danger.
+  - A yes counts once. Running the command again needs a new one, unless the person said clearly that the yes stays, and for what.
+  - The agent asks again when the target or an option of the command changes, when the effect is wider than it showed, or when the command warns about lost data or offers to reset something.
+  - If a command fails partway, the agent does not run the rest of the commands, and reports.
+  - A command that the person asked for in their own words counts as a yes if they named the action and the target, such as "run this migration on production". A wide request, such as "sort it out", does not.
+  - A yes to `spec.md`, `plan.md` or an issue does not count, because the system can have changed by the time the command runs.
+- **What the agent shows when it asks:**
+  1. the full command, with secrets hidden
+  2. the real target and how it was checked, or what is still unknown
+  3. the effect, with the worst case
+  4. how to undo it, or that it cannot be undone
+  5. why it has to run
