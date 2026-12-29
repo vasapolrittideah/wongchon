@@ -1,6 +1,6 @@
 # Code review
 
-How humans and agents review a pull request: what an agent's review finds, what repeating it or splitting it by role adds and costs, what the human reads, how comments are written, who checks a fix and when the checking ends, and which tools read `REVIEW.md`. It also covers how one team matches human approval to risk, who merges, and what new commits do to an approval.
+How humans and agents review a pull request: what an agent's review finds, what repeating it or splitting it by role adds and costs, what the human reads, how comments are written, who checks a fix and when the checking ends, what an author agent can find by itself before a review, and which tools read `REVIEW.md`. It also covers how one team matches human approval to risk, who merges, and what new commits do to an approval.
 
 ## What the sources say
 
@@ -149,6 +149,29 @@ On the same day, we read the comments and commits of the 16 pull requests from 1
 - The look at pull request 150 after a merge of `main` with a conflict was not a round. It found two new problems, and one of them was marked as `(blocking)`.
 - In 8 of 16, the author agent fixed something after the last look. Four times it changed a file, and four times only the description. No other agent saw those fixes.
 
+**What the author agent could have found before the review**
+
+On 2026-12-29, we looked at two kinds of problem that reviews in this repository had found several times.
+
+*Another file still says what was true before the change.* We took seven such statements from the reviews of pull requests 101, 165, 184 and 185, and searched the commits from before they were found. For pull requests 101, 165 and 184, that was the commit on `main` that the work started from. For 185, it was [278514b](https://github.com/vasapolrittideah/wongchon/commit/278514b7bdd50972075133b64ea04f3c448cfbab), the last one before the first review. We searched for links to the section that had changed, or for the old wording, with `git grep -n -I -i -E`. The counts include the commit ID that starts each line of the results, shortened to 7 or 8 characters. With the full ID, they are higher:
+
+| Pull request | Searches | Statements found | Characters in the results |
+|---|---|---|---|
+| [101](https://github.com/vasapolrittideah/wongchon/pull/101) | 1 | 1 of 1 | About 1,500 |
+| [165](https://github.com/vasapolrittideah/wongchon/pull/165) | 1 | 1 of 1 | About 600 |
+| [184](https://github.com/vasapolrittideah/wongchon/pull/184) | 1 | 1 of 1 | About 1,100 |
+| [185](https://github.com/vasapolrittideah/wongchon/pull/185) | 3 | 3 of 4 | About 19,200 |
+
+- The search for pull request 101 was `blocking\)`, for 165 `steps? 4\.1` and for 184 `status --short --ignored`.
+- The three for pull request 185 were:
+  - `commits\.md#pushed-commits|\(#pushed-commits`
+  - `draft advisor`
+  - `(advisor|private).*(ruleset|bypass|branch protection|check)|(ruleset|bypass|branch protection|check).*(advisor|private)`
+- The missed one, in `conventions/merging.md`, used other words for the same fact. A search for "runs no check" found it.
+- The last of these three searches was broad and gave 14,900 of the 19,200 characters.
+
+*Tradeoffs leaves out something that was added after a person accepted `spec.md`.* We compared the times of the commits and the findings in pull requests [140](https://github.com/vasapolrittideah/wongchon/pull/140), [147](https://github.com/vasapolrittideah/wongchon/pull/147), [173](https://github.com/vasapolrittideah/wongchon/pull/173) and [185](https://github.com/vasapolrittideah/wongchon/pull/185). In all four, at least one missing addition came from a fix after the first review. In 140 and 173, others were already missing at the first review.
+
 ## Limits of the evidence
 
 - Our test is small: three pull requests with almost only documents, and one model. One agent, which knew the purpose of the test, decided which findings were the same and which were real. Every agent read the whole change, so the test does not show what later rounds find.
@@ -160,6 +183,7 @@ On the same day, we read the comments and commits of the 16 pull requests from 1
 - Kodus did not compare its specialists with more general agents. It ran each model once, and says that drawing the same 30 pull requests again moves the share of bugs found by about 20 points for one model. Claude Opus 5.5 helped to make the list of known bugs and also judged the comments. A comment on a real problem that was not in the list counted as wrong.
 - The study with 265 security flaws did not measure how many findings were false. Anthropic's security review reported 8.4 findings for each change, against 2.5 for the direct review. Their instructions and budgets differed too, so the study does not show that the separate review itself caused the gain.
 - Our counts from 2026-12-28 cover one repository with mostly documents. One agent sorted the comments into rounds by their commit and time, and nobody checked whether each finding was real.
+- In our test of the search for outdated statements, the agent that chose the words already knew the statements. It covers only statements that a review had found, so it does not show how many are never found, or how much a search for an unknown statement costs.
 - The study of work reports and the tests of terminal agents and file reviews are not about fixes after a review. The test with a separate critic used coding tasks, and its critic was a different model from the ones that did the work.
 - We found no study of new findings in a second round on an almost unchanged pull request. Our rule for late findings is our own design.
 - We read most pages through a tool that summarises them, and some papers only in part.
@@ -182,7 +206,7 @@ Read on 2026-12-25 by research subagents. The sources on several reviews of the 
 
 ## Used by
 
-- The [review rules](../../../conventions/pull-requests.md#review) in `conventions/pull-requests.md`
+- The [review rules](../../../conventions/pull-requests.md#review) and [Before asking for review](../../../conventions/pull-requests.md#before-asking-for-review) in `conventions/pull-requests.md`
 - [REVIEW.md](../../../REVIEW.md)
 - The notes for steps 4.3 and 6.2 in [ROADMAP.md](../../../ROADMAP.md)
 - [Who merges](../../../conventions/merging.md#who-merges) in `conventions/merging.md`

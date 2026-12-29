@@ -17,7 +17,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 | Section | When | What it says |
 |---|---|---|
 | Summary | Always | Why the change is needed, then what is different as a result. One to three sentences, with no list of files |
-| Tradeoffs | Only when needed | Options you did not take, a [failed attempt](agent-workflow.md#failed-attempts) that still matters, each choice that you [made by yourself](../AGENTS.md#when-to-ask) and that a person may want to change, or what changed in the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
+| Tradeoffs | Only when needed | Options you did not take, a [failed attempt](agent-workflow.md#failed-attempts) that still matters, each choice that you [made by yourself](../AGENTS.md#when-to-ask) and that a person may want to change, or what was added to or changed from the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
 | Risks | Only when needed | What could go wrong after the merge, and when. Never only a rating such as "Low" |
 | Verification | Always | What you checked that CI cannot show, and what you could not check |
 
@@ -98,10 +98,31 @@ The agent that wrote the change checks that:
 
 1. Every acceptance criterion in the issue is met, except any that [can only be checked after the merge](issues.md#ticking-the-acceptance-criteria). If one cannot be met, stop and ask the human. Then change the issue, or move that part to a new one, before asking for review.
 2. It has read the whole diff, and nothing in it is unrelated.
-3. `mise run check` passes, and so does CI, if there is CI. If the failure is also on `main`, [fix `main` first](merging.md#when-mise-run-check-fails-on-main).
-4. The title and description are complete and match the final code.
-5. Work that a `wip:` commit left open is finished.
-6. The [documents that this pull request has to delete](work-documents.md#deleting-them) are deleted, and what still matters has moved. If the change was built from a `spec.md`, the description [links to it](#link-to-specmd).
+3. No file in the repository still says something that the change made wrong. [Search for such statements](#searching-for-outdated-statements), also in the files that the change does not touch.
+4. `mise run check` passes, and so does CI, if there is CI. If the failure is also on `main`, [fix `main` first](merging.md#when-mise-run-check-fails-on-main).
+5. The title and description are complete and match the final code.
+6. If a person accepted the `spec.md` that the change was built from, [Tradeoffs](#description) names everything that was added or is different since that yes, with the reason. Compare the finished change with the version that the person accepted. The last version is not enough, because later corrections no longer stand out in it.
+7. Work that a `wip:` commit left open is finished.
+8. The [documents that this pull request has to delete](work-documents.md#deleting-them) are deleted, and what still matters has moved. If the change was built from a `spec.md`, the description [links to it](#link-to-specmd).
+
+**After a fix for a finding of the [agent's review](#the-agents-review),** repeat points 3 and 6 for what the fix changed, before the next [round](#rounds) starts. A [late fix](#late-fixes) does not need this, because no round follows it.
+
+### Searching for outdated statements
+
+Search for at least these two things:
+
+- **Links to each section that the change touches.** The text around such a link often repeats what the section said.
+- **The old wording, and other words for the same fact.** Take them from the lines that the change removes or contradicts, such as a command, a label or the name of a setting.
+
+What to do with a statement that you find:
+
+- **The change made it wrong:** correct it in the same pull request.
+- **It was wrong before the change:** open an issue, because it is [other work](issues.md#one-issue-in-each-session).
+- **It says what was true or seen at a time that it names,** such as a test with a date: leave it, unless a reader would take it for how things are now.
+
+Finding nothing does not prove that there is nothing.
+
+**Why:** an agent that reads an outdated statement tends to [follow it](../docs/research/documents/requirements-after-a-merge.md), and a person may not learn of an addition that Tradeoffs leaves out. The agent's review kept finding both. Both checks are repeated after a fix because, in all four pull requests in which we looked at missing additions, at least one came from a fix after the first review. For outdated statements, that is a guess. We tried the search afterwards on four old pull requests. The first words found 6 of 7 outdated statements, and the results had about 22,400 characters together, which we guess is 5,600 tokens. A real search will probably find less, because we knew the statements when we chose the words. We have not measured what the comparison with `spec.md` costs. That the two checks save more than they cost, such as findings or a round of review, is a guess that the trial project will test. See [our test](../docs/research/pull-requests/code-review.md#what-we-observed).
 
 ## Review
 
