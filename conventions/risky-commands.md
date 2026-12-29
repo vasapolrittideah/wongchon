@@ -4,7 +4,7 @@ A risky command affects production, real data or the work of others, or reads re
 
 - **Auto mode is allowed for all work, but not required.** In auto mode, Claude Code runs commands without asking a person each time, and a second model stops those that look dangerous. The rules in this file are the same in every permission mode.
 - **The [risk level](issues.md#risk-level) of an issue is something else.** Work with the level Low can need a risky command.
-- **Some steps are not covered here.** What [When to ask](../AGENTS.md#when-to-ask) lets an agent do without asking needs no question, such as pushing its own branch or opening a pull request. Where another rule says how a person approves a step, such as [a merge](merging.md#an-agent-merges-after-a-clear-yes), follow that rule instead.
+- **Some steps are not covered here.** What [When to ask](../AGENTS.md#when-to-ask) or another rule of the project tells an agent to do by itself needs no question, such as pushing its own branch, opening a pull request or correcting the risk level in an issue. Where another rule says how a person approves a step, such as [a merge](merging.md#an-agent-merges-after-a-clear-yes), follow that rule instead.
 
 ## What counts
 

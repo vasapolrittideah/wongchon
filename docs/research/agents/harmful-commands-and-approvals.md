@@ -17,7 +17,7 @@ In most of these cases, the agent was wrong about what the command would reach.
 | Report by one user, August 2026 | `migrate:fresh` in a debugging script | The database was a separate one for tests | Partly |
 | Report by one user, November 2026 | A command that removes unused Docker volumes | Not known. The agent had seen the volume of another project in the list | No |
 
-- In the case of July 2026, the person used auto mode and had rules that should have asked before `prisma migrate`. Neither stopped the command. The person suspects that this was because it was one part of a longer line.
+- In the case of July 2026, the person used auto mode and had rules that should have asked before `prisma migrate`. Neither stopped the command. A second user found the likely cause of the skipped rule in version 2.1.220: a rule that asks was ignored when the line began with `cd`, while other long lines still asked. Claude Code closed the report on 2026-11-29 and said that version 2.1.257 fixes it.
 - Until July 2025, apps on Replit had one database for development and for the data of customers.
 
 **Commands whose target or effect is easy to miss**
@@ -58,7 +58,7 @@ In most of these cases, the agent was wrong about what the command would reach.
 
 ## Limits of the evidence
 
-- The four reports by users are issues in the repository of Claude Code. Each rests on one person, and nobody has confirmed them. The case of PocketOS rests mainly on its founder. Such cases say nothing about how often harm happens.
+- The four reports by users are issues in the repository of Claude Code. In each, the loss of data rests on the word of one person. Only the skipped rule in the case of July 2026 was reproduced by someone else. The case of PocketOS rests mainly on its founder. Such cases say nothing about how often harm happens.
 - We found no study that compares a test, such as "can it be undone?", with a list of examples.
 - The study with 80 volunteers was not about shell commands. The one with rules in `AGENTS.md` used mainly one model and tasks that tempt it, so its numbers do not carry over to normal work.
 - We found no first-hand case in which a coding agent sent email to real customers, charged a card or published a package without being asked.
