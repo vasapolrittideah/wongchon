@@ -39,15 +39,17 @@ None of them says what to do about a pull request that is not merged.
 
 **Merging the fix**
 
-- Python tells its admins not to use the merge button of an advisory, because it skips CI and branch protection. They use a public pull request instead.
+- Python tells its admins not to use the merge button of an advisory, because it skips CI and branch protection. They use a public pull request instead. In [our test](private-vulnerability-reporting.md#what-we-observed), the ruleset did block that button.
 
 ## What we observed
 
 On 2026-12-27 the call that lists advisories worked in this repository with the ordinary login of `gh`, and returned none.
 
+On 2026-12-29 we created two made-up draft advisories in [wongchon-ruleset-test](https://github.com/vasapolrittideah/wongchon-ruleset-test) with the call that creates one, and it accepted the fields in [our rules](../../../conventions/vulnerability-reports.md#recording-it-in-a-draft-advisory).
+
 ## Limits of the evidence
 
-- We have not created a draft advisory, because we found no way to delete one.
+- We found no way to delete a draft advisory.
 - We found no statement on whether GitHub notifies anyone about a new draft, or whether a draft leaves something that the public can see.
 - That issues and pull requests become readable when a repository becomes public is our conclusion, not something the page says.
 - Django, Python and Go publish releases. In a project that people install straight from `main`, code on `main` is already in use, so their rules for unreleased code do not carry over.

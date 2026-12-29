@@ -50,13 +50,13 @@ A fix for a [vulnerability in private](vulnerability-reports.md#fixing-it-in-pri
 3. Run `mise run --continue-on-error check` on the branch with the fix as well, and compare the two results. A command such as `lint` can be a list that stops at the first failure, so run the rest of that list in `mise.toml` one by one. Fix every failure that is not on `main`, and write `NOT TESTED` for anything that you could not run.
 4. Write the failure that is also on `main` as `FAILED` under [Verification](pull-requests.md#verification), and say that `main` has it too. The maintainer decides at the merge whether to accept it.
 
-If the check before a push stops the push to the private fork, push the work as [unfinished work](commits.md#unfinished-work), with an empty commit if nothing is left to commit. The review goes on as usual.
+If the check before a push stops the push to the private fork, push the work as [unfinished work](commits.md#unfinished-work), with an empty commit if nothing is left to commit. The [one commit](vulnerability-reports.md#one-commit-before-the-merge) before the merge has a way of its own. The review goes on as usual.
 
-**Why:** GitHub runs no check for such a fix, so nothing forces it to wait, and a vulnerability that stays open can do more harm than an old failure. The cost is that the old failure can still hide a new one, such as one that comes later in the same test.
+**Why:** the check cannot run for such a fix, which is merged [past the ruleset](vulnerability-reports.md#merging-past-the-ruleset) in any case, and a vulnerability that stays open can do more harm than an old failure. The cost is that the old failure can still hide a new one, such as one that comes later in the same test.
 
 ## Who merges
 
-A human decides every merge. There are two ways to do it, and both must give the [same commit](#the-commit-on-main). The one exception is the fix for a [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private). The maintainer merges it on the page of the advisory, where GitHub runs no check.
+A human decides every merge. There are two ways to do it, and both must give the [same commit](#the-commit-on-main). The one exception is the fix for a [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private). The maintainer merges it on the page of the advisory, where GitHub runs no check, and [past the ruleset](vulnerability-reports.md#merging-past-the-ruleset).
 
 ### A human merges on GitHub
 
@@ -148,6 +148,6 @@ Co-authored-by: Claude <noreply@anthropic.com>
 - GitHub takes the co-author from the [checkpoint commits](commits.md#co-author-line), and writes `Co-authored-by` in its own spelling.
 - Do not use `--subject` or `--body`, and do not edit the message on GitHub. The pull request number or the co-authors can be lost.
 
-Two of the [repository settings](repository-settings.md#general-settings) produce this message.
+Two of the [repository settings](repository-settings.md#general-settings) produce this message. They do not apply to a [vulnerability that is fixed in private](vulnerability-reports.md#one-commit-before-the-merge). Its commit always has the subject `Merge commit from fork`.
 
 **Why:** you can commit as often as you like while working, and `main` still shows one commit per reviewed task. Undoing a task, or copying a fix to an older version, takes one commit. The number in the subject leads to the pull request, which explains the change in full.

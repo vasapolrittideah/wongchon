@@ -99,7 +99,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 
 ### Pushed commits
 
-Never amend or rebase a commit that has been pushed. Add a new commit instead. A review can then look only at what is new, and nobody needs to force push.
+Never amend or rebase a commit that has been pushed. Add a new commit instead. A review can then look only at what is new, and nobody needs to force push. The one exception is the [one commit](vulnerability-reports.md#one-commit-before-the-merge) for a vulnerability that is fixed in private.
 
 ### Unfinished work
 

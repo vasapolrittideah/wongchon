@@ -46,6 +46,7 @@ We then changed the ruleset:
 - **With `non_fast_forward` and `deletion` added,** a force push was refused with one more reason: "Cannot force-push to this branch".
 - **Renaming the default branch worked** with all four rules, through the API and with an empty bypass list. The ruleset then applied to the new name.
 - **`PUT` replaces the list of rules.** After sending four rules and then two, the ruleset had two.
+- **`PUT` with only `bypass_actors`,** on 2026-12-29, changed the bypass list and left the name, the conditions and the rules as they were.
 - **Without `allowed_merge_methods`,** a `PUT` that had it before changed the value back to all three methods, with no warning.
 - **A second ruleset with the same name** was refused with status 422, "Name must be unique".
 
@@ -53,7 +54,7 @@ We then changed the ruleset:
 
 ## Limits of the evidence
 
-- We tested one repository on one day. We found no statement from GitHub that a `pull_request` rule stops a force push, that `PUT` replaces the list, or that names must be unique.
+- We tested one repository on two days. We found no statement from GitHub that a `pull_request` rule stops a force push, that `PUT` replaces the list, or that names must be unique.
 - We merged through the API, not with the button on GitHub's website.
 - We renamed the branch through the API, not on the website.
 
@@ -69,3 +70,4 @@ Read on 2026-12-27. A research subagent found the pages. The agent that wrote th
 ## Used by
 
 - [The ruleset on `main`](../../../conventions/repository-settings.md#the-ruleset-on-main)
+- [Merging past the ruleset](../../../conventions/vulnerability-reports.md#merging-past-the-ruleset)
