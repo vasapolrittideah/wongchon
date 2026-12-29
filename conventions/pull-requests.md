@@ -105,7 +105,7 @@ The agent that wrote the change checks that:
 7. Work that a `wip:` commit left open is finished.
 8. The [documents that this pull request has to delete](work-documents.md#deleting-them) are deleted, and what still matters has moved. If the change was built from a `spec.md`, the description [links to it](#link-to-specmd).
 
-**After a fix for a finding of the [agent's review](#the-agents-review),** repeat points 3 and 6 for what the fix changed, before the next [round](#rounds) starts.
+**After a fix for a finding of the [agent's review](#the-agents-review),** repeat points 3 and 6 for what the fix changed, before the next [round](#rounds) starts. A [late fix](#late-fixes) does not need this, because no round follows it.
 
 ### Searching for outdated statements
 
@@ -122,7 +122,7 @@ What to do with a statement that you find:
 
 Finding nothing does not prove that there is nothing.
 
-**Why:** an agent that reads an outdated statement tends to [follow it](../docs/research/documents/requirements-after-a-merge.md), and a person who decides from the brief does not learn of an addition that Tradeoffs leaves out. The agent's review kept finding both. Both checks are repeated after a fix because, in all four pull requests in which we looked at missing additions, at least one came from a fix after the first review. For outdated statements, that is a guess. We tried the search afterwards on four old pull requests. The first words found 6 of 7 outdated statements, and the results had about 22,400 characters together, which we guess is 5,600 tokens. A real search will probably find less, because we knew the statements when we chose the words. We have not measured what the comparison with `spec.md` costs. That the two checks save more than they cost, such as findings or a round of review, is a guess that the trial project will test. See [our test](../docs/research/pull-requests/code-review.md#what-we-observed).
+**Why:** an agent that reads an outdated statement tends to [follow it](../docs/research/documents/requirements-after-a-merge.md), and a person may not learn of an addition that Tradeoffs leaves out. The agent's review kept finding both. Both checks are repeated after a fix because, in all four pull requests in which we looked at missing additions, at least one came from a fix after the first review. For outdated statements, that is a guess. We tried the search afterwards on four old pull requests. The first words found 6 of 7 outdated statements, and the results had about 22,400 characters together, which we guess is 5,600 tokens. A real search will probably find less, because we knew the statements when we chose the words. We have not measured what the comparison with `spec.md` costs. That the two checks save more than they cost, such as findings or a round of review, is a guess that the trial project will test. See [our test](../docs/research/pull-requests/code-review.md#what-we-observed).
 
 ## Review
 

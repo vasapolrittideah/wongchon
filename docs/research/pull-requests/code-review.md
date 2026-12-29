@@ -153,7 +153,7 @@ On the same day, we read the comments and commits of the 16 pull requests from 1
 
 On 2026-12-29, we looked at two kinds of problem that reviews in this repository had found several times.
 
-*Another file still says what was true before the change.* We took seven such statements from the reviews of pull requests 101, 165, 184 and 185, and searched the commits from before they were found. For pull requests 101, 165 and 184, that was the commit on `main` that the work started from. We searched for links to the section that had changed, or for the old wording:
+*Another file still says what was true before the change.* We took seven such statements from the reviews of pull requests 101, 165, 184 and 185, and searched the commits from before they were found. For pull requests 101, 165 and 184, that was the commit on `main` that the work started from. For 185, it was [278514b](https://github.com/vasapolrittideah/wongchon/commit/278514b7bdd50972075133b64ea04f3c448cfbab), the last one before the first review. We searched for links to the section that had changed, or for the old wording, with `git grep -n -I -i -E`. The counts include the commit ID that starts each line of the results:
 
 | Pull request | Searches | Statements found | Characters in the results |
 |---|---|---|---|
@@ -162,8 +162,13 @@ On 2026-12-29, we looked at two kinds of problem that reviews in this repository
 | [184](https://github.com/vasapolrittideah/wongchon/pull/184) | 1 | 1 of 1 | About 1,100 |
 | [185](https://github.com/vasapolrittideah/wongchon/pull/185) | 3 | 3 of 4 | About 19,200 |
 
+- The search for pull request 101 was `blocking\)`, for 165 `steps? 4\.1` and for 184 `status --short --ignored`.
+- The three for pull request 185 were:
+  - `commits\.md#pushed-commits|\(#pushed-commits`
+  - `draft advisor`
+  - `(advisor|private).*(ruleset|bypass|branch protection|check)|(ruleset|bypass|branch protection|check).*(advisor|private)`
 - The missed one, in `conventions/merging.md`, used other words for the same fact. A search for "runs no check" found it.
-- One broad search in pull request 185 gave 14,900 of its characters.
+- The last of these three searches was broad and gave 14,900 of the 19,200 characters.
 
 *Tradeoffs leaves out something that was added after a person accepted `spec.md`.* We compared the times of the commits and the findings in pull requests [140](https://github.com/vasapolrittideah/wongchon/pull/140), [147](https://github.com/vasapolrittideah/wongchon/pull/147), [173](https://github.com/vasapolrittideah/wongchon/pull/173) and [185](https://github.com/vasapolrittideah/wongchon/pull/185). In all four, at least one missing addition came from a fix after the first review. In 140 and 173, others were already missing at the first review.
 
