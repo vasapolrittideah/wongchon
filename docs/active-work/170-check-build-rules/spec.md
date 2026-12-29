@@ -1,5 +1,7 @@
 # Spec: check the rules for the Build stage
 
+Accepted by @vasapolrittideah in chat on 2026-12-29, together with `plan.md`.
+
 For [issue #170](https://github.com/vasapolrittideah/wongchon/issues/170). The order of the work is in [plan.md](plan.md).
 
 ## What a person decided
