@@ -81,7 +81,7 @@ Two questions decide the size:
 | `intent.md` | What is wanted and why | Merged into `main` | In the last sub-issue |
 | `spec.md` of large work | Requirements and design | Merged into `main`, because every sub-issue needs it | In the last sub-issue |
 | `spec.md` of medium work | The same | Only on the work branch | Before the pull request is ready for review |
-| `plan.md` | Only what will be done, in which order, and which tests prove it | Only on the work branch | Before the pull request is ready for review |
+| `plan.md` | Only what will be done, in which order, and what proves it | Only on the work branch | Before the pull request is ready for review |
 
 - `plan.md` holds only the plan. It never holds a requirement, a design choice or a reason that `spec.md`, `intent.md` or the issue does not have. It links to them instead, so nothing is lost when it is deleted. Something new that comes up during the work goes to its real place at once, such as `spec.md`.
 - The pull request of medium work links to the last version of `spec.md` at its commit, so that the person and the reviewing agent can compare it with the code. The parent issue of large work links to both files in the same way.
@@ -131,7 +131,7 @@ Most of this moves in the pull request that builds each part. The last one goes 
 
 - The agent waits for the person after writing `intent.md` and `spec.md`.
 - When it asks again because the work departs from the spec, or from a high-risk plan that the person approved: [ADR-0005](0005-let-a-person-decide-from-a-brief.md).
-- High-risk work that is small has no `plan.md`. The agent sums up its approach in chat and waits.
+- High-risk work that is small has no `plan.md`. The agent sums up its approach in chat, waits, and [records the yes](../../conventions/work-documents.md#recording-a-yes) in the issue.
 
 #### The goal for low-risk work
 
@@ -149,7 +149,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 |---|---|---|
 | Start in plan mode and commit `plan.md` | Change | Only for medium and large work, and the file never reaches `main` |
 | Update `plan.md` in the same commit when the work departs from it | Take | When the agent asks first: [ADR-0005](0005-let-a-person-decide-from-a-brief.md) |
-| Ask what could break, what is riskiest and which options were left out. The plan is ready when someone who never saw the conversation could follow it | Later | The answers go in [`spec.md`](../../conventions/work-documents.md#specmd). Step 4.2 decides when a plan is ready. `plan.md` still holds only the plan |
+| Ask what could break, what is riskiest and which options were left out. The plan is ready when someone who never saw the conversation could follow it | Change | The answers go in [`spec.md`](../../conventions/work-documents.md#specmd). A plan is ready when that person could build from it together with the issue and `spec.md`, and the agent [checks five points](../../conventions/work-documents.md#planmd) itself. `plan.md` still holds only the plan |
 | Auto mode for routine work only | Change | Allowed for all work, but not required. A command that affects production, real data or the work of others [always asks first](../../conventions/risky-commands.md) |
 | `CLAUDE.md` of less than a page | Change | Short, with links to the details, and no fixed length, because the [evidence on length conflicts](../research/agents/rules-and-strong-models.md) |
 | A mistake that Claude makes twice goes into `CLAUDE.md` | Change | First a check that catches it. A rule only [if no tool can check it](../../REVIEW.md#who-checks-what) |
