@@ -56,6 +56,8 @@ Start from a template. Each one explains its own sections.
 - [Bug report](../.github/ISSUE_TEMPLATE/1-bug-report.md): something does not work as agreed. If a merged pull request caused it, the issue also says [what that pull request said about the problem](pull-requests.md#the-humans-review).
 - [Work item](../.github/ISSUE_TEMPLATE/2-work-item.md): any other work.
 
+Give the reason for each item under Out of scope. In medium and large work, [some of the content](work-documents.md#what-they-contain) belongs in `intent.md` or `spec.md` instead, and the issue does not hold it in full.
+
 ### Sources
 
 End an issue with a Sources section only when it relies on facts from outside the repository. Otherwise, leave the section out.

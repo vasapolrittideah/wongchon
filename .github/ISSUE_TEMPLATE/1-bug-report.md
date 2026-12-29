@@ -6,7 +6,7 @@ type: Bug
 
 ## Context
 
-<!-- What is wrong, and why it matters. End with two lines, each with its reason: "Work size: small, because …" and "Risk: low, because …". See conventions/issues.md. -->
+<!-- What is wrong, why it matters, whom or what it affects, and any constraints. End with two lines, each with its reason: "Work size: small, because …" and "Risk: low, because …". See conventions/issues.md. -->
 
 ## Steps to reproduce
 
@@ -30,7 +30,7 @@ type: Bug
 
 ## Out of scope
 
-<!-- What this issue does not cover. Delete this section if nothing could be misread. -->
+<!-- What this issue does not cover, each item with its reason. Delete this section if nothing could be misread. -->
 
 ## Sources
 

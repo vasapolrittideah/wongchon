@@ -47,7 +47,7 @@ These are the conflicts that we found, with the most harmful first. The order is
 | `code-review-and-quality` ends with a verdict that can be "Approve" | [An agent's review is never an approval](../../conventions/pull-requests.md#review) |
 | `ci-cd-and-automation` requires at least one approval before a merge | [No approval is required](../../conventions/repository-settings.md#the-ruleset-on-main), because a person who works alone cannot approve their own pull request |
 | `spec-driven-development` asks for a spec when work touches several files or takes more than 30 minutes, and `using-agent-skills` for anything that is not trivial | Work that needs no design [has no spec](../../conventions/issues.md#work-size) |
-| `planning-and-task-breakdown` saves to `tasks/`, and `spec-driven-development` to `SPEC.md` or `spec/`. `interview-me` offers `docs/intent/`, and `idea-refine` offers `docs/ideas/` | Documents live in [`docs/changes/`](../../conventions/work-documents.md#where-they-live), and tasks [only in GitHub Issues](../../conventions/issues.md#where-work-is-tracked) |
+| `planning-and-task-breakdown` saves to `tasks/`, and `spec-driven-development` to `SPEC.md` or `spec/`. `interview-me` offers `docs/intent/`, and `idea-refine` offers `docs/ideas/` | Documents live in [`docs/active-work/`](../../conventions/work-documents.md#where-they-live), and tasks [only in GitHub Issues](../../conventions/issues.md#where-work-is-tracked) |
 | `planning-and-task-breakdown` makes one item in the tracker for each task | [One issue leads to one pull request](../../conventions/issues.md#splitting-the-work) |
 | `debugging-and-error-recovery` fixes the cause, then writes the test | For a bug, [the failing test comes first](../../conventions/commits.md#a-failing-test-for-a-bug) |
 | `planning-and-task-breakdown` and `spec-driven-development` wait for approval of every plan | A person approves a plan [only for high-risk work](0001-adapt-the-two-ai-native-sdlc-articles.md#human-approval-and-risk) |
@@ -62,6 +62,17 @@ These are the conflicts that we found, with the most harmful first. The order is
 ### The skill `constraint-driven-development`
 
 Wongchon does not take this skill, but reuses its ideas. The skill settles where the quality bar lives and which numbers it starts with. Steps 4.3 and 4.5 of the [roadmap](../../ROADMAP.md) decide that for Wongchon. The skill does not say whether its numbers were measured or guessed, as [principle 6](../principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess) asks. The parts worth reusing are in [agents/quality-bar.md](../research/agents/quality-bar.md).
+
+### Ideas for the intent and the spec
+
+@vasapolrittideah decided on these on 2026-12-29, in [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162). [conventions/work-documents.md](../../conventions/work-documents.md#what-they-contain) holds the rules.
+
+| Skill | Idea | Choice | What Wongchon does, and why |
+|---|---|---|---|
+| `spec-driven-development` | Criteria that can be tested | Take | They are the acceptance criteria in the issue, and someone can check each requirement in `spec.md` |
+| `spec-driven-development` | What must not change | Take | It is one of the four kinds of requirements |
+| `interview-me` | A summary of the intent that the person confirms | Change | `intent.md` is the summary, and the merge confirms it, so there is no further approval |
+| `idea-refine` | A list of what will not be done | Take | It is under Out of scope in the issue or in `intent.md`, with the reason for each item |
 
 ### Adopters who also install agent-skills
 

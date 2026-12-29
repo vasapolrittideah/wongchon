@@ -153,7 +153,7 @@ Write a message in chat from which the person can decide without reading the ses
 
 Each time you stop while the work on the issue is not finished, do this before you end your turn. Waiting for a person's answer counts as stopping, because you cannot know whether that person comes back to the same session. Waiting for a subagent or a command that starts you again by itself does not. This is for the agent that is responsible for the issue. A subagent reports to that agent instead, and commits or pushes only if it was told to.
 
-1. Put what a person has decided where it belongs, if it is not there yet: in `spec.md`, or in the issue if the work has no `spec.md`.
+1. Put what a person has decided where it belongs, if it is not there yet: in `intent.md` while you write that file, otherwise in `spec.md`, or in the issue if the work has no `spec.md`.
 2. Commit the work with a [progress note](commits.md#unfinished-work). This includes a `spec.md` or `plan.md` that waits for a yes.
 3. Push the branch. This needs no draft pull request. If the name of the branch has no issue number, as in some [cloud sessions](cloud-sessions.md#pull-requests), add the name to the description of the issue, above the closing line.
 
@@ -174,7 +174,7 @@ Each time you stop while the work on the issue is not finished, do this before y
 When a person asks you to go on with an issue, the status `In progress` does not stop you.
 
 1. Find the branch by the number of the issue, with `git fetch origin` and `git branch -a --list '*/42-*'`. If there is none, look for a name in the description of the issue. [Enter its worktree](branches.md#starting) and get its newest commits.
-2. Read the issue, the commits of the branch from the last one back, and `spec.md`, `plan.md` and the pull request if they exist:
+2. Read the issue, the commits of the branch from the last one back, and `intent.md`, `spec.md`, `plan.md` and the pull request if they exist:
 
    ```bash
    git log origin/main..HEAD
@@ -182,7 +182,7 @@ When a person asks you to go on with an issue, the status `In progress` does not
    ```
 
 3. Treat a note as a claim. Compare it with the files and with `git status`, and run the checks that it names again before you rely on them.
-4. Count a yes from a person only if `spec.md`, the issue or the pull request records it. Otherwise ask that person.
+4. Count a yes from a person only if `intent.md`, `spec.md`, the issue or the pull request records it. Otherwise ask that person.
 
 For a vulnerability that is fixed in private, the [comments on the advisory](vulnerability-reports.md#work-size-risk-and-documents) take the place of the issue, `spec.md` and `plan.md` in these steps. Find the branch in the private fork.
 
