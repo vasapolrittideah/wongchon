@@ -2,6 +2,8 @@
 
 For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which says why the work is done, what is out of scope and which criteria it must meet. This spec uses the format that it describes.
 
+@vasapolrittideah accepted this spec and [plan.md](plan.md) on 2026-12-29.
+
 ## What a person decided
 
 @vasapolrittideah decided all of these on 2026-12-29.
