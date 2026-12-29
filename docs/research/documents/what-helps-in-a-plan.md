@@ -39,7 +39,7 @@ On 2026-12-29 four new agents, one after the other, applied the rules for `plan.
 
 - All 21 answers matched the expected ones.
 - The first two agents still found real gaps. One example: a plan could never count as ready while its spec had an open question for the person.
-- The first try took about 105,000 tokens and 59 seconds, the second about 94,000 tokens and 44 seconds, and the third about 71,000 tokens and 9 seconds. We did not note the numbers of the fourth.
+- The first try took about 105,000 tokens and 59 seconds, the second about 94,000 tokens and 44 seconds, the third about 71,000 tokens and 9 seconds, and the fourth about 71,000 tokens and 12 seconds.
 - The author of the rules also wrote the cases and compared the answers, so this shows that the text can be understood, not that the rules are good.
 
 ## Limits of the evidence
