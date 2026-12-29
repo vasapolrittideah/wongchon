@@ -50,13 +50,13 @@ A pull request that builds medium work, or a part of large work, links to the `s
 
 ```markdown
 Closes #42
-Spec: [42-reset-password-link/spec.md](https://github.com/OWNER/REPO/blob/<full-commit-id>/docs/changes/42-reset-password-link/spec.md)
+Spec: [42-reset-password-link/spec.md](https://github.com/OWNER/REPO/blob/<full-commit-id>/docs/active-work/42-reset-password-link/spec.md)
 ```
 
 This prints the ID of the last commit that changed the file, even if the file has been [deleted](work-documents.md#deleting-them) since:
 
 ```bash
-git log -1 --format=%H --diff-filter=d -- docs/changes/42-reset-password-link/spec.md
+git log -1 --format=%H --diff-filter=d -- docs/active-work/42-reset-password-link/spec.md
 ```
 
 - Show the folder and the file name as the text of the link. The file name alone is the same in every pull request, so it does not say which spec is meant.
