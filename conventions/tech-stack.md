@@ -13,7 +13,7 @@ Wongchon does not choose the tech stack of a project. The agent proposes it and 
 - **Code** means the code of the product. Documents, settings and tools that check the repository do not count.
 - **The proposal is a part of `spec.md`,** so this work is medium or large, [never small](issues.md#work-size). A short `spec.md` is fine.
 - **If the first work is large,** the first sub-issue that writes code sets up the project.
-- **While the first work is open,** all other work that writes code in the project [waits for it](issues.md#work-that-waits-for-other-work).
+- **While the first work is open,** all other work that writes code in the project [waits for it](issues.md#work-that-waits-for-other-work). If you start on such work, record that it is blocked and tell the person.
 
 ## What to know first
 
@@ -24,7 +24,7 @@ Before you propose a stack, you need to know:
 3. what will probably follow the first work, as far as it matters for the stack
 4. the person's constraints, such as the budget, the languages they know, technologies that they want or do not want, and data that needs special care
 
-[Ask](../AGENTS.md#when-to-ask) only for what the issue, the chat and the repository do not answer. Write the answers in the issue of medium work or in the `intent.md` of large work, [not in `spec.md`](work-documents.md#what-they-contain).
+[Ask](../AGENTS.md#when-to-ask) only for what the issue, the chat and the repository do not answer. Write the answers in the issue of medium work or in the `intent.md` of large work, [not in `spec.md`](work-documents.md#what-they-contain). Only a technology that the person names for one of the six points below is a decision, and [goes in `spec.md`](#how-it-is-approved).
 
 ## What the proposal covers
 
@@ -48,18 +48,19 @@ Each point goes in one of the [sections of `spec.md`](work-documents.md#specmd):
 
 | The point | Section |
 |---|---|
-| Has a real trade-off | To confirm. The person settles it |
+| Has a real trade-off | To confirm. The person settles it before you ask for the yes to `spec.md` |
 | Was already named by the person, such as in "use this framework" | What a person decided. Do not ask again |
+| Has another reasonable option, but no real trade-off | What the agent filled in, with the option and the reason. The yes to `spec.md` covers it |
 | Has only one sensible answer | Design, with the reason. The yes to `spec.md` covers it |
 
 Build nothing before the person has [accepted `spec.md`](work-documents.md#writing-them). Setting up the project and installing the packages of the stack count as building. Step 4.2 of the [roadmap](../ROADMAP.md) decides whether an agent may build a prototype first.
 
 ## A project that already has code
 
-- **Follow what the code does.** If it does the same thing in ways that contradict each other, and your work depends on it, ask.
-- **If your work adds or changes one of the six points,** such as another database or a mobile app beside a website, propose only those points. The rest of this file applies to them in the same way.
-- **If it replaces something,** `spec.md` also says how the move happens and how it can be undone.
-- **A newer version** of something that the project already uses is not a change of the stack. The [work size](issues.md#work-size) decides what it needs.
+- **If your work adds or changes none of the six points,** there is no proposal. [Follow what the code does](agent-workflow.md#reading-before-a-change).
+- **If your work adds or changes one of the six points,** such as another database or a mobile app beside a website, propose only those points. What you have to know first, what the proposal says about each point and how it is approved stay the same. Other work does not have to wait.
+- **If it replaces something,** `spec.md` also says how the move happens, under Design, and how it can be undone, under Risks.
+- **A newer version** of something that the project already uses needs no proposal. It can still need design, which the [work size](issues.md#work-size) decides.
 
 A project that starts to use Wongchon does not write a proposal for the stack that it already has.
 

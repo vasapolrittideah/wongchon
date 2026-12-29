@@ -11,7 +11,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Each time you stop with unfinished work, even only to wait for an answer, and when you continue such work: [Stopping with unfinished work](conventions/agent-workflow.md#stopping-with-unfinished-work) and the section after it.
 - Before moving work to the next stage, and when you find a mistake from an earlier one: [conventions/handoffs.md](conventions/handoffs.md).
 - Before starting medium or large work, or writing or deleting an `intent.md`, `spec.md` or `plan.md`: [conventions/work-documents.md](conventions/work-documents.md).
-- Before the first work that writes code in a project, or work that changes its stack or main folders: [conventions/tech-stack.md](conventions/tech-stack.md), with [conventions/code-structure.md](conventions/code-structure.md).
+- Before the first work that writes code in a project, or work that adds to or changes its tech stack or main folders: [conventions/tech-stack.md](conventions/tech-stack.md), with [conventions/code-structure.md](conventions/code-structure.md).
 - Before creating or changing a milestone, adding an issue to one, or releasing a version: [conventions/milestones.md](conventions/milestones.md).
 - Before adding or deleting a label, or closing an issue without doing the work: [conventions/labels.md](conventions/labels.md).
 - Before creating a branch, pushing one for the first time, or updating one from `main`: [conventions/branches.md](conventions/branches.md).

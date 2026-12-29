@@ -4,6 +4,10 @@
 
 For [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163), which holds the problem, the acceptance criteria and what is out of scope. The evidence is in [documents/tech-stack-and-structure-proposals.md](../../research/documents/tech-stack-and-structure-proposals.md) and [agents/technology-choices-and-later-changes.md](../../research/agents/technology-choices-and-later-changes.md).
 
+## To confirm
+
+1. **How long does other work wait if the first work is large?** Requirement 3 says "while that work is open". A test of the rules on 2026-12-29 showed that this can mean until the whole parent issue is closed. The agent proposes: only until the sub-issue that sets up the project is merged, because the stack and the folders are on `main` from then on. If this is wrong, other work can start on a base that the rest of the large work still changes. With the longer wait, a project can do nothing else for as long as its first large work takes.
+
 ## What a person decided
 
 @vasapolrittideah decided all of these on 2026-12-29.
@@ -59,7 +63,7 @@ For [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163), which
 **Approval**
 
 10. A point with a real trade-off goes under To confirm, and the person settles it.
-11. A point that the person has already named goes under What a person decided, and the agent does not ask about it again. A point with only one sensible answer goes in the design, and the yes to `spec.md` covers it.
+11. A point that the person has already named goes under What a person decided, and the agent does not ask about it again. A point with only one sensible answer goes in the design, and one with another option but no real trade-off under What the agent filled in. The yes to `spec.md` covers both.
 12. Nothing is built before the yes to `spec.md`. Setting up the project and installing the packages of the stack count as building.
 13. The rules do not say whether an agent may build a prototype first. They link to the step of the roadmap that decides it.
 
@@ -82,11 +86,11 @@ For [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163), which
 | `conventions/code-structure.md` | New. The sixth point of requirement 6, and a link to `tech-stack.md` for everything else |
 | `conventions/issues.md`, Work size | One bullet: the first work that writes code, and work that adds or changes a point of the stack, is at least medium. It links to `tech-stack.md` |
 | `conventions/work-documents.md`, `spec.md` | One bullet that links to `tech-stack.md` |
-| `conventions/agent-workflow.md`, The steps | One row in Design: propose the tech stack and the code structure |
+| `conventions/agent-workflow.md`, The steps | A row in Start for what the agent has to know, and one in Design for the proposal. One bullet under Reading before a change: follow the code, and ask if it contradicts itself (requirement 14), because ordinary work does not open `tech-stack.md` |
 | `AGENTS.md` and `CONTRIBUTING.md` | The new files in the lists of files to read |
 | `docs/principles.md`, Scope | A link from "The agent proposes them and a person approves" |
 | `GLOSSARY.md` | Tech stack, and code structure |
-| `ROADMAP.md` | Step 4.1 is Done, the current step is 4.2, and the note for Step 6.2 |
+| `ROADMAP.md` | Step 4.1 is Done, the current step is 4.2, the note for Step 6.2, and one for Step 5.4 on the first commit of an empty repository |
 | `docs/research/` | The two new files, with Used by pointing to the new rules |
 
 `conventions/handoffs.md` and the list under When to ask need no change. The handoff from Design to Build already asks for a `spec.md` in which the person has settled everything under To confirm, and the list already makes the agent wait after `spec.md`.
