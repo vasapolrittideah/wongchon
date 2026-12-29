@@ -1,6 +1,8 @@
 # Spec: rules for adding and changing tests
 
-For [issue #189](https://github.com/vasapolrittideah/wongchon/issues/189). The work size is medium and the risk level is High, so this file and [plan.md](plan.md) wait for one yes together.
+For [issue #189](https://github.com/vasapolrittideah/wongchon/issues/189). The work size is medium and the risk level is High.
+
+This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-29.
 
 ## What a person decided
 
