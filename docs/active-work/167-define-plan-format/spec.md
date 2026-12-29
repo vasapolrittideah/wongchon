@@ -1,21 +1,8 @@
 # Spec: the format of `plan.md` and when a plan is ready
 
-@vasapolrittideah accepted this file and `plan.md` on 2026-12-29, as they were in [commit 34e3f83](https://github.com/vasapolrittideah/wongchon/blob/34e3f83a122feb225534c654b1fb1233f4563039/docs/active-work/167-define-plan-format/spec.md). The changes under To confirm came later.
+@vasapolrittideah accepted this file and `plan.md` on 2026-12-29, as they were in [commit 34e3f83](https://github.com/vasapolrittideah/wongchon/blob/34e3f83a122feb225534c654b1fb1233f4563039/docs/active-work/167-define-plan-format/spec.md). On the same day they accepted the later changes in the last row of What a person decided, which are in this version.
 
 For [issue #167](https://github.com/vasapolrittideah/wongchon/issues/167), which holds the problem, the acceptance criteria and what is out of scope. The evidence is in [documents/plan-formats.md](../../research/documents/plan-formats.md) and [documents/what-helps-in-a-plan.md](../../research/documents/what-helps-in-a-plan.md).
-
-## To confirm
-
-New agents tried the rules and found gaps. The author agent closed the first five in requirements 9, 12, 17 and 18 without asking first, which was a mistake. The sixth comes from the review and is not in the rules yet.
-
-1. **Requirement 9:** if a new agent answers a case differently, the text is corrected and a new agent tries that part again.
-2. **Requirement 12, point 1:** a requirement that nobody can prove needs only the reason, or such a plan could never be ready.
-3. **Requirement 12, point 5:** a plan can be ready while a `spec.md` that goes to the person with it has questions under To confirm. The build still waits for the answers.
-4. **Requirement 17:** when work becomes High, the Risks are added to `spec.md` before asking. The yes covers them.
-5. **Requirement 18:** a yes to a difference from a merged `spec.md` goes at the top of the `plan.md` of the sub-issue.
-6. **New:** when a sub-issue deletes its `plan.md`, the line with the yes moves to the description of the pull request, under the link to `spec.md`. Otherwise only the Git history shows it.
-
-If one of them is wrong, agents follow a wrong rule in all later work until it is corrected. The proposal is to accept all six.
 
 ## What a person decided
 
@@ -25,7 +12,8 @@ If one of them is wrong, agents follow a wrong rule in all later work until it i
 | What does a plan name as proof when the work has no tests? | One rule for all work: every requirement has a proof that someone else can repeat and that gives a clear result. When the work changes the meaning of a rule that agents follow, a new agent must also try the new text on made-up cases | Only the general rule, because an agent could choose weak proof for an important rule. A fixed table for each kind of work, because it is long, cannot cover all work and goes out of date | @vasapolrittideah, 2026-12-29 |
 | Does work without tests need an eval, which is a kept set of cases that is run again after each change? | No. The one trial by a new agent is enough for now | A full eval, because [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#verify-and-evals) leaves evals of the agent's setup to Phase 8, when there is enough work on code. The cost: one trial does not show whether a new rule makes other work worse | @vasapolrittideah, 2026-12-29 |
 | When is a plan ready, and who checks it? | When someone who never saw the conversation could build from the repository, the issue, `spec.md` and `plan.md`. The author agent checks every plan against five points (requirement 12) | A new agent that also reads the plans of High work, or all plans, because the evidence that it finds more is weak, a person reads the plans of High work, and a new agent reviews the finished change anyway. The cost: a gap that the author does not see is found only in the build or the review | @vasapolrittideah, 2026-12-29 |
-| Where is the yes to the plan of High work recorded? | At the top of the document that was approved, or in the issue if there is no document (requirements 15 to 19) | Always in the issue, because medium work would record it twice, and the issue does not show which version of the plan was approved. In a commit message, because it is hard to find and adds one more place to look | @vasapolrittideah, 2026-12-29 |
+| Where is the yes to the plan of High work recorded? | At the top of the document that was approved, or in the issue if there is no document (requirements 15 to 20) | Always in the issue, because medium work would record it twice, and the issue does not show which version of the plan was approved. In a commit message, because it is hard to find and adds one more place to look | @vasapolrittideah, 2026-12-29 |
+| Do six later changes stay? New agents that tried the rules, and the review, had found gaps | Yes, all six: another try after a corrected text (9), a reason in place of a proof (12, point 1), a plan that is ready although `spec.md` has questions under To confirm (12, point 5), the Risks of work that becomes High (17), the place of a yes to a difference from a merged `spec.md` (18), and the line that moves to the pull request (19) | Taking any of them out. The author agent had put the first five in the rules without asking first, which was a mistake | @vasapolrittideah, 2026-12-29 |
 
 ## What the agent filled in
 
@@ -82,24 +70,26 @@ If one of them is wrong, agents follow a wrong rule in all later work until it i
 16. The line is there before the build starts. In a file, it is committed and pushed.
 17. If the work becomes High during the build, the agent adds the Risks to `spec.md`, which High work always has, before it asks. The yes to the rest goes at the top of `plan.md`, or in the issue if there is no file.
 18. A yes to a difference from a merged `spec.md`, found in a sub-issue, goes at the top of the `plan.md` of that sub-issue. After a new yes to the same thing, the agent replaces the line.
-19. An agent that continues the work also counts a yes that `plan.md` records. A yes that only a progress note mentions still does not count, except on an advisory, where the note is a comment.
+19. When a sub-issue deletes its `plan.md`, the line with the yes moves to the description of the pull request, under the link to `spec.md`.
+20. An agent that continues the work also counts a yes that `plan.md` records. A yes that only a progress note mentions still does not count, except on an advisory, where the note is a comment.
 
 **What must stay the same**
 
-20. These keep their meaning: which work gets a `plan.md`, which plans a person approves, when the agent asks again after a difference, when `plan.md` is deleted, and the sections of `intent.md` and `spec.md`.
-21. `plan.md` never holds a requirement, a design choice or a reason that is only written there.
-22. The format works as a comment on an advisory, which has no files.
+21. These keep their meaning: which work gets a `plan.md`, which plans a person approves, when the agent asks again after a difference, when `plan.md` is deleted, and the sections of `intent.md` and `spec.md`.
+22. `plan.md` never holds a requirement, a design choice or a reason that is only written there.
+23. The format works as a comment on an advisory, which has no files.
 
-What must not happen is in requirements 4, 7 and 21, and edge cases are in 10, 17 and 22.
+What must not happen is in requirements 4, 7 and 22, and edge cases are in 10, 17 and 23.
 
 ## Design
 
 | File | Change |
 |---|---|
-| `conventions/work-documents.md` | A section `plan.md` under What they contain (1 to 14), in place of the paragraph on Step 4.2. A section Recording a yes under Writing them (15 to 18), which also takes over the bullet on accepting the spec of medium work. The table says "what proves it" instead of "which tests prove it". The reasons and the guesses go in Why |
-| `conventions/agent-workflow.md` | The rows on `plan.md` and on the yes link to the new sections. A row and a job for a subagent name the new agent that tries a changed rule (9). The rules for stopping and for continuing name the place of the yes (19) |
+| `conventions/work-documents.md` | A section `plan.md` under What they contain (1 to 14), in place of the paragraph on Step 4.2. A section Recording a yes under Writing them (15 to 19), which also takes over the bullet on accepting the spec of medium work. The table says "what proves it" instead of "which tests prove it". The reasons and the guesses go in Why |
+| `conventions/agent-workflow.md` | The rows on `plan.md` and on the yes link to the new sections. A row and a job for a subagent name the new agent that tries a changed rule (9). The rules for stopping and for continuing name the place of the yes (20) |
 | `conventions/issues.md` | Under Risk level, a link to where the yes goes, and the Risks for work that becomes High (17) |
 | `conventions/vulnerability-reports.md` | The plan has the same sections. The approach of small High work and the yes go in a comment |
+| `conventions/pull-requests.md` | Under Link to `spec.md`, the line with the yes of a sub-issue (19) |
 | `conventions/handoffs.md`, `AGENTS.md` | A link to where the yes is recorded, or to the format |
 | `docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md` | The row that left the readiness of a plan to Step 4.2, the line on small High work, and "what proves it" |
 | `GLOSSARY.md` | Proof, and the wording of Plan |
