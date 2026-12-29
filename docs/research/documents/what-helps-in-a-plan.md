@@ -35,9 +35,9 @@ Whether a written plan improves the work of a coding agent, whether checking the
 
 ## What we observed
 
-On 2026-12-29 four new agents, one after the other, applied the rules for `plan.md` in [conventions/work-documents.md](../../../conventions/work-documents.md#planmd) to 11, 5, 3 and 2 made-up cases while the rules were being written. Each saw the rules but not the expected answers, and the text was corrected after the first two.
+On 2026-12-29 five new agents, one after the other, applied the rules for `plan.md` in [conventions/work-documents.md](../../../conventions/work-documents.md#planmd) to 11, 5, 3, 2 and 3 made-up cases while the rules were being written. Each saw the rules but not the expected answers, and the text was corrected after the first two.
 
-- All 21 answers matched the expected ones.
+- All 24 answers matched the expected ones.
 - The first two agents still found real gaps. One example: a plan could never count as ready while its spec had an open question for the person.
 - The first try took about 105,000 tokens and 59 seconds, the second about 94,000 tokens and 44 seconds, the third about 71,000 tokens and 9 seconds, and the fourth about 71,000 tokens and 12 seconds.
 - The author of the rules also wrote the cases and compared the answers, so this shows that the text can be understood, not that the rules are good.
