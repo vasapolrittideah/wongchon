@@ -86,4 +86,4 @@ Whether a plan or a check of it helps is in [documents/what-helps-in-a-plan.md](
 
 ## Used by
 
-- [conventions/work-documents.md](../../../conventions/work-documents.md#what-they-contain): what `plan.md` contains and when it is ready
+- [conventions/work-documents.md](../../../conventions/work-documents.md#planmd): what `plan.md` contains and when it is ready

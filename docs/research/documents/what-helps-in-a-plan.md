@@ -56,4 +56,4 @@ The parts of published formats are in [documents/plan-formats.md](plan-formats.m
 
 ## Used by
 
-- [conventions/work-documents.md](../../../conventions/work-documents.md#what-they-contain): what `plan.md` contains and when it is ready
+- [conventions/work-documents.md](../../../conventions/work-documents.md#planmd): what `plan.md` contains and when it is ready
