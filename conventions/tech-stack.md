@@ -1,6 +1,6 @@
 # Tech stack
 
-Wongchon does not choose the tech stack of a project. The agent proposes it and a person approves it, before any code depends on it. The proposal includes the [code structure](code-structure.md).
+Wongchon does not choose the tech stack of a project, and neither does the agent. The agent recommends what fits the project and a person chooses, before any code depends on it. The proposal includes the [code structure](code-structure.md).
 
 ## When there is a proposal
 
@@ -39,20 +39,19 @@ Answer these six points. If the project does not need one, such as a database, s
 
 - **Add anything else** that is hard to change later, or that later work will follow.
 - **Leave the rest to the build,** such as small libraries, names of functions, and tools for tests or formatting for which the stack has a usual choice.
-- **Give the reason for each point,** and the other options if there is a real trade-off.
+- **Recommend an answer for each point,** with the other options and why yours fits the project best. If you see no other sensible option, say why.
 - **Check each version at an official source,** such as the package registry. Do not take it from memory.
 
 ## How it is approved
 
-Each point goes in one of the [sections of `spec.md`](work-documents.md#specmd):
+**The person chooses every point.** Never settle one by yourself, even if you see only one sensible answer or the options are equally good. Each point goes in one of two [sections of `spec.md`](work-documents.md#specmd):
 
 | The point | Section |
 |---|---|
-| Has a real trade-off | To confirm. The person settles it before you ask for the yes to `spec.md` |
 | Was already named by the person, such as in "use this framework" | What a person decided. Do not ask again |
-| Has only one sensible answer | Design, with the reason. The yes to `spec.md` covers it |
+| Any other | To confirm, with your recommendation. The person chooses before you ask for the yes to `spec.md` |
 
-Any other open choice follows the ordinary rules for [`spec.md`](work-documents.md#specmd).
+[When to ask](../AGENTS.md#when-to-ask) says which questions can go together.
 
 Build nothing before the person has [accepted `spec.md`](work-documents.md#writing-them). Setting up the project and installing the packages of the stack count as building. Step 4.2 of the [roadmap](../ROADMAP.md) decides whether an agent may build a prototype first.
 
@@ -65,4 +64,4 @@ Build nothing before the person has [accepted `spec.md`](work-documents.md#writi
 
 A project that starts to use Wongchon does not write a proposal for the stack that it already has.
 
-**Why:** the first code decides much of what follows, and an agent that just starts can settle it without the person noticing. In one study, models used Python in 58% of the cases where it was a poor fit, and what they recommended seldom matched what they then used. The proposal is in the `spec.md` of real work, because the stack should fit what will be built, and because the person already reads and accepts that file. The person settles the points with a trade-off one by one, because a large choice inside a long file is easy to miss. Other work waits for the setup, because two sessions could otherwise choose different stacks. The list is short, because details that are fixed early and turn out wrong spread to everything built on them. Versions are checked, because models often name old ones with known vulnerabilities. The cost is that even a small first program needs a `spec.md` and a `plan.md`, once for each project. No study that we found compares ways to approve a stack, or says which choices are the hardest to change. The six points and the four things to know first are therefore guesses, and the trial project will test them. See [documents/tech-stack-and-structure-proposals.md](../docs/research/documents/tech-stack-and-structure-proposals.md) and [agents/technology-choices-and-later-changes.md](../docs/research/agents/technology-choices-and-later-changes.md).
+**Why:** the first code decides much of what follows, and an agent that just starts can settle it without the person noticing. In one study, models used Python in 58% of the cases where it was a poor fit, and what they recommended seldom matched what they then used. The proposal is in the `spec.md` of real work, because the stack should fit what will be built, and because the person already reads and accepts that file. The person chooses each point, because the stack is hard to change later and a choice inside a long file is easy to miss. The cost is more questions at the start of a project. Other work waits for the setup, because two sessions could otherwise choose different stacks. The list is short, because details that are fixed early and turn out wrong spread to everything built on them. Versions are checked, because models often name old ones with known vulnerabilities. Another cost is that even a small first program needs a `spec.md` and a `plan.md`, once for each project. No study that we found compares ways to approve a stack, or says which choices are the hardest to change. The six points and the four things to know first are therefore guesses, and the trial project will test them. See [documents/tech-stack-and-structure-proposals.md](../docs/research/documents/tech-stack-and-structure-proposals.md) and [agents/technology-choices-and-later-changes.md](../docs/research/agents/technology-choices-and-later-changes.md).
