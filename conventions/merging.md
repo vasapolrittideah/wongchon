@@ -50,7 +50,7 @@ A fix for a [vulnerability in private](vulnerability-reports.md#fixing-it-in-pri
 3. Run `mise run --continue-on-error check` on the branch with the fix as well, and compare the two results. A command such as `lint` can be a list that stops at the first failure, so run the rest of that list in `mise.toml` one by one. Fix every failure that is not on `main`, and write `NOT TESTED` for anything that you could not run.
 4. Write the failure that is also on `main` as `FAILED` under [Verification](pull-requests.md#verification), and say that `main` has it too. The maintainer decides at the merge whether to accept it.
 
-If the check before a push stops the push to the private fork, push the work as [unfinished work](commits.md#unfinished-work), with an empty commit if nothing is left to commit. The review goes on as usual.
+If the check before a push stops the push to the private fork, push the work as [unfinished work](commits.md#unfinished-work), with an empty commit if nothing is left to commit. The [one commit](vulnerability-reports.md#one-commit-before-the-merge) before the merge has a way of its own. The review goes on as usual.
 
 **Why:** GitHub runs no check for such a fix, so nothing forces it to wait, and a vulnerability that stays open can do more harm than an old failure. The cost is that the old failure can still hide a new one, such as one that comes later in the same test.
 
