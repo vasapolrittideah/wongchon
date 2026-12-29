@@ -1,5 +1,7 @@
 # Spec: what evidence shows that a finished change works
 
+This spec and [plan.md](plan.md) were approved by @vasapolrittideah on 2026-12-29.
+
 For [issue #188](https://github.com/vasapolrittideah/wongchon/issues/188), which holds the problem, the acceptance criteria and what is out of scope.
 
 ## What a person decided
