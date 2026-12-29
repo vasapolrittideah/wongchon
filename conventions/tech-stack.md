@@ -53,7 +53,7 @@ Answer these six points. If the project does not need one, such as a database, s
 
 [When to ask](../AGENTS.md#when-to-ask) says which questions can go together.
 
-Build nothing before the person has [accepted `spec.md`](work-documents.md#writing-them). Setting up the project and installing the packages of the stack count as building. Step 4.2 of the [roadmap](../ROADMAP.md) decides whether an agent may build a prototype first.
+Build nothing before the person has [accepted `spec.md`](work-documents.md#writing-them). Setting up the project and installing the packages of the stack count as building. The one exception is a [prototype](prototypes.md). In a project without packages, a prototype with a framework needs a yes first, and it settles none of the six points.
 
 ## A project that already has code
 

@@ -12,6 +12,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before moving work to the next stage, and when you find a mistake from an earlier one: [conventions/handoffs.md](conventions/handoffs.md).
 - Before starting medium or large work, or writing or deleting an `intent.md`, `spec.md` or `plan.md`: [conventions/work-documents.md](conventions/work-documents.md).
 - Before the first work that writes code in a project, or work that adds to or changes its tech stack or main folders: [conventions/tech-stack.md](conventions/tech-stack.md), with [conventions/code-structure.md](conventions/code-structure.md).
+- When a question about the design can only be answered by trying something, before you write any code for it: [conventions/prototypes.md](conventions/prototypes.md).
 - Before creating or changing a milestone, adding an issue to one, or releasing a version: [conventions/milestones.md](conventions/milestones.md).
 - Before adding or deleting a label, or closing an issue without doing the work: [conventions/labels.md](conventions/labels.md).
 - Before creating a branch, pushing one for the first time, or updating one from `main`: [conventions/branches.md](conventions/branches.md).
@@ -63,6 +64,7 @@ When the human has asked for a piece of work or agreed to it, carry it through u
 - Open the issue, after searching for one that already covers the work. Open one too for other work that you find, or that the review leaves for later, but do not start on it. The exception is a vulnerability in a public repository, which an issue would show to everyone: [record it in private](conventions/vulnerability-reports.md#when-we-find-one-ourselves).
 - Propose the [work size](conventions/issues.md#work-size) and the [risk level](conventions/issues.md#risk-level).
 - Create the branch and its worktree, commit and push.
+- Build a prototype [within the limits](conventions/prototypes.md#the-limits), and delete it before the real build.
 - Open the pull request when the work is finished.
 - Settle an open choice that is not on the second list, and correct `spec.md` or `plan.md` when the work differs from it in a way that is not on that list. Name each one under [Tradeoffs](conventions/pull-requests.md#description) in the pull request, because the [decision brief](conventions/pull-requests.md#the-decision-brief) takes them from there.
 - Run every round of the [agent's review](conventions/pull-requests.md#the-agents-review), post the findings, fix them and reply. Have a [late fix](conventions/pull-requests.md#late-fixes) checked where the rules ask for it. What is left after that, and a disagreement about something that blocks the merge, go in the decision brief. The human decides them there.
@@ -75,6 +77,7 @@ Ask first, and wait for the answer, before you:
 - go on after writing `intent.md` or `spec.md`
 - build work with the [risk level](conventions/issues.md#risk-level) High. Show the plan in `plan.md`, or sum up your approach in chat if the work is small. If the work size is medium, [send `spec.md` and `plan.md` together](conventions/work-documents.md#writing-them). A yes to what a rule will say is also the yes to the plan for changing it. [Record the yes](conventions/work-documents.md#recording-a-yes) before you build
 - depart from a `spec.md` that a person accepted, or from a plan for High work that a person approved, if that changes a requirement, something that users notice, a choice that a person settled, or how a risk is controlled
+- build a prototype that goes [beyond the limits](conventions/prototypes.md#the-limits)
 - run a command that affects [production, real data or the work of others](conventions/risky-commands.md), or that reads real data or secrets from production. Find out first what it reaches, and ask if you cannot tell. Work on your own branch, such as pushing it, does not count
 - merge a pull request or release a version
 - start work that nobody has asked for, or change what the work covers or what an acceptance criterion means
@@ -82,7 +85,7 @@ Ask first, and wait for the answer, before you:
 - add a rule, or change what one means
 - resolve a person's comment, unless that person has [already confirmed it](conventions/pull-requests.md#comments), or close an issue without doing the work
 - dismiss a review in which a person chose "Request changes"
-- delete work that is not merged
+- delete work that is not merged, apart from [a prototype](conventions/prototypes.md#the-steps)
 - change the settings of the repository, or treat a secret that the scan found as a false alarm, unless you made up the value yourself
 - bypass GitHub's push protection, reply to or accept a private report of a vulnerability, close or publish an advisory, or add a person to one
 

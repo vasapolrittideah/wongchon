@@ -122,4 +122,4 @@ Read on 2026-12-29 by a research subagent. The author agent checked superpowers,
 
 ## Used by
 
-- The work on [issue #169](https://github.com/vasapolrittideah/wongchon/issues/169), which decides whether an agent may build a prototype first
+- The rules in [conventions/prototypes.md](../../../conventions/prototypes.md)
