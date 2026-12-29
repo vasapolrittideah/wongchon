@@ -19,7 +19,6 @@ Commit after each of the steps 1 to 5.
 |---|---|
 | Format and lint | `mise run check` passes after each step |
 | No old folder name (requirement 23) | `git grep -n 'docs/changes'` finds only links with a commit ID |
-| The new folder is checked and can be found (22) | Put a file with a mistake in `docs/.active-work/`, see that `mise run lint` reports it and that the command in the rules lists it, then remove the file |
 | Links to headings | Open each new or changed link to a heading, and compare it with the heading in the file |
 | Every section has a place when it is deleted (21) | Go through the sections in requirements 9, 14 and 16 and the table, one by one |
 | Rules that must not change (25) | Read the diff of `conventions/work-documents.md` for a changed meaning in Writing them, Departing from them and Deleting them |

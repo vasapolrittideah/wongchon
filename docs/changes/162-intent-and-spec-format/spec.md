@@ -15,7 +15,7 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 | Which sections does `intent.md` have? | [Those of the playbook and Out of scope](#the-sections-of-intentmd), some always and some only with content | The five sections of the playbook as they are. Six lines, as in the skill `interview-me` |
 | Which ideas from agent-skills does Wongchon take? | [Three are taken and one is changed](#ideas-from-agent-skills) | – |
 | Are there template files? | No, only [a description in the rules](#a-description-without-template-files) | A template file for each document. A sample outline in `conventions/work-documents.md`, after the description |
-| Where do the files live? | In [`docs/.active-work/`](#location), with one folder for each piece of work | Keeping the name `docs/changes/`. `docs/work/`, `docs/in-progress/`, `docs/specs/`, `docs/wip/` or `docs/tasks/`. A folder at the root, such as `intent/` in the playbook. No files, only issues or comments |
+| Where do the files live? | In [`docs/active-work/`](#location), with one folder for each piece of work | Keeping the name `docs/changes/`. `docs/.active-work/`, `docs/work/`, `docs/in-progress/`, `docs/specs/`, `docs/wip/` or `docs/tasks/`. A folder at the root, such as `intent/` in the playbook. No files, only issues or comments |
 
 ## What the agent filled in
 
@@ -104,7 +104,7 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 
 ### Location
 
-22. The documents of one piece of work are in one folder, `docs/.active-work/<issue-number>-<short-description>/`. For large work, the number is that of the parent issue. The rules say that the folder is hidden from some commands, and how to list it: `ls -A docs/.active-work`.
+22. The documents of one piece of work are in one folder, `docs/active-work/<issue-number>-<short-description>/`. For large work, the number is that of the parent issue.
 23. No rule names `docs/changes/` any more. A link to an old file by its commit ID keeps the old path, because it would break otherwise.
 
 ### Ideas from agent-skills
@@ -148,7 +148,7 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 - **Behaviour spelled out:** in a study with 72 people, a template with general sections cut failures by 8.7%, and a spec that had to spell out the behaviour by 47.2%, although the second result was not significant after correcting for several tests. In a pilot, specs in the form Given, When, Then passed 6.8% fewer tests than plain sentences.
 - **Concerns in one place:** eight of the 13 earlier specs in this repository [had a section for this, under five names](../../research/documents/intent-and-spec-formats.md#what-we-observed). In a study with 16 developers, plans that showed assumptions with their evidence made people feel better able to judge them. Models that are asked what is ambiguous also flag clear text, so requirement 10 limits what reaches the person.
 - **Out of scope in `intent.md`:** the sample of the playbook has no place for it, but nearly every other format has one.
-- **`docs/.active-work/`:** `changes` can be read as a record of what has already changed. `active work` says that the work is not finished, and fits the name `work-documents.md` and the term work size. The dot puts the folder above the others in a list sorted by name, as Git sorts them, and marks it as different from the lasting documents beside it.
+- **`docs/active-work/`:** `changes` can be read as a record of what has already changed. `active work` says that the work is not finished, and fits the name `work-documents.md` and the term work size. It also comes first in `docs/` when the names are sorted. With a dot in front, `ls`, patterns such as `docs/*` and ripgrep left the folder out when we tried them on 2026-12-29, so an agent could overlook it.
 - **Guesses:** no study that we found tests the line for a kind that does not apply, the condition for Risks, the sections of `intent.md`, a description against a template, or the name of the folder.
 
 ## Risks
@@ -156,6 +156,5 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 - **Agents may fill sections to complete the format.** Sections without content are left out, and only two are always there. The trial can show whether specs get longer. The earlier ones had a median of 1,436 words.
 - **A person may need longer to read a spec.** In the study with 16 developers, the review took 18.0 minutes instead of 8.2. Items that need a decision come first, so the person can start there.
 - **An agent may put too little under To confirm** and settle a choice that belonged to the person. What the agent filled in lists every such choice, and the person reads it before accepting the spec.
-- **An agent may overlook the folder,** because `ls` and patterns such as `docs/*` leave out names that start with a dot, and so does ripgrep by default. We tried this on 2026-12-29. `git grep`, `grep -r`, `ls -A` and our own checks do find the files. The rules therefore name the folder and the command that lists it.
 - **An old mention of `docs/changes/` may stay** and send an agent to the wrong folder. A search of the whole repository at the end finds it.
 - **A revert puts everything back,** because the pull request changes only text.
