@@ -16,9 +16,9 @@ These never count:
 
 | What changed | Evidence |
 |---|---|
-| Code that could behave differently | A test that covers the behaviour, and [use of the product](#using-the-product) where the next section asks for it |
+| Any code except comments, or a setting of the product | A test that covers the behaviour that the change could affect, even if nothing should change, and [use of the product](#using-the-product) where the next section asks for it |
 | Documents, and comments in code | A comparison with a source that you name, such as the code, the official documentation or the text that a person approved. Run each command that the text tells the reader to run, or write `NOT TESTED` for one that you cannot or [may not](risky-commands.md) run |
-| Settings | What the [proof](work-documents.md#planmd) of a settings file asks for, also in work without a `plan.md` |
+| Settings of a tool, such as a linter | What the [proof](work-documents.md#planmd) of a settings file asks for, also in work without a `plan.md` |
 | Rules and instructions that agents follow | The same as for documents. If their meaning changes in work that has a `plan.md`, also the trial by a new agent that a [proof](work-documents.md#planmd) asks for |
 
 ## Using the product
@@ -36,9 +36,9 @@ The product is what a user or another system uses: a page, a command, an API or 
 
 If you cannot start the product, or cannot use the whole path:
 
-1. If a person can give you what is missing, such as a permission or a test key, [ask](agent-workflow.md#when-a-problem-does-not-give-way) before you write `NOT TESTED` for it.
+1. If a person can give you what is missing, such as a permission or a test key, [ask](agent-workflow.md#when-a-problem-does-not-give-way) before you write `NOT TESTED` for it. If nobody can, such as when an outside service was shut down, tell the person in chat, but do not wait for an answer.
 2. Check what you can, also while you wait. You may use a stand-in for an outside service, such as a local mailbox. Name it in the line.
-3. Once the person says no, or says to go on without it, write `NOT TESTED` for the rest, with where you stopped and what was missing. What needs the real service stays `NOT TESTED`, even if the stand-in worked. The person then decides at the [merge](merging.md#before-merging).
+3. Write `NOT TESTED` for the rest, with where you stopped and what was missing. If you asked a person for it, do this only once that person says no, or says to go on without it. What needs the real service stays `NOT TESTED`, even if the stand-in worked. The person then decides at the [merge](merging.md#before-merging).
 
 ### Notes on starting the product
 
@@ -66,12 +66,12 @@ Cover the states and sizes that the design shows and those that the change affec
 
 | Difference | What to do |
 |---|---|
-| A missing or extra part, wrong text, a wrong layout, or a value that differs from the design, unless the next row applies | Fix it |
+| A missing or extra part, wrong text, a wrong layout, or a value that differs from the design, unless a row below applies | Fix it |
 | The project's design system has another value than the design | Use the value of the design system, and name the difference under Verification |
 | A small difference that comes from the computer or the browser, such as smoother letters | Accept it |
-| Any other difference that you keep on purpose | Name it under [Tradeoffs](pull-requests.md#description), with the reason. The person decides |
+| Any other difference that you have a reason to keep, such as a text colour in the design that is too pale to read | Name it under [Tradeoffs](pull-requests.md#description), with the reason. You do not have to ask before the build, because the person decides at the merge |
 
-**Without a design,** compare the screen with a similar one in the project, with the project's design system if it has one, and with the criteria in the issue. If there is nothing to compare with, such as for the first screen of a project, ask the person how it should look before you build it. Then compare the finished screen with the answer.
+**Without a design,** compare the screen with a similar one in the project, with the project's design system if it has one, and with the criteria in the issue. If these do not say how it should look, such as for the first screen of a project, ask the person before you build it. Then compare the finished screen with the answer and with the criteria.
 
 In the line under Verification, name the design, the screen or the answer of the person that you compared with, and what you compared. "It looks the same" does not count.
 
