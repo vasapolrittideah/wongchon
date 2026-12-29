@@ -6,7 +6,7 @@ For [issue #188](https://github.com/vasapolrittideah/wongchon/issues/188). The r
 
 The person settles these one topic at a time, in this order.
 
-1. **How an agent compares a screen with its design,** what applies without a design, and which differences matter. Not researched yet.
+1. **How an agent compares a screen with its design,** what applies without a design, and which differences matter. The evidence is in [comparing-screens-with-designs.md](../../research/agents/comparing-screens-with-designs.md).
 2. **What the agent shows and where,** such as a screenshot. Not researched yet.
 
 ## What a person decided
