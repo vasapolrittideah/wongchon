@@ -56,7 +56,7 @@ If the check before a push stops the push to the private fork, push the work as 
 
 ## Who merges
 
-A human decides every merge. There are two ways to do it, and both must give the [same commit](#the-commit-on-main). The one exception is the fix for a [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private). The maintainer merges it on the page of the advisory, where GitHub runs no check.
+A human decides every merge. There are two ways to do it, and both must give the [same commit](#the-commit-on-main). The one exception is the fix for a [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private). The maintainer merges it on the page of the advisory, where GitHub runs no check, and [past the ruleset](vulnerability-reports.md#merging-past-the-ruleset).
 
 ### A human merges on GitHub
 
@@ -140,6 +140,6 @@ Co-authored-by: Claude <noreply@anthropic.com>
 - GitHub takes the co-author from the [checkpoint commits](commits.md#co-author-line), and writes `Co-authored-by` in its own spelling.
 - Do not use `--subject` or `--body`, and do not edit the message on GitHub. The pull request number or the co-authors can be lost.
 
-Two of the [repository settings](repository-settings.md#general-settings) produce this message.
+Two of the [repository settings](repository-settings.md#general-settings) produce this message. They do not apply to a [vulnerability that is fixed in private](vulnerability-reports.md#one-commit-before-the-merge). Its commit always has the subject `Merge commit from fork`.
 
 **Why:** you can commit as often as you like while working, and `main` still shows one commit per reviewed task. Undoing a task, or copying a fix to an older version, takes one commit. The number in the subject leads to the pull request, which explains the change in full.

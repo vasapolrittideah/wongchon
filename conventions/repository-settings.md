@@ -81,7 +81,7 @@ A GitHub ruleset named `main` applies these rules to everyone, including the own
 | Branch contains the latest `main` | Required |
 | Force pushes to `main` | Blocked |
 | Deleting `main` | Blocked |
-| Who can bypass the ruleset | Nobody |
+| Who can bypass the ruleset | Nobody. The one exception is the few minutes in which the maintainer [merges the fix of a vulnerability](vulnerability-reports.md#merging-past-the-ruleset) from a private fork |
 
 - The ruleset does not see comments on the main page of a pull request, so always check by hand that they are answered.
 - If GitHub Actions is down, wait. Turning the ruleset off is a decision for the human, never for an agent.
