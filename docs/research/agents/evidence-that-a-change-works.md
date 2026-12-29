@@ -33,7 +33,8 @@ What agents and tools count as evidence that a finished change works, what happe
 **Whether running the product helps**
 
 - Anthropic saw Claude mark features as complete that did not work from end to end. It says that tools for using a browser improved the results dramatically, but gives no number.
-- In WatchPoint, agents that failed a first attempt at a web task got a second one. With observations from the running app, 57.6% of 66 tasks were then solved, against 45.1% with only the errors of the tests. With a stronger model, the overall result fell from 44.5% to 37.7%.
+- In WatchPoint, agents that failed a first attempt at a web task got a second one. With observations from the running app, 57.6% of 66 tasks were then solved, against 45.1% with only the errors of the tests. Over all tasks of those kinds, the gain was 2.7 points. With a stronger model, the overall result fell from 44.5% to 37.7%. One cause was that the scripts opened the wrong port or address. The observations added less than 2% to the cost of the coding model.
+- In one large build by Anthropic, three rounds in which another agent used the running app cost $10.39 of $124.70 and took about 25 minutes of almost 4 hours. The fixes after them cost more. Anthropic says that such a check is worth its cost for work at the edge of what the model can do, and is unnecessary for work that the model does well alone.
 - In CATTest, models looked for known bugs in 102 web apps by using a browser. All did poorly, and the best scored 42.57 of 100. An agent that sees no problem is therefore weak evidence that there is none.
 
 **Instructions of its own for each project**
@@ -55,14 +56,14 @@ What agents and tools count as evidence that a finished change works, what happe
 
 ## Sources
 
-Read on 2026-12-29 by a research subagent. The author agent checked the documentation and the changelog of Claude Code, the skills of pstack and superpowers, the definition of done of agent-skills, and the abstracts of OverclaimBench, Spec2Repo, WatchPoint, CATTest and the Microsoft study.
+Read on 2026-12-29 by a research subagent. The author agent checked the documentation and the changelog of Claude Code, the skills of pstack and superpowers, the definition of done of agent-skills, the numbers of WatchPoint and of Anthropic's build, and the abstracts of OverclaimBench, Spec2Repo, WatchPoint, CATTest and the Microsoft study.
 
 - Claude Code: [skills](https://code.claude.com/docs/en/skills#run-and-verify-your-app), [changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) and [a copy of the text of `/verify`](https://github.com/Piebald-AI/claude-code-system-prompts/blob/467bbfc%5E/system-prompts/skill-verify-skill.md)
 - pstack: [prove it works](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) and [creating a verification skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md)
 - agent-skills: [definition of done](https://github.com/addyosmani/agent-skills/blob/main/references/definition-of-done.md) and [test-driven development](https://github.com/addyosmani/agent-skills/blob/main/skills/test-driven-development/SKILL.md)
 - superpowers: [verification before completion](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md)
 - OpenHands: [`verify-openhands`](https://github.com/OpenHands/OpenHands/blob/main/.agents/skills/verify-openhands/SKILL.md)
-- Anthropic: [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) and [lessons from skills](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills)
+- Anthropic: [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) and [lessons from skills](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills)
 - Research: [OverclaimBench](https://arxiv.org/abs/2609.20812), [Spec2Repo](https://arxiv.org/abs/2612.13254), [Building to the Test](https://arxiv.org/abs/2606.28430) by Microsoft, [WatchPoint](https://arxiv.org/abs/2609.26204), [CATTest](https://arxiv.org/abs/2609.00081), [BootstrapAgent](https://arxiv.org/abs/2605.15815), [SkillsBench](https://arxiv.org/abs/2602.12670), [the study of `AGENTS.md` files](https://arxiv.org/abs/2602.11988) and [the study of outdated files](https://arxiv.org/abs/2610.30571)
 
 ## Used by
