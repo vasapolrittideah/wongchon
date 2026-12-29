@@ -75,4 +75,4 @@ Read on 2026-12-29 by a research subagent. The parts on pstack's skills for veri
 
 - The rules for [evidence](../../../conventions/evidence.md)
 - The row on `/verify` in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#verify-and-evals)
-- A note for step 4.5 in [ROADMAP.md](../../../ROADMAP.md)
+- The notes for steps 4.5 and 6.2 in [ROADMAP.md](../../../ROADMAP.md)
