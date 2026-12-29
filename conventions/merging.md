@@ -27,6 +27,7 @@ An agent that meets such a failure does this:
    git worktree add --detach ../42-main origin/main
    # Provide the ignored files that the check needs in ../42-main
    mise -C ../42-main run --continue-on-error check
+   # Remove what you made only for this check, such as a database
    git worktree remove ../42-main
    ```
 

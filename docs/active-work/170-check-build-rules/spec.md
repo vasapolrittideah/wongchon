@@ -18,6 +18,7 @@ For [issue #170](https://github.com/vasapolrittideah/wongchon/issues/170). The o
 - **What counts as the same kind of problem:** one check or one rule would have caught both. Two is the number that Claude Code's documentation, Anthropic's playbook and pstack use.
 - **A no is written down.** If the person does not want a check or a rule, the agent says so in a reply to the finding, and a later agent reads the replies to every earlier case that it finds before it proposes the same again. Without this, every later issue could ask again. The other option was to open an issue and close it as not planned, which is more work for the same result.
 - **What the agent made outside the worktree goes in the clean-up.** The rule on shared services tells an agent to make a database of its own, so the clean-up has to remove it.
+- **A rule that already exists does not stop the proposal.** If the problem came back in spite of a rule, the agent proposes a check. The "Used by" problem is such a case, because `AGENTS.md` already asks for that section.
 - **The search is not a condition for the merge.** Its result is a proposal beside the decision brief.
 - **"Used by" gets a note for Step 5.2** in `ROADMAP.md` and not a check here, because Step 5.2 decides which rules get one.
 - **No decision record.** All of these rules are easy to change back, so they do not meet the test in `AGENTS.md`.
