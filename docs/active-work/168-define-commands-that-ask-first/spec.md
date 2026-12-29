@@ -1,5 +1,7 @@
 # Spec: risky commands
 
+Accepted together with [plan.md](plan.md) by @vasapolrittideah on 2026-12-29.
+
 The spec for [issue #168](https://github.com/vasapolrittideah/wongchon/issues/168), which says why the rule is needed. The evidence is in [harmful-commands-and-approvals.md](../../research/agents/harmful-commands-and-approvals.md) and [claude-code-auto-mode.md](../../research/agents/claude-code-auto-mode.md).
 
 A **risky command** here is a command or a tool call that affects production, real data or the work of others, or that reads real data or secrets from production.
