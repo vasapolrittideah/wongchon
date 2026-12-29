@@ -74,7 +74,7 @@ Put backticks around code, and around names and values that must match exactly. 
 
 ## Checkpoint commits
 
-Commit after each finished piece of work, when nothing is broken. There are two exceptions: [unfinished work](#unfinished-work) and [a failing test for a bug](#a-failing-test-for-a-bug). In the body, say what was done and why, in one to three sentences. Do not list check results, except in a [progress note](#unfinished-work). They belong in CI and the pull request.
+Commit after each finished piece of work, when nothing is broken. There are three exceptions: [unfinished work](#unfinished-work), [a failing test for a bug](#a-failing-test-for-a-bug) and [the correction of a wrong test](tests.md#a-test-that-is-itself-wrong). In the body, say what was done and why, in one to three sentences. Do not list check results, except in a [progress note](#unfinished-work). They belong in CI and the pull request.
 
 ```text
 feat: send the password reset email

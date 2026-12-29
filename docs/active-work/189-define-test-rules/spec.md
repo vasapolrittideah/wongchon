@@ -48,28 +48,28 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 
 5. The agent may leave a criterion without an automated test, without asking, only if one of three reasons applies: a person has to judge the result, the result depends on an outside system that a test cannot reach, or it shows only after the merge.
 6. If a test would only be hard, slow or expensive to write, the agent writes it, or asks a person before it leaves the test out.
-7. The agent tests the part of such a criterion that can be tested, and checks the rest as `conventions/evidence.md` says.
-8. The line under Verification names the criterion and the reason.
+7. The agent tests the part of such a criterion that can be tested, and checks the rest as `conventions/evidence.md` says. What only a person can judge stays `NOT TESTED`, so that the decision brief shows it to the person.
+8. The line under Verification names the criterion and the reason, or the yes of a person who agreed to leave out a test under requirement 6.
 
 **Weakening a test**
 
 9. A change weakens a test if, afterwards, the test can miss a fault that it would have caught before, although the wanted behaviour is the same. The size of the change does not matter. The sentence is worded so that issue #190 can use it for other checks.
 10. The rules name these examples of weakening: skipping or deleting a test, or a setting that stops it from running; removing a check or comparing more loosely; copying the expected value from the new output; a longer time limit or more retries; changing the test data to avoid the case that fails; a stand-in for the thing that is tested.
-11. The rules name these examples that do not weaken a test: a new name or place; tests that are merged with every check kept; another call because an internal interface changed, with the same check of the result; a stricter test in its place; deleting the test of behaviour that is removed on purpose.
+11. The rules name these examples that do not weaken a test: a new name or place; tests that are merged with every check kept; another call because an internal interface changed, with the same check of the result; a stricter test in its place; deleting the test, or a check in it, of behaviour that is removed on purpose.
 12. Code that only fits the test, such as a fixed result for the values that the test uses, counts like a weakened test.
 13. An agent weakens a test only after a yes from a person. An existing test changes without a yes only if the issue or `spec.md` says that the wanted behaviour changes, if the change does not weaken the test, or if the test is corrected under requirement 14.
 
 **A test that is itself wrong**
 
-14. If the wanted behaviour is the same and an existing test is wrong, the agent may correct the test without asking only if a source other than the code and the test says what the right result is, such as an acceptance criterion, `spec.md` or official documentation. Without such a source, it asks a person first. A wrong test that has nothing to do with the change belongs to an issue of its own.
-15. The correction gets a commit of its own, apart from changes to the code. The agent breaks the behaviour for a moment to see that the corrected test fails, and undoes this before the commit.
-16. A test that passes and fails on the same code is repaired at its cause. Skipping it, a longer time limit and more retries weaken it, so requirement 13 applies.
+14. If the wanted behaviour is the same and an existing test is wrong, the agent may correct the test without asking only if a source other than the code and the test says what the right result is, such as an acceptance criterion, `spec.md` or official documentation. An old issue is no source, because a test counts more than an old issue. Without such a source, it asks a person first. A wrong test that has nothing to do with the change belongs to an issue of its own.
+15. The correction gets a commit of its own, apart from changes to the code. The agent breaks the behaviour for a moment to see that the corrected test fails, and undoes this before the commit. If a test fails in the commit between the correction and the change to the code, the two are pushed together.
+16. A test that passes and fails on the same code is repaired at its cause, without a source if the expected result stays. Skipping it, a longer time limit and more retries weaken it, so requirement 13 applies.
 
 **What the pull request says, and who checks**
 
-17. Tradeoffs names each existing test whose expected result changed, or that was weakened, corrected or deleted, with the reason: the new behaviour, the source, or the yes of the person. One line can cover several tests with the same reason.
+17. Tradeoffs names each existing test whose expected result changed, or that was weakened, corrected or deleted, with the reason: the new behaviour, the source, or the yes of the person. It also names code that only fits a test, if a person said yes to it. One line can cover several tests with the same reason. Tests that are merged with every check kept need no line.
 18. `AGENTS.md` names weakening a test, correcting one without a source, and leaving out one that is only hard to write among the things to ask first.
-19. `REVIEW.md` has the reviewing agent check by reading that each criterion about behaviour has a test or one of the three reasons, that the expected result fits the words of the criterion and not only the code, that the test would fail if the behaviour broke, and that no test was changed in one of the ways of requirement 17 without the pull request saying so.
+19. `REVIEW.md` has the reviewing agent check by reading that each criterion about behaviour has a test, one of the three reasons or the yes of a person, that the expected result fits the words of the criterion and not only the code, that the test would fail if the behaviour broke, and that no test was changed in one of the ways of requirement 17 without the pull request saying so, with the yes of a person where one is needed.
 20. The reviewing agent finds the test for each criterion by itself, and says at the end of its review which test it compared with which criterion. The author writes no table.
 
 **What stays the same, and edge cases**
