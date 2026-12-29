@@ -79,7 +79,7 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 
 ## Design
 
-**`conventions/tests.md`** is new and holds requirements 1 to 17 in four sections: tests for the criteria, criteria that no automated test can check, weakening a test, and a test that is itself wrong. It ends with the reasons and the costs, as the other files do.
+**`conventions/tests.md`** is new and holds requirements 1 to 17 in four sections: tests for the criteria, with a part on criteria that no automated test can check, weakening a test, a test that is itself wrong, and what the pull request says. It ends with the reasons and the costs, as the other files do.
 
 **These files change,** because they say who reads the new file, repeat its subject or would contradict it:
 

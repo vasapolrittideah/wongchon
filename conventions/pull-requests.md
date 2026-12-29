@@ -17,7 +17,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 | Section | When | What it says |
 |---|---|---|
 | Summary | Always | Why the change is needed, then what is different as a result. One to three sentences, with no list of files |
-| Tradeoffs | Only when needed | Options you did not take, a [failed attempt](agent-workflow.md#failed-attempts) that still matters, each choice that you [made by yourself](../AGENTS.md#when-to-ask) and that a person may want to change, or what was added to or changed from the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
+| Tradeoffs | Only when needed | Options you did not take, a [failed attempt](agent-workflow.md#failed-attempts) that still matters, each choice that you [made by yourself](../AGENTS.md#when-to-ask) and that a person may want to change, each existing test that you [weakened, corrected, deleted or gave another expected result](tests.md#what-the-pull-request-says), or what was added to or changed from the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
 | Risks | Only when needed | What could go wrong after the merge, and when. Never only a rating such as "Low" |
 | Verification | Always | What you checked that CI cannot show, and what you could not check |
 
@@ -100,7 +100,7 @@ Open a pull request when the work is finished, ready for review. [Pushing unfini
 
 The agent that wrote the change checks that:
 
-1. Every acceptance criterion in the issue is met, except any that [can only be checked after the merge](issues.md#ticking-the-acceptance-criteria). If one cannot be met, stop and ask the human. Then change the issue, or move that part to a new one, before asking for review.
+1. Every acceptance criterion in the issue is met, except any that [can only be checked after the merge](issues.md#ticking-the-acceptance-criteria). Every criterion about the behaviour of a feature has [a test, or a reason for having none](tests.md#tests-for-the-criteria). If one cannot be met, stop and ask the human. Then change the issue, or move that part to a new one, before asking for review.
 2. It has read the whole diff, and nothing in it is unrelated.
 3. No file in the repository still says something that the change made wrong. [Search for such statements](#searching-for-outdated-statements), also in the files that the change does not touch.
 4. `mise run check` passes, and so does CI, if there is CI. If the failure is also on `main`, [fix `main` first](merging.md#when-mise-run-check-fails-on-main).

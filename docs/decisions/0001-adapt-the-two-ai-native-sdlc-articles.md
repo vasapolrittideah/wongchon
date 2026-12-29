@@ -171,7 +171,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | Tests and the build run with one command | Take | `mise run check` |
 | A goal that can be measured | Take | The criteria in the issue and `spec.md` |
 | For a bug, commit a failing test first, then fix the code without changing it | Take | Always. The two commits are pushed together, so that the check before a push passes |
-| Protect the tests | Change | Covers all tests. A test may change when the wanted behaviour changes, and the pull request says so |
+| Protect the tests | Change | Covers all tests. [A test may change](../../conventions/tests.md#weakening-a-test) when the wanted behaviour changes, and the pull request says so |
 | Compare a screenshot with the design | Change | For work with [screens](../../conventions/evidence.md#screens). The agent also reads the values from the running screen |
 | Done means that the checks ran and their output is shown | Take | [Verification](../../conventions/pull-requests.md#verification) in the pull request, without the output of CI |
 | A subagent with a fresh context does the last check | Take | [The agent's review](../../conventions/pull-requests.md#the-agents-review) |
@@ -189,7 +189,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | Replace cases that no longer show a difference | Take | When the set is large enough |
 | Record sessions, so that they can become evals | Change | Keep only the cases where the review missed something |
 
-For a feature, every criterion about behaviour has a test before the pull request opens. The tests are written from the criteria, not from the code, and the reviewing agent compares the two. Writing them first is advice, for work where the right result is clear and has many cases.
+For a feature, every criterion about behaviour has [a test](../../conventions/tests.md#tests-for-the-criteria) before the pull request opens. The tests are written from the criteria, not from the code, and the reviewing agent compares the two. Writing them first is advice, for work where the right result is clear and has many cases.
 
 **Why:** if tests say what a feature must do, a test written from wrong code would make the mistake permanent. We found [no evidence that telling an agent to write tests first helps in general](../research/agents/tests-and-regressions.md), and one study with small models found the opposite. For a bug, a test that never failed does not show that it catches the bug.
 

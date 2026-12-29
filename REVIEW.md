@@ -7,11 +7,23 @@ These criteria apply to every review of a pull request, by a human or an agent. 
 - Does the change meet the acceptance criteria in the issue?
 - If the pull request links to a `spec.md`, does the change match it?
 - Is it correct and safe?
+- Do the [tests](#tests) fit the criteria, and was none weakened without saying so?
 - Does it follow the rules in `AGENTS.md`, `CONTRIBUTING.md` and `conventions/`?
 - Do the [type](conventions/commits.md#type) and [scope](conventions/commits.md#scope) of the title fit the change? CI checks only that they are allowed, not that they fit or that a scope is missing.
 - Does the description match the final code, including the results under Verification?
 
 Do not judge by taste. Do not comment on what CI or a formatter already checks.
+
+### Tests
+
+This applies when the change adds or changes behaviour of a product, or touches a test. The rules are in [conventions/tests.md](conventions/tests.md). The author gives no list of criteria and tests, so find the test for each criterion yourself, and check by reading that:
+
+1. Every criterion about the behaviour of a feature has a test, or one of the [three reasons](conventions/tests.md#when-no-automated-test-can-check-it) for having none, named under Verification.
+2. The expected result fits the words of the criterion, and not only what the code does.
+3. The test would fail if that behaviour broke.
+4. Every existing test that was weakened, corrected or deleted, or that now expects another result, is [named under Tradeoffs](conventions/tests.md#what-the-pull-request-says).
+
+At the end of the review, say which test you compared with which criterion.
 
 ## Who checks what
 

@@ -56,4 +56,5 @@ Read on 2026-12-29 by a research subagent. Except for the Elixir study, the auth
 
 ## Used by
 
-- The spec for [issue #189](https://github.com/vasapolrittideah/wongchon/issues/189), until its rules are written
+- The rules for [tests for the criteria](../../../conventions/tests.md#tests-for-the-criteria)
+- What the reviewing agent [compares](../../../REVIEW.md#tests)

@@ -31,7 +31,8 @@ One person can hold every role here. Where the table says "a person", it can be 
 
 | What is wrong | Go back to | Ask a person first? |
 |---|---|---|
-| The code or a test | Build | No |
+| The code | Build | No |
+| A test | Build | Only if it [weakens the test](tests.md#weakening-a-test), or if [no source](tests.md#a-test-that-is-itself-wrong) says that the test is wrong |
 | `plan.md` | Build | Only for a plan that a person approved, and only if the correction [needs a yes](work-documents.md#departing-from-them) |
 | A `spec.md` that a person has accepted | Design | Only if the correction [needs a yes](work-documents.md#departing-from-them) |
 | The meaning of an acceptance criterion, or `intent.md` | Define | Yes |

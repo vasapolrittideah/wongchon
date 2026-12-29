@@ -1,6 +1,6 @@
 # Evidence that a change works
 
-Evidence shows that a finished change does what it should. This file says what counts, when an agent has to use the product, and what it shows. It does not say [how to write the lines](pull-requests.md#verification) or which tests a change needs.
+Evidence shows that a finished change does what it should. This file says what counts, when an agent has to use the product, and what it shows. It does not say [how to write the lines](pull-requests.md#verification) or [which tests a feature needs](tests.md).
 
 Collect the evidence when the change is finished, [before you ask for review](pull-requests.md#before-asking-for-review).
 

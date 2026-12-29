@@ -67,4 +67,4 @@ Read on 2026-12-29 by a research subagent. The author agent checked the numbers 
 
 ## Used by
 
-- The spec for [issue #189](https://github.com/vasapolrittideah/wongchon/issues/189), until its rules are written
+- The rules for [weakening a test](../../../conventions/tests.md#weakening-a-test) and for [a test that is itself wrong](../../../conventions/tests.md#a-test-that-is-itself-wrong)
