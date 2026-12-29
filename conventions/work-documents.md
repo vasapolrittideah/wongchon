@@ -86,9 +86,11 @@ Medium work and a sub-issue of large work use the same format. Above the section
 - a comparison with a named source
 - something that must be seen when it is opened
 
+A proof that you have carried out on the finished change is [evidence](evidence.md).
+
 "Read it again" does not count unless the plan says what is compared with what. If something cannot be proven, say so in the plan, with the reason. In two cases, the proof is fixed:
 
-- **A settings file:** run the real tool on a case that must pass and on one that must be refused, such as a right and a wrong commit subject for a check on commit messages.
+- **A settings file of a tool:** run the real tool on a case that must pass and on one that must be refused, such as a right and a wrong commit subject for a check on commit messages. A setting of the product always needs a test instead, [as code does](evidence.md#what-counts).
 - **A rule or instruction that agents follow, when its meaning changes:** besides the other proof, a new agent tries the new text on made-up cases. A plan that is ready already holds the cases and the expected answers. Do not show them to that agent, and tell it not to open the folder of the work or the Git history. If an answer differs or something is unclear, correct the text, and have a new agent try that part again. If the expected answer was wrong, correct it in the plan instead. The result goes under [Verification](pull-requests.md#verification). You do not have to keep the cases after the work.
 
 **A plan is ready** when someone who never saw the conversation could build from the repository, the issue, `spec.md` and `plan.md`. Check every plan yourself against these five points, before the build and before you ask for a yes. Correct what you find. The result is not written down, and no other agent has to read the plan.

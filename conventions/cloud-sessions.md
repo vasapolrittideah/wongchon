@@ -97,6 +97,7 @@ It cannot delete a branch on GitHub or create a tag. It must not fix a vulnerabi
 | Deleting the branch after a merge | GitHub, because of the [repository settings](repository-settings.md#general-settings). Check that it is gone |
 | Deleting a branch that was not merged | The person, or an agent on a computer. It [asks first](../AGENTS.md#when-to-ask) |
 | [Releasing a version](../CONTRIBUTING.md#releases-and-fixes-to-old-versions), which needs a tag | The person, or an agent on a computer |
+| Attaching a [picture](evidence.md#what-to-show) to a pull request. We have not tried it, but `gh pr` does not work there and we found no other command | Nobody has to. The agent shows the picture in chat, and says so under Verification |
 | Fixing a vulnerability [in private](vulnerability-reports.md#fixing-it-in-private) | The person, or an agent on a computer |
 | [Archiving the sessions](merging.md#archiving-the-sessions) | The person |
 

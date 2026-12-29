@@ -18,6 +18,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before adding or deleting a label, or closing an issue without doing the work: [conventions/labels.md](conventions/labels.md).
 - Before creating a branch, pushing one for the first time, or updating one from `main`: [conventions/branches.md](conventions/branches.md).
 - Before committing, or proposing a commit subject or pull request title: [conventions/commits.md](conventions/commits.md).
+- When a change is finished and you check that it works, and before you build or change a screen: [conventions/evidence.md](conventions/evidence.md).
 - Before opening or updating a pull request, or answering a review: [conventions/pull-requests.md](conventions/pull-requests.md).
 - Before reviewing, or posting a comment on a pull request: [REVIEW.md](REVIEW.md) and the [review rules](conventions/pull-requests.md#review).
 - Before merging, or cleaning up after a merge: [conventions/merging.md](conventions/merging.md).

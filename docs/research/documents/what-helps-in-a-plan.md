@@ -66,3 +66,4 @@ The parts of published formats are in [documents/plan-formats.md](plan-formats.m
 ## Used by
 
 - [conventions/work-documents.md](../../../conventions/work-documents.md#planmd): what `plan.md` contains and when it is ready
+- The reason why small work needs no trial by a new agent in [conventions/evidence.md](../../../conventions/evidence.md)

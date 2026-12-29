@@ -172,7 +172,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | A goal that can be measured | Take | The criteria in the issue and `spec.md` |
 | For a bug, commit a failing test first, then fix the code without changing it | Take | Always. The two commits are pushed together, so that the check before a push passes |
 | Protect the tests | Change | Covers all tests. A test may change when the wanted behaviour changes, and the pull request says so |
-| Compare a screenshot with the design | Take | For work with screens. Step 4.3 |
+| Compare a screenshot with the design | Change | For work with [screens](../../conventions/evidence.md#screens). The agent also reads the values from the running screen |
 | Done means that the checks ran and their output is shown | Take | [Verification](../../conventions/pull-requests.md#verification) in the pull request, without the output of CI |
 | A subagent with a fresh context does the last check | Take | [The agent's review](../../conventions/pull-requests.md#the-agents-review) |
 | Claude reviews every pull request with `REVIEW.md` | Take | With a subagent, not the managed Code Review, which needs a Team or Enterprise plan |
@@ -181,7 +181,8 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | A limit on small remarks | Leave out | They are marked `(non-blocking)`, and the reviewer is told not to look for something to say |
 | Adjust the review once a month | Change | When the same kind of problem comes back |
 | A faster set when tests take more than two minutes | Change | The idea without the number, because the article gives no reason for it |
-| Run `/code-review` and `/verify` before the pull request | Later | Step 4.3 |
+| Run `/code-review` before the pull request | Later | Step 4.3 |
+| Run `/verify` before the pull request | Leave out | The agent [uses the product](../../conventions/evidence.md#using-the-product) itself, because only a person can start `/verify`. See [the research](../research/agents/evidence-that-a-change-works.md) |
 | Test the reviewer on a small set of past problems | Take | Collected from the start of the trial, with some changes that have no problem. Runs when the review rules or the model change |
 | Make evals from past pull requests with `/eval-builder` | Later | Step 6.2 |
 | Test changes to the setup with 20 to 50 tasks | Later | Phase 8, when there is enough work on code |
