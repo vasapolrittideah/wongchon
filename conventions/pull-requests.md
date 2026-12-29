@@ -59,7 +59,7 @@ This prints the ID of the last commit that changed the file, even if the file ha
 git log -1 --format=%H --diff-filter=d -- docs/active-work/42-reset-password-link/spec.md
 ```
 
-- For a sub-issue of large work, move the line with the [yes to its plan](work-documents.md#recording-a-yes), if there is one, from `plan.md` to the line under this link.
+- Directly under this link, put each line with a yes that [moves here when `plan.md` is deleted](work-documents.md#recording-a-yes).
 - Show the folder and the file name as the text of the link. The file name alone is the same in every pull request, so it does not say which spec is meant.
 - Use this full ID, never the name of a branch. The work branch is deleted after the merge, and the file leaves `main` when the work is done. Push the commit, then open the link to check it.
 - The pull request that deletes the documents of large work also changes the links to `intent.md` and `spec.md` in the parent issue, in the same way.
