@@ -113,7 +113,7 @@ Most of this moves in the pull request that builds each part. The last one goes 
 | Claude marks its concerns in the spec, and the owner of each policy settles them | Change | The person in charge of the work settles all of them before the build |
 | Security and privacy of a design are assessed separately | Change | This is part of checking `spec.md`, and closer for high risk |
 | One source of truth for each kind of file | Take | Our rule for [issues](../../conventions/issues.md#where-work-is-tracked) is stricter: we never sync them with another tool |
-| Plan more in prototypes and less in design documents | Later | Step 4.2 decides whether an agent may build a prototype first |
+| Plan more in prototypes and less in design documents | Change | An agent may build a [prototype](../../conventions/prototypes.md) within narrow limits before `spec.md` is accepted. It answers one question, does not replace the spec, and is thrown away |
 | Mock up screens in Claude Design | Change | Allowed, not required |
 | Smaller specs for each team | Leave out | Needs several teams |
 

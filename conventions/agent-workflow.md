@@ -20,9 +20,11 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Design, or Build if the work is small | [Read why the feature is as it is](#reading-before-a-change), before you design or change it | A feature that exists. For a new one, only follow the code around it | Agreement |
 | Design | [Propose the tech stack and the code structure](tech-stack.md) in `spec.md` | The first work that writes code in a project, and work that adds or changes one of the [six points](tech-stack.md#what-the-proposal-covers) | Agreement |
 | Design | Write [`intent.md` and `spec.md`](work-documents.md#writing-them), and wait for a yes | `intent.md`: large. `spec.md`: medium and large | Agreement |
+| Design | Keep a [prototype](prototypes.md#the-limits) within its limits, and ask first for anything beyond them | Medium and large, only with a prototype | Harm |
 | Build | Write [`plan.md`](work-documents.md#planmd), and check that it is ready | Medium and large | Agreement |
 | Build | [Push the branch](work-documents.md#writing-them) with `plan.md` | Medium and large | Harm |
 | Build | Wait for a [yes to the plan](../AGENTS.md#when-to-ask), and [record it](work-documents.md#recording-a-yes) | Risk level High, whatever the size | Harm |
+| Build, or Design if the work is large | [Delete the prototype](prototypes.md#the-steps) | Medium and large, only with a prototype | Agreement |
 | Build | [Test the current behaviour](#behaviour-that-no-test-covers) before you change the code | Behaviour that must stay the same and that no test covers | Evidence |
 | Build | Commit a [failing test](commits.md#a-failing-test-for-a-bug) before the fix | Bugs that a test can show | Evidence |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |

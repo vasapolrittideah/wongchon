@@ -19,6 +19,7 @@ One person can hold every role here. Where the table says "a person", it can be 
 | Maintain → Define | An issue with the problem and its cause | A person, by asking for the fix | The issue has acceptance criteria that someone can check |
 
 - **Small work skips Design.** If it turns out to need design, follow the rule for work that [turns out larger](issues.md#work-size).
+- **A [prototype](prototypes.md) belongs to Design.** Its result goes in `spec.md`. It does not prove that Design is done, and the build does not start because of it.
 - **Work with sub-issues:** Define, and Design if there is one, happen once for the parent issue. Build, Verify and the merge happen for each [sub-issue](issues.md#parent-issues-and-sub-issues) that builds a part. The parent issue has no merge of its own, so a person closes it after every sub-issue is closed and its criteria are met.
 - **An issue with a pull request ends at the merge.** A release is a separate part of Deploy. A release from `main` holds everything merged since the one before it, so it can cover several issues. A closed issue may therefore not have reached users yet. The release or its [milestone](milestones.md) shows whether it has.
 - **A vulnerability on `main` or in a released version of a public repository** is [recorded in private](vulnerability-reports.md#when-we-find-one-ourselves), not in an issue.

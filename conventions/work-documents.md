@@ -15,6 +15,8 @@ Keep all documents of one piece of work in one folder, `docs/active-work/<issue-
 
 `plan.md` never holds a requirement, a design choice or a reason that is not also in `spec.md`, `intent.md` or the issue. It links to them instead, so nothing is lost when it is deleted.
 
+The folder can also hold [`prototype/`](prototypes.md), with code that was built quickly to answer one question about the design. It never reaches `main`, and it is [deleted earlier](prototypes.md#the-steps) than the documents.
+
 ## What they contain
 
 **Each kind of content has one place.** The other files link to it and do not repeat it:
@@ -54,13 +56,14 @@ Medium and large work use the same sections:
 | To confirm | With content | What a person has to decide, with the most important first. Each item has the question, the evidence, what happens if the choice is wrong, and what you propose |
 | What a person decided | With content | The question, what was chosen, what was not chosen, who decided and when |
 | What the agent filled in | With content | Details that you chose by yourself. If there was another reasonable option, name it and the reason. A person who accepts the spec accepts these too |
+| What a prototype showed | If the work had a [prototype](prototypes.md) | The [four points](prototypes.md#what-a-prototype-showed): the question, what was tried and what came out, what the result does not prove, and the small parts that will move into the real build |
 | Requirements | Always | A numbered list of plain sentences. Someone can check each one |
 | Design | Always | How the work will be done, which parts it affects, and which data or interfaces change |
 | Risks | If the [risk level](issues.md#risk-level) is High, or a revert does not put everything back. Otherwise with content | What could break, and how the risk is reduced or the change undone, with the riskiest first |
 
 - **For the requirements, think through four kinds:** what must always be true, what must not happen, which existing behaviour must not change, and edge cases and errors. If a kind does not apply, one line says so, with the reason. One line can cover several kinds.
 - **The first `spec.md` for code in a project** also proposes the [tech stack and the code structure](tech-stack.md). A later one proposes only the points that its work adds or changes.
-- **An open choice goes under To confirm** if [When to ask](../AGENTS.md#when-to-ask) leaves it to a person. This includes a choice about a risk. Settle the others yourself.
+- **An open choice goes under To confirm** if [When to ask](../AGENTS.md#when-to-ask) leaves it to a person, which includes a choice about a risk, or if a [prototype](prototypes.md#special-cases) did not settle it. Settle the others yourself.
 - **When the person answers,** move the item to What a person decided and correct the requirements that it affects, in the same commit. The build starts only when nothing is left under To confirm.
 - **The order of the work and what proves it** belong in `plan.md`.
 
@@ -101,7 +104,7 @@ Medium work and a sub-issue of large work use the same format. Above the section
 The points where the agent waits for a person are in [AGENTS.md](../AGENTS.md#when-to-ask).
 
 1. **`intent.md`** gets a sub-issue and a pull request of its own. It is accepted when a person decides to merge it.
-2. **`spec.md`** comes before any other part of the build:
+2. **`spec.md`** comes before any other part of the build. Only a [prototype](prototypes.md) can come before the finished file, because it is not a part of the build:
    - **Large work:** it gets a sub-issue and a pull request of its own, after `intent.md` is merged. It is accepted in the same way.
    - **Medium work:** commit it on the work branch, push it, give the person the link in chat and wait for a yes.
 3. **`plan.md`** is committed on the work branch before the build, once for medium work and once for each sub-issue that builds a part of large work. Push it, whatever the risk, because until then it is only on one computer. If the [risk level](issues.md#risk-level) is High, wait for a yes. Otherwise, tell the person the plan in chat and go on.
@@ -119,6 +122,7 @@ A new session [counts a yes](agent-workflow.md#continuing-unfinished-work) only 
 | `intent.md`, and the `spec.md` of large work | Nowhere. The merge shows it |
 | The `spec.md` of medium work | The top of `spec.md`. If the risk level is High, the same line names `plan.md` too |
 | The `plan.md` of a sub-issue of large work | The top of `plan.md` |
+| A prototype beyond the [limits](prototypes.md#the-limits) | `spec.md`, under the question of that prototype, before its code is written |
 | The approach for small work | The issue, on the line after the [risk](issues.md#risk-level). The line also sums up the approach: `Plan: add the new role to the check in one place and test every role. Approved by @account-name on 2026-12-29.` |
 | The rest of the work, because the risk became High during the build | The top of `plan.md`, or the issue if there is no file. This covers the Risks added to `spec.md` too |
 | A [difference](#departing-from-them) from a merged `spec.md`, found in a sub-issue | The top of the `plan.md` of that sub-issue |
@@ -148,6 +152,7 @@ Before you delete `spec.md` or `intent.md`, go through it point by point and mov
 | A number for quality that must be kept | The quality bar. Until Step 4.3 of the roadmap defines it, a test or another check |
 | The reason for an important choice | A decision record, if it meets the [test](../AGENTS.md#documents) |
 | The reason for a small choice, or something left out on purpose | A comment in the code, and a test if possible |
+| What a prototype showed | The place for the reason for a choice, important or small. What it does not prove goes to [Risks](pull-requests.md#description) in the pull request, if it still matters |
 | The structure of the system | `ARCHITECTURE.md`. Create it if it does not exist yet |
 | A word with a special meaning | [GLOSSARY.md](../GLOSSARY.md) |
 | A constraint that still applies | The place for a number for quality, if it can be measured. Otherwise the place for the reason for a choice |
