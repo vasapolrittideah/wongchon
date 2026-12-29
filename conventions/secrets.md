@@ -34,7 +34,7 @@ A pushed secret is no longer secret, even if the branch or the pull request is d
 1. **The agent tells the human at once,** and stops other work on the branch.
 2. **The human revokes the secret first,** on the service it belongs to, and creates a new one if it is still needed. An agent never does this.
 3. The human looks in the logs of that service for use by someone else.
-4. The agent removes the value from the files in a new commit. Do not rewrite the pushed commits. That does not remove them from GitHub, and [we never do it](commits.md#pushed-commits).
+4. The agent removes the value from the files in a new commit. Do not rewrite the pushed commits. That does not remove them from GitHub, and [our rules do not allow it](commits.md#pushed-commits) here.
 5. The check on GitHub still fails, because it reads every commit. Once the human confirms that the value no longer works anywhere, add its [fingerprint](#with-a-fingerprint) to `.betterleaksignore`.
 
 If the value cannot be revoked, such as personal data, the human asks GitHub Support to remove it.

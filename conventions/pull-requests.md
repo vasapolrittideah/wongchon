@@ -186,7 +186,7 @@ When the rules ask no other agent to check a fix, the author agent takes the fin
 
 For a fix in the description of the pull request, it writes "in the description" in place of the commit.
 
-If nothing else is left under "What to decide", it writes there that only the merge is left. It marks a new commit that [no agent looked at](#new-commits-after-a-review) in the same way, except an update from `main` without a conflict, which needs no mark.
+If nothing else is left under "What to decide", it writes there that only the merge is left. It marks a new commit that [no agent looked at](#new-commits-after-a-review) in the same way, except an update from `main` without a conflict and the [one commit](vulnerability-reports.md#one-commit-before-the-merge) of a fix in private, which need no mark.
 
 ### The human's review
 

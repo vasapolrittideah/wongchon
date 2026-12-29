@@ -52,7 +52,7 @@ A fix for a [vulnerability in private](vulnerability-reports.md#fixing-it-in-pri
 
 If the check before a push stops the push to the private fork, push the work as [unfinished work](commits.md#unfinished-work), with an empty commit if nothing is left to commit. The [one commit](vulnerability-reports.md#one-commit-before-the-merge) before the merge has a way of its own. The review goes on as usual.
 
-**Why:** GitHub runs no check for such a fix, so nothing forces it to wait, and a vulnerability that stays open can do more harm than an old failure. The cost is that the old failure can still hide a new one, such as one that comes later in the same test.
+**Why:** the check cannot run for such a fix, which is merged [past the ruleset](vulnerability-reports.md#merging-past-the-ruleset) in any case, and a vulnerability that stays open can do more harm than an old failure. The cost is that the old failure can still hide a new one, such as one that comes later in the same test.
 
 ## Who merges
 
