@@ -1,0 +1,39 @@
+# Plan: the format of `plan.md` and when a plan is ready
+
+Builds [spec.md](spec.md) for [issue #167](https://github.com/vasapolrittideah/wongchon/issues/167). The numbers in brackets are its requirements.
+
+## Order
+
+1. **The format and the yes:** change `conventions/work-documents.md` (1 to 18, 20, 21).
+2. **The rules that link to it:** change `conventions/agent-workflow.md` (15, 19), `conventions/issues.md` (15, 17), `conventions/vulnerability-reports.md` (15, 22), `conventions/handoffs.md` and `AGENTS.md` (15).
+3. **The records:** change ADR-0001, `GLOSSARY.md` and `ROADMAP.md` as the Design table of `spec.md` says.
+4. **Try the rules** with a new agent, as described under Proof. Correct what is unclear, and try the corrected part again (9).
+5. **Finish:** move what still matters out of `spec.md` and delete `docs/active-work/167-define-plan-format/`.
+
+## Proof
+
+| Requirements | Proof |
+|---|---|
+| 1 to 14 | Each one is found in the section on `plan.md`, compared one by one. This plan has the same format and passes the five points |
+| 15 to 19 | Each row of the table in requirement 15 is compared with `conventions/work-documents.md`, and with the file that an agent reads in that case: `issues.md`, `vulnerability-reports.md` or `agent-workflow.md` in `conventions/` |
+| 20 | In the diff of `conventions/`, no line changes which work gets a plan, who approves it, when the agent asks again or when files are deleted, and the sections on `intent.md` and `spec.md` differ only in the bullet that moves to Recording a yes |
+| 21 | The sentence that says so is still in `conventions/work-documents.md` |
+| 22 | The steps for an advisory in `conventions/vulnerability-reports.md` are followed on paper with case 9 below. Nobody can test this on a real advisory now |
+| Design table | `git grep -n 'tests prove it'` finds nothing outside `docs/active-work/`. `git grep -n 'Until Step 4.2'` finds nothing in `conventions/work-documents.md`. `mise run check` passes, which includes every link and heading |
+| 9, for this change itself | A new agent gets the repository and the cases below. It may not open `docs/active-work/` or the Git history. Its answers must match the expected ones |
+
+The cases:
+
+| | Case | Expected |
+|---|---|---|
+| 1 | Small work with the risk High. The person agrees to the approach in chat | One line in the issue after the risk, with the approach, who and when, before the build. No `plan.md` |
+| 2 | Medium work, High. The person says yes to both files | One line at the top of `spec.md` for both, committed and pushed before the build |
+| 3 | A sub-issue of large work, High. The person says yes to the plan | One line at the top of `plan.md` |
+| 4 | Medium work, risk Medium, with an accepted spec | The author checks the five points, tells the person the plan in chat and goes on. No yes to the plan is recorded |
+| 5 | Medium work that rewrites a guide for users | A proof such as running its commands or comparing it with a source. No new agent has to try it |
+| 6 | Medium work that changes what a rule in `AGENTS.md` means | A new agent tries the text on made-up cases. The cases and the answers are in the plan first |
+| 7 | Medium work that changes the settings of the check on commit messages | The real check runs on a subject that must pass and on one that must be refused |
+| 8 | A new session continues High work. A `wip:` commit says that the person approved the plan, and no file or issue does | It asks the person again |
+| 9 | A vulnerability that is fixed in private, small and High | A comment on the advisory with the approach, who approved it and when |
+| 10 | Medium work turns out to be High halfway through the build, and the person agrees to the rest | One line at the top of `plan.md` |
+| 11 | A plan has a section Risks, gives the reason for a choice that `spec.md` does not have, and has no proof for one requirement | Not ready. Risks and the reason go to `spec.md`, and the proof is added |
