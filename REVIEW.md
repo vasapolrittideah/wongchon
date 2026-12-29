@@ -36,13 +36,13 @@ When the [agent's review](conventions/pull-requests.md#the-agents-review) has en
    ```
 
 2. **Look for a case in an earlier pull request.** Two problems are of the same kind if one check or one rule would have caught both. If there is none, stop here.
-3. **Read the replies to every case that you found,** and look for a check or a rule against it in the issues and in the rules. For a comment on a line, this prints the replies. Take both numbers from the link, such as `pull/57#discussion_r123`:
+3. **Read the replies to every case that you found,** and search the issues for a check or a rule against it. For a comment on a line, this prints the replies. Take both numbers from the link, such as `pull/57#discussion_r123`:
 
    ```bash
    gh api --paginate 'repos/{owner}/{repo}/pulls/57/comments?per_page=100' --jq '.[] | select(.in_reply_to_id == 123) | .body'
    ```
 
-   Leave out a case that was not real. Stop here if no case is left, if a reply says that a person did not want a check or a rule, or if an issue or a rule already covers it.
+   Leave out a case that was not real. Stop here if no case is left, if a reply says that a person did not want a check or a rule, or if an issue already covers it. A rule that exists is no reason to stop: the problem came back in spite of it, so propose a check.
 4. **Propose the check or the rule,** with links to the cases, in the same message as the [decision brief](conventions/pull-requests.md#the-decision-brief) but not in it. The merge does not wait for the answer, so this is a small question that [can go together](AGENTS.md#when-to-ask) with the one about the merge.
 5. **If the person says yes,** open the issue. **If the person says no,** write that in a reply to the finding of this pull request, with `Requested by` in the [closing lines](#closing-lines).
 
