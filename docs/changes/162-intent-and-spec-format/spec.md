@@ -10,6 +10,7 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 |---|---|---|---|
 | Where does each kind of content go? | Each has one place, as in the [table below](#where-each-kind-of-content-goes). The other files link to it | A `spec.md` that can be read alone and repeats the reasons and the criteria. Moving the acceptance criteria from the issue into `spec.md` | 2026-12-29 |
 | How fixed are the sections of `spec.md`? | [Two sections that are always there](#the-sections-of-specmd), and others only when a condition applies | Only a list of points to cover, under any headings. A full template with every section in every spec | 2026-12-29 |
+| How are concerns and decisions recorded? | In [three sections of their own](#concerns-and-decisions) | A marker at the unclear sentence, which the answer replaces. Asking only in chat, with only the result in `spec.md` | 2026-12-29 |
 
 ## Requirements
 
@@ -45,3 +46,21 @@ These rules apply to them:
 - The order of the work and the list of tests are not in `spec.md`. They belong in `plan.md`.
 
 **Why:** in a [study with 72 people](../../research/documents/what-helps-in-a-spec.md#what-the-sources-say), a template with general sections cut failures by 8.7%, and a spec that had to spell out the behaviour by 47.2%, although the second result was not significant after correcting for several tests. In a pilot, specs in the form Given, When, Then passed 6.8% fewer tests than plain sentences. The line for a kind that does not apply shows that it was not forgotten. That line is a guess, and no source tests it. The cost of having only two fixed sections is that an agent can leave out another one that the work needs.
+
+### Concerns and decisions
+
+Three sections come before Requirements. Each is there only when it has content:
+
+| Section | Holds |
+|---|---|
+| **To confirm** | What a person has to decide, with the most important first. Each item has the question, the evidence, what happens if the choice is wrong, and what the agent proposes |
+| **What a person decided** | The question, what was chosen, what was not chosen, who decided and when |
+| **What the agent filled in** | Details that the agent chose by itself. A person who accepts the spec accepts these too |
+
+These rules apply to them:
+
+- **What goes under To confirm** follows the list under [When to ask](../../../AGENTS.md#when-to-ask) in `AGENTS.md`: an open choice that users will notice, that later work will follow as an example, or that is hard to undo. The agent settles the rest and names it under What the agent filled in.
+- **When the person answers,** the agent moves the item to What a person decided, and corrects the requirements that it affects in the same commit. The build starts only when nothing is left under To confirm.
+- **When the person accepts the spec** of medium work, one line at the top of the file says who accepted it and when. For large work, the merge shows it.
+
+**Why:** a person sees everything that needs a decision in one place, and a new session sees what is still open and who decided what. Of the 13 earlier specs in this repository, [eight had a section for this, under five names](../../research/documents/intent-and-spec-formats.md#what-we-observed). In a [study with 16 developers](../../research/documents/what-helps-in-a-spec.md#what-the-sources-say), plans that showed assumptions with their evidence made people feel better able to judge them, but the review took 18.0 minutes instead of 8.2. Models that are asked what is ambiguous also flag clear text, so the first rule limits what reaches the person. No study that we found compares a document with chat. The cost is up to three more sections, and text that moves when an answer comes.
