@@ -12,6 +12,8 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 | How fixed are the sections of `spec.md`? | [Two sections that are always there](#the-sections-of-specmd), and others only when a condition applies | Only a list of points to cover, under any headings. A full template with every section in every spec | 2026-12-29 |
 | How are concerns and decisions recorded? | In [three sections of their own](#concerns-and-decisions) | A marker at the unclear sentence, which the answer replaces. Asking only in chat, with only the result in `spec.md` | 2026-12-29 |
 | Where do options that were not chosen, and risks, go? | [Options beside each decision, and a section for risks when a condition applies](#options-that-were-not-chosen-and-risks) | A section for each in every spec. Neither in `spec.md`, only in chat or in the pull request | 2026-12-29 |
+| Which sections does `intent.md` have? | [Those of the playbook and Out of scope](#the-sections-of-intentmd), some always and some only with content | The five sections of the playbook as they are. Six lines, as in the skill `interview-me` | 2026-12-29 |
+| Which ideas from agent-skills does Wongchon take? | [Three are taken and one is changed](#ideas-from-agent-skills) | – | 2026-12-29 |
 
 ## Requirements
 
@@ -78,3 +80,33 @@ These rules apply to them:
 3. **When `spec.md` is deleted,** a risk that remains after the merge moves to [Risks in the pull request](../../../conventions/pull-requests.md#description), and work that is left becomes an issue. The [table for deleting it](../../../conventions/work-documents.md#deleting-them) gets a row for this.
 
 **Why:** an option is easiest to understand beside the decision that it lost to, and a section of its own would repeat What a person decided. The evidence is weak: we found [no study](../../research/documents/what-helps-in-a-spec.md#what-the-sources-say) that tests whether writing down either one helps. In one comparison, a section on risks appeared only when the format asked for it, but nobody measured whether it was useful. The condition for Risks is therefore a guess, based on the risk levels that we already have. The cost is that no single list shows all the options.
+
+### The sections of `intent.md`
+
+Only large work has this file.
+
+| Section | When | Holds |
+|---|---|---|
+| **Problem** | Always | What the problem is, and why it is solved now |
+| **Outcome** | Always | What will be different when the work is done, without saying how |
+| **Who and what it affects** | Always | The people and the systems |
+| **Out of scope** | Always | What will not be done, each with the reason |
+| **Constraints** | With content | Limits that the design has to respect |
+| **Questions for the design** | With content | Questions that `spec.md` has to answer |
+| **What a person decided** | With content | The same as in `spec.md` |
+
+These rules apply to it:
+
+- A question whose answer would change what is wanted is put to the person before `intent.md` is merged. `spec.md` answers every question that is left under Questions for the design.
+- When `intent.md` is deleted, its content moves by the same [table](../../../conventions/work-documents.md#deleting-them) as that of `spec.md`. The parent issue links to the last version, as the [existing rule](../../../conventions/pull-requests.md#link-to-specmd) says.
+
+**Why:** the playbook is one of the two articles that Wongchon is founded on, but its sample has no place for what will not be done. [Nearly every other format](../../research/documents/intent-and-spec-formats.md#what-the-sources-say) that we looked at has one. We found no study that tests the sections of such a file, and this repository has never had an `intent.md`, so the choice is a guess.
+
+### Ideas from agent-skills
+
+| Idea | Choice | Reason |
+|---|---|---|
+| Criteria that can be tested | Taken | They are the acceptance criteria in the issue, and someone can check each item under Requirements |
+| What must not change | Taken | It is one of the four kinds of requirements |
+| A summary of the intent that the person confirms | Changed | `intent.md` is the summary, and the merge confirms it. There is no further approval |
+| A list of what will not be done | Taken | It is under Out of scope in the issue or in `intent.md`. In `intent.md`, each item has its reason |
