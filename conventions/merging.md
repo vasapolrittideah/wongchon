@@ -93,7 +93,15 @@ For a vulnerability that is fixed in private, the agent [deletes the clone](vuln
    git merge-base --is-ancestor <local-branch> FETCH_HEAD
    ```
 
-2. List what is left in the worktree, with `git status --short --ignored`. Git deletes ignored files without a warning, so ask first if there is one that no command can make again, such as `.env`. The exception is a [copy that you made](branches.md#files-that-git-ignores) and that is still the same as the original, which `cmp .env <main-checkout>/.env` shows by printing nothing. Then remove what you [made for this issue outside the worktree](branches.md#files-that-git-ignores), such as a database, while you can still look up its name.
+2. List what is left in the worktree:
+
+   ```bash
+   git status --short --ignored=matching --untracked-files=all
+   ```
+
+   This shows an ignored folder only as one line. List the files in it, unless a command can make the whole folder again, such as `node_modules`.
+
+   Git deletes ignored files without a warning, so ask first if there is one that no command can make again, such as `.env`. The exception is a [copy that you made](branches.md#files-that-git-ignores) and that is still the same as the original, which `cmp .env <main-checkout>/.env` shows by printing nothing. Then remove what you [made for this issue outside the worktree](branches.md#files-that-git-ignores), such as a database, while you can still look up its name.
 3. Leave the worktree. In Claude Code, call the `ExitWorktree` tool with `keep`, because it does not remove a worktree that Git created.
 4. From the main checkout, remove the worktree and then the local branch:
 
