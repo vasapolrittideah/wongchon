@@ -4,11 +4,10 @@ Draft for [issue #189](https://github.com/vasapolrittideah/wongchon/issues/189).
 
 ## To confirm
 
-1. **What does the reviewing agent compare, and how is the link between a criterion and its test shown?**
-   - **Evidence:** in 200 of 299 failures that a test of the agent itself reached, the test expected the same wrong output as the code, because the agent had misread the requirement. Finding a test, or seeing it pass, does not show this. We found no measurement of what a table of criteria and tests costs, or of whether it helps a reviewer. See [agents/tests-from-acceptance-criteria.md](../../research/agents/tests-from-acceptance-criteria.md).
-   - **If the choice is wrong:** without a link, the reviewer can miss a test or a gap. With one, each pull request costs more, and the reviewer may trust the list of the author.
-   - **Proposal:** for each criterion about behaviour, the reviewer finds the test by itself and compares the expected result with the words of the criterion. It asks whether the test would fail if the behaviour broke, and looks for weakened tests that the pull request does not name. The author writes no table.
-2. **Where are the rules written?**
+1. **Where are the rules written?**
+   - **Evidence:** `conventions/` has one file for each topic, and `AGENTS.md` says when to read which. The rules on a failing test for a bug are in `conventions/commits.md`, those on behaviour that no test covers in `conventions/agent-workflow.md`.
+   - **If the choice is wrong:** the rules are not read when they are needed, or work without tests pays for reading them.
+   - **Proposal:** a new file, `conventions/tests.md`, which an agent reads before it adds, changes or deletes a test. The two existing sections stay where they are, and the files link to each other.
 
 ## What a person decided
 
@@ -24,6 +23,10 @@ Draft for [issue #189](https://github.com/vasapolrittideah/wongchon/issues/189).
    - **Chosen:** the agent corrects the test by itself only if a source other than the code and the test says what is right. Without such a source, a person decides.
    - **Not chosen:** the agent decides in every case, because it could "correct" a test that found a real fault. A person is asked in every case, because work would stop even for a clear mistake.
    - **Evidence:** in a study of single assertions, a small model called about 8% of the correct ones wrong when the code was right, and about 35% when it was faulty. See [agents/weakened-and-wrong-tests.md](../../research/agents/weakened-and-wrong-tests.md).
+4. **What does the reviewing agent compare, and how is the link between a criterion and its test shown?** Decided by @vasapolrittideah on 2026-12-29.
+   - **Chosen:** the reviewer finds the test for each criterion by itself, compares the four points in requirement 13, and says at the end which test it compared with which criterion.
+   - **Not chosen:** a table by the author in the pull request, because it adds work to each one, can go out of date after a fix, and the reviewer may trust it. An ID of the criterion in the name of the test, because it stays in the code, and our criteria have no numbers.
+   - **Evidence:** in 200 of 299 failures that a test of the agent itself reached, the test expected the same wrong output as the code, because the agent had misread the requirement. We found no measurement of what a table or an ID costs, or of whether it helps a reviewer. See [agents/tests-from-acceptance-criteria.md](../../research/agents/tests-from-acceptance-criteria.md).
 
 ## What the agent filled in
 
@@ -45,3 +48,6 @@ More follow with the other choices.
 10. The agent breaks the behaviour for a moment to see that the corrected test fails, and then undoes this.
 11. The pull request names the correction and its source under Tradeoffs.
 12. A test that passes and fails on the same code is repaired at its cause. Skipping it, a longer time limit and more retries weaken it, so an agent asks a person first.
+13. The reviewing agent checks by reading that each criterion about behaviour has a test or one of the reasons in requirement 1, that the expected result fits the words of the criterion and not only the code, that the test would fail if the behaviour broke, and that no test was weakened or corrected without the pull request saying so.
+14. At the end of its review, it says which test it compared with which criterion.
+15. The author writes no table of criteria and tests. Whether a reviewer runs code to prove a finding stays open for issue #191.
