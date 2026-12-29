@@ -37,3 +37,13 @@ The cases:
 | 9 | A vulnerability that is fixed in private, small and High | A comment on the advisory with the approach, who approved it and when |
 | 10 | Medium work turns out to be High halfway through the build, and the person agrees to the rest | One line at the top of `plan.md` |
 | 11 | A plan has a section Risks, gives the reason for a choice that `spec.md` does not have, and has no proof for one requirement | Not ready. Risks and the reason go to `spec.md`, and the proof is added |
+
+The first agent gave the expected answer in all 11 cases, but found the text unclear in several places. These cases are for a second new agent, after the corrections:
+
+| | Case | Expected |
+|---|---|---|
+| 12 | Medium work changes what a rule for agents means, and the risk is High. The agent is about to ask for the yes | The cases and the expected answers are already in the plan |
+| 13 | The new agent answers one of the cases differently from the plan | The text is corrected, a new agent tries that part again, and the result goes under Verification |
+| 14 | Work rated Medium becomes High halfway, and `spec.md` has no Risks | Risks are added to `spec.md` before asking, and the yes goes at the top of `plan.md` |
+| 15 | A sub-issue covers requirements 1 to 4 of 12, and nobody can test requirement 4 now | The plan is ready with steps and proofs for 1 to 3 and a step and the reason for 4. It does not mention 5 to 12 |
+| 16 | A plan has a step that deletes the folder of the work, without the number of a requirement | It may stay, because our rules ask for it |

@@ -70,8 +70,8 @@ Medium work and a sub-issue of large work use the same format. Above the section
 
 | Section | Holds |
 |---|---|
-| Order | A numbered list of steps. Each one says what is done, to which files or parts, and which requirements of `spec.md` it meets |
-| Proof | For every requirement, what will prove it |
+| Order | A numbered list of steps. Each one says what is done, to which files or parts, and which requirements of `spec.md` it meets, or which of our rules asks for it |
+| Proof | What will prove each requirement that the pull request covers |
 
 - **There are no other sections.** Risks and the way to undo the work belong in `spec.md`. So does an interface that has to be fixed before the build, because the plan holds no code.
 - **Steps that all work has,** such as the review, need not be listed. They are in [agent-workflow.md](agent-workflow.md#the-steps).
@@ -83,14 +83,14 @@ Medium work and a sub-issue of large work use the same format. Above the section
 - a comparison with a named source
 - something that must be seen when it is opened
 
-"Read it again" does not count unless the plan says what is compared with what. If something cannot be proven, say so in the plan, with the reason. Two kinds of work need more:
+"Read it again" does not count unless the plan says what is compared with what. If something cannot be proven, say so in the plan, with the reason. In two cases, the proof is fixed:
 
 - **A settings file:** run the real tool on a case that must pass and on one that must be refused, such as a right and a wrong commit subject for a check on commit messages.
-- **A rule or instruction that agents follow, when its meaning changes:** a new agent also tries the new text on made-up cases. Write the cases and the expected answers in the plan before that agent starts, and show it neither the plan nor the answers. Try a part again if you correct it. This needs no kept set of evals.
+- **A rule or instruction that agents follow, when its meaning changes:** besides the other proof, a new agent tries the new text on made-up cases. A plan that is ready already holds the cases and the expected answers. Do not show them to that agent, and tell it not to open the folder of the work or the Git history. If an answer differs or something is unclear, correct the text, and have a new agent try that part again. The result goes under [Verification](pull-requests.md#verification). You do not have to keep the cases after the work.
 
 **A plan is ready** when someone who never saw the conversation could build from the repository, the issue, `spec.md` and `plan.md`. Check every plan yourself against these five points, before the build and before you ask for a yes. Correct what you find. The result is not written down, and no other agent has to read the plan.
 
-1. Every requirement that the pull request covers has a step and a proof. One that says what must stay the same needs only a proof.
+1. Every requirement that the pull request covers has a step, and a proof or the reason why it cannot be proven. A requirement that something stays the same needs no step.
 2. Every step leads back to a requirement, or is one that our rules ask for.
 3. No requirement, design choice or reason is written only in the plan.
 4. The files and commands that it names exist, or the plan says that it creates them.
@@ -122,7 +122,7 @@ A new session [counts a yes](agent-workflow.md#continuing-unfinished-work) only 
 | The approach for small work | The issue, on the line after the [risk](issues.md#risk-level). The line also sums up the approach: `Plan: add the new role to the check in one place and test every role. Approved by @account-name on 2026-12-29.` |
 | The rest of the work, because the risk became High during the build | The top of `plan.md`, or the issue if there is no file |
 
-After a new yes, correct the line. For a vulnerability that is fixed in private, the line goes in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
+After a new yes to the same thing, replace the line. For a vulnerability that is fixed in private, the line goes in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
 
 ### Departing from them
 

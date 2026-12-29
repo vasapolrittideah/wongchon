@@ -31,23 +31,23 @@ For [issue #167](https://github.com/vasapolrittideah/wongchon/issues/167), which
 
 1. `plan.md` always has two sections with fixed names and a fixed order: Order and Proof. It has no others. This is the same for medium work and for a sub-issue of large work.
 2. Above the sections, it links to `spec.md` and to the issue.
-3. **Order** is a numbered list of steps. Each step says what is done, to which files or parts, and which requirements of `spec.md` it meets.
+3. **Order** is a numbered list of steps. Each step says what is done, to which files or parts, and which requirements of `spec.md` it meets, or which of our rules asks for it.
 4. The plan holds no code. An interface that has to be fixed before the build belongs in `spec.md`. So do risks and the way to undo the work.
 
 **The proof**
 
-5. **Proof** names, for every requirement, something that someone else can repeat and that gives a clear result. Behaviour of code is proven by a test, as the rules already ask.
+5. **Proof** names, for every requirement that the pull request covers, something that someone else can repeat and that gives a clear result. Behaviour of code is proven by a test, as the rules already ask.
 6. Without a test, these count: a command with its expected result, a search for text that must be gone, a comparison with a named source, or something that must be seen when it is opened.
 7. "Read it again" does not count unless the plan says what is compared with what.
 8. For a settings file, the proof runs the real tool on a case that must pass and on one that must be refused.
-9. If the work changes the meaning of a rule or instruction that agents follow, a new agent also tries the new text on made-up cases. The plan holds the cases and the expected answers before the agent starts. That agent sees neither the plan nor the answers. New wording with the same meaning does not need this.
+9. If the work changes the meaning of a rule or instruction that agents follow, a new agent also tries the new text on made-up cases. The plan holds the cases and the expected answers when it is ready. That agent sees neither the plan nor the answers. If an answer differs, the text is corrected and a new agent tries that part again. The result goes under Verification in the pull request. New wording with the same meaning does not need this.
 10. If something cannot be proven, the plan says so, with the reason. No kept set of evals is required.
 
 **When a plan is ready**
 
 11. A plan is ready when someone who never saw the conversation could build from the repository, the issue, `spec.md` and `plan.md`.
 12. The author agent checks every plan against five points:
-    1. Every requirement that the pull request covers has a step and a proof. One that says what must stay the same needs only a proof.
+    1. Every requirement that the pull request covers has a step, and a proof or the reason why it cannot be proven. A requirement that something stays the same needs no step.
     2. Every step leads back to a requirement, or is one that our rules ask for.
     3. No requirement, design choice or reason is written only in the plan.
     4. The files and commands that it names exist, or the plan says that it creates them.
@@ -67,8 +67,8 @@ For [issue #167](https://github.com/vasapolrittideah/wongchon/issues/167), which
     | A vulnerability that is fixed in private | A comment on the advisory. For small work, it also sums up the approach |
 
 16. The line is there before the build starts. In a file, it is committed and pushed.
-17. If the work becomes High during the build, the yes to the rest goes at the top of `plan.md`, or in the issue if there is no file.
-18. After a new yes, the agent corrects the line.
+17. If the work becomes High during the build, the agent adds the Risks to `spec.md`, which High work always has, before it asks. The yes to the rest goes at the top of `plan.md`, or in the issue if there is no file.
+18. After a new yes to the same thing, the agent replaces the line.
 19. An agent that continues the work also counts a yes that `plan.md` records. A yes that only a progress note mentions still does not count, except on an advisory, where the note is a comment.
 
 **What must stay the same**
@@ -84,8 +84,8 @@ What must not happen is in requirements 4, 7 and 21, and edge cases are in 10, 1
 | File | Change |
 |---|---|
 | `conventions/work-documents.md` | A section `plan.md` under What they contain (1 to 14), in place of the paragraph on Step 4.2. A section Recording a yes under Writing them (15 to 18), which also takes over the bullet on accepting the spec of medium work. The table says "what proves it" instead of "which tests prove it". The reasons and the guesses go in Why |
-| `conventions/agent-workflow.md` | The rows on `plan.md` and on the yes link to the new sections. The rules for stopping and for continuing name the place of the yes (19) |
-| `conventions/issues.md` | Under Risk level, a link to where the yes goes |
+| `conventions/agent-workflow.md` | The rows on `plan.md` and on the yes link to the new sections. A row and a job for a subagent name the new agent that tries a changed rule (9). The rules for stopping and for continuing name the place of the yes (19) |
+| `conventions/issues.md` | Under Risk level, a link to where the yes goes, and the Risks for work that becomes High (17) |
 | `conventions/vulnerability-reports.md` | The plan has the same sections. The approach of small High work and the yes go in a comment |
 | `conventions/handoffs.md`, `AGENTS.md` | A link to where the yes is recorded, or to the format |
 | `docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md` | The row that left the readiness of a plan to Step 4.2, the line on small High work, and "what proves it" |

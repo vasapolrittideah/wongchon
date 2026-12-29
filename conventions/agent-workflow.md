@@ -27,6 +27,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | Commit a [failing test](commits.md#a-failing-test-for-a-bug) before the fix | Bugs that a test can show | Evidence |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
 | Build | [Prove that a failure is old](#a-failure-that-was-there-before) before you say so | All | Evidence |
+| Build | Have a new agent [try a changed rule](work-documents.md#planmd) on made-up cases | Medium and large work that changes the meaning of a rule or instruction for agents | Evidence |
 | Build and later | [Stop trying and ask](#when-a-problem-does-not-give-way) when a problem does not give way | All | Agreement |
 | Verify | [Delete the documents](work-documents.md#deleting-them), after moving what still matters | Medium and large | Agreement |
 | Verify | Look once for a [lasting lesson](#lasting-lessons) | All | Agreement |
@@ -51,6 +52,7 @@ You are responsible for the whole issue, including what a subagent writes.
 
 - Research on [outside facts](../AGENTS.md#how-to-work).
 - Each round of the [agent's review](pull-requests.md#the-agents-review), and each look at new commits or check of [late fixes](pull-requests.md#late-fixes) that the rules ask for.
+- Trying a [changed rule](work-documents.md#planmd) on made-up cases.
 - The attempt by a new agent [after three failed attempts at a problem](#after-three-attempts).
 
 **Only one agent at a time changes files for an issue.** While a subagent works on a task that changes files, do not change any for that issue yourself, and do not give another agent such a task.
