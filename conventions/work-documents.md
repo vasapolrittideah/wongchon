@@ -125,7 +125,7 @@ A new session [counts a yes](agent-workflow.md#continuing-unfinished-work) only 
 | A prototype beyond the [limits](prototypes.md#the-limits) | `spec.md`, under the question of that prototype, before its code is written |
 | The approach for small work | The issue, on the line after the [risk](issues.md#risk-level). The line also sums up the approach: `Plan: add the new role to the check in one place and test every role. Approved by @account-name on 2026-12-29.` |
 | The rest of the work, because the risk became High during the build | The top of `plan.md`, or the issue if there is no file. This covers the Risks added to `spec.md` too |
-| [Cancelling work](cancelled-work.md#after-the-yes) | A comment on the parent issue, or on the issue if it has no parent |
+| [Cancelling work](cancelled-work.md#after-the-yes) | A comment on the parent issue, or on the issue if it has no parent. For [one dropped part](cancelled-work.md#one-dropped-part), on its sub-issue |
 | A [difference](#departing-from-them) from a merged `spec.md`, found in a sub-issue | The top of the `plan.md` of that sub-issue |
 
 After a new yes to the same thing, replace the line. When a pull request deletes `plan.md`, move each line with a yes that only that file holds to the description of the pull request, [under the link to `spec.md`](pull-requests.md#link-to-specmd). A later yes to the plan goes there too. For a vulnerability that is fixed in private, the line goes in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents), and a new yes gets a new comment.

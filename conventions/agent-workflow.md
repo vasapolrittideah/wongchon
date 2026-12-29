@@ -191,7 +191,7 @@ Work that ends for good instead of waiting is [cancelled work](cancelled-work.md
 
 When a person asks you to go on with an issue, the status `In progress` does not stop you.
 
-To go on with a [cancellation](cancelled-work.md#after-the-yes) that was not completed, start from the comment on the parent issue, or on the issue if it has no parent, and not from these steps. A sub-issue that clears up after it has a branch of its own and follows them as usual.
+To go on with a [cancellation](cancelled-work.md#after-the-yes) that was not completed, start from the comment that [records the yes](work-documents.md#recording-a-yes), and not from these steps. A sub-issue that clears up after it has a branch of its own and follows them as usual.
 
 1. Find the branch by the number of the issue, with `git fetch origin` and `git branch -a --list '*/42-*'`. If there is none, look for a name in the description of the issue. [Enter its worktree](branches.md#starting) and get its newest commits.
 2. Read the issue, the commits of the branch from the last one back, and `intent.md`, `spec.md`, `plan.md` and the pull request if they exist:

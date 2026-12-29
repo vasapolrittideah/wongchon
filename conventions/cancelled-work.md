@@ -24,7 +24,7 @@ Find out what there is. Only read, and change nothing yet, except that you commi
    ```
 
 3. **The merged parts:** what each merged sub-issue built on `main`, whether something else uses it, and whether it has been released. A sub-issue that only wrote `intent.md` or `spec.md` is not a part.
-4. **The branches and worktrees** of every sub-issue that is still open, and their pull requests. The third command also shows the last commits, here and on GitHub. If it finds nothing, look for a name in the description of the issue, because some [cloud sessions](cloud-sessions.md#pull-requests) name the branch themselves:
+4. **The branches and worktrees** of every sub-issue that is still open, and their pull requests. The third command also shows the last commits, here and on GitHub. If it finds nothing, look for a name in the description of the issue, because some [cloud sessions](cloud-sessions.md#pull-requests) name the branch themselves, and in the pull request. If you still do not know whether there is a branch, ask:
 
    ```bash
    git fetch --prune origin
@@ -73,7 +73,7 @@ Do these in this order:
    Look at the state again before you go on. GitHub [changes the status](issues.md#status) of an issue by itself when its pull request is closed, and that can take a few seconds. If an issue is open again, close it again.
 4. **[Remove the branches and worktrees](#removing-a-branch-and-its-worktree)** that the question named. If you have to ask again about one of them, go on with the other branches and the next steps, and add the new yes in a further comment.
 5. **Open the sub-issues for what is still on `main`,** if there is something:
-   - one for each merged part that is taken out. It follows all the usual steps for a sub-issue that builds a part, with its own [risk level](issues.md#risk-level). It does not correct `spec.md`, because the next sub-issue deletes that file, and the yes covers the difference
+   - one for each merged part that is taken out. It follows all the usual steps for a sub-issue that builds a part, with its own [risk level](issues.md#risk-level). It does not correct `spec.md`, because the next sub-issue deletes that file, and the yes covers the difference. Its pull request links to the comment from step 1, so that the reviewer knows why it does not match `spec.md`
    - one that [deletes the documents](#deleting-the-documents), if `intent.md` or `spec.md` is on `main`. It is [blocked by](issues.md#work-that-waits-for-other-work) the others, which may still need the documents
 
    Each one gets [a session of its own](issues.md#one-issue-in-each-session) and links to the comment from step 1. The last one also says that its session closes the parent issue.
@@ -124,10 +124,12 @@ This is for a branch that is not merged, after a yes that names it. For a merged
 
 The person drops one part of large work, and the others go on. The question and the steps are the same, with these differences:
 
-- They cover only the sub-issue of that part, its branch and its worktree. The comment goes on that sub-issue. The parent issue stays open.
+- They cover only the sub-issue of that part, its branch and its worktree. The comment that records the yes goes on that sub-issue. The parent issue stays open.
 - If the part is already merged, ask whether to keep it or to take it out. Taking it out is a new sub-issue.
-- The documents stay, but `spec.md`, and `intent.md` if it names the part, have to be corrected. Name in the same question what changes in them and in the acceptance criteria of the parent issue, because both can [need a yes](handoffs.md#going-back-to-an-earlier-stage).
-- After the yes, correct the criteria in the parent issue at once. Write the correction of the documents and the yes to it in the description of the next sub-issue that goes on, which makes the correction in its pull request. If only the sub-issue that deletes the documents is left, correct nothing. Its description links to the comment.
+- The documents stay on `main`, but `spec.md`, and `intent.md` if it names the part, have to be corrected. Name in the same question what changes in them and in the acceptance criteria of the parent issue, because both can [need a yes](handoffs.md#going-back-to-an-earlier-stage).
+- After the yes, correct the criteria in the parent issue at once.
+- One sub-issue corrects the documents in its pull request: the one that takes the part out, or otherwise the next one that builds something. Write the correction and the yes to it in the description of that sub-issue. If only the one that deletes the documents is left, nobody corrects them, and its description links to the comment.
+- When the documents are deleted at the end, what they say about the dropped part [does not move](#deleting-the-documents) and gets no new issue.
 
 ## Special cases
 
