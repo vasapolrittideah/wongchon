@@ -2,7 +2,7 @@
 
 This is a living plan. When work on one step shows that something is missing or in the wrong place, propose the change, say why, and update this file once it is agreed.
 
-**Current step:** 4.1
+**Current step:** 4.2
 
 Phase, step, stage and other terms are defined in the [glossary](GLOSSARY.md).
 
@@ -49,8 +49,8 @@ These rules come first because all later work depends on them.
 
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
-| 4.1 | Define and Design | Formats for intent and spec. A new project states its tech stack and intended structure before Build | In progress |
-| 4.2 | Build | Rules for plans, and a check that the rules we have for [worktrees](conventions/branches.md#one-worktree-for-each-branch) and for [problems that come back](REVIEW.md#who-checks-what) are enough | Not started |
+| 4.1 | Define and Design | [Formats for `intent.md` and `spec.md`](conventions/work-documents.md#what-they-contain). A new project proposes its [tech stack](conventions/tech-stack.md) and [code structure](conventions/code-structure.md) before Build | Done |
+| 4.2 | Build | Rules for plans, and a check that the rules we have for [worktrees](conventions/branches.md#one-worktree-for-each-branch) and for [problems that come back](REVIEW.md#who-checks-what) are enough | In progress |
 | 4.3 | Verify | What counts as evidence besides the [common commands](COMMANDS.md), a definition of done, and a measurable quality bar | Not started |
 | 4.4 | Deploy and Maintain | Versioning, releases, and how production signals become new work | Not started |
 | 4.5 | What each project needs | Which documents, settings and tools Wongchon sets up in a project, and where its own files go | Not started |
@@ -162,6 +162,7 @@ Create each document when its condition is met, not before. Then remove its row.
 - **6.2:** test whether agents that review the same pull request agree on which findings [block the merge](REVIEW.md#comments), and compare their labels with the decision of a person. We tested the wording only on a list of problems, not in whole reviews. See [pull-requests/severity-of-findings.md](docs/research/pull-requests/severity-of-findings.md#what-we-observed).
 - **6.2:** decide whether to split the agent's review by role. Compare four setups on the same pull requests: one general agent, one general agent with a security agent only for risky changes, two general agents, and three agents that check the description, the code and the security. Count the important problems found, the false alarms and the tokens. Decide too whether roles may overlap, with duplicates merged before posting, or must not. The evidence is thin and does not favour a split at the same cost. See [pull-requests/code-review.md](docs/research/pull-requests/code-review.md).
 - **6.2:** decide whether to compare results with and without our rules, taking away one at a time, and whether to repeat this when a new model comes out. Measure how easy the work is to review and how consistent it is, not only whether the task succeeds. See [agents/rules-and-strong-models.md](docs/research/agents/rules-and-strong-models.md).
+- **6.2:** test the rules for proposing a [tech stack](conventions/tech-stack.md). Count how often an agent misses that its work adds or changes a point of the stack, which choices were changed later although nobody had proposed them, and which of the six points and the four things to know first were never useful. See [agents/technology-choices-and-later-changes.md](docs/research/agents/technology-choices-and-later-changes.md).
 - **6.2:** consider the issues and pull requests of this repository, made before there was a plugin, as a starting point for comparison. Most of them change documents, so they may say little about work on code.
 - **6.2:** if the trial measures speed, do not rely on how fast people feel. In a METR study, developers were slower with AI but believed that they were faster. See [agents/measuring-ai-speed-up.md](docs/research/agents/measuring-ai-speed-up.md).
 - **6.2:** test the [decision brief](conventions/pull-requests.md#the-decision-brief). Count the problems found after a merge that the pull request did not mention under Risks or Verification or in a review comment. This measures the pull request and not the brief, which is not kept when one person works alone. Count too how often the author and the reviewing agent give different risk levels, how long a person takes to read the brief, and whether three small questions at once are too many. For [late fixes](conventions/pull-requests.md#late-fixes), count how often a fix that nobody checked was wrong, what the one check found and how many tokens it used, and how often a person still got a brief that did not fit the last commit. Write down each number that comes from the brief at the merge, such as the two risk levels, because the chat may be gone later.
