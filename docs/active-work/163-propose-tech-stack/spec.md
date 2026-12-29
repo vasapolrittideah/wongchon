@@ -1,5 +1,7 @@
 # Spec: how a new project proposes its tech stack and code structure
 
+@vasapolrittideah accepted this file and `plan.md` on 2026-12-29, with the rules split into two files.
+
 For [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163), which holds the problem, the acceptance criteria and what is out of scope. The evidence is in [documents/tech-stack-and-structure-proposals.md](../../research/documents/tech-stack-and-structure-proposals.md) and [agents/technology-choices-and-later-changes.md](../../research/agents/technology-choices-and-later-changes.md).
 
 ## What a person decided
@@ -14,13 +16,14 @@ For [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163), which
 | What must the agent know before it proposes a stack? | Four points about the project (requirements 4 and 5). The person raised this | Only the issue of the first work, because it does not describe the project as a whole |
 | How is the proposal approved? | The person first settles each large choice, then says yes to the whole `spec.md` once (requirements 10 to 13) | Only one yes, with the stack chosen by the agent, because a large choice could pass without being noticed. A separate yes to the stack before `spec.md` is written, because it adds a point to wait at and comes before the requirements are written down |
 | What applies to a project that already has code, and to a later change? | Follow the code, and propose only the points that the work adds or changes (requirements 14 to 17) | Only the existing rule for work size, because it does not name a new language, where the program runs or the main folders. A full proposal for every project that starts to use Wongchon, because it repeats what the code already shows |
+| Which files hold the rules? | Two in `conventions/`: `tech-stack.md`, and `code-structure.md` with only the one point about folders and a link to the first | One file for both, which the agent had proposed because the two share nearly all their rules |
 
 ## What the agent filled in
 
-- **The rules get a file of their own,** `conventions/tech-stack-and-structure.md`, with short links from the files that lead to it. The other option is a section in `conventions/work-documents.md`, which agents read for all medium and large work, while these rules matter once in a project and at a few later changes. The cost is one more line in `AGENTS.md`, which every session reads.
+- **The rules are outside `conventions/work-documents.md`,** with short links from the files that lead to them. The other option is a section in `conventions/work-documents.md`, which agents read for all medium and large work, while these rules matter once in a project and at a few later changes. The cost is one more line in `AGENTS.md`, which every session reads.
 - **If two pieces of work could both be the first,** only one holds the proposal and the other waits for it (requirement 3). Otherwise two sessions could propose different stacks.
 - **`GLOSSARY.md` gets two terms:** tech stack and code structure. Here, the first includes where the program runs and outside services, and the second means only the main folders.
-- **No decision record.** The rules are text that a later pull request can change, so they are not hard to reverse, which the test for a record asks for. The reasons go in the Why paragraph of the new file.
+- **No decision record.** The rules are text that a later pull request can change, so they are not hard to reverse, which the test for a record asks for. The reasons go in the Why paragraph of `tech-stack.md`.
 - **`ROADMAP.md` gets a note for Step 6.2,** to test the two lists and to count how often an agent misses that its work changes the stack.
 
 ## Requirements
@@ -48,7 +51,7 @@ For [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163), which
    3. where data is stored
    4. where the program runs, such as in a browser, on a phone or at a hosting service
    5. outside services that are hard to leave, such as for sign-in or payments
-   6. the main folders, and what each one is for
+   6. the main folders, and what each one is for, which `code-structure.md` says
 7. Anything else belongs in it if it is hard to change later, or if later work will follow it.
 8. The rest is left to the build, such as small libraries, single files, names of functions, and tools for tests or formatting for which the stack has a usual choice.
 9. Each point has a reason, and the other options if there is a real trade-off. The agent checks versions at an official source and does not take them from its memory. The rules name no stack or structure as better than another.
@@ -75,11 +78,12 @@ For [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163), which
 
 | File | Change |
 |---|---|
-| `conventions/tech-stack-and-structure.md` | New. Requirements 1 to 17 in four sections, and a Why paragraph that says which parts are guesses |
-| `conventions/issues.md`, Work size | One bullet: the first work that writes code, and work that adds or changes a point of the stack, is at least medium. It links to the new file |
-| `conventions/work-documents.md`, `spec.md` | One bullet that links to the new file |
+| `conventions/tech-stack.md` | New. Requirements 1 to 17 in four sections, and a Why paragraph that says which parts are guesses |
+| `conventions/code-structure.md` | New. The sixth point of requirement 6, and a link to `tech-stack.md` for everything else |
+| `conventions/issues.md`, Work size | One bullet: the first work that writes code, and work that adds or changes a point of the stack, is at least medium. It links to `tech-stack.md` |
+| `conventions/work-documents.md`, `spec.md` | One bullet that links to `tech-stack.md` |
 | `conventions/agent-workflow.md`, The steps | One row in Design: propose the tech stack and the code structure |
-| `AGENTS.md` and `CONTRIBUTING.md` | The new file in the lists of files to read |
+| `AGENTS.md` and `CONTRIBUTING.md` | The new files in the lists of files to read |
 | `docs/principles.md`, Scope | A link from "The agent proposes them and a person approves" |
 | `GLOSSARY.md` | Tech stack, and code structure |
 | `ROADMAP.md` | Step 4.1 is Done, the current step is 4.2, and the note for Step 6.2 |

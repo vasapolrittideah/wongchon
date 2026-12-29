@@ -4,7 +4,7 @@ For [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163). It bu
 
 ## Order
 
-1. Write `conventions/tech-stack-and-structure.md` (1 to 17).
+1. Write `conventions/tech-stack.md` (1 to 17) and `conventions/code-structure.md` (the sixth point of 6).
 2. Link to it from `conventions/issues.md`, `conventions/work-documents.md`, `conventions/agent-workflow.md`, `AGENTS.md`, `CONTRIBUTING.md` and `docs/principles.md` (18). Commit.
 3. Add the two terms to `GLOSSARY.md`, and point Used by in the two research files to the new rules. Commit.
 4. Update `ROADMAP.md`. First check again that no other issue for Step 4.1 is open. Commit.
