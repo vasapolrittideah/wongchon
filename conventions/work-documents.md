@@ -61,6 +61,7 @@ Medium and large work use the same sections:
 | Risks | If the [risk level](issues.md#risk-level) is High, or a revert does not put everything back. Otherwise with content | What could break, and how the risk is reduced or the change undone, with the riskiest first |
 
 - **For the requirements, think through four kinds:** what must always be true, what must not happen, which existing behaviour must not change, and edge cases and errors. If a kind does not apply, one line says so, with the reason. One line can cover several kinds.
+- **The first `spec.md` for code in a project** also proposes the [tech stack](tech-stack.md). So does a later one that adds or changes a point of it.
 - **An open choice goes under To confirm** if [When to ask](../AGENTS.md#when-to-ask) leaves it to a person. This includes a choice about a risk. Settle the others yourself.
 - **When the person answers,** move the item to What a person decided and correct the requirements that it affects, in the same commit. The build starts only when nothing is left under To confirm.
 - **When the person accepts the spec of medium work,** write who accepted it and when in one line at the top of the file. For large work, the merge shows it.

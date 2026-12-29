@@ -17,6 +17,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Start | Check that you [may start](issues.md#starting-on-an-issue), and set the [status](issues.md#status) | All | Harm |
 | Start | Create or enter the [worktree](branches.md#one-worktree-for-each-branch), and [name the branch](branches.md#names) | All | Harm |
 | Design, or Build if the work is small | [Read why the feature is as it is](#reading-before-a-change), before you design or change it | A feature that exists | Agreement |
+| Design | Find out what you [have to know](tech-stack.md#what-to-know-first), and propose the [tech stack](tech-stack.md) in `spec.md` | The first work that writes code, and work that adds or changes a point of the stack | Agreement |
 | Design | Write [`intent.md` and `spec.md`](work-documents.md#writing-them), and wait for a yes | `intent.md`: large. `spec.md`: medium and large | Agreement |
 | Build | Write [`plan.md`](work-documents.md#writing-them) | Medium and large | Agreement |
 | Build | [Push the branch](work-documents.md#writing-them) with `plan.md` | Medium and large | Harm |
