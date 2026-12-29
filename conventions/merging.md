@@ -84,7 +84,7 @@ If there are new commits, ask again. Never use `--admin` or `--auto`.
 
 ### Cleaning up
 
-After either kind of merge, the agent removes the [worktree](branches.md#one-worktree-for-each-branch) and the branch:
+For a vulnerability that is fixed in private, the agent [deletes the clone](vulnerability-reports.md#deleting-the-clone) of the private fork, with checks of its own. After any other merge, it removes the [worktree](branches.md#one-worktree-for-each-branch) and the branch:
 
 1. Check that the pull request is merged, with `gh pr view 57 --json state`, and that the local branch has nothing that was not pushed. The pull request must contain its last commit, but can also have a newer one from an update on GitHub. The second `git` command fails if something is missing:
 
