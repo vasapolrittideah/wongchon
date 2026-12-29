@@ -60,11 +60,11 @@ Which sections published formats give to a document that says what is wanted and
 
 ## What we observed
 
-On 2026-12-29 we read the headings of the 13 `spec.md` files that merged pull requests of this repository link to, from [pull request #125](https://github.com/vasapolrittideah/wongchon/pull/125) to [pull request #161](https://github.com/vasapolrittideah/wongchon/pull/161). No format was fixed when agents wrote them.
+On 2026-12-29 we read the headings of the 13 `spec.md` files that merged pull requests of this repository link to, from [pull request #125](https://github.com/vasapolrittideah/wongchon/pull/125) to [pull request #161](https://github.com/vasapolrittideah/wongchon/pull/161). No format was fixed when agents wrote them. For the sections on open points and on the agent's own choices, we also read the text.
 
 - Twelve have a section for requirements.
 - The specs for issues #143, #144, #145 and #152 have nearly the same sections: what a person decided, requirements, details that the agent filled in, design and risks. Three of them add one or two others.
-- Eight have a section for what the person still has to confirm, under five names: To confirm, Points to confirm, What the agent filled in, Details that the agent filled in, and Concerns.
+- Eight have a section for open points or for the agent's own choices, under five names. None of them has a section for each. Five have What the agent filled in or Details that the agent filled in, with choices that a yes to the spec accepts. Two have To confirm or Points to confirm, which also list choices that the agent proposes or has made. One has Concerns, with limits of the work and a guessed cost.
 - They have 733 to 2,755 words, with a median of 1,436.
 - We found no link to an `intent.md`.
 
