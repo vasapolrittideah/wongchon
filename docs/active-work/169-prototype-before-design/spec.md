@@ -4,10 +4,7 @@ For [issue #169](https://github.com/vasapolrittideah/wongchon/issues/169). This 
 
 ## To confirm
 
-One topic at a time, in this order:
-
-1. What happens to the code after the prototype has given its answer, and who deletes it.
-2. Where the result is recorded, so that `spec.md` can rely on it.
+Where the result of a prototype is recorded, so that `spec.md` can rely on it.
 
 ## What a person decided
 
@@ -26,7 +23,16 @@ Not chosen: no prototypes at all, with such questions left to the person under T
 
 Not chosen: a branch of its own, and a temporary folder outside the repository.
 
-The evidence for both choices is in [agents/prototypes.md](../../research/agents/prototypes.md).
+**What happens to the code afterwards, and who deletes it?** @vasapolrittideah decided on 2026-12-29: the code is thrown away, and the real build is written anew from `spec.md`. A small part may move into the real build only if the accepted `spec.md` names it and it gets a test.
+
+- A small part is something that works by itself, such as one function or one query. A screen is always written anew.
+- The agent deletes the folder `prototype/` by itself, after the yes to `spec.md` and before the real build starts. Until then the person can open the prototype while reading the spec.
+- In large work, the agent deletes it before the pull request with `spec.md` is ready for review, so that the code never reaches `main`.
+- The rule in `AGENTS.md` to ask before deleting work that is not merged gets an exception for this folder.
+
+Not chosen: throwing all of it away without exception, and building on the prototype.
+
+The evidence for these three choices is in [agents/prototypes.md](../../research/agents/prototypes.md).
 
 ## What the agent filled in
 
