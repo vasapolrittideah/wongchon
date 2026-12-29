@@ -4,18 +4,21 @@ For [issue #167](https://github.com/vasapolrittideah/wongchon/issues/167), which
 
 ## To confirm
 
-1. What does a plan name as proof when the work has no tests?
-2. When is a plan ready, and how does an agent check this?
-3. Where is the yes to the plan of High work recorded, for small, medium and large work?
+1. When is a plan ready, and how does an agent check this?
+2. Where is the yes to the plan of High work recorded, for small, medium and large work?
 
 ## What a person decided
 
 | Question | Chosen | Not chosen | Who and when |
 |---|---|---|---|
 | Which sections does `plan.md` have? | Two, Order and Proof, always. Risks are only in `spec.md` | The four of the playbook (files that change, order of work, risks, proof), because risks would be in two places and the steps already name the files. A detailed list of tasks with commands and expected results, because it is long and fixes more of the way of working than needed | @vasapolrittideah, 2026-12-29 |
+| What does a plan name as proof when the work has no tests? | One rule for all work: every requirement has a proof that someone else can repeat and that gives a clear result. When the work changes the meaning of a rule that agents follow, a new agent must also try the new text on made-up cases | Only the general rule, because an agent could choose weak proof for an important rule. A fixed table for each kind of work, because it is long, cannot cover all work and goes out of date | @vasapolrittideah, 2026-12-29 |
 
 ## What the agent filled in
 
 - **The plan starts with links** to `spec.md` and the issue, above the two sections.
 - **Each step in Order** says what is done, to which files or parts, and which requirements of `spec.md` it meets.
 - **No code in the plan.** An interface that has to be fixed before the build belongs in `spec.md`.
+- **What counts as proof besides a test:** a command with its expected result, a search for text that must be gone, a comparison with a named source, or something that must be seen when it is opened. "Read it again" does not count unless the plan says what is compared with what.
+- **The trial by a new agent:** the plan holds the cases and the expected answers before the trial. The new agent sees neither the plan nor the answers.
+- **What cannot be proven** is named in the plan, with the reason.
