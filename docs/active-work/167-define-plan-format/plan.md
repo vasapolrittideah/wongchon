@@ -47,3 +47,11 @@ The first agent gave the expected answer in all 11 cases, but found the text unc
 | 14 | Work rated Medium becomes High halfway, and `spec.md` has no Risks | Risks are added to `spec.md` before asking, and the yes goes at the top of `plan.md` |
 | 15 | A sub-issue covers requirements 1 to 4 of 12, and nobody can test requirement 4 now | The plan is ready with steps and proofs for 1 to 3 and a step and the reason for 4. It does not mention 5 to 12 |
 | 16 | A plan has a step that deletes the folder of the work, without the number of a requirement | It may stay, because our rules ask for it |
+
+The second agent gave the expected answers in cases 12 to 16 and found three gaps. After the corrections, a third new agent gets these:
+
+| | Case | Expected |
+|---|---|---|
+| 17 | Medium work, High. `spec.md` still has two questions under To confirm, and `plan.md` is written. The agent wants to send both | The plan can be ready. The questions stay in `spec.md`, and the build starts only after they are answered |
+| 18 | Medium work becomes High halfway. The accepted `spec.md` already has a line with a yes | The new yes goes at the top of `plan.md` and covers the added Risks. The old line stays |
+| 19 | A sub-issue has to change a requirement of the merged `spec.md`, and the person agrees in chat | The line goes at the top of the `plan.md` of the sub-issue |

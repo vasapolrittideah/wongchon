@@ -51,7 +51,7 @@ For [issue #167](https://github.com/vasapolrittideah/wongchon/issues/167), which
     2. Every step leads back to a requirement, or is one that our rules ask for.
     3. No requirement, design choice or reason is written only in the plan.
     4. The files and commands that it names exist, or the plan says that it creates them.
-    5. No question is open, and nothing needs the conversation to be understood.
+    5. No question is open, except under To confirm in a `spec.md` that goes to the person with the plan, and nothing needs the conversation to be understood.
 13. It does this before the build, and before it asks for a yes if the [risk level](../../../conventions/issues.md#risk-level) is High. It corrects what it finds and does not write the result down.
 14. No other agent has to read the plan before the build.
 
@@ -68,7 +68,7 @@ For [issue #167](https://github.com/vasapolrittideah/wongchon/issues/167), which
 
 16. The line is there before the build starts. In a file, it is committed and pushed.
 17. If the work becomes High during the build, the agent adds the Risks to `spec.md`, which High work always has, before it asks. The yes to the rest goes at the top of `plan.md`, or in the issue if there is no file.
-18. After a new yes to the same thing, the agent replaces the line.
+18. A yes to a difference from a merged `spec.md`, found in a sub-issue, goes at the top of the `plan.md` of that sub-issue. After a new yes to the same thing, the agent replaces the line.
 19. An agent that continues the work also counts a yes that `plan.md` records. A yes that only a progress note mentions still does not count, except on an advisory, where the note is a comment.
 
 **What must stay the same**
@@ -99,5 +99,5 @@ A revert puts all the text back. Work that was planned under the rules in the me
 
 1. **An agent records a yes that nobody gave,** or for a plan that changed later. The line names a person and a date, Git shows which version it belongs to, and the person sees the pull request before the merge. No tool checks this before Phase 5.
 2. **The author does not see a gap in its own plan.** It is then found in the build or in the review of the finished change, which costs time but reaches nobody else.
-3. **A new agent that tries a rule costs tokens and passes too easily.** We have not measured the cost. One try shows whether the text is clear, not whether the rule makes other work worse. The note for Step 6.2 has both tested.
+3. **A new agent that tries a rule costs tokens and passes too easily.** The first one took about 105,000 tokens. One try shows whether the text is clear, not whether the rule makes other work worse. The note for Step 6.2 has both tested.
 4. **The two sections and the five points are guesses.** No study that we found tests them.
