@@ -109,4 +109,4 @@ These rules apply to it:
 | Criteria that can be tested | Taken | They are the acceptance criteria in the issue, and someone can check each item under Requirements |
 | What must not change | Taken | It is one of the four kinds of requirements |
 | A summary of the intent that the person confirms | Changed | `intent.md` is the summary, and the merge confirms it. There is no further approval |
-| A list of what will not be done | Taken | It is under Out of scope in the issue or in `intent.md`. In `intent.md`, each item has its reason |
+| A list of what will not be done | Taken | It is under Out of scope in the issue or in `intent.md`, and each item has its reason |
