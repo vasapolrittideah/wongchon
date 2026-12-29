@@ -6,9 +6,8 @@ For [issue #169](https://github.com/vasapolrittideah/wongchon/issues/169). This 
 
 One topic at a time, in this order:
 
-1. Where the code of a prototype is while it is being tried, and whether it counts towards the limit of three work branches.
-2. What happens to the code afterwards, and who deletes it.
-3. Where the result is recorded, so that `spec.md` can rely on it.
+1. What happens to the code after the prototype has given its answer, and who deletes it.
+2. Where the result is recorded, so that `spec.md` can rely on it.
 
 ## What a person decided
 
@@ -23,4 +22,13 @@ A prototype never replaces the yes to `spec.md`.
 
 Not chosen: no prototypes at all, with such questions left to the person under To confirm. Also not chosen: a prototype only after a yes each time.
 
-The evidence is in [agents/prototypes.md](../../research/agents/prototypes.md).
+**Where is the code while it is being tried, and does it count towards the limit of three work branches?** @vasapolrittideah decided on 2026-12-29: on the work branch of the issue, committed, in the folder `prototype/` inside the folder of the work in `docs/active-work/`. It adds no branch, so nothing more counts towards the limit.
+
+Not chosen: a branch of its own, and a temporary folder outside the repository.
+
+The evidence for both choices is in [agents/prototypes.md](../../research/agents/prototypes.md).
+
+## What the agent filled in
+
+- **A prototype that has to change a real file,** such as an existing page, does so in a commit of its own, so that it is easy to take out again.
+- **A short script that needs nothing from the project** and is finished in the same session may be in a temporary folder outside the repository instead.
