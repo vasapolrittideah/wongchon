@@ -1,5 +1,7 @@
 # Spec: when an agent may build a prototype before the design is settled
 
+Accepted by @vasapolrittideah on 2026-12-29, together with `plan.md`.
+
 For [issue #169](https://github.com/vasapolrittideah/wongchon/issues/169). The evidence for the choices is in [agents/prototypes.md](../../research/agents/prototypes.md).
 
 ## What a person decided
