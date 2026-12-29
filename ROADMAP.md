@@ -50,7 +50,7 @@ These rules come first because all later work depends on them.
 | Step | Topic | Expected outcome | Status |
 |---|---|---|---|
 | 4.1 | Define and Design | [Formats for `intent.md` and `spec.md`](conventions/work-documents.md#what-they-contain). A new project proposes its [tech stack](conventions/tech-stack.md) and [code structure](conventions/code-structure.md) before Build | Done |
-| 4.2 | Build | Rules for plans, and a check that the rules we have for [worktrees](conventions/branches.md#one-worktree-for-each-branch) and for [problems that come back](REVIEW.md#who-checks-what) are enough | In progress |
+| 4.2 | Build | Rules for plans, and a check that the rules we have for [worktrees](conventions/branches.md#one-worktree-for-each-branch) and for [problems that come back](REVIEW.md#who-checks-what) are enough | Not started |
 | 4.3 | Verify | What counts as evidence besides the [common commands](COMMANDS.md), a definition of done, and a measurable quality bar | Not started |
 | 4.4 | Deploy and Maintain | Versioning, releases, and how production signals become new work | Not started |
 | 4.5 | What each project needs | Which documents, settings and tools Wongchon sets up in a project, and where its own files go | Not started |
