@@ -28,7 +28,7 @@ If you already have mise, any way of installing it is fine as long as its versio
 
 | Command | What it does | Changes files |
 |---|---|---|
-| `mise run setup` | Prepares a fresh clone: installs the tools the project needs and the [Git hooks](#git-hooks). It is safe to run again | Only what it installs |
+| `mise run setup` | Prepares a fresh clone: installs the tools the project needs and the [Git hooks](#git-hooks). It is safe to run again, such as in a new worktree that [needs installed packages](conventions/branches.md#files-that-git-ignores) | Only what it installs |
 | `mise run format` | Fixes the format of files | Yes |
 | `mise run format:check` | Reports format problems. Fix them with `mise run format` | No |
 | `mise run lint` | Reports mistakes that a tool can find without running the project | No |

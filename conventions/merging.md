@@ -29,6 +29,8 @@ An agent that meets such a failure does this:
    git worktree remove ../42-main
    ```
 
+   If the check needs a file that Git ignores, [provide it](branches.md#files-that-git-ignores) in the temporary worktree too. A failure because such a file is missing is not the same failure.
+
    Go on with these steps only if you see the same failure there. If `main` passes and your branch does not contain the latest `main`, [update the branch](branches.md#updating-from-main) and run the check again, because the failure may already be fixed.
 2. **Find the issue for it, or open one.** One issue covers everything that makes the check fail on `main`, because a fix for only a part could not be merged. One failure can hide another, so add any that shows up later to the same issue. Open the issue even if the fix is [only a typo or a broken link](issues.md#when-an-issue-is-required), so that other work can wait for it.
 3. **Mark your own issue as [blocked by](issues.md#work-that-waits-for-other-work) it,** with `gh issue edit 42 --add-blocked-by 43`. Tell the person, and offer to [start a new session](issues.md#one-issue-in-each-session) for the fix. Do not fix it on your branch.
@@ -91,7 +93,7 @@ After either kind of merge, the agent removes the [worktree](branches.md#one-wor
    git merge-base --is-ancestor <local-branch> FETCH_HEAD
    ```
 
-2. List what is left in the worktree, with `git status --short --ignored`. Git deletes ignored files without a warning, so ask first if there is one that no command can make again, such as `.env`.
+2. List what is left in the worktree, with `git status --short --ignored`. Git deletes ignored files without a warning, so ask first if there is one that no command can make again, such as `.env`. The exception is a [copy that you made](branches.md#files-that-git-ignores) and that is still the same as the original, which `cmp .env <main-checkout>/.env` shows by printing nothing.
 3. Leave the worktree. In Claude Code, call the `ExitWorktree` tool with `keep`, because it does not remove a worktree that Git created.
 4. From the main checkout, remove the worktree and then the local branch:
 

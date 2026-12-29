@@ -104,7 +104,7 @@ Medium work and a sub-issue of large work use the same format. Above the section
 The points where the agent waits for a person are in [AGENTS.md](../AGENTS.md#when-to-ask).
 
 1. **`intent.md`** gets a sub-issue and a pull request of its own. It is accepted when a person decides to merge it.
-2. **`spec.md`** comes before any other part of the build. Only a [prototype](prototypes.md) can come before the finished file, because it is not a part of the build:
+2. **`spec.md`** comes before the build. Only a [prototype](prototypes.md) can come before the finished file, because it is not a part of the build:
    - **Large work:** it gets a sub-issue and a pull request of its own, after `intent.md` is merged. It is accepted in the same way.
    - **Medium work:** commit it on the work branch, push it, give the person the link in chat and wait for a yes.
 3. **`plan.md`** is committed on the work branch before the build, once for medium work and once for each sub-issue that builds a part of large work. Push it, whatever the risk, because until then it is only on one computer. If the [risk level](issues.md#risk-level) is High, wait for a yes. Otherwise, tell the person the plan in chat and go on.
