@@ -4,9 +4,9 @@ For [issue #188](https://github.com/vasapolrittideah/wongchon/issues/188). The r
 
 ## To confirm
 
-The person settles these one topic at a time, in this order.
+The person settles this last topic before the requirements are written.
 
-1. **What the agent shows and where,** such as a screenshot. Not researched yet.
+1. **What the agent shows and where,** such as a screenshot. The evidence is in [evidence-and-pictures.md](../../research/pull-requests/evidence-and-pictures.md).
 
 ## What a person decided
 
