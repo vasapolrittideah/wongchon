@@ -8,8 +8,8 @@ Keep all documents of one piece of work in one folder, `docs/active-work/<issue-
 
 | Document | Holds | Place | Deleted |
 |---|---|---|---|
-| `intent.md` | What is wanted and why | Merged into `main` | In the last sub-issue |
-| `spec.md` of large work | Requirements and design | Merged into `main`, because every sub-issue needs it | In the last sub-issue |
+| `intent.md` | What is wanted and why | Merged into `main` | In the last sub-issue, also if the work is [cancelled](cancelled-work.md#deleting-the-documents) |
+| `spec.md` of large work | Requirements and design | Merged into `main`, because every sub-issue needs it | The same as `intent.md` |
 | `spec.md` of medium work | Requirements and design | Only on the work branch | Before the pull request is ready for review |
 | `plan.md` | Only what will be done, in which order, and what proves it | Only on the work branch | Before the pull request is ready for review |
 
@@ -142,7 +142,7 @@ Otherwise go on, and name the difference under [Tradeoffs](pull-requests.md#desc
 
 ## Deleting them
 
-When the work is done, delete the whole folder, in the pull request that finishes the work. A sub-issue of large work that is not the last one deletes only its `plan.md`.
+When the work is done, delete the whole folder, in the pull request that finishes the work. A sub-issue of large work that is not the last one deletes only its `plan.md`. If large work is cancelled halfway, a [sub-issue only for that](cancelled-work.md#deleting-the-documents) deletes the folder.
 
 Before you delete `spec.md` or `intent.md`, go through it point by point and move what still matters:
 

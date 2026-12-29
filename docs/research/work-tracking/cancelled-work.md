@@ -53,4 +53,4 @@ Read on 2026-12-29 by a research subagent. The author agent checked the counts f
 
 ## Used by
 
-- The rules for cancelled work, which [issue #174](https://github.com/vasapolrittideah/wongchon/issues/174) adds
+- The rules for [cancelled work](../../../conventions/cancelled-work.md)

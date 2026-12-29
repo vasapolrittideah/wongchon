@@ -136,6 +136,8 @@ Work that needs several pull requests gets a parent issue with sub-issues, one l
 5. Give each sub-issue its own branch and pull request. The last one [deletes the documents](work-documents.md#deleting-them).
 6. When every sub-issue is closed, a human checks the parent's acceptance criteria and then closes it. The agent [ticks them](#ticking-the-acceptance-criteria) once the human confirms in chat that they are met.
 
+If the work is [cancelled](cancelled-work.md) before that, the agent closes the parent as not planned after a yes.
+
 ## Work that waits for other work
 
 Record it with GitHub's **Blocked by** relationship. Do not only mention it in the text.
@@ -182,7 +184,7 @@ GitHub gives every new issue a status and changes most of them by itself. The ag
 
    For any other status, ask the human first. The one exception is `In progress` when that person asked you to [continue the work](agent-workflow.md#continuing-unfinished-work). Then leave the status as it is. `In progress` can mean that someone else is working on it, and `In review` that it already has a pull request. Setting a status on a closed issue would reopen it.
 2. **After opening a pull request that is ready for review,** or marking a draft as ready, check that the status is `In review`. GitHub can take a few seconds to change it. If it has not changed by then, set it the same way. While the pull request is a draft, leave the issue `In progress`.
-3. **If the work stops** and nobody is continuing it, set the status back to `Backlog`.
+3. **If the work stops** and nobody is continuing it for now, set the status back to `Backlog`. If it ends for good, follow the rules for [cancelled work](cancelled-work.md).
 
 Read the status from the issue itself, as above. Search can be a little behind.
 

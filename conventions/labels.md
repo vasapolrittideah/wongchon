@@ -20,7 +20,7 @@ We do not use the labels that GitHub adds to a new repository. Do this instead:
 | `enhancement` | Use the issue type `Feature` |
 | `documentation` | Use the issue type `Task` |
 | `duplicate` | Close the issue as a duplicate and name the original: `gh issue close 123 --duplicate-of 456` |
-| `wontfix`, `invalid` | Close the issue as not planned and say why: `gh issue close 123 --reason "not planned" --comment "..."` |
+| `wontfix`, `invalid` | Close the issue as not planned and say why: `gh issue close 123 --reason "not planned" --comment "..."`. If the work had started, follow the rules for [cancelled work](cancelled-work.md) |
 | `question` | Ask in a comment |
 | `accessibility`, `good first issue`, `help wanted` | Nothing for now |
 
