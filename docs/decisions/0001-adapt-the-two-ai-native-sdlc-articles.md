@@ -150,7 +150,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | Start in plan mode and commit `plan.md` | Change | Only for medium and large work, and the file never reaches `main` |
 | Update `plan.md` in the same commit when the work departs from it | Take | When the agent asks first: [ADR-0005](0005-let-a-person-decide-from-a-brief.md) |
 | Ask what could break, what is riskiest and which options were left out. The plan is ready when someone who never saw the conversation could follow it | Change | The answers go in [`spec.md`](../../conventions/work-documents.md#specmd). A plan is ready when that person could build from it together with the issue and `spec.md`, and the agent [checks five points](../../conventions/work-documents.md#planmd) itself. `plan.md` still holds only the plan |
-| Auto mode for routine work only | Change | Allowed for all work, but not required. A command that affects production, real data or the work of others always asks first |
+| Auto mode for routine work only | Change | Allowed for all work, but not required. A command that affects production, real data or the work of others [always asks first](../../conventions/risky-commands.md) |
 | `CLAUDE.md` of less than a page | Change | Short, with links to the details, and no fixed length, because the [evidence on length conflicts](../research/agents/rules-and-strong-models.md) |
 | A mistake that Claude makes twice goes into `CLAUDE.md` | Change | First a check that catches it. A rule only [if no tool can check it](../../REVIEW.md#who-checks-what) |
 | Skills for knowledge that is applied the same way each time, tested to start when they should | Take | Which ones: Steps 2.3 and 5.3 |

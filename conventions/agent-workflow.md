@@ -37,6 +37,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Verify | [Tick the acceptance criteria](issues.md#ticking-the-acceptance-criteria) | All | Evidence |
 | Deploy | [Update the branch and pass on the decision brief](merging.md#who-merges). A person decides the merge | All | Harm |
 | Deploy | [Clean up](merging.md#cleaning-up) after the merge, then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Harm |
+| Any | [Ask before a risky command](risky-commands.md), after finding out what it reaches | All | Harm |
 | Any | [Write a progress note and push it](#stopping-with-unfinished-work) each time you stop | Unfinished | Harm |
 
 - The rows are in the usual order. An order is fixed only where this file or a linked rule says so, such as with "before" or "after".
