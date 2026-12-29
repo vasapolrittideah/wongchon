@@ -6,7 +6,7 @@ For [issue #174](https://github.com/vasapolrittideah/wongchon/issues/174), built
 
 1. Write `conventions/cancelled-work.md` (requirements 1 to 11, 13 and 14).
 2. Try the commands for a branch and its worktree in a temporary repository, and correct the file (requirements 9 and 10).
-3. Change `AGENTS.md`, `conventions/work-documents.md`, `conventions/issues.md`, `conventions/merging.md`, `conventions/prototypes.md`, `conventions/agent-workflow.md`, `conventions/labels.md`, `conventions/handoffs.md` and `conventions/cloud-sessions.md` to fit it (requirements 6, 7, 8 and 12).
+3. Change `AGENTS.md`, `conventions/work-documents.md`, `conventions/issues.md`, `conventions/merging.md`, `conventions/prototypes.md`, `conventions/agent-workflow.md`, `conventions/labels.md`, `conventions/handoffs.md`, `conventions/cloud-sessions.md` and `conventions/risky-commands.md` to fit it (requirements 6, 7, 8 and 12).
 4. List the file in `CONTRIBUTING.md`, define the word in `GLOSSARY.md` and add the note for Step 6.2 to `ROADMAP.md` (asked for by `AGENTS.md`, Documents, and `docs/principles.md`, principle 6).
 5. Link to the new file under "Used by" in `docs/research/work-tracking/cancelled-work.md` (asked for by `AGENTS.md`, Documents).
 6. Have a new agent try the rules on the cases below, and correct what is unclear (asked for by `conventions/work-documents.md`).

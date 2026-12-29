@@ -26,6 +26,7 @@ For [issue #174](https://github.com/vasapolrittideah/wongchon/issues/174). The e
 - **A branch without a pull request is not kept by opening one.** The question says that its commits can be lost for good. The other option was to open a pull request and close it at once, only so that GitHub keeps the commits.
 - **A vulnerability that is fixed in private is left out.** It has no issue and no files, and the maintainer closes its advisory.
 - **The first try by a new agent added these:** another session is stopped before the question and not after it, because it would add commits that the question does not name. The question also names the new sub-issues, and the yes counts as asking for them. The comment lists what the yes covers, so that a new session can go on. The session that finishes the last sub-issue closes the parent. An open sub-issue that only deletes the documents is used instead of a new one. One dropped part has a section of its own.
+- **The second try added these:** a session that takes over finds the yes in the comment, and the general rule on risky commands does not end it. A sub-issue that takes out a merged part leaves `spec.md` as it is. For a dropped part, the correction of `spec.md` is written in the description of the sub-issue that will make it.
 - **Sessions of a cancelled issue can be archived,** after the usual question, when the issue is closed and its branch and worktree are removed. The rule for archiving asked for a merged pull request, which such an issue never has.
 - **No decision record.** A later pull request can change these rules, so they are not hard to reverse.
 
@@ -66,7 +67,7 @@ Edge cases and errors:
 - **`conventions/merging.md`** links to the steps for the branch where it says to delete nothing and ask, and says when a cancelled issue is finished.
 - **`conventions/prototypes.md`** links to the new file for a result that ends the work, and keeps only what is special about a prototype.
 - **`conventions/agent-workflow.md`** gets a row in the table of steps, and a line that tells a pause from a cancellation. **`conventions/labels.md`** links to the new file.
-- **`conventions/handoffs.md`** names the exception for closing a parent issue. **`conventions/cloud-sessions.md`** gets the command that closes a pull request.
+- **`conventions/handoffs.md`** names the exception for closing a parent issue. **`conventions/cloud-sessions.md`** gets the command that closes a pull request. **`conventions/risky-commands.md`** names cancelling work as a step with a rule of its own for the yes.
 - **`CONTRIBUTING.md`** lists the file. **`GLOSSARY.md`** defines "cancelled work". **`ROADMAP.md`** gets a note for Step 6.2.
 
 ## Risks
