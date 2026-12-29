@@ -4,11 +4,10 @@ For [issue #188](https://github.com/vasapolrittideah/wongchon/issues/188). The r
 
 ## To confirm
 
-The person settles these one topic at a time, in this order. The evidence for topic 1 is in [evidence-that-a-change-works.md](../../research/agents/evidence-that-a-change-works.md).
+The person settles these one topic at a time, in this order.
 
-1. **Whether `/verify` has a place** before the pull request.
-2. **How an agent compares a screen with its design,** what applies without a design, and which differences matter. Not researched yet.
-3. **What the agent shows and where,** such as a screenshot. Not researched yet.
+1. **How an agent compares a screen with its design,** what applies without a design, and which differences matter. Not researched yet.
+2. **What the agent shows and where,** such as a screenshot. Not researched yet.
 
 ## What a person decided
 
@@ -18,3 +17,6 @@ The person settles these one topic at a time, in this order. The evidence for to
 - **For which work an agent starts the product and uses it (2026-12-29).** Chosen: every change to the product whose [risk level](../../../conventions/issues.md#risk-level) is not Low, because the product could then behave differently, even by mistake. The product is what a user or another system uses, such as a page, a command, an API or a library. The agent uses only the paths that the change affects. It does not repeat a path that an automated test already takes through the real product in the way a user does. Not chosen: only changes that a user is meant to notice, because that misses old behaviour that breaks by mistake, and only criteria that no test can check, because agents often misjudge when a test is enough.
 - **What an agent does when it cannot start the product or use all of the path (2026-12-29).** It checks what it can, and writes `NOT TESTED` with where it stopped and what was missing. A stand-in for an outside service is allowed if the line says so, and what needs the real service stays `NOT TESTED`. If a person can give what is missing, such as a permission or a secret, it asks first, as the existing rules say. It never uses production or real data instead.
 - **Whether each project has instructions of its own for starting and using its product (2026-12-29).** Chosen: one rule for every project, and notes in the project's `COMMANDS.md` only when they are needed. An agent writes them the first time it has to find out something that the files of the project do not say, such as a database that has to run first. They hold the command that starts the product, what has to be there first, how to see that it is ready, how to use it with test data, and how to stop it, without a secret. Only what was tried and worked is written down. If a note leads an agent wrong, the agent corrects it in the same pull request. Not chosen: only the general rule, because each session would have to find out the same things again, and a skill in every project from the start, because it is a burden for a project that starts with one command. Whether setup writes a skill stays with Step 4.5 of the roadmap.
+- **Whether `/verify` has a place in the steps of an agent (2026-12-29).** Chosen: no. The agent follows the rule on using the product, and a person can start `/verify` at any time. `/verify` can save what worked as a project skill named `verify`, which Claude is then told to run before each commit. An agent moves what worked to `COMMANDS.md` instead and does not commit that skill, until Step 4.5 of the roadmap decides about skills in a project. Not chosen: asking the person to start it for High work, because the work would wait without evidence that this helps, and a project skill named `verify`, because it runs before nearly every commit and belongs to Step 4.5.
+
+The evidence for these choices is in [evidence-that-a-change-works.md](../../research/agents/evidence-that-a-change-works.md).
