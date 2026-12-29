@@ -55,6 +55,7 @@ test -f "$(git rev-parse --git-path hooks/commit-msg)"
 | `gh pr create` | `gh api 'repos/{owner}/{repo}/pulls' -f title='...' -f head=<branch> -f base=main -F body=@pr.md --jq .number`. Add `-F draft=true` for a draft |
 | Editing the title or description | `gh api -X PATCH 'repos/{owner}/{repo}/pulls/57' -f title='...' -F body=@pr.md --silent` |
 | `gh pr view 57 --json state` | `gh api 'repos/{owner}/{repo}/pulls/57' --jq '{state, merged, draft, head: .head.sha}'` |
+| `gh pr close 57 --comment "..."` | `gh api 'repos/{owner}/{repo}/issues/57/comments' -F body=@comment.md --silent`, then `gh api -X PATCH 'repos/{owner}/{repo}/pulls/57' -f state=closed --silent` |
 | `gh pr update-branch 57` | `gh api -X PUT 'repos/{owner}/{repo}/pulls/57/update-branch'` |
 | `gh pr merge 57`, only after a [clear yes](merging.md#an-agent-merges-after-a-clear-yes) | `gh api -X PUT 'repos/{owner}/{repo}/pulls/57/merge' -f merge_method=squash -f sha=<full-commit-id>` |
 

@@ -6,33 +6,33 @@ Work is cancelled when a person decides that it ends before it is finished, such
 
 These are not cancelled work:
 
-- **A pause.** Somebody will go on later, so everything stays. Follow the rules for [stopping with unfinished work](agent-workflow.md#stopping-with-unfinished-work). If you cannot tell whether a person means a pause or a cancellation, ask, and close and delete nothing until then.
-- **Large work of which every part is merged,** with only the documents left to delete. It is finished. Do its last sub-issue as usual.
-- **One part of large work that is dropped while the others go on.** Close its sub-issue as not planned after a yes, and correct `spec.md` in the pull request of a sub-issue that goes on. That correction [needs a yes](work-documents.md#departing-from-them) if it changes a requirement. For the branch of the dropped part, follow [the steps below](#removing-a-branch-and-its-worktree).
+- **A pause.** Somebody will go on later, so everything stays. Follow the rules for [stopping with unfinished work](agent-workflow.md#stopping-with-unfinished-work) and for the [status](issues.md#status). If you cannot tell whether a person means a pause or a cancellation, ask, and close and delete nothing until then.
+- **Large work of which every part is merged,** with only the documents left to delete. It is finished. If the person says to stop there, tell them that the documents are still on `main`, and ask whether to do that last sub-issue.
+
+If only one part of large work is dropped and the others go on, see [One dropped part](#one-dropped-part).
 
 ## Before the question
 
 Find out what there is. Only read, and change nothing yet, except that you commit and push [your own unfinished work](agent-workflow.md#stopping-with-unfinished-work).
 
-1. **The issues:** the parent, every sub-issue with its state, and other issues that wait for one of them. The first command lists the sub-issues, the second the issues that wait for one issue:
+1. **Other sessions first.** A sub-issue with the status `In progress` or `In review` that is not yours can have a session that is still working on it. Ask the person to stop that session, and wait until they say that it has stopped. That it looks idle is not enough. A session that goes on would add commits that your question does not name.
+2. **The issues:** the parent, every sub-issue with its state, and other issues that wait for one of them. The first command lists the sub-issues, the second the issues that wait for one issue:
 
    ```bash
    gh api --paginate 'repos/{owner}/{repo}/issues/40/sub_issues' --jq '.[] | [.number, .state, .state_reason, .status.name, .title] | @tsv'
    gh api --paginate 'repos/{owner}/{repo}/issues/42/dependencies/blocking' --jq '.[] | [.number, .state, .title] | @tsv'
    ```
 
-2. **The merged parts:** what each merged sub-issue put on `main`, whether something else uses it, and whether it has been released.
-3. **The branches and worktrees** of every sub-issue that is still open, and their pull requests:
+3. **The merged parts:** what each merged sub-issue built on `main`, whether something else uses it, and whether it has been released. A sub-issue that only wrote `intent.md` or `spec.md` is not a part.
+4. **The branches and worktrees** of every sub-issue that is still open, and their pull requests. The third command also shows the last commits, here and on GitHub:
 
    ```bash
-   git fetch origin
+   git fetch --prune origin
    git worktree list
-   git branch -a --list '*/42-*'
+   git branch -a -v --no-abbrev --list '*/42-*'
    git log --oneline origin/main..<branch>
    git -C <worktree> status --short --ignored
    ```
-
-4. **Other sessions:** a sub-issue with the status `In progress` or `In review` that is not yours can have a session that is still working on it.
 
 ## The question
 
@@ -43,38 +43,42 @@ Ask once for the whole cancellation. Show these points, and leave out one that h
 3. **Each branch and worktree** that you will delete, with the ID of the last commit, and what is lost:
    - Commits that a pull request contains can still be read there, even after it is closed. Without a pull request, they can be lost for good.
    - Files that are not committed, and ignored files that no command can make again, such as `.env`, are lost for good. Name each one. An [unchanged copy that you made](branches.md#files-that-git-ignores) does not count.
-4. **Sessions that may still be working** on a part. Ask the person to stop them.
-5. **Other work** that waits for a cancelled issue, because what it waits for will not come.
+4. **The new sub-issues** that [clear up `main`](#after-the-yes): one for each part that is taken out, and one that deletes the documents.
+5. **Other work** that waits for a cancelled issue, because what it waits for will not come. Ask what should happen to it.
 
-**The yes covers only what the question names.** It also covers closing the parent issue later. The merge of each pull request [needs its own yes](merging.md#who-merges).
+**The yes covers only what the question names.** It also covers closing the parent issue later, and it counts as [asking for the work](issues.md#starting-on-an-issue) on the new sub-issues. A plan for High work and the merge of each pull request still [need their own yes](../AGENTS.md#when-to-ask).
 
 ## After the yes
 
 Do these in this order:
 
-1. **Record it in a comment** on the parent issue, or on the issue itself if it has no parent, before you close or delete anything. Say who cancelled the work and when, why, what was learned, and for each merged part whether it stays. If code of a branch without a pull request still matters, put the important lines in the comment, and no link to a commit. End with the [closing lines](../REVIEW.md#closing-lines) that name the person.
-2. **Close the open pull requests** of the work without merging them. Do this before you close the issues, because GitHub [sets the status of a linked issue](issues.md#status) when its pull request is closed:
+1. **Record it in a comment** on the parent issue, or on the issue itself if it has no parent, before you close or delete anything: `gh issue comment 40 --body-file comment.md`. End it with the [closing lines](../REVIEW.md#closing-lines) that name the person. It says:
+   - who cancelled the work and when, why, and what was learned
+   - what the yes covers: the issues, each branch with the ID of its last commit, the files that are lost, and for each merged part whether it stays. A new session can then go on from here
+   - the important lines of code that still matter from a branch without a pull request. Do not link to its commits
+2. **Close the open pull requests** of the work without merging them, with a short comment that links to the one from step 1. Leave out `--delete-branch`, because the worktree still uses the branch:
 
    ```bash
-   gh pr close 57 --comment "$(cat comment.md)"
+   gh pr close 57 --comment "$(cat short-comment.md)"
    ```
 
-   The text in `comment.md` links to the comment from step 1. Leave out `--delete-branch`, because the worktree still uses the branch.
-3. **Close every open sub-issue** as not planned, with the same text. Closing the parent does not close them. A sub-issue that was merged stays closed as completed, even if its part will be taken out:
+3. **Close every open sub-issue** as not planned, with the same short comment. Closing the parent does not close them. A sub-issue that was merged stays closed as completed, even if its part will be taken out. Leave one open that does nothing but delete the documents, and use it in step 5:
 
    ```bash
-   gh issue close 42 --reason "not planned" --comment "$(cat comment.md)"
+   gh issue close 42 --reason "not planned" --comment "$(cat short-comment.md)"
    ```
 
-4. **[Remove the branches and worktrees](#removing-a-branch-and-its-worktree)** that the question named.
+   Look at the state again before you go on. GitHub [changes the status](issues.md#status) of an issue by itself when its pull request is closed, and that can take a few seconds.
+4. **[Remove the branches and worktrees](#removing-a-branch-and-its-worktree)** that the question named. If you have to ask again about one of them, go on with the rest.
 5. **Open the sub-issues for what is still on `main`,** if there is something:
    - one for each merged part that is taken out. It follows all the usual steps for a sub-issue that builds a part, with its own [risk level](issues.md#risk-level)
    - one that [deletes the documents](#deleting-the-documents), if `intent.md` or `spec.md` is on `main`. It is [blocked by](issues.md#work-that-waits-for-other-work) the others, which may still need the documents
 
    Each one gets [a session of its own](issues.md#one-issue-in-each-session).
-6. **Close the parent issue last,** as not planned, when all its sub-issues are closed. Until then, it shows that something is left to do. First add a comment that says what was taken out and links to the pull requests. The yes in the comment from step 1 is enough, also in a new session. Tick a criterion only if a person [confirmed it](issues.md#ticking-the-acceptance-criteria).
+6. **Do what the person decided about other work** that waited for a cancelled issue. If they decided nothing, write a comment on it that links to the one from step 1, because the closed issue no longer shows that something is missing.
+7. **Close the parent issue last,** as not planned, when all its sub-issues are closed. Until then, it shows that something is left to do. The session that finishes the last sub-issue does this after its [clean-up](merging.md#cleaning-up). First add a comment that says what was taken out and links to the pull requests. The yes in the comment from step 1 is enough. Tick a criterion only if a person [confirmed it](issues.md#ticking-the-acceptance-criteria).
 
-Work without a parent issue skips steps 3, 5 and 6. Close its issue as not planned after step 2.
+**Work without a parent issue** has only one issue. Close it as not planned in step 3, without another comment, and skip steps 5 and 7.
 
 GitHub counts a sub-issue that was closed as not planned as completed, so a cancelled parent can show 100%. Only the comments say what happened.
 
@@ -93,20 +97,20 @@ The links in the parent issue then change to the [last versions of the files](pu
 
 This is for a branch that is not merged, after a yes that names it. For a merged one, follow [Cleaning up](merging.md#cleaning-up).
 
-1. **Wait until no other session works in the worktree.** The person has to say so. That a session looks idle is not enough.
-2. **Compare the branch with the question.** Its last commit, here and on GitHub, must be the one that the question named, and no file may be new:
+1. **Check that no other session works in the worktree.** The person has to have said so.
+2. **Compare the branch with the question.** Its last commit, here and on GitHub, must be the one that the question named, and no file may be new. A branch can also be in only one of the two places:
 
    ```bash
-   git fetch origin
-   git rev-parse feat/42-reset-password-link origin/feat/42-reset-password-link
+   git fetch --prune origin
+   git branch -a -v --no-abbrev --list '*/42-*'
    git -C .claude/worktrees/42-reset-password-link status --short --ignored
    ```
 
    If anything is there that the question did not name, delete nothing of this branch and ask again.
-3. **Commit the files that are not committed,** if the question named some. Git then removes the worktree without `--force`, which you never use. Do not push this commit.
+3. **Commit the files that are not committed,** if the question named some, with a [`wip:`](commits.md#unfinished-work) subject. Git then removes the worktree without `--force`, which you never use. Do not push this commit.
 4. **Remove what was made for this issue outside the worktree,** such as a database, if you know that it was made only for this issue. Otherwise ask.
 5. **Leave the worktree** if you are in it. In Claude Code, call the `ExitWorktree` tool with `keep`.
-6. **Remove all three** from the main checkout. Leave out the last command if the branch is not on GitHub:
+6. **Remove all three** from the main checkout. Leave out a command if there is no worktree, or if the branch is not here or not on GitHub:
 
    ```bash
    git worktree remove .claude/worktrees/42-reset-password-link
@@ -114,14 +118,23 @@ This is for a branch that is not merged, after a yes that names it. For a merged
    git push origin --delete feat/42-reset-password-link
    ```
 
+## One dropped part
+
+The person drops one part of large work, and the others go on. The question and the steps are the same, with these differences:
+
+- They cover only the sub-issue of that part, its branch and its worktree. The comment goes on that sub-issue. The parent issue stays open.
+- If the part is already merged, ask whether to keep it or to take it out. Taking it out is a new sub-issue.
+- The documents stay. Correct `spec.md`, and `intent.md` if it names the part, in the pull request of a sub-issue that goes on.
+- Name in the same question what changes in these files and in the acceptance criteria of the parent issue, because both can [need a yes](handoffs.md#going-back-to-an-earlier-stage).
+
 ## Special cases
 
-- **`intent.md` is not merged yet.** Nothing is on `main`, so there is no sub-issue for the documents. Close the parent issue straight after its sub-issue.
+- **`intent.md` is not merged yet.** Nothing is on `main`, so there is no sub-issue for the documents. Close the parent issue as soon as the branch is removed.
 - **Only `intent.md` is merged.** The sub-issue for the documents deletes that one file. The outcome that nobody built does not move.
 - **Medium and small work.** Its documents are only on its branch and go with it.
 - **Nothing was started.** Comment, and close the issue as not planned after a yes.
 - **A [prototype](prototypes.md#special-cases) showed that the idea cannot work.** The comment also holds the question and the result of the prototype.
-- **The person wants the work after all.** Open a new issue that links to the old one, and do not reopen the old one. The branch of a closed pull request can be restored on the page of that pull request.
+- **The person wants the work after all.** Open a new issue that links to the old one, and do not reopen the old one. It gets a branch from `main` and documents of its own, and can take what is useful from the old ones. The branch of a closed pull request can be restored on the page of that pull request. If the old parent issue is still open, ask whether to finish clearing up first.
 - **A vulnerability that is fixed in private.** This file does not apply. The maintainer decides about the [advisory](vulnerability-reports.md#recording-it-in-a-draft-advisory).
 
 **Why:** agents tend to [follow a document that is out of date](../docs/research/documents/requirements-after-a-merge.md), so the documents of cancelled work cannot stay on `main`. They get a sub-issue of their own, because each issue then still has one pull request that does what the issue says. The cost is one more issue and one more session. A person decides about each merged part, because code that nobody uses can do harm much later, while some of it is useful by itself. The projects that we looked at did both. There is one question, because people tend to approve without reading when they are asked often. The cost is that a long question can hide a point, so each branch and what is lost with it is named. The reason goes in a comment, because GitHub does not show why a parent with cancelled sub-issues looks complete. We found no study on work that was cancelled halfway, so these rules are guesses that the trial project will test. See [work-tracking/cancelled-work.md](../docs/research/work-tracking/cancelled-work.md).
