@@ -18,7 +18,6 @@ unfixable = [
 # These files do not start with a heading, because of how they are used
 ".github/ISSUE_TEMPLATE/*.md" = ["MD041"]
 ".github/pull_request_template.md" = ["MD041"]
-"CLAUDE.md" = ["MD041"]
 
 [MD076]
 # A list item that holds a code block needs blank lines around it
