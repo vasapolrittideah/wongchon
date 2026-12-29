@@ -6,7 +6,7 @@ For [issue #181](https://github.com/vasapolrittideah/wongchon/issues/181). The o
 
 **The question:** what happens when the maintainer merges a fix on the page of an advisory in a repository with our settings and our ruleset on `main`, and what does the commit on `main` then contain?
 
-It goes beyond the [limits for prototypes](../../../conventions/prototypes.md#the-limits), because it uses GitHub, an outside service, and changes the settings of a repository. The repository is [wongchon-ruleset-test](https://github.com/vasapolrittideah/wongchon-ruleset-test), which we made for the [test of the ruleset](../../research/repository-settings/rulesets-force-pushes-merge-methods-and-api.md#what-we-observed) and which already has our ruleset. The test needs a yes first.
+It goes beyond the [limits for prototypes](../../../conventions/prototypes.md#the-limits), because it uses GitHub, an outside service, and changes the settings of a repository. The repository is [wongchon-ruleset-test](https://github.com/vasapolrittideah/wongchon-ruleset-test), which we made for the [test of the ruleset](../../research/repository-settings/rulesets-force-pushes-merge-methods-and-api.md#what-we-observed) and which already has our ruleset. @vasapolrittideah said yes to this test on 2026-12-29: setting the merge and squash settings to ours, two made-up draft advisories with private forks, and the admin role on the bypass list for a short time. The maintainer presses the merge button.
 
 What we know without it, on 2026-12-29:
 
