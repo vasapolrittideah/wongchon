@@ -72,4 +72,4 @@ How processes settle a stack is in [documents/tech-stack-and-structure-proposals
 
 ## Used by
 
-- [conventions/work-documents.md](../../../conventions/work-documents.md): the rules for the proposal in a new project
+- [conventions/tech-stack.md](../../../conventions/tech-stack.md): how a project proposes its tech stack and code structure

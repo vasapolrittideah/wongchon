@@ -81,4 +81,4 @@ How agents choose a technology by themselves, and what a later change costs, is 
 
 ## Used by
 
-- [conventions/work-documents.md](../../../conventions/work-documents.md): the rules for the proposal in a new project
+- [conventions/tech-stack.md](../../../conventions/tech-stack.md): how a project proposes its tech stack and code structure
