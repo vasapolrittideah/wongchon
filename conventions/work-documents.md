@@ -160,7 +160,7 @@ Before you delete `spec.md` or `intent.md`, go through it point by point and mov
 | A choice that the agent filled in and that a person may want to change | [Tradeoffs](pull-requests.md#description) in the pull request |
 | A risk that remains after the merge | [Risks](pull-requests.md#description) in the pull request |
 | The problem, the outcome, and the people and systems that it affects | The short summary in the parent issue, which [links to the last version](pull-requests.md#link-to-specmd) of `intent.md` |
-| Work that is not done | A new issue |
+| Work that is not done | A new issue. None for work that a person [cancelled](cancelled-work.md) |
 
 In large work, most of this moves in the pull request that builds each part. The last one checks that nothing is left.
 

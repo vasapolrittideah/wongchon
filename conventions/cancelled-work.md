@@ -126,7 +126,7 @@ The person drops one part of large work, and the others go on. The question and 
 
 - They cover only the sub-issue of that part, its branch and its worktree. The comment that records the yes goes on that sub-issue. The parent issue stays open.
 - If the part is already merged, ask whether to keep it or to take it out. Taking it out is a new sub-issue.
-- The documents stay on `main`, but `spec.md`, and `intent.md` if it names the part, have to be corrected. Name in the same question what changes in them and in the acceptance criteria of the parent issue, because both can [need a yes](handoffs.md#going-back-to-an-earlier-stage).
+- The documents stay on `main`, but `spec.md`, and `intent.md` if it names the part, have to be corrected. Name in the same question what changes in them and in the acceptance criteria of the parent issue, because both can [need a yes](handoffs.md#going-back-to-an-earlier-stage). The comment holds these changes too.
 - After the yes, correct the criteria in the parent issue at once.
 - One sub-issue corrects the documents in its pull request: the one that takes the part out, or otherwise the next one that builds something. Write the correction and the yes to it in the description of that sub-issue. If only the one that deletes the documents is left, nobody corrects them, and its description links to the comment.
 - When the documents are deleted at the end, what they say about the dropped part [does not move](#deleting-the-documents) and gets no new issue.
