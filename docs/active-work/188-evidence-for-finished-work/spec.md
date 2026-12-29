@@ -6,8 +6,7 @@ For [issue #188](https://github.com/vasapolrittideah/wongchon/issues/188). The r
 
 The person settles these one topic at a time, in this order.
 
-1. **How an agent compares a screen with its design,** what applies without a design, and which differences matter. The evidence is in [comparing-screens-with-designs.md](../../research/agents/comparing-screens-with-designs.md).
-2. **What the agent shows and where,** such as a screenshot. Not researched yet.
+1. **What the agent shows and where,** such as a screenshot. Not researched yet.
 
 ## What a person decided
 
@@ -18,5 +17,13 @@ The person settles these one topic at a time, in this order.
 - **What an agent does when it cannot start the product or use all of the path (2026-12-29).** It checks what it can, and writes `NOT TESTED` with where it stopped and what was missing. A stand-in for an outside service is allowed if the line says so, and what needs the real service stays `NOT TESTED`. If a person can give what is missing, such as a permission or a secret, it asks first, as the existing rules say. It never uses production or real data instead.
 - **Whether each project has instructions of its own for starting and using its product (2026-12-29).** Chosen: one rule for every project, and notes in the project's `COMMANDS.md` only when they are needed. An agent writes them the first time it has to find out something that the files of the project do not say, such as a database that has to run first. They hold the command that starts the product, what has to be there first, how to see that it is ready, how to use it with test data, and how to stop it, without a secret. Only what was tried and worked is written down. If a note leads an agent wrong, the agent corrects it in the same pull request. Not chosen: only the general rule, because each session would have to find out the same things again, and a skill in every project from the start, because it is a burden for a project that starts with one command. Whether setup writes a skill stays with Step 4.5 of the roadmap.
 - **Whether `/verify` has a place in the steps of an agent (2026-12-29).** Chosen: no. The agent follows the rule on using the product, and a person can start `/verify` at any time. `/verify` can save what worked as a project skill named `verify`, which Claude is then told to run before each commit. An agent moves what worked to `COMMANDS.md` instead and does not commit that skill, until Step 4.5 of the roadmap decides about skills in a project. Not chosen: asking the person to start it for High work, because the work would wait without evidence that this helps, and a project skill named `verify`, because it runs before nearly every commit and belongs to Step 4.5.
+- **How an agent compares a screen with its design (2026-12-29).** Chosen: it looks at pictures and reads values. It compares a screenshot with the design for missing parts, text and layout. If the design gives values, it reads the colours, sizes, spacing and fonts from the running screen and compares them. Not chosen: only looking, because models miss most small differences, and a comparison of every pixel, because a design and a real screen almost never match and it needs a tool.
+  - **Has to be fixed:** a missing or extra part, wrong text, a wrong layout, and a value that differs from the design.
+  - **Acceptable:** a small difference that comes from the computer or the browser, and a value of the project's design system that conflicts with the design, which the agent names.
+  - **Any other difference that is kept on purpose** goes under Tradeoffs, and the person decides.
+  - **States and sizes:** those that the design shows and those that the change affects.
+  - **The result** names the design and what was compared. "It looks the same" does not count.
+  - **Without a design,** the agent compares with a similar screen of the project, which it names, with the design system, and with the criteria in the issue. If there is nothing to compare with, such as for the first screen of a project, it asks the person how the screen should look before it builds it.
+  - **The number of rounds is not fixed,** because the rule on when an agent stops trying already covers it.
 
-The evidence for these choices is in [evidence-that-a-change-works.md](../../research/agents/evidence-that-a-change-works.md).
+The evidence for these choices is in [evidence-that-a-change-works.md](../../research/agents/evidence-that-a-change-works.md) and [comparing-screens-with-designs.md](../../research/agents/comparing-screens-with-designs.md).
