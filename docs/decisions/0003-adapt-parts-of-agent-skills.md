@@ -63,6 +63,17 @@ These are the conflicts that we found, with the most harmful first. The order is
 
 Wongchon does not take this skill, but reuses its ideas. The skill settles where the quality bar lives and which numbers it starts with. Steps 4.3 and 4.5 of the [roadmap](../../ROADMAP.md) decide that for Wongchon. The skill does not say whether its numbers were measured or guessed, as [principle 6](../principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess) asks. The parts worth reusing are in [agents/quality-bar.md](../research/agents/quality-bar.md).
 
+### Ideas for the intent and the spec
+
+@vasapolrittideah decided on these on 2026-12-29, in [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162). [conventions/work-documents.md](../../conventions/work-documents.md#what-they-contain) holds the rules.
+
+| Skill | Idea | Choice | What Wongchon does, and why |
+|---|---|---|---|
+| `spec-driven-development` | Criteria that can be tested | Take | They are the acceptance criteria in the issue, and someone can check each requirement in `spec.md` |
+| `spec-driven-development` | What must not change | Take | It is one of the four kinds of requirements |
+| `interview-me` | A summary of the intent that the person confirms | Change | `intent.md` is the summary, and the merge confirms it, so there is no further approval |
+| `idea-refine` | A list of what will not be done | Take | It is under Out of scope in the issue or in `intent.md`, with the reason for each item |
+
 ### Adopters who also install agent-skills
 
 Wongchon neither needs nor supports agent-skills. An adopter may install it, but gets the conflicts above. Wongchon's rules apply where the two disagree, but we cannot promise that a model follows them. The guide for adopters, which Phase 7 of the roadmap writes, will name the conflicts.
