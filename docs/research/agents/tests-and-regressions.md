@@ -26,3 +26,4 @@ Read on 2026-12-27 by a research subagent. The author agent checked the numbers 
 ## Used by
 
 - The choice on tests in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md)
+- The advice on writing tests first in [conventions/tests.md](../../../conventions/tests.md#tests-for-the-criteria)
