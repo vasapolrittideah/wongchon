@@ -76,4 +76,4 @@ Read on 2026-12-29. Research subagents found the pages, and the agent that wrote
 
 ## Used by
 
-- [Issue #168](https://github.com/vasapolrittideah/wongchon/issues/168), on the commands that an agent must ask about
+- [Risky commands](../../../conventions/risky-commands.md)
