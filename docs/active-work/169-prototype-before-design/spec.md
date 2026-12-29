@@ -48,7 +48,7 @@ If the result ends the work, the result goes in the issue, because there will be
 - **A short script that needs nothing from the project** and is finished in the same session may be in a temporary folder outside the repository. The section in `spec.md` then holds the script itself in place of the link.
 - **A vulnerability that is fixed in private:** the prototype is never committed, not even in the private fork, because its commits could become public. It is in a temporary copy of the project outside the repository, and can be lost. The section goes in the comment that holds the spec, with the important lines of the code in place of the link.
 - **The code of a prototype is pushed as a `wip:` commit,** because it does not have to pass `mise run check`, which runs before every other push.
-- **If the result ends the work,** the comment on the issue holds the important lines of the code and no link, because no pull request keeps the commit.
+- **If the result ends the work,** the comment on the issue holds the important lines of the code and no link, because no pull request keeps the commit. The agent asks in one question whether to close the issue and to delete the branch.
 - **No decision record.** The choices are not hard to reverse, because a later pull request can change the text. ADR-0001 gets the answer in the row that left the question open.
 
 ## Requirements
