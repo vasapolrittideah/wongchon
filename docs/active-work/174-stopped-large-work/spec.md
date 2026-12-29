@@ -1,29 +1,18 @@
 # Spec: what happens to the documents, issues and branches of cancelled work
 
+Accepted by @vasapolrittideah on 2026-12-29, together with `plan.md`.
+
 For [issue #174](https://github.com/vasapolrittideah/wongchon/issues/174). The evidence is in [work-tracking/cancelled-work.md](../../research/work-tracking/cancelled-work.md).
 
-## To confirm
+## What a person decided
 
-**1. What happens to the parts that are already merged?** Cancelled large work can leave merged parts on `main`, such as a table that no page uses.
+@vasapolrittideah settled all three choices on 2026-12-29.
 
-- Evidence: Kubernetes removed all code of an enhancement that it withdrew halfway. Rust kept what was useful by itself. Unused code can do harm years later, as at Knight Capital. We found no study on features that were cancelled halfway.
-- If the choice is wrong: unused code stays and later work builds on it, or something useful is taken out.
-- Options: (a) the person decides for each part, and the agent proposes to keep only what is useful without the rest. (b) Everything stays. (c) Everything is taken out.
-- Proposal: (a).
+**What happens to the parts that are already merged?** The person decides for each part, and the agent proposes to keep only what is useful without the rest. Kubernetes removed all code of an enhancement that it withdrew halfway, while Rust kept what was useful by itself. Not chosen: everything stays, and everything is taken out.
 
-**2. In which pull request are `intent.md` and `spec.md` deleted?** The parent issue has no pull request of its own, and the sub-issue that would have deleted the folder will never be built.
+**In which pull request are `intent.md` and `spec.md` deleted?** In that of a new sub-issue of the parent, only for clearing up. Each issue still has one pull request that does what the issue says. The cost is one more issue. Not chosen: an open sub-issue that gets new content, and a pull request for the parent issue as an exception.
 
-- Evidence: agents tend to follow a document that is out of date, so the files cannot stay on `main`. This is about our own rules, and no outside source settles it.
-- If the choice is wrong: the files stay on `main` longer than needed, or an issue ends up with a pull request that does something else than it says.
-- Options: (a) a new sub-issue of the parent, only for clearing up, with a pull request of its own. (b) An open sub-issue gets new content. (c) The parent issue gets a pull request, as an exception.
-- Proposal: (a). Each issue still has one pull request that does what the issue says. The cost is one more issue.
-
-**3. Does one yes cover the whole cancellation?** `AGENTS.md` asks for a yes before closing an issue without doing the work and before deleting work that is not merged.
-
-- Evidence: the rule for a prototype that ends the work already asks for both in one question. People tend to approve without reading when they are asked often.
-- If the choice is wrong: a person overlooks something in a long question, and work is lost, or answers many small questions.
-- Options: (a) one question that names every issue, merged part, branch and worktree. The yes covers only what it names. (b) One question for the issues and one for each branch.
-- Proposal: (a). The merge of the pull request that clears up still needs its own yes.
+**Does one yes cover the whole cancellation?** Yes. One question names every issue, merged part, branch and worktree, and what is lost for good. The yes covers only what the question names. The merge of each pull request still needs its own yes. Not chosen: one question for the issues and one for each branch.
 
 ## What the agent filled in
 
