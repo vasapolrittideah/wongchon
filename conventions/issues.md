@@ -118,6 +118,7 @@ The risk level says how much harm a change could do if it is wrong. It decides [
 Who sets it:
 
 - The agent proposes the level on the line after the work size, with the reason: `Risk: high, because a revert does not bring back the deleted data.` In work with sub-issues, each sub-issue has this line instead of the parent. A change without an issue, such as an update from a bot, has its level only in the [decision brief](pull-requests.md#the-decision-brief), and no plan to approve. For a vulnerability that is fixed in private, it goes in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
+- For small work with the level High, the line after it records the [yes to the approach](work-documents.md#recording-a-yes).
 - A person can change it. An agent can propose a lower level later, but only a person can agree to it.
 - The [reviewing agent](pull-requests.md#the-agents-review) rates the finished change again. If the two differ, the higher level counts until a person decides.
 - If the risk turns out higher during the work, the agent corrects the issue and tells the person. If it becomes High before the build is finished, the agent stops and waits for a [yes to the plan](../AGENTS.md#when-to-ask) for the rest. If only the review finds that it is High, the brief says that nobody approved a plan, and the person decides at the merge.

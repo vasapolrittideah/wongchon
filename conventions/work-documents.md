@@ -11,7 +11,7 @@ Keep all documents of one piece of work in one folder, `docs/active-work/<issue-
 | `intent.md` | What is wanted and why | Merged into `main` | In the last sub-issue |
 | `spec.md` of large work | Requirements and design | Merged into `main`, because every sub-issue needs it | In the last sub-issue |
 | `spec.md` of medium work | Requirements and design | Only on the work branch | Before the pull request is ready for review |
-| `plan.md` | Only what will be done, in which order, and which tests prove it | Only on the work branch | Before the pull request is ready for review |
+| `plan.md` | Only what will be done, in which order, and what proves it | Only on the work branch | Before the pull request is ready for review |
 
 `plan.md` never holds a requirement, a design choice or a reason that is not also in `spec.md`, `intent.md` or the issue. It links to them instead, so nothing is lost when it is deleted.
 
@@ -29,9 +29,7 @@ Keep all documents of one piece of work in one folder, `docs/active-work/<issue-
 
 An acceptance criterion says what must be true when the work is done, such as "customers can set a new password from a link". A requirement in `spec.md` says exactly how it behaves, such as "a link works once and expires after one hour".
 
-There are no template files. The sections below have fixed names and a fixed order, for `intent.md` and `spec.md` alike. Leave out a section without content, without a note such as "None".
-
-**Until Step 4.2 of the [roadmap](../ROADMAP.md) is done, `plan.md` has no fixed format.** It must hold what the table above says, under any headings that fit.
+There are no template files. The sections below have fixed names and a fixed order. In `intent.md` and `spec.md`, leave out a section without content, without a note such as "None". `plan.md` always has both of its sections.
 
 ### `intent.md`
 
@@ -64,8 +62,39 @@ Medium and large work use the same sections:
 - **The first `spec.md` for code in a project** also proposes the [tech stack and the code structure](tech-stack.md). A later one proposes only the points that its work adds or changes.
 - **An open choice goes under To confirm** if [When to ask](../AGENTS.md#when-to-ask) leaves it to a person. This includes a choice about a risk. Settle the others yourself.
 - **When the person answers,** move the item to What a person decided and correct the requirements that it affects, in the same commit. The build starts only when nothing is left under To confirm.
-- **When the person accepts the spec of medium work,** write who accepted it and when in one line at the top of the file. For large work, the merge shows it.
-- **The order of the work and the list of tests** belong in `plan.md`.
+- **The order of the work and what proves it** belong in `plan.md`.
+
+### `plan.md`
+
+Medium work and a sub-issue of large work use the same format. Above the sections, link to `spec.md` and to the issue.
+
+| Section | Holds |
+|---|---|
+| Order | A numbered list of steps. Each one says what is done, to which files or parts, and which requirements of `spec.md` it meets |
+| Proof | For every requirement, what will prove it |
+
+- **There are no other sections.** Risks and the way to undo the work belong in `spec.md`. So does an interface that has to be fixed before the build, because the plan holds no code.
+- **Steps that all work has,** such as the review, need not be listed. They are in [agent-workflow.md](agent-workflow.md#the-steps).
+
+**A proof** is something that someone else can repeat and that gives a clear result. Behaviour of code is proven by a test. Without a test, these count:
+
+- a command with its expected result
+- a search for text that must be gone
+- a comparison with a named source
+- something that must be seen when it is opened
+
+"Read it again" does not count unless the plan says what is compared with what. If something cannot be proven, say so in the plan, with the reason. Two kinds of work need more:
+
+- **A settings file:** run the real tool on a case that must pass and on one that must be refused, such as a right and a wrong commit subject for a check on commit messages.
+- **A rule or instruction that agents follow, when its meaning changes:** a new agent also tries the new text on made-up cases. Write the cases and the expected answers in the plan before that agent starts, and show it neither the plan nor the answers. Try a part again if you correct it. This needs no kept set of evals.
+
+**A plan is ready** when someone who never saw the conversation could build from the repository, the issue, `spec.md` and `plan.md`. Check every plan yourself against these five points, before the build and before you ask for a yes. Correct what you find. The result is not written down, and no other agent has to read the plan.
+
+1. Every requirement that the pull request covers has a step and a proof. One that says what must stay the same needs only a proof.
+2. Every step leads back to a requirement, or is one that our rules ask for.
+3. No requirement, design choice or reason is written only in the plan.
+4. The files and commands that it names exist, or the plan says that it creates them.
+5. No question is open, and nothing needs the conversation to be understood.
 
 ## Writing them
 
@@ -80,6 +109,20 @@ The points where the agent waits for a person are in [AGENTS.md](../AGENTS.md#wh
 If the work size is medium and the risk level is High, write `plan.md` straight after `spec.md`, push both and ask for one yes to the two together.
 
 Put something new where it belongs at once, such as a requirement in `spec.md`, and not only in `plan.md`.
+
+### Recording a yes
+
+A new session [counts a yes](agent-workflow.md#continuing-unfinished-work) only if it finds it written down. Write one line that says who gave it and when, before the build starts. In a file, commit and push it.
+
+| What the person said yes to | Where the line goes |
+|---|---|
+| `intent.md`, and the `spec.md` of large work | Nowhere. The merge shows it |
+| The `spec.md` of medium work | The top of `spec.md`. If the risk level is High, the same line names `plan.md` too |
+| The `plan.md` of a sub-issue of large work | The top of `plan.md` |
+| The approach for small work | The issue, on the line after the [risk](issues.md#risk-level). The line also sums up the approach: `Plan: add the new role to the check in one place and test every role. Approved by @account-name on 2026-12-29.` |
+| The rest of the work, because the risk became High during the build | The top of `plan.md`, or the issue if there is no file |
+
+After a new yes, correct the line. For a vulnerability that is fixed in private, the line goes in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
 
 ### Departing from them
 
@@ -119,5 +162,7 @@ Then say in one bullet under [Verification](pull-requests.md#verification) where
 **Why:** after the work, tests say what a feature must do. A spec that stays on `main` goes out of date, and agents tend to follow it anyway. One folder for each piece of work keeps two large ones apart and can be deleted in one go. A folder that is still there after its work has ended shows that someone forgot to delete it. Its name starts with `active` to say that the work is not finished, and has no dot in front, because `ls`, patterns such as `docs/*` and ripgrep would then skip it. The cost is that no single document describes a whole feature.
 
 Each kind of content has one place because two copies can start to contradict each other, and contradictions did the most harm in a test with small functions. Three of the four kinds of requirements come from a study in which a spec that spelled out the behaviour cut failures by 47.2%, and a template with general sections by 8.7%. The first result was not significant after correcting for several tests. The fourth, existing behaviour that must not change, is an [idea from agent-skills](../docs/decisions/0003-adapt-parts-of-agent-skills.md#ideas-for-the-intent-and-the-spec). What a person has to decide has a section of its own, apart from what the agent filled in, so that the person finds it at once. Eight of 13 earlier specs in this repository had one section for such points, under five different names, and most of these held choices that the agent had already made. The rules describe the sections and there is no template, because the sections are then written in one place, and the description also works for a comment on an advisory. The cost is that an agent writes the headings itself each time. These are guesses that no study we found tests: the sections of `intent.md`, the fourth kind of requirement, the line for a kind that does not apply, the condition for Risks, and a description instead of a template. A person also has to read the issue beside the spec, and a spec can take longer to read. See [documents/intent-and-spec-formats.md](../docs/research/documents/intent-and-spec-formats.md) and [documents/what-helps-in-a-spec.md](../docs/research/documents/what-helps-in-a-spec.md).
+
+`plan.md` has two sections because the 15 earlier plans in this repository nearly all had these two parts, under several names. Risks stay in `spec.md`, so that they are in one place. The plan is ready when someone without the conversation could build from it, as Anthropic's playbook asks, but together with the issue and `spec.md`, because the plan does not repeat them. The author checks it, and not a new agent, because the evidence that a new agent finds more is weak, and a new agent reviews the finished change anyway. The cost is that a gap which the author does not see is found only in the build or the review. A new agent tries a changed rule because the context of the author hides gaps in the text. We have not measured how many tokens this takes, and one try does not show whether a rule makes other work worse. The yes is written at the top of the file because Git then shows which version it belongs to. These are guesses that no study we found tests: the two sections, the five points, and who checks. See [documents/plan-formats.md](../docs/research/documents/plan-formats.md) and [documents/what-helps-in-a-plan.md](../docs/research/documents/what-helps-in-a-plan.md).
 
 Where the documents live and when they are deleted is explained in [ADR-0001](../docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#where-each-document-lives).

@@ -20,9 +20,9 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Design, or Build if the work is small | [Read why the feature is as it is](#reading-before-a-change), before you design or change it | A feature that exists. For a new one, only follow the code around it | Agreement |
 | Design | [Propose the tech stack and the code structure](tech-stack.md) in `spec.md` | The first work that writes code in a project, and work that adds or changes one of the [six points](tech-stack.md#what-the-proposal-covers) | Agreement |
 | Design | Write [`intent.md` and `spec.md`](work-documents.md#writing-them), and wait for a yes | `intent.md`: large. `spec.md`: medium and large | Agreement |
-| Build | Write [`plan.md`](work-documents.md#writing-them) | Medium and large | Agreement |
+| Build | Write [`plan.md`](work-documents.md#planmd), and check that it is ready | Medium and large | Agreement |
 | Build | [Push the branch](work-documents.md#writing-them) with `plan.md` | Medium and large | Harm |
-| Build | Wait for a [yes to the plan](../AGENTS.md#when-to-ask) | Risk level High, whatever the size | Harm |
+| Build | Wait for a [yes to the plan](../AGENTS.md#when-to-ask), and [record it](work-documents.md#recording-a-yes) | Risk level High, whatever the size | Harm |
 | Build | [Test the current behaviour](#behaviour-that-no-test-covers) before you change the code | Behaviour that must stay the same and that no test covers | Evidence |
 | Build | Commit a [failing test](commits.md#a-failing-test-for-a-bug) before the fix | Bugs that a test can show | Evidence |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
@@ -156,7 +156,7 @@ Write a message in chat from which the person can decide without reading the ses
 
 Each time you stop while the work on the issue is not finished, do this before you end your turn. Waiting for a person's answer counts as stopping, because you cannot know whether that person comes back to the same session. Waiting for a subagent or a command that starts you again by itself does not. This is for the agent that is responsible for the issue. A subagent reports to that agent instead, and commits or pushes only if it was told to.
 
-1. Put what a person has decided where it belongs, if it is not there yet: in `intent.md` while you write that file, otherwise in `spec.md`, or in the issue if the work has no `spec.md`.
+1. Put what a person has decided where it belongs, if it is not there yet: in `intent.md` while you write that file, otherwise in `spec.md`, or in the issue if the work has no `spec.md`. A yes has [a place of its own](work-documents.md#recording-a-yes).
 2. Commit the work with a [progress note](commits.md#unfinished-work). This includes a `spec.md` or `plan.md` that waits for a yes.
 3. Push the branch. This needs no draft pull request. If the name of the branch has no issue number, as in some [cloud sessions](cloud-sessions.md#pull-requests), add the name to the description of the issue, above the closing line.
 
@@ -185,9 +185,9 @@ When a person asks you to go on with an issue, the status `In progress` does not
    ```
 
 3. Treat a note as a claim. Compare it with the files and with `git status`, and run the checks that it names again before you rely on them.
-4. Count a yes from a person only if `intent.md`, `spec.md`, the issue or the pull request records it. Otherwise ask that person.
+4. Count a yes from a person only if `intent.md`, `spec.md`, `plan.md`, the issue or the pull request [records it](work-documents.md#recording-a-yes). A progress note is not enough. Otherwise ask that person.
 
-For a vulnerability that is fixed in private, the [comments on the advisory](vulnerability-reports.md#work-size-risk-and-documents) take the place of the issue, `spec.md` and `plan.md` in these steps. Find the branch in the private fork.
+For a vulnerability that is fixed in private, the [comments on the advisory](vulnerability-reports.md#work-size-risk-and-documents) take the place of the issue, `spec.md` and `plan.md` in these steps, and a yes in a progress note there counts. Find the branch in the private fork.
 
 ## Lasting lessons
 
