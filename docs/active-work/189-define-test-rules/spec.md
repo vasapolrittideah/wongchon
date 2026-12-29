@@ -4,6 +4,13 @@ For [issue #189](https://github.com/vasapolrittideah/wongchon/issues/189). The w
 
 This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-29.
 
+## To confirm
+
+1. **Does a criterion that an agent cannot check before the merge stop the merge?** Found in the trial of the rules, after the yes above.
+   - **Evidence:** requirements 5 and 7 let an agent leave such a criterion `NOT TESTED`, because a person has to judge it or because it needs an outside system. `conventions/issues.md` lets an agent tick only what it checked, and `conventions/merging.md` allows an open box only for what can be checked after the merge. Read word by word, the criterion could then never be ticked and would stop the merge.
+   - **If the choice is wrong:** work cannot be merged under its own rules, or a criterion that nobody looked at passes without being seen.
+   - **Proposal:** the box stays open, and the line under Verification says why. The person sees it in the decision brief and accepts it by deciding to merge.
+
 ## What a person decided
 
 1. **Who decides that a criterion gets no automated test, and what takes its place?** Decided by @vasapolrittideah on 2026-12-29.
@@ -62,12 +69,12 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 **A test that is itself wrong**
 
 14. If the wanted behaviour is the same and an existing test is wrong, the agent may correct the test without asking only if a source other than the code and the test says what the right result is, such as an acceptance criterion, `spec.md` or official documentation. An old issue is no source, because a test counts more than an old issue. Without such a source, it asks a person first. A wrong test that has nothing to do with the change belongs to an issue of its own.
-15. The correction gets a commit of its own, apart from changes to the code. The agent breaks the behaviour for a moment to see that the corrected test fails, and undoes this before the commit. If a test fails in the commit between the correction and the change to the code, the two are pushed together.
-16. A test that passes and fails on the same code is repaired at its cause, without a source if the expected result stays. Skipping it, a longer time limit and more retries weaken it, so requirement 13 applies.
+15. The correction gets a commit of its own, apart from changes to the code. The agent breaks the behaviour for a moment to see that the corrected test fails, and undoes this before the commit. If a test fails in the commit between the correction and the change to the code, the two are pushed together. If the code is still wrong too, the corrected test already fails, and no break is needed.
+16. A test that passes and fails on the same code is repaired at its cause. As long as every check and limit stays, this needs no source, no commit of its own and no line in the pull request. Skipping it, a longer time limit and more retries weaken it, so requirement 13 applies.
 
 **What the pull request says, and who checks**
 
-17. Tradeoffs names each existing test whose expected result changed, or that was weakened, corrected or deleted, with the reason: the new behaviour, the source, or the yes of the person. It also names code that only fits a test, if a person said yes to it. One line can cover several tests with the same reason. Tests that are merged with every check kept need no line.
+17. Tradeoffs names each existing test that was weakened or corrected, or that was changed or deleted because the wanted behaviour changed, with the reason: the new behaviour, the source, or who said yes and when. It also names code that only fits a test, if a person said yes to it. One line can cover several tests with the same reason. Tests that are merged with every check kept need no line.
 18. `AGENTS.md` names weakening a test, correcting one without a source, and leaving out one that is only hard to write among the things to ask first.
 19. `REVIEW.md` has the reviewing agent check by reading that each criterion about behaviour has a test, one of the three reasons or the yes of a person, that the expected result fits the words of the criterion and not only the code, that the test would fail if the behaviour broke, and that no test was changed in one of the ways of requirement 17 without the pull request saying so, with the yes of a person where one is needed.
 20. The reviewing agent finds the test for each criterion by itself, and says at the end of its review which test it compared with which criterion. The author writes no table.
@@ -93,6 +100,7 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 | `conventions/evidence.md`, `conventions/commits.md` | A link to the new file |
 | `conventions/handoffs.md` | The row on a wrong test says today that no person is asked, which would contradict requirement 14 |
 | `docs/principles.md`, ADR-0001 | A link to the rules |
+| `conventions/work-documents.md` | A row that says where a yes about a test is recorded |
 | `GLOSSARY.md` | The new term |
 | `ROADMAP.md` | The note on tests for Step 4.3 goes, and the row of the step names the new file. The part of the note on `/code-review` and security reviews stays for issue #192 |
 | `docs/research/agents/` | "Used by" in the three files on tests |

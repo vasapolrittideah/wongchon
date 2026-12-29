@@ -127,6 +127,7 @@ A new session [counts a yes](agent-workflow.md#continuing-unfinished-work) only 
 | A prototype beyond the [limits](prototypes.md#the-limits) | `spec.md`, under the question of that prototype, before its code is written |
 | The approach for small work | The issue, on the line after the [risk](issues.md#risk-level). The line also sums up the approach: `Plan: add the new role to the check in one place and test every role. Approved by @account-name on 2026-12-29.` |
 | The rest of the work, because the risk became High during the build | The top of `plan.md`, or the issue if there is no file. This covers the Risks added to `spec.md` too |
+| [Weakening a test](tests.md#weakening-a-test), correcting one without a source, or leaving out one that is only hard to write | `spec.md`, or the issue if there is no such file. The pull request then [names it too](tests.md#what-the-pull-request-says) |
 | [Cancelling work](cancelled-work.md#after-the-yes) | A comment on the parent issue, or on the issue if it has no parent. For [one dropped part](cancelled-work.md#one-dropped-part), on its sub-issue |
 | A [difference](#departing-from-them) from a merged `spec.md`, found in a sub-issue | The top of the `plan.md` of that sub-issue |
 

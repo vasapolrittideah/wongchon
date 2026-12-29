@@ -21,7 +21,7 @@ This applies when the change adds or changes behaviour of a product, or touches 
 1. Every criterion about the behaviour of a feature has a test, or a line under Verification that names one of the [three reasons](conventions/tests.md#when-no-automated-test-can-check-it) for having none, or the yes of a person.
 2. The expected result fits the words of the criterion, and not only what the code does.
 3. The test would fail if that behaviour broke.
-4. Every existing test that was weakened, corrected or deleted, or that now expects another result, is [named under Tradeoffs](conventions/tests.md#what-the-pull-request-says) with a reason that the rules accept. A weakened test needs the yes of a person. So does code that only fits a test.
+4. Every existing test that was weakened or corrected, or that was changed or deleted because the wanted behaviour changed, is [named under Tradeoffs](conventions/tests.md#what-the-pull-request-says) with a reason that the rules accept. A weakened test needs the yes of a person. So does code that only fits a test.
 
 At the end of the review, say which test you compared with which criterion.
 

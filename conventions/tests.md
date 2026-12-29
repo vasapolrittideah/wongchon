@@ -26,7 +26,7 @@ Then:
 2. Check the rest as [evidence.md](evidence.md) says. What only a person can judge stays `NOT TESTED`. Say what the person has to look at, because the [decision brief](pull-requests.md#the-decision-brief) shows them that line before the merge.
 3. Name the criterion and the reason in its line under [Verification](pull-requests.md#verification).
 
-If a test would only be hard, slow or expensive to write, write it, or ask a person before you leave it out. After a yes, the line under Verification names the criterion and that yes.
+If a test would only be hard, slow or expensive to write, write it, or ask a person before you leave it out. After a yes, the line under Verification names the criterion, who said yes and when.
 
 ## Weakening a test
 
@@ -43,7 +43,7 @@ If a test would only be hard, slow or expensive to write, write it, or ask a per
 
 The table gives examples. For anything else, the sentence above it decides.
 
-**Weaken a test only after a yes from a person.** Code that only fits the test, such as a fixed result for the values that the test uses, counts in the same way.
+**Weaken a test only after a yes from a person,** and [record it](work-documents.md#recording-a-yes). Code that only fits the test, such as a fixed result for the values that the test uses, counts in the same way.
 
 An existing test may change without a yes in three cases:
 
@@ -57,16 +57,16 @@ A test is wrong if the wanted behaviour is the same, but the test expects someth
 
 **Correct the test without asking only if a source other than the code and the test says what the right result is,** such as an acceptance criterion, `spec.md` or official documentation. That the code gives another result is no source, and neither is [an old issue](agent-workflow.md#reading-before-a-change). Without a source, ask a person first.
 
-1. Correct the test. Then break the behaviour for a moment, see that the corrected test fails, and undo the break.
+1. Correct the test. Then break the behaviour for a moment, see that the corrected test fails, and undo the break. If the code is still wrong too, the corrected test already fails, and you need no break.
 2. Commit the correction by itself, apart from changes to the code. If a test then fails in the commit between the two, say so in its body, and push them together.
 
 A wrong test that has nothing to do with your change belongs in [an issue of its own](issues.md#one-issue-in-each-session).
 
-**A test that sometimes passes and sometimes fails on the same code** is wrong too. Repair the cause. This needs no source as long as the expected result stays. To skip it, to give it more time or to repeat it until it passes would weaken it.
+**A test that sometimes passes and sometimes fails on the same code** is wrong too. Repair the cause. As long as every check and limit stays, this needs no source, no commit of its own and no line in the pull request. To skip it, to give it more time or to repeat it until it passes would weaken it.
 
 ## What the pull request says
 
-Name under [Tradeoffs](pull-requests.md#description) each existing test whose expected result changed, or that you weakened, corrected or deleted. Give the reason: the new behaviour, the source, or the yes of the person. If a person said yes to code that only fits a test, name that here too. One line can cover several tests with the same reason. Other changes to tests need no line, such as a merge that keeps every check.
+Name under [Tradeoffs](pull-requests.md#description) each existing test that you weakened or corrected, or that you changed or deleted because the wanted behaviour changed. Give the reason: the new behaviour, the source, or who said yes and when. If a person said yes to code that only fits a test, name that here too. One line can cover several tests with the same reason. Other changes to tests need no line, such as a merge that keeps every check.
 
 What the reviewing agent compares is in [REVIEW.md](../REVIEW.md#tests).
 
