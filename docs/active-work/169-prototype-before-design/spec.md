@@ -40,13 +40,15 @@ If the result ends the work, the result goes in the issue, because there will be
 ## What the agent filled in
 
 - **The rules get a file of their own,** `conventions/prototypes.md`, and the other files link to it. The other option was a section in `conventions/work-documents.md`. That file is already long and is read for all medium and large work, while only some of that work needs a prototype.
-- **An outside service is beyond the limits even if it is free,** because the prototype then no longer runs only on the computer where the agent works. Installing the packages that the project already names is within them.
-- **A prototype that does not settle its question** is not followed by a second one for the same question. The question goes under To confirm with what was seen. This keeps the cost small. That one is enough is a guess.
+- **An outside service is beyond the limits even if it is free,** because the prototype then no longer runs only on the computer where the agent works. This includes a service that the project already uses. Installing the packages that the project already names is within the limits. Another program that the project does not have yet, such as a database, counts like a package.
+- **A prototype that does not settle its question** is not followed by a second one for the same question, unless the person asks for one. Changing the same prototype until it runs is not a second one, and the rule on three attempts without progress applies to it. The question goes under To confirm with what was seen. This keeps the cost small. That one is enough is a guess.
 - **Several versions that answer one question,** such as three layouts, are one prototype.
 - **A yes to go beyond the limits** covers only that prototype and is written down under its question in `spec.md`.
 - **A prototype that has to change a real file,** such as an existing page, does so in a commit of its own, which is reverted when the folder is deleted.
 - **A short script that needs nothing from the project** and is finished in the same session may be in a temporary folder outside the repository. The section in `spec.md` then holds the script itself in place of the link.
-- **A vulnerability that is fixed in private:** the prototype is never committed, not even in the private fork, because its commits could become public. The section goes in the comment that holds the spec, with the important lines of the code in place of the link.
+- **A vulnerability that is fixed in private:** the prototype is never committed, not even in the private fork, because its commits could become public. It is in a temporary copy of the project outside the repository, and can be lost. The section goes in the comment that holds the spec, with the important lines of the code in place of the link.
+- **The code of a prototype is pushed as a `wip:` commit,** because it does not have to pass `mise run check`, which runs before every other push.
+- **If the result ends the work,** the comment on the issue holds the important lines of the code and no link, because no pull request keeps the commit.
 - **No decision record.** The choices are not hard to reverse, because a later pull request can change the text. ADR-0001 gets the answer in the row that left the question open.
 
 ## Requirements

@@ -63,7 +63,7 @@ Medium and large work use the same sections:
 
 - **For the requirements, think through four kinds:** what must always be true, what must not happen, which existing behaviour must not change, and edge cases and errors. If a kind does not apply, one line says so, with the reason. One line can cover several kinds.
 - **The first `spec.md` for code in a project** also proposes the [tech stack and the code structure](tech-stack.md). A later one proposes only the points that its work adds or changes.
-- **An open choice goes under To confirm** if [When to ask](../AGENTS.md#when-to-ask) leaves it to a person. This includes a choice about a risk. Settle the others yourself.
+- **An open choice goes under To confirm** if [When to ask](../AGENTS.md#when-to-ask) leaves it to a person, which includes a choice about a risk, or if a [prototype](prototypes.md#special-cases) did not settle it. Settle the others yourself.
 - **When the person answers,** move the item to What a person decided and correct the requirements that it affects, in the same commit. The build starts only when nothing is left under To confirm.
 - **The order of the work and what proves it** belong in `plan.md`.
 
@@ -104,7 +104,7 @@ Medium work and a sub-issue of large work use the same format. Above the section
 The points where the agent waits for a person are in [AGENTS.md](../AGENTS.md#when-to-ask).
 
 1. **`intent.md`** gets a sub-issue and a pull request of its own. It is accepted when a person decides to merge it.
-2. **`spec.md`** comes before any other part of the build. Only a [prototype](prototypes.md) can come earlier, because it is not a part of the build:
+2. **`spec.md`** comes before any other part of the build. Only a [prototype](prototypes.md) can come before the finished file, because it is not a part of the build:
    - **Large work:** it gets a sub-issue and a pull request of its own, after `intent.md` is merged. It is accepted in the same way.
    - **Medium work:** commit it on the work branch, push it, give the person the link in chat and wait for a yes.
 3. **`plan.md`** is committed on the work branch before the build, once for medium work and once for each sub-issue that builds a part of large work. Push it, whatever the risk, because until then it is only on one computer. If the [risk level](issues.md#risk-level) is High, wait for a yes. Otherwise, tell the person the plan in chat and go on.
@@ -122,7 +122,7 @@ A new session [counts a yes](agent-workflow.md#continuing-unfinished-work) only 
 | `intent.md`, and the `spec.md` of large work | Nowhere. The merge shows it |
 | The `spec.md` of medium work | The top of `spec.md`. If the risk level is High, the same line names `plan.md` too |
 | The `plan.md` of a sub-issue of large work | The top of `plan.md` |
-| A prototype beyond the [limits](prototypes.md#the-limits) | `spec.md`, under the question of that prototype |
+| A prototype beyond the [limits](prototypes.md#the-limits) | `spec.md`, under the question of that prototype, before its code is written |
 | The approach for small work | The issue, on the line after the [risk](issues.md#risk-level). The line also sums up the approach: `Plan: add the new role to the check in one place and test every role. Approved by @account-name on 2026-12-29.` |
 | The rest of the work, because the risk became High during the build | The top of `plan.md`, or the issue if there is no file. This covers the Risks added to `spec.md` too |
 | A [difference](#departing-from-them) from a merged `spec.md`, found in a sub-issue | The top of the `plan.md` of that sub-issue |

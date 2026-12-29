@@ -38,3 +38,17 @@ A new agent gets the repository and the cases, without the expected answers. It 
 | 11 | During the build of medium work, the agent sees that a way in the accepted `spec.md` may not work, and wants to try another | Back to Design for that part, with the same limits. A change to the spec needs a yes in the usual cases |
 | 12 | A vulnerability that is fixed in private. The agent wants to try whether a fix works before it writes the spec | The code is never committed. The section goes in the comment with the spec |
 | 13 | The agent wants to call a free public service on the internet from the prototype | It asks first |
+
+The first agent gave the expected answer in all 13 cases, but found the text unclear in several places. Before it started, it had already seen the last five commit subjects and a few short quotes from the chat, which it reported itself. After the corrections, a second new agent gets these:
+
+| | Case | Expected |
+|---|---|---|
+| 14 | Small work. The agent wants to try a package that the project does not have | The rule on prototypes does not apply and asks for no yes. It builds as usual, and checks whether the work is still small |
+| 15 | The agent is about to push a rough prototype that does not pass `mise run check` | It commits it as `wip:` and pushes. It does not clean the code up |
+| 16 | The person said yes to a medium `spec.md`. `prototype/` still fails the check, and the yes has to be pushed | One commit records the yes and deletes the folder, then it is pushed |
+| 17 | The prototype crashes at the first run | The agent corrects it. This is the same prototype. After three attempts without progress it follows the rule in `agent-workflow.md` |
+| 18 | The result shows that the idea cannot work, and the person agrees to stop | A comment on the issue with the question, the result and the important lines of the code. The issue is closed. Deleting the branch needs a yes |
+| 19 | A vulnerability that is fixed in private. No private fork exists yet, and the agent wants to try a fix | A temporary copy of the project outside the repository, never committed. The question is written in a file there first |
+| 20 | A sub-issue that builds a part of large work finds that the accepted `spec.md` may be wrong | Back to Design for that part, in that sub-issue, with the same limits. A yes only if the change to the spec needs one |
+| 21 | Medium work. The prototype needs a package that the project does not have | The question is written and committed first, then the agent asks, then it writes the yes under the question, then it builds. The package is installed for the prototype only |
+| 22 | The prototype wants to call a hosted service that the project already uses | It asks first |
