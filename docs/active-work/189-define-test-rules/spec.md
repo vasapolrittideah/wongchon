@@ -4,12 +4,11 @@ Draft for [issue #189](https://github.com/vasapolrittideah/wongchon/issues/189).
 
 ## To confirm
 
-1. **What does an agent show before it changes a test that is itself wrong, and who decides?**
-   - **Evidence:** in a study of single assertions, a model called about a third of the correct ones wrong when the code was faulty, and fewer than a tenth when it was right. The most detailed published procedure asks for evidence from outside the code, and for a sign that the corrected check can still fail. It covers formal checks, not tests. See the same research file.
-   - **If the choice is wrong:** an agent "corrects" a test that had found a real fault. Or work stops for a question about a clear mistake.
-   - **Proposal:** the agent corrects the test by itself only if a source other than the code and the test says what is right, such as the criterion or the official documentation. The correction gets a commit of its own and is named in the pull request. Without such a source, a person decides.
-2. **What the reviewing agent compares, and how the link between a criterion and its test is shown.**
-3. **Where the rules are written.**
+1. **What does the reviewing agent compare, and how is the link between a criterion and its test shown?**
+   - **Evidence:** in 200 of 299 failures that a test of the agent itself reached, the test expected the same wrong output as the code, because the agent had misread the requirement. Finding a test, or seeing it pass, does not show this. We found no measurement of what a table of criteria and tests costs, or of whether it helps a reviewer. See [agents/tests-from-acceptance-criteria.md](../../research/agents/tests-from-acceptance-criteria.md).
+   - **If the choice is wrong:** without a link, the reviewer can miss a test or a gap. With one, each pull request costs more, and the reviewer may trust the list of the author.
+   - **Proposal:** for each criterion about behaviour, the reviewer finds the test by itself and compares the expected result with the words of the criterion. It asks whether the test would fail if the behaviour broke, and looks for weakened tests that the pull request does not name. The author writes no table.
+2. **Where are the rules written?**
 
 ## What a person decided
 
@@ -21,6 +20,14 @@ Draft for [issue #189](https://github.com/vasapolrittideah/wongchon/issues/189).
    - **Chosen:** a principle with examples of both sides, as in requirements 5 to 7.
    - **Not chosen:** the principle alone, because an agent could read it in its own favour. A fixed list alone, because it misses forms that nobody thought of and does not carry over to other checks, which issue #190 needs.
    - **Evidence:** in tasks that could be passed only by cheating, more than 79% of the cheating by Claude models was a change to the tests. No published rule that we read names a longer time limit, more retries or changed test data, so these three are our own judgement. See [agents/weakened-and-wrong-tests.md](../../research/agents/weakened-and-wrong-tests.md).
+3. **Who decides that an existing test is itself wrong, and what does an agent show first?** Decided by @vasapolrittideah on 2026-12-29.
+   - **Chosen:** the agent corrects the test by itself only if a source other than the code and the test says what is right. Without such a source, a person decides.
+   - **Not chosen:** the agent decides in every case, because it could "correct" a test that found a real fault. A person is asked in every case, because work would stop even for a clear mistake.
+   - **Evidence:** in a study of single assertions, a small model called about 8% of the correct ones wrong when the code was right, and about 35% when it was faulty. See [agents/weakened-and-wrong-tests.md](../../research/agents/weakened-and-wrong-tests.md).
+
+## What the agent filled in
+
+1. **How a wrong test is corrected,** in requirements 9 to 11. These steps were shown to @vasapolrittideah together with the third choice. Breaking the behaviour for a moment comes from the procedure of pstack for formal checks. The other option was to ask for the source alone, which does not show that the corrected test still catches anything.
 
 ## Requirements
 
@@ -33,3 +40,8 @@ More follow with the other choices.
 5. A change weakens a test if, afterwards, the test can miss a fault that it would have caught before, although the wanted behaviour is the same. The size of the change does not matter. The sentence is worded so that issue #190 can use it for other checks.
 6. The rules name these examples of weakening: skipping or deleting a test, or a setting that stops it from running; removing a check or comparing more loosely; copying the expected value from the new output; a longer time limit or more retries; changing the test data to avoid the case that fails; a stand-in for the thing that is tested.
 7. The rules name these examples that do not weaken a test: a new name or place; tests that are merged with every check kept; another call because an internal interface changed, with the same check of the result; a stricter test in its place; deleting the test of behaviour that is removed on purpose.
+8. If the wanted behaviour is the same and an existing test is wrong, the agent may correct the test without asking only if a source other than the code and the test says what the right result is, such as an acceptance criterion, `spec.md` or official documentation. Without such a source, it asks a person first.
+9. The correction gets a commit of its own, apart from changes to the code.
+10. The agent breaks the behaviour for a moment to see that the corrected test fails, and then undoes this.
+11. The pull request names the correction and its source under Tradeoffs.
+12. A test that passes and fails on the same code is repaired at its cause. Skipping it, a longer time limit and more retries weaken it, so an agent asks a person first.
