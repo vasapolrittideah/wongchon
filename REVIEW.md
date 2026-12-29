@@ -26,7 +26,7 @@ When the same kind of problem comes back, the author agent proposes a check that
 
 ### Finding out whether a problem has come back
 
-When the [agent's review](conventions/pull-requests.md#the-agents-review) has ended, the author agent searches the earlier review comments, once for each kind of problem that the review found and that was real. Without such a problem, there is no search.
+When the [agent's review](conventions/pull-requests.md#the-agents-review) has ended, after its last round, the author agent searches the earlier review comments, once for each kind of problem that the review found and that was real. Without such a problem, there is no search.
 
 1. **Search for a word that names the kind of problem,** not this one case. For a research file that does not list a rule under "Used by", that is `used by`, not the name of the file. The first command reads the comments on lines, the second those on the main page:
 
@@ -35,9 +35,9 @@ When the [agent's review](conventions/pull-requests.md#the-agents-review) has en
    gh api --paginate 'repos/{owner}/{repo}/issues/comments?per_page=100' --jq '.[] | select(.body | split("\n")[0] | test("^(issue|question|suggestion) .*used by"; "i")) | .html_url + " " + (.body | split("\n")[0])'
    ```
 
-2. **Look for a case in an earlier pull request.** Two problems are of the same kind if one check or one rule would have caught both.
-3. **If there is one,** read the replies to the newest case, and search the issues for a check or a rule against it. If the person did not want one, or an issue already covers it, stop here.
-4. **Otherwise propose the check or the rule,** with links to the cases. Do this beside the [decision brief](conventions/pull-requests.md#the-decision-brief) and not in it, because the merge does not wait for the answer.
+2. **Look for a case in an earlier pull request.** Two problems are of the same kind if one check or one rule would have caught both. If there is none, stop here.
+3. **Read the replies to every case that you found,** and search the issues for a check or a rule against it. Leave out a case that was not real. Stop here if no case is left, if a reply says that a person did not want a check or a rule, or if an issue already covers it.
+4. **Propose the check or the rule,** with links to the cases, in the same message as the [decision brief](conventions/pull-requests.md#the-decision-brief) but not in it. The merge does not wait for the answer, so this is a small question that [can go together](AGENTS.md#when-to-ask) with the one about the merge.
 5. **If the person says no,** write that in a reply to the finding of this pull request, with `Requested by` in the [closing lines](#closing-lines).
 
 **Why:** each issue gets a new session, so an agent does not know what earlier reviews found. Before this search, reviews in this repository found the same kind of problem in six pull requests, and nobody proposed a check. A second case is enough, as in the advice of Anthropic and pstack, but no study that we found tests that number. The cost is a search of a few seconds for each kind, and that it misses the same problem in other words. See [agents/recurring-mistakes.md](docs/research/agents/recurring-mistakes.md).

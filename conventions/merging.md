@@ -20,16 +20,15 @@ GitHub enforces only a part of this list, with the [ruleset on `main`](repositor
 
 An agent that meets such a failure does this:
 
-1. **Show that `main` fails too.** Run the check on the latest `main` in a temporary worktree, and compare the failures. Run this in the worktree of your branch:
+1. **Show that `main` fails too.** Run the check on the latest `main` in a temporary worktree, and compare the failures. If the check needs a file that Git ignores, [provide it](branches.md#files-that-git-ignores) there too, because a failure that comes only from a missing file is not the same failure. Run this in the worktree of your branch:
 
    ```bash
    git fetch origin main
    git worktree add --detach ../42-main origin/main
+   # Provide the ignored files that the check needs in ../42-main
    mise -C ../42-main run --continue-on-error check
    git worktree remove ../42-main
    ```
-
-   If the check needs a file that Git ignores, [provide it](branches.md#files-that-git-ignores) in the temporary worktree too. A failure because such a file is missing is not the same failure.
 
    Go on with these steps only if you see the same failure there. If `main` passes and your branch does not contain the latest `main`, [update the branch](branches.md#updating-from-main) and run the check again, because the failure may already be fixed.
 2. **Find the issue for it, or open one.** One issue covers everything that makes the check fail on `main`, because a fix for only a part could not be merged. One failure can hide another, so add any that shows up later to the same issue. Open the issue even if the fix is [only a typo or a broken link](issues.md#when-an-issue-is-required), so that other work can wait for it.
@@ -103,7 +102,7 @@ After either kind of merge, the agent removes the [worktree](branches.md#one-wor
    ```
 
    Git refuses to remove a worktree that has changed or new files. Ask then, and never use `--force`. `git branch -d` refuses because Git does not recognise a squashed branch as merged.
-5. Delete the remote branch if it is still there.
+5. Delete the remote branch if it is still there, and remove what you [made for this issue outside the worktree](branches.md#files-that-git-ignores), such as a database.
 6. Check any acceptance criterion that was [left for after the merge](issues.md#ticking-the-acceptance-criteria).
 
 Do not update `main` in the main checkout, because a person or another session may be using that folder. Tell the person in chat to run `git pull --ff-only` there when it is on `main`. A new session that starts in that folder reads `AGENTS.md` from it, so it follows the old rules until then.

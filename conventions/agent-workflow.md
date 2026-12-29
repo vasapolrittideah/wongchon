@@ -30,8 +30,8 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
 | Build | [Correct `spec.md` or `plan.md`](work-documents.md#departing-from-them) in the same commit as work that departs from it | Medium and large | Agreement |
 | Build | Let [only one agent at a time](#working-with-subagents) change files | All | Harm |
-| Build | [Ask before you copy an ignored file](branches.md#files-that-git-ignores) that gives access to production | Work that needs a file that Git ignores | Harm |
-| Build | Stop and tell the person when the [work size](issues.md#work-size) or the [risk level](issues.md#risk-level) turns out higher | All | Harm |
+| Build | [Ask before you copy an ignored file](branches.md#files-that-git-ignores) that gives access to production, or if you cannot tell | Work that needs a file that Git ignores | Harm |
+| Build | Correct the issue and tell the person when the [work size](issues.md#work-size) or the [risk level](issues.md#risk-level) turns out higher, and stop where the linked rule says so | All | Harm |
 | Build | [Prove that a failure is old](#a-failure-that-was-there-before) before you say so | All | Evidence |
 | Build | [Fix `main` first](merging.md#when-mise-run-check-fails-on-main), in an issue of its own, when `mise run check` fails there too | All | Harm |
 | Build | [Scan for secrets](secrets.md) before you push a cherry-pick, a revert, a rebase or a `git am` | All | Harm |

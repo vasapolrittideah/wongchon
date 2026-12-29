@@ -23,7 +23,7 @@ Judge a command by what it reaches when it runs, not by its name. Look at its op
 | Running tests while `DATABASE_URL` points to staging with data about real people | The same tests on a database made for tests, once you have checked the host |
 | `docker volume prune --all`, which can remove the volumes of other projects | Removing one volume that you created for this issue, by its name |
 | `git reset --hard` where a person has changes that are not committed | The same command in your own worktree, when it throws away only your own changes |
-| `git clean -fdx` where there is a `.env`, because `-x` also deletes ignored files | Deleting a folder that a command can make again, such as `node_modules` |
+| `git clean -fdx` where there is a `.env` that is not an unchanged copy, because `-x` also deletes ignored files | Deleting a folder that a command can make again, such as `node_modules` |
 | Publishing a package, or sending email to real addresses | Building the package, or sending email to a local test mailbox |
 | Reading the customer table, a secret, or logs with data about people in production | Opening the public website, or listing which services run |
 
