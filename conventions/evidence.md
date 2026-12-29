@@ -12,12 +12,12 @@ These never count:
 
 - **Code that only compiles,** or passes a check of its types.
 - **A result from before the last change that could affect it.** Check again, also after a fix during the review.
-- **A statement without what was done and seen,** such as "everything works". This covers your own statements and the report of a subagent.
+- **A statement without what was done and seen,** such as "everything works". This covers your own statements and the report of a subagent. A subagent's report that does say both counts like a result that you saw.
 
 | What changed | Evidence |
 |---|---|
-| Code | A test that covers the behaviour, and [use of the product](#using-the-product) where the next section asks for it |
-| Documents | A comparison with a source that you name, such as the code or the official documentation. Run each command that the text tells the reader to run, or write `NOT TESTED` for one that you cannot or [may not](risky-commands.md) run |
+| Code that could behave differently | A test that covers the behaviour, and [use of the product](#using-the-product) where the next section asks for it |
+| Documents, and comments in code | A comparison with a source that you name, such as the code, the official documentation or the text that a person approved. Run each command that the text tells the reader to run, or write `NOT TESTED` for one that you cannot or [may not](risky-commands.md) run |
 | Settings | The real tool, run on a case that must pass and on one that must be refused, as for a [proof](work-documents.md#planmd) |
 | Rules and instructions that agents follow | The same as for documents. If their meaning changes in work that has a `plan.md`, also the trial by a new agent that a [proof](work-documents.md#planmd) asks for |
 
@@ -36,13 +36,13 @@ The product is what a user or another system uses: a page, a command, an API or 
 
 If you cannot start the product, or cannot use the whole path:
 
-1. If a person can give you what is missing, such as a permission or a test key, [ask first](agent-workflow.md#when-a-problem-does-not-give-way).
-2. If it stays missing, check what you can. You may use a stand-in for an outside service, such as a local mailbox. Name it in the line.
+1. If a person can give you what is missing, such as a permission or a test key, [ask](agent-workflow.md#when-a-problem-does-not-give-way) before you write `NOT TESTED` for it.
+2. Check what you can, also while you wait. You may use a stand-in for an outside service, such as a local mailbox. Name it in the line.
 3. Write `NOT TESTED` for the rest, with where you stopped and what was missing. What needs the real service stays `NOT TESTED`, even if the stand-in worked. The person then decides at the [merge](merging.md#before-merging).
 
 ### Notes on starting the product
 
-If you had to find out something about starting or using the product that no file of the project says, such as a database that has to run first, write it down in the same pull request. Put it in `COMMANDS.md`, under the heading "Using the product":
+If you had to find out something about starting or using the product that no file of the project says, such as a database that has to run first, write it down in the same pull request. Put it in `COMMANDS.md`, under the heading "Using the product". Add the heading if it is not there yet:
 
 - the command that starts the product, and what has to be there first
 - how to see that it is ready
@@ -51,11 +51,11 @@ If you had to find out something about starting or using the product that no fil
 
 Write only what you tried and saw working, and never a secret. If a note leads you wrong, correct it in the same pull request. A product that starts in a way that the project already describes needs no notes.
 
-`/verify` can save what worked as a project skill in `.claude/skills/verify/`. Move the content to `COMMANDS.md` and do not commit that skill, because Claude would then be told to run it before almost every commit.
+`/verify` can save what worked as a project skill in `.claude/skills/verify/`. If that file appears during your work, move what is useful to `COMMANDS.md` and delete the file. Do not commit it, because Claude would then be told to run it before almost every commit.
 
 ## Screens
 
-This applies when the change affects what people see on a screen.
+This applies when the change affects what people see on a screen. If the screen exists already, take a picture of it before you change it, because you have to [show both](#what-to-show). If you forgot, run the version from `main` in a temporary worktree.
 
 **With a design,** open the design and compare the running screen with it in two ways:
 
@@ -66,23 +66,23 @@ Cover the states and sizes that the design shows and those that the change affec
 
 | Difference | What to do |
 |---|---|
-| A missing or extra part, wrong text, a wrong layout, or a value that differs from the design | Fix it |
+| A missing or extra part, wrong text, a wrong layout, or a value that differs from the design, unless the next row applies | Fix it |
 | The project's design system has another value than the design | Keep the value of the design system, and name the difference under Verification |
 | A small difference that comes from the computer or the browser, such as smoother letters | Accept it |
 | Any other difference that you keep on purpose | Name it under [Tradeoffs](pull-requests.md#description), with the reason. The person decides |
 
-**Without a design,** compare the screen with a similar one in the project, with the project's design system if it has one, and with the criteria in the issue. If there is nothing to compare with, such as for the first screen of a project, ask the person how it should look before you build it.
+**Without a design,** compare the screen with a similar one in the project, with the project's design system if it has one, and with the criteria in the issue. If there is nothing to compare with, such as for the first screen of a project, ask the person how it should look before you build it. Then compare the finished screen with the answer.
 
 In the line under Verification, name the design or the screen that you compared with, and what you compared. "It looks the same" does not count.
 
 ## What to show
 
-Write the evidence under [Verification](pull-requests.md#verification). Give the command or the action, and the part of the result that decides. Do not paste a whole log.
+Write the evidence under [Verification](pull-requests.md#verification). Give the command or the action, and the part of the result that decides. Do not paste a whole log. What CI shows, such as passing tests, needs no line, except a test that took the place of using the product.
 
 **When a change affects what people see on a screen, also attach pictures** to the description of the pull request: one from after the change, and one from before if the screen existed. A picture does not replace the line, because it does not show that something was saved.
 
-1. **Look at every picture before you upload it.** It must show no secret and no data about real people. Everyone can open a picture in a public repository, and removing the link may not delete the file.
-2. Attach it with `gh`. If the text already names the file, as in `![The empty list](./after.png)`, `gh` puts the uploaded picture there:
+1. **Look at every picture before you upload it.** It must show no secret and no data about real people. If it does, take a new one with test data instead of covering a part. Everyone can open a picture in a public repository, and removing the link may not delete the file.
+2. Attach it with `gh pr create` or `gh pr edit`. If the text already names the file, as in `![The empty list](./after.png)`, `gh` puts the uploaded picture there:
 
    ```bash
    gh pr edit 57 --body-file pr.md --attach ./before.png --attach ./after.png
@@ -98,4 +98,4 @@ Notes are written only when they are needed and only after something worked, bec
 
 A screen is compared in two ways because models that only look miss much: in one test with pairs of pictures, the best model found 40.7% of the changes. That reading values finds more is our conclusion from separate studies. Pictures are attached only for screens, because they help a person to judge how something looks, and each one can show private data.
 
-The cost is one more file to read for each issue, and the tokens for using the product, which we have not measured. The table, the limit to the affected paths and the list of differences are our own design, and the trial project will test them. See [agents/evidence-that-a-change-works.md](../docs/research/agents/evidence-that-a-change-works.md), [agents/comparing-screens-with-designs.md](../docs/research/agents/comparing-screens-with-designs.md) and [pull-requests/evidence-and-pictures.md](../docs/research/pull-requests/evidence-and-pictures.md).
+The cost is one more file to read for each issue, and the tokens for using the product, which we have not measured. Small work that changes a rule for agents needs no trial by a new agent, because one trial took about [71,000 to 105,000 tokens](../docs/research/documents/what-helps-in-a-plan.md#what-we-observed). The table, the limit to the affected paths and the list of differences are our own design, and the trial project will test them. See [agents/evidence-that-a-change-works.md](../docs/research/agents/evidence-that-a-change-works.md), [agents/comparing-screens-with-designs.md](../docs/research/agents/comparing-screens-with-designs.md) and [pull-requests/evidence-and-pictures.md](../docs/research/pull-requests/evidence-and-pictures.md).
