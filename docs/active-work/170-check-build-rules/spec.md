@@ -4,12 +4,7 @@ Draft for [issue #170](https://github.com/vasapolrittideah/wongchon/issues/170).
 
 ## To confirm
 
-1. **Files that Git ignores in a new worktree.** The evidence is in [ignored-files-in-worktrees.md](../../research/version-control/ignored-files-in-worktrees.md). If the choice is wrong, an agent stops for a file that it could have provided, or uses a database or a credential that it should not. Proposal: the agent provides what the work needs by itself, in this order:
-   - Run the command that makes the file, such as `mise run setup` for packages or a copy of an example file.
-   - Otherwise copy the file from the main checkout, without showing what is in it, and never link to it.
-   - Ask if the file is not there, or if it gives access to production.
-   - Not chosen: asking every time, which stops work that is safe, and `.worktreeinclude`, which the documentation describes only for worktrees that Claude Code creates.
-2. **How an agent finds out that a kind of problem has come back.** The evidence is in [recurring-mistakes.md](../../research/agents/recurring-mistakes.md). Reviews in this repository found the same kind of problem in six pull requests, and nobody proposed a check. If the choice is wrong, mistakes keep coming back or each issue costs tokens for nothing. Proposal: when the agent's review has ended, the author agent searches the earlier review comments once for each kind of problem that was real, with one command that filters by a word. It proposes a check when it finds an earlier case.
+1. **How an agent finds out that a kind of problem has come back.** The evidence is in [recurring-mistakes.md](../../research/agents/recurring-mistakes.md). Reviews in this repository found the same kind of problem in six pull requests, and nobody proposed a check. If the choice is wrong, mistakes keep coming back or each issue costs tokens for nothing. Proposal: when the agent's review has ended, the author agent searches the earlier review comments once for each kind of problem that was real, with one command that filters by a word. It proposes a check when it finds an earlier case.
    - Not chosen: a search on a schedule, which someone has to start and remember, and no change, because the rule did not work in the six cases.
 
 ## What a person decided
@@ -17,6 +12,7 @@ Draft for [issue #170](https://github.com/vasapolrittideah/wongchon/issues/170).
 | Question | Chosen | Not chosen | Who and when |
 |---|---|---|---|
 | How much of the way of working does Build fix? The [table of steps](../../../conventions/agent-workflow.md#the-steps) has 11 rows that name Build, and the exception that each gives fits it | Keep every step, and add to the table the five steps that the rules already require and that it leaves out (gaps 1 to 5 below). There is no new step | Dropping `plan.md` for medium work that is not High. Leaving the table as it is | @vasapolrittideah in chat, 2026-12-29 |
+| What does an agent do when the work needs a file that Git ignores? The evidence is in [ignored-files-in-worktrees.md](../../research/version-control/ignored-files-in-worktrees.md) | It provides the file itself: with the command that makes it, otherwise with a copy from the main checkout, without showing what is in it and never as a link. It asks if the file is not there or gives access to production. The rule also warns that worktrees share databases, ports and Docker volumes, so the agent checks the target as for any risky command. In the clean-up, it deletes a copy that is still the same as the original without asking | Asking every time. `.worktreeinclude`, which the documentation describes only for worktrees that Claude Code creates | @vasapolrittideah in chat, 2026-12-29 |
 
 ## What the comparison found
 
