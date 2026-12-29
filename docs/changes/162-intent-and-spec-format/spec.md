@@ -14,6 +14,7 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 | Where do options that were not chosen, and risks, go? | [Options beside each decision, and a section for risks when a condition applies](#options-that-were-not-chosen-and-risks) | A section for each in every spec. Neither in `spec.md`, only in chat or in the pull request | 2026-12-29 |
 | Which sections does `intent.md` have? | [Those of the playbook and Out of scope](#the-sections-of-intentmd), some always and some only with content | The five sections of the playbook as they are. Six lines, as in the skill `interview-me` | 2026-12-29 |
 | Which ideas from agent-skills does Wongchon take? | [Three are taken and one is changed](#ideas-from-agent-skills) | – | 2026-12-29 |
+| Are there template files? | No, only [a description in the rules](#a-description-without-template-files) | A template file for each document. A sample outline in `conventions/work-documents.md`, after the description | 2026-12-29 |
 
 ## Requirements
 
@@ -110,3 +111,12 @@ These rules apply to it:
 | What must not change | Taken | It is one of the four kinds of requirements |
 | A summary of the intent that the person confirms | Changed | `intent.md` is the summary, and the merge confirms it. There is no further approval |
 | A list of what will not be done | Taken | It is under Out of scope in the issue or in `intent.md`, and each item has its reason |
+
+### A description without template files
+
+`conventions/work-documents.md` describes the sections, and there are no template files. These rules apply to both documents:
+
+- **The names and the order of the sections are fixed.** In `spec.md` the order is: To confirm, What a person decided, What the agent filled in, Requirements, Design, Risks. In `intent.md` it is the order of the [table above](#the-sections-of-intentmd).
+- **A section without content is left out,** without a note such as "None". The exception is the line for a kind of requirement that [does not apply](#the-sections-of-specmd).
+
+**Why:** the sections are written in one place, and the description also works for a comment on an advisory. Fixed names let a person find the same thing in the same place, and a check could read them later. Four of the earlier specs in this repository had [nearly the same sections](../../research/documents/intent-and-spec-formats.md#what-we-observed) without a template. Published formats do both, and we found no study that compares them. The cost is that an agent writes the headings itself each time. Steps 4.5 and 5.3 of the roadmap can still add a template or a skill for adopters.
