@@ -153,7 +153,7 @@ On the same day, we read the comments and commits of the 16 pull requests from 1
 
 On 2026-12-29, we looked at two kinds of problem that reviews in this repository had found several times.
 
-*Another file still says what was true before the change.* We took seven such statements from the reviews of pull requests 101, 165, 184 and 185, and searched the commits from before they were found. For pull requests 101, 165 and 184, that was the commit on `main` that the work started from. For 185, it was [278514b](https://github.com/vasapolrittideah/wongchon/commit/278514b7bdd50972075133b64ea04f3c448cfbab), the last one before the first review. We searched for links to the section that had changed, or for the old wording, with `git grep -n -I -i -E`. The counts include the commit ID that starts each line of the results:
+*Another file still says what was true before the change.* We took seven such statements from the reviews of pull requests 101, 165, 184 and 185, and searched the commits from before they were found. For pull requests 101, 165 and 184, that was the commit on `main` that the work started from. For 185, it was [278514b](https://github.com/vasapolrittideah/wongchon/commit/278514b7bdd50972075133b64ea04f3c448cfbab), the last one before the first review. We searched for links to the section that had changed, or for the old wording, with `git grep -n -I -i -E`. The counts include the commit ID that starts each line of the results, shortened to 7 or 8 characters. With the full ID, they are higher:
 
 | Pull request | Searches | Statements found | Characters in the results |
 |---|---|---|---|
