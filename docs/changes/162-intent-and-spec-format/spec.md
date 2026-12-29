@@ -16,6 +16,7 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 | Which ideas from agent-skills does Wongchon take? | [Three are taken and one is changed](#ideas-from-agent-skills) | – |
 | Are there template files? | No, only [a description in the rules](#a-description-without-template-files) | A template file for each document. A sample outline in `conventions/work-documents.md`, after the description |
 | Where do the files live? | In [`docs/active-work/`](#location), with one folder for each piece of work | Keeping the name `docs/changes/`. `docs/.active-work/`, `docs/work/`, `docs/in-progress/`, `docs/specs/`, `docs/wip/` or `docs/tasks/`. A folder at the root, such as `intent/` in the playbook. No files, only issues or comments |
+| How are other temporary documents named? | [With `active` too](#location), like `docs/active-work/` | – |
 
 ## What the agent filled in
 
@@ -107,9 +108,11 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 22. The documents of one piece of work are in one folder, `docs/active-work/<issue-number>-<short-description>/`. For large work, the number is that of the parent issue.
 23. No rule names `docs/changes/` any more. A link to an old file by its commit ID keeps the old path, because it would break otherwise.
 
+24. If another kind of temporary document is added to `docs/` later, the name of its folder starts with `active-`, or the name of the file if it has no folder. Temporary means that it is deleted when the work that it belongs to is done. Files inside such a folder, such as `spec.md`, keep their names.
+
 ### Ideas from agent-skills
 
-24. The four ideas are handled like this:
+25. The four ideas are handled like this:
 
     | Idea | Choice | Reason |
     |---|---|---|
@@ -120,9 +123,9 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 
 ### What must not change
 
-25. These rules keep their meaning: which size of work gets which document, who accepts each document and when, which document is merged into `main`, when it is deleted, and when a departure from it needs a new yes.
-26. `plan.md` still has no fixed format until Step 4.2 of the roadmap.
-27. Nothing about how a new project proposes its tech stack changes. That is [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163).
+26. These rules keep their meaning: which size of work gets which document, who accepts each document and when, which document is merged into `main`, when it is deleted, and when a departure from it needs a new yes.
+27. `plan.md` still has no fixed format until Step 4.2 of the roadmap.
+28. Nothing about how a new project proposes its tech stack changes. That is [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163).
 
 ## Design
 
@@ -136,7 +139,7 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 | `conventions/handoffs.md` | The proof for Design → Build names To confirm |
 | `conventions/issues.md` | What an issue holds when the work has a `spec.md` or an `intent.md`, by a link, and the reason for each item out of scope |
 | `.github/ISSUE_TEMPLATE/` | The comments under Context and Out of scope in both templates |
-| `AGENTS.md` | The new folder |
+| `AGENTS.md` | The new folder, and the rule for naming temporary documents, under Documents |
 | `GLOSSARY.md` | The entries for Intent and Spec link to the sections |
 | `docs/decisions/` | In ADR-0001, the rows that leave the format, and the place for risks and options, to later steps. In ADR-0003, the folder |
 | `docs/research/documents/` | The two new files, with Used by pointing to the rules |
@@ -148,7 +151,7 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 - **Behaviour spelled out:** in a study with 72 people, a template with general sections cut failures by 8.7%, and a spec that had to spell out the behaviour by 47.2%, although the second result was not significant after correcting for several tests. In a pilot, specs in the form Given, When, Then passed 6.8% fewer tests than plain sentences.
 - **Concerns in one place:** eight of the 13 earlier specs in this repository [had a section for this, under five names](../../research/documents/intent-and-spec-formats.md#what-we-observed). In a study with 16 developers, plans that showed assumptions with their evidence made people feel better able to judge them. Models that are asked what is ambiguous also flag clear text, so requirement 10 limits what reaches the person.
 - **Out of scope in `intent.md`:** the sample of the playbook has no place for it, but nearly every other format has one.
-- **`docs/active-work/`:** `changes` can be read as a record of what has already changed. `active work` says that the work is not finished, and fits the name `work-documents.md` and the term work size. It also comes first in `docs/` when the names are sorted. With a dot in front, `ls`, patterns such as `docs/*` and ripgrep left the folder out when we tried them on 2026-12-29, so an agent could overlook it.
+- **`docs/active-work/`:** `changes` can be read as a record of what has already changed. `active work` says that the work is not finished, and fits the name `work-documents.md` and the term work size. It also comes first in `docs/` when the names are sorted. With a dot in front, `ls`, patterns such as `docs/*` and ripgrep left the folder out when we tried them on 2026-12-29, so an agent could overlook it. Using the same word for every temporary document shows from the name alone that it has to be deleted.
 - **Guesses:** no study that we found tests the line for a kind that does not apply, the condition for Risks, the sections of `intent.md`, a description against a template, or the name of the folder.
 
 ## Risks
