@@ -4,10 +4,6 @@
 
 For [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163), which holds the problem, the acceptance criteria and what is out of scope. The evidence is in [documents/tech-stack-and-structure-proposals.md](../../research/documents/tech-stack-and-structure-proposals.md) and [agents/technology-choices-and-later-changes.md](../../research/agents/technology-choices-and-later-changes.md).
 
-## To confirm
-
-1. **How long does other work wait if the first work is large?** Requirement 3 says "while that work is open". A test of the rules on 2026-12-29 showed that this can mean until the whole parent issue is closed. The agent proposes: only until the sub-issue that sets up the project is merged, because the stack and the folders are on `main` from then on. If this is wrong, other work can start on a base that the rest of the large work still changes. With the longer wait, a project can do nothing else for as long as its first large work takes.
-
 ## What a person decided
 
 @vasapolrittideah decided all of these on 2026-12-29.
@@ -20,6 +16,7 @@ For [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163), which
 | What must the agent know before it proposes a stack? | Four points about the project (requirements 4 and 5). The person raised this | Only the issue of the first work, because it does not describe the project as a whole |
 | How is the proposal approved? | The person first settles each large choice, then says yes to the whole `spec.md` once (requirements 10 to 13) | Only one yes, with the stack chosen by the agent, because a large choice could pass without being noticed. A separate yes to the stack before `spec.md` is written, because it adds a point to wait at and comes before the requirements are written down |
 | What applies to a project that already has code, and to a later change? | Follow the code, and propose only the points that the work adds or changes (requirements 14 to 17) | Only the existing rule for work size, because it does not name a new language, where the program runs or the main folders. A full proposal for every project that starts to use Wongchon, because it repeats what the code already shows |
+| How long does other work wait if the first work is large? | Until the sub-issue that sets up the project is merged (requirement 3) | Until the whole first work is done, because the project could then do nothing else for that long |
 | Which files hold the rules? | Two in `conventions/`: `tech-stack.md`, and `code-structure.md` with only the one point about folders and a link to the first | One file for both, which the agent had proposed because the two share nearly all their rules |
 
 ## What the agent filled in
@@ -36,7 +33,7 @@ For [issue #163](https://github.com/vasapolrittideah/wongchon/issues/163), which
 
 1. The first work that writes code in a project proposes the tech stack and the code structure in its `spec.md`. Code means the code of the product. Documents, settings and tools that check the repository do not count.
 2. That work is medium or large, never small. If it is large, the first sub-issue that writes code sets up the project.
-3. While that work is open, any other work that writes code in the project is blocked by it.
+3. Any other work that writes code in the project is blocked until the first work is merged. If the first work is large, it is blocked only until the sub-issue that sets up the project is merged.
 
 **Before the proposal**
 
