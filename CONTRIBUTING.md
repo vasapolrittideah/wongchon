@@ -14,6 +14,8 @@ Read the file for the work you are about to do.
 | Taking an issue from the start to the merge, as an agent | [conventions/agent-workflow.md](conventions/agent-workflow.md) |
 | Moving work from one stage to the next, or going back to an earlier one | [conventions/handoffs.md](conventions/handoffs.md) |
 | Writing or deleting `intent.md`, `spec.md` or `plan.md` | [conventions/work-documents.md](conventions/work-documents.md) |
+| Proposing the tech stack of a project, or changing it | [conventions/tech-stack.md](conventions/tech-stack.md) |
+| Proposing the main folders of a project, or changing them | [conventions/code-structure.md](conventions/code-structure.md) |
 | Planning a version with a milestone | [conventions/milestones.md](conventions/milestones.md) |
 | Adding or deleting a label, or closing an issue without doing the work | [conventions/labels.md](conventions/labels.md) |
 | Creating, naming, splitting or updating a branch, or its worktree | [conventions/branches.md](conventions/branches.md) |

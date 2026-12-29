@@ -95,6 +95,7 @@ How to write these documents, where they live and when to delete them is in [wor
 
 - The agent proposes the size at the end of the Context section, with the reason: `Work size: small, because there is only one reasonable way to do it.` The [risk level](#risk-level) follows on the next line. A person can change the size.
 - If the agent cannot tell small from medium, it chooses medium.
+- The first work that writes code in a project, and later work that adds or changes one of the [six points of its tech stack and code structure](tech-stack.md#what-the-proposal-covers), is at least medium.
 - A vulnerability that is fixed in private has no issue. Its size and risk go in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
 - A sub-issue has no size of its own. The size is in the parent issue.
 - If the work turns out to be larger, the agent stops, tells the person, corrects the size in the issue and writes the missing document before it goes on.
