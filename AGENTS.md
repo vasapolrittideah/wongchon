@@ -9,6 +9,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before changing anything, or opening an issue: [conventions/issues.md](conventions/issues.md).
 - Before starting on an issue: [conventions/agent-workflow.md](conventions/agent-workflow.md), which takes it from the start to the merge.
 - Each time you stop with unfinished work, even only to wait for an answer, and when you continue such work: [Stopping with unfinished work](conventions/agent-workflow.md#stopping-with-unfinished-work) and the section after it.
+- When work is to end for good before it is finished, or before you propose that: [conventions/cancelled-work.md](conventions/cancelled-work.md).
 - Before moving work to the next stage, and when you find a mistake from an earlier one: [conventions/handoffs.md](conventions/handoffs.md).
 - Before starting medium or large work, or writing or deleting an `intent.md`, `spec.md` or `plan.md`: [conventions/work-documents.md](conventions/work-documents.md).
 - Before the first work that writes code in a project, or work that adds to or changes its tech stack or main folders: [conventions/tech-stack.md](conventions/tech-stack.md), with [conventions/code-structure.md](conventions/code-structure.md).
@@ -83,7 +84,7 @@ Ask first, and wait for the answer, before you:
 - start work that nobody has asked for, or change what the work covers or what an acceptance criterion means
 - settle an open choice that users will notice, that later work will follow as an example, or that is hard to undo
 - add a rule, or change what one means
-- resolve a person's comment, unless that person has [already confirmed it](conventions/pull-requests.md#comments), or close an issue without doing the work
+- resolve a person's comment, unless that person has [already confirmed it](conventions/pull-requests.md#comments), or close an issue without doing the work. One question covers all of a [cancelled piece of work](conventions/cancelled-work.md#the-question)
 - dismiss a review in which a person chose "Request changes"
 - delete work that is not merged, apart from [a prototype](conventions/prototypes.md#the-steps)
 - change the settings of the repository, or treat a secret that the scan found as a false alarm, unless you made up the value yourself

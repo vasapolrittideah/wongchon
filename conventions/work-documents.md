@@ -8,8 +8,8 @@ Keep all documents of one piece of work in one folder, `docs/active-work/<issue-
 
 | Document | Holds | Place | Deleted |
 |---|---|---|---|
-| `intent.md` | What is wanted and why | Merged into `main` | In the last sub-issue |
-| `spec.md` of large work | Requirements and design | Merged into `main`, because every sub-issue needs it | In the last sub-issue |
+| `intent.md` | What is wanted and why | Merged into `main` | In the last sub-issue, also if the work is [cancelled](cancelled-work.md#deleting-the-documents) |
+| `spec.md` of large work | Requirements and design | Merged into `main`, because every sub-issue needs it | The same as `intent.md` |
 | `spec.md` of medium work | Requirements and design | Only on the work branch | Before the pull request is ready for review |
 | `plan.md` | Only what will be done, in which order, and what proves it | Only on the work branch | Before the pull request is ready for review |
 
@@ -125,6 +125,7 @@ A new session [counts a yes](agent-workflow.md#continuing-unfinished-work) only 
 | A prototype beyond the [limits](prototypes.md#the-limits) | `spec.md`, under the question of that prototype, before its code is written |
 | The approach for small work | The issue, on the line after the [risk](issues.md#risk-level). The line also sums up the approach: `Plan: add the new role to the check in one place and test every role. Approved by @account-name on 2026-12-29.` |
 | The rest of the work, because the risk became High during the build | The top of `plan.md`, or the issue if there is no file. This covers the Risks added to `spec.md` too |
+| [Cancelling work](cancelled-work.md#after-the-yes) | A comment on the parent issue, or on the issue if it has no parent. For [one dropped part](cancelled-work.md#one-dropped-part), on its sub-issue |
 | A [difference](#departing-from-them) from a merged `spec.md`, found in a sub-issue | The top of the `plan.md` of that sub-issue |
 
 After a new yes to the same thing, replace the line. When a pull request deletes `plan.md`, move each line with a yes that only that file holds to the description of the pull request, [under the link to `spec.md`](pull-requests.md#link-to-specmd). A later yes to the plan goes there too. For a vulnerability that is fixed in private, the line goes in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents), and a new yes gets a new comment.
@@ -142,7 +143,7 @@ Otherwise go on, and name the difference under [Tradeoffs](pull-requests.md#desc
 
 ## Deleting them
 
-When the work is done, delete the whole folder, in the pull request that finishes the work. A sub-issue of large work that is not the last one deletes only its `plan.md`.
+When the work is done, delete the whole folder, in the pull request that finishes the work. A sub-issue of large work that is not the last one deletes only its `plan.md`. If large work is cancelled halfway, a [sub-issue only for that](cancelled-work.md#deleting-the-documents) deletes the folder.
 
 Before you delete `spec.md` or `intent.md`, go through it point by point and move what still matters:
 
@@ -159,7 +160,7 @@ Before you delete `spec.md` or `intent.md`, go through it point by point and mov
 | A choice that the agent filled in and that a person may want to change | [Tradeoffs](pull-requests.md#description) in the pull request |
 | A risk that remains after the merge | [Risks](pull-requests.md#description) in the pull request |
 | The problem, the outcome, and the people and systems that it affects | The short summary in the parent issue, which [links to the last version](pull-requests.md#link-to-specmd) of `intent.md` |
-| Work that is not done | A new issue |
+| Work that is not done | A new issue. None for work that a person [cancelled](cancelled-work.md) |
 
 In large work, most of this moves in the pull request that builds each part. The last one checks that nothing is left.
 

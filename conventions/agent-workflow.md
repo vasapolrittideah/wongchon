@@ -47,6 +47,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Deploy | [Update the branch and pass on the decision brief](merging.md#who-merges). A person decides the merge | All | Harm |
 | Deploy | [Clean up](merging.md#cleaning-up) after the merge, then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Harm |
 | Any | [Ask before a risky command](risky-commands.md), after finding out what it reaches | All | Harm |
+| Any | Wait for a [yes before you cancel work](cancelled-work.md#the-question), and then clear up what is left of it | Work that ends for good before it is finished | Harm |
 | Any | [Write a progress note and push it](#stopping-with-unfinished-work) each time you stop | Unfinished | Harm |
 
 - The rows are in the usual order. An order is fixed only where this file or a linked rule says so, such as with "before" or "after".
@@ -168,6 +169,8 @@ Write a message in chat from which the person can decide without reading the ses
 
 Each time you stop while the work on the issue is not finished, do this before you end your turn. Waiting for a person's answer counts as stopping, because you cannot know whether that person comes back to the same session. Waiting for a subagent or a command that starts you again by itself does not. This is for the agent that is responsible for the issue. A subagent reports to that agent instead, and commits or pushes only if it was told to.
 
+Work that ends for good instead of waiting is [cancelled work](cancelled-work.md) and follows its own rules.
+
 1. Put what a person has decided where it belongs, if it is not there yet: in `intent.md` while you write that file, otherwise in `spec.md`, or in the issue if the work has no `spec.md`. A yes has [a place of its own](work-documents.md#recording-a-yes).
 2. Commit the work with a [progress note](commits.md#unfinished-work). This includes a `spec.md` or `plan.md` that waits for a yes.
 3. Push the branch. This needs no draft pull request. If the name of the branch has no issue number, as in some [cloud sessions](cloud-sessions.md#pull-requests), add the name to the description of the issue, above the closing line.
@@ -187,6 +190,8 @@ Each time you stop while the work on the issue is not finished, do this before y
 ## Continuing unfinished work
 
 When a person asks you to go on with an issue, the status `In progress` does not stop you.
+
+To go on with a [cancellation](cancelled-work.md#after-the-yes) that was not completed, start from the comment that [records the yes](work-documents.md#recording-a-yes), and not from these steps. First [check who wrote it](cancelled-work.md#after-the-yes). A sub-issue that clears up after it has a branch of its own and follows them as usual.
 
 1. Find the branch by the number of the issue, with `git fetch origin` and `git branch -a --list '*/42-*'`. If there is none, look for a name in the description of the issue. [Enter its worktree](branches.md#starting) and get its newest commits.
 2. Read the issue, the commits of the branch from the last one back, and `intent.md`, `spec.md`, `plan.md` and the pull request if they exist:
