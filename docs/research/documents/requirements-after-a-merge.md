@@ -64,3 +64,4 @@ Read on 2026-12-27 by a research subagent. The author agent checked the numbers 
 - Where requirements live, in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md)
 - The rule for a decision record that is replaced, in [AGENTS.md](../../../AGENTS.md#documents)
 - The deletion of the documents of [cancelled work](../../../conventions/cancelled-work.md#deleting-the-documents)
+- [Before asking for review](../../../conventions/pull-requests.md#before-asking-for-review) in `conventions/pull-requests.md`
