@@ -18,7 +18,7 @@ These never count:
 |---|---|
 | Code that could behave differently | A test that covers the behaviour, and [use of the product](#using-the-product) where the next section asks for it |
 | Documents, and comments in code | A comparison with a source that you name, such as the code, the official documentation or the text that a person approved. Run each command that the text tells the reader to run, or write `NOT TESTED` for one that you cannot or [may not](risky-commands.md) run |
-| Settings | The real tool, run on a case that must pass and on one that must be refused, as for a [proof](work-documents.md#planmd) |
+| Settings | What the [proof](work-documents.md#planmd) of a settings file asks for, also in work without a `plan.md` |
 | Rules and instructions that agents follow | The same as for documents. If their meaning changes in work that has a `plan.md`, also the trial by a new agent that a [proof](work-documents.md#planmd) asks for |
 
 ## Using the product
@@ -38,7 +38,7 @@ If you cannot start the product, or cannot use the whole path:
 
 1. If a person can give you what is missing, such as a permission or a test key, [ask](agent-workflow.md#when-a-problem-does-not-give-way) before you write `NOT TESTED` for it.
 2. Check what you can, also while you wait. You may use a stand-in for an outside service, such as a local mailbox. Name it in the line.
-3. Once the person says no, or when everything else is finished, write `NOT TESTED` for the rest, with where you stopped and what was missing. What needs the real service stays `NOT TESTED`, even if the stand-in worked. The person then decides at the [merge](merging.md#before-merging).
+3. Once the person says no, or says to go on without it, write `NOT TESTED` for the rest, with where you stopped and what was missing. What needs the real service stays `NOT TESTED`, even if the stand-in worked. The person then decides at the [merge](merging.md#before-merging).
 
 ### Notes on starting the product
 
@@ -92,7 +92,7 @@ Write the evidence under [Verification](pull-requests.md#verification). Give the
 
 In a cloud session, [`gh pr` does not work](cloud-sessions.md). Show the pictures in chat, and say in the line under Verification that they are not attached.
 
-**Why:** the checks that run by themselves cover only what someone wrote a test for, and an agent that writes both the code and its tests can make the same mistake in both. In one study, 79.2% of the runs ended with all of the agent's own tests passing, but delivered only 60% of what was asked. In another, which was built to provoke this, agents left files unread in 67.9% of the runs, and most of those reports were misleading. Statements therefore do not count without what was done and seen. The risk level decides when the product is used, because it already covers mistakes that nobody meant to make, and because agents would otherwise judge by themselves whether a test is enough. We found no test with a current Claude model that compares using the product with only running tests. In a study of web tasks with other models, observations from the running app helped little over all tasks, and made the result of a stronger model worse.
+**Why:** the checks that run by themselves cover only what someone wrote a test for, and an agent that writes both the code and its tests can make the same mistake in both. In one study, 79.2% of the runs ended with all of the agent's own tests passing, but delivered only 60% of what was asked. In another, which was built to provoke this, agents left files unread in 67.9% of the runs, and most of those reports were misleading. Statements therefore do not count without what was done and seen. The risk level decides when the product is used, because it already covers mistakes that nobody meant to make, and because agents would otherwise judge by themselves whether a test is enough. We found no test with a current Claude model that compares using the product with only running tests. In a study of web tasks with other models, observations from the running app helped little over all tasks. The result of a stronger model was lower with them, but the authors say that this could be chance.
 
 Notes are written only when they are needed and only after something worked, because a tested recipe for setting up a repository saved a quarter of the tokens in one study, while instructions that an agent wrote before the work made results worse in another. Notes can go out of date, and agents tend to follow them anyway. `/verify` is not a step because it would make the work wait for a person, and we found no measurement of what it adds.
 

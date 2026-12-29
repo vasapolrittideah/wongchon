@@ -56,3 +56,5 @@ Read on 2026-12-29 by a research subagent. The author agent checked the option i
 ## Used by
 
 - The rules on [what to show](../../../conventions/evidence.md#what-to-show) in `conventions/evidence.md`
+- What the scan [can miss](../../../conventions/secrets.md#what-the-scan-can-miss) in `conventions/secrets.md`
+- What a cloud session [cannot do](../../../conventions/cloud-sessions.md#what-a-cloud-session-cannot-do) in `conventions/cloud-sessions.md`
