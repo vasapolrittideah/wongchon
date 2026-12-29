@@ -42,7 +42,7 @@ What agents and tools count as evidence that a finished change works, what happe
 - In BootstrapAgent, a tested recipe for setting up a repository lowered the tokens that Claude Code used later by 25.9%. Making one took about 43,800 tokens, the median of 212 repositories. It covers the setup, not the use of the product.
 - In SkillsBench, skills written by people raised the share of solved tasks by 16.6 points. Skills that the agent wrote by itself lowered it by 8.1 to 11.5 points. The agent wrote those before it solved the task, not from a run that had worked. Short skills did better than exhaustive ones.
 - In a study of `AGENTS.md` files, the files did not raise success in general. Agents followed the instructions in them well, but overviews of the repository did not help. Files written by a model raised the cost by 20% to 23%.
-- In a study of outdated files, agents followed the file and not the code in 90.1% of 320 runs. One sentence that puts the code first lowered this to 8.6%. It tested conventions, not commands that start a product.
+- In a study of outdated files, agents followed the file and not the code in 90.1% of 320 runs. One sentence that puts the code first raised the share of choices that follow the code from 4.2% to 91.4%. It tested conventions, not commands that start a product.
 - Anthropic says that skills for verifying had the most measurable effect on the quality of its own results, but gives no numbers.
 
 ## Limits of the evidence
