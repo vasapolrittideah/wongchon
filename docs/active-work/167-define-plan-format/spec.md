@@ -1,5 +1,7 @@
 # Spec: the format of `plan.md` and when a plan is ready
 
+@vasapolrittideah accepted this file and `plan.md` on 2026-12-29.
+
 For [issue #167](https://github.com/vasapolrittideah/wongchon/issues/167), which holds the problem, the acceptance criteria and what is out of scope. The evidence is in [documents/plan-formats.md](../../research/documents/plan-formats.md) and [documents/what-helps-in-a-plan.md](../../research/documents/what-helps-in-a-plan.md).
 
 ## What a person decided
