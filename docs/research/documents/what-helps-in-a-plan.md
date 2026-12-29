@@ -1,6 +1,6 @@
 # What helps in a plan
 
-Whether a written plan improves the work of a coding agent, whether checking the plan before the build helps and who should check it, what gets lost when an agent goes on from a text without the conversation, and how a change to rules or documents can be tested.
+Whether a written plan improves the work of a coding agent, whether checking the plan before the build helps and who should check it, what gets lost when an agent goes on from a text without the conversation, and how a change to rules or documents can be tested, with what we saw when we tried it.
 
 ## What the sources say
 
@@ -32,6 +32,15 @@ Whether a written plan improves the work of a coding agent, whether checking the
 
 - Claude Code's documentation suggests a few realistic prompts, each run in a fresh session with and without the skill. The guide to writing skills suggests three scenarios and a first run without the skill.
 - In nearly 6,000 runs, some tasks that agents solved without a skill failed with it. The authors advise counting these, and not only the average.
+
+## What we observed
+
+On 2026-12-29 three new agents, one after the other, applied the rules for `plan.md` in [conventions/work-documents.md](../../../conventions/work-documents.md#planmd) to 11, 5 and 3 made-up cases while the rules were being written. Each saw the rules but not the expected answers, and the text was corrected after the first two.
+
+- All 19 answers matched the expected ones.
+- The first two agents still found real gaps. One example: a plan could never count as ready while its spec had an open question for the person.
+- The first try took about 105,000 tokens and 59 seconds, the second about 94,000 tokens and 44 seconds.
+- The author of the rules also wrote the cases and compared the answers, so this shows that the text can be understood, not that the rules are good.
 
 ## Limits of the evidence
 

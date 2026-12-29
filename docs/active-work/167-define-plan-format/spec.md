@@ -99,5 +99,5 @@ A revert puts all the text back. Work that was planned under the rules in the me
 
 1. **An agent records a yes that nobody gave,** or for a plan that changed later. The line names a person and a date, Git shows which version it belongs to, and the person sees the pull request before the merge. No tool checks this before Phase 5.
 2. **The author does not see a gap in its own plan.** It is then found in the build or in the review of the finished change, which costs time but reaches nobody else.
-3. **A new agent that tries a rule costs tokens and passes too easily.** The first one took about 105,000 tokens. One try shows whether the text is clear, not whether the rule makes other work worse. The note for Step 6.2 has both tested.
+3. **A new agent that tries a rule costs tokens and passes too easily.** The first two took about 100,000 tokens each. One try shows whether the text is clear, not whether the rule makes other work worse. The note for Step 6.2 has both tested.
 4. **The two sections and the five points are guesses.** No study that we found tests them.
