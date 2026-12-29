@@ -4,7 +4,7 @@
 
 ## Where they live
 
-Keep all documents of one piece of work in one folder, `docs/changes/<issue-number>-<short-description>/`, such as `docs/changes/42-reset-password-link/`. For large work, use the number of the parent issue. The exception is a vulnerability that is fixed in private: it gets no files, and its spec and plan are [comments on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
+Keep all documents of one piece of work in one folder, `docs/active-work/<issue-number>-<short-description>/`, such as `docs/active-work/42-reset-password-link/`. For large work, use the number of the parent issue. The exception is a vulnerability that is fixed in private: it gets no files, and its spec and plan are [comments on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
 
 | Document | Holds | Place | Deleted |
 |---|---|---|---|
@@ -15,7 +15,56 @@ Keep all documents of one piece of work in one folder, `docs/changes/<issue-numb
 
 `plan.md` never holds a requirement, a design choice or a reason that is not also in `spec.md`, `intent.md` or the issue. It links to them instead, so nothing is lost when it is deleted.
 
-**Until Step 4.1 of the [roadmap](../ROADMAP.md) is done, `intent.md` and `spec.md` have no fixed format.** Each must hold what the table says, under any headings that fit. Step 4.1 can also change the folder. The format of `plan.md` is open until Step 4.2.
+## What they contain
+
+**Each kind of content has one place.** The other files link to it and do not repeat it:
+
+| Content | Medium work | Large work |
+|---|---|---|
+| The problem and the reason for the work | Issue | `intent.md`. The parent issue sums it up briefly and links to it |
+| The people and systems that it affects, and the constraints | Issue | `intent.md` |
+| What will not be done | Issue | `intent.md` |
+| The acceptance criteria | Issue | Parent issue |
+| The behaviour in detail, and the design | `spec.md` | `spec.md` |
+
+An acceptance criterion says what must be true when the work is done, such as "customers can set a new password from a link". A requirement in `spec.md` says exactly how it behaves, such as "a link works once and expires after one hour".
+
+There are no template files. The sections below have fixed names and a fixed order, for `intent.md` and `spec.md` alike. Leave out a section without content, without a note such as "None".
+
+**Until Step 4.2 of the [roadmap](../ROADMAP.md) is done, `plan.md` has no fixed format.** It must hold what the table above says, under any headings that fit.
+
+### `intent.md`
+
+| Section | When | Holds |
+|---|---|---|
+| Problem | Always | What the problem is, and why it is solved now |
+| Outcome | Always | What will be different when the work is done, without saying how |
+| Who and what it affects | Always | The people and the systems |
+| Out of scope | Always | What will not be done, each with the reason |
+| Constraints | With content | Limits that the design has to respect |
+| Questions for the design | With content | Questions that `spec.md` has to answer |
+| What a person decided | With content | The same as in `spec.md` |
+
+Ask the person every question whose answer would change what is wanted before `intent.md` is merged. `spec.md` answers all the questions that are left under Questions for the design.
+
+### `spec.md`
+
+Medium and large work use the same sections:
+
+| Section | When | Holds |
+|---|---|---|
+| To confirm | With content | What a person has to decide, with the most important first. Each item has the question, the evidence, what happens if the choice is wrong, and what you propose |
+| What a person decided | With content | The question, what was chosen, what was not chosen, who decided and when |
+| What the agent filled in | With content | Details that you chose by yourself. If there was another reasonable option, name it and the reason. A person who accepts the spec accepts these too |
+| Requirements | Always | A numbered list of plain sentences. Someone can check each one |
+| Design | Always | How the work will be done, which parts it affects, and which data or interfaces change |
+| Risks | If the [risk level](issues.md#risk-level) is High, or a revert does not put everything back. Otherwise with content | What could break, and how the risk is reduced or the change undone, with the riskiest first |
+
+- **For the requirements, think through four kinds:** what must always be true, what must not happen, which existing behaviour must not change, and edge cases and errors. If a kind does not apply, one line says so, with the reason. One line can cover several kinds.
+- **An open choice goes under To confirm** if [When to ask](../AGENTS.md#when-to-ask) leaves it to a person. This includes a choice about a risk. Settle the others yourself.
+- **When the person answers,** move the item to What a person decided and correct the requirements that it affects, in the same commit. The build starts only when nothing is left under To confirm.
+- **When the person accepts the spec of medium work,** write who accepted it and when in one line at the top of the file. For large work, the merge shows it.
+- **The order of the work and the list of tests** belong in `plan.md`.
 
 ## Writing them
 
@@ -46,9 +95,9 @@ Otherwise go on, and name the difference under [Tradeoffs](pull-requests.md#desc
 
 When the work is done, delete the whole folder, in the pull request that finishes the work. A sub-issue of large work that is not the last one deletes only its `plan.md`.
 
-Before you delete `spec.md`, go through it point by point and move what still matters:
+Before you delete `spec.md` or `intent.md`, go through it point by point and move what still matters:
 
-| What the spec holds | Where it goes |
+| What the file holds | Where it goes |
 |---|---|
 | Behaviour that must stay true | A test |
 | A number for quality that must be kept | The quality bar. Until Step 4.3 of the roadmap defines it, a test or another check |
@@ -56,10 +105,18 @@ Before you delete `spec.md`, go through it point by point and move what still ma
 | The reason for a small choice, or something left out on purpose | A comment in the code, and a test if possible |
 | The structure of the system | `ARCHITECTURE.md`. Create it if it does not exist yet |
 | A word with a special meaning | [GLOSSARY.md](../GLOSSARY.md) |
+| A constraint that still applies | The place for a number for quality, if it can be measured. Otherwise the place for the reason for a choice |
+| A choice that the agent filled in and that a person may want to change | [Tradeoffs](pull-requests.md#description) in the pull request |
+| A risk that remains after the merge | [Risks](pull-requests.md#description) in the pull request |
+| The problem, the outcome, and the people and systems that it affects | The short summary in the parent issue, which [links to the last version](pull-requests.md#link-to-specmd) of `intent.md` |
 | Work that is not done | A new issue |
 
 In large work, most of this moves in the pull request that builds each part. The last one checks that nothing is left.
 
 Then say in one bullet under [Verification](pull-requests.md#verification) where each point went, and [link to the last version](pull-requests.md#link-to-specmd) of the deleted `spec.md`.
 
-**Why:** after the work, tests say what a feature must do. A spec that stays on `main` goes out of date, and agents tend to follow it anyway. One folder for each piece of work keeps two large ones apart and can be deleted in one go. A folder that is still there after its work has ended shows that someone forgot to delete it. The cost is that no single document describes a whole feature. See [ADR-0001](../docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#where-each-document-lives).
+**Why:** after the work, tests say what a feature must do. A spec that stays on `main` goes out of date, and agents tend to follow it anyway. One folder for each piece of work keeps two large ones apart and can be deleted in one go. A folder that is still there after its work has ended shows that someone forgot to delete it. The cost is that no single document describes a whole feature.
+
+Each kind of content has one place because two copies can start to contradict each other, and contradictions did the most harm in a test with small functions. The four kinds of requirements come from a study in which a spec that spelled out the behaviour cut failures by 47.2%, and a template with general sections by 8.7%. The first result was not significant after correcting for several tests. What a person has to decide has a section of its own, because eight of 13 earlier specs in this repository had one, under five different names. These are guesses that no study we found tests: the sections of `intent.md`, the line for a kind that does not apply, the condition for Risks, and a description instead of a template. The cost is that a person reads the issue beside the spec, and that a spec can take longer to read. See [documents/intent-and-spec-formats.md](../docs/research/documents/intent-and-spec-formats.md) and [documents/what-helps-in-a-spec.md](../docs/research/documents/what-helps-in-a-spec.md).
+
+Where the documents live and when they are deleted is explained in [ADR-0001](../docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#where-each-document-lives).
