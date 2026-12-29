@@ -73,7 +73,7 @@ A new worktree has none of the files that Git ignores, such as `.env` or install
 
 **Why:** two sessions in one folder share its files and its current branch, so one can overwrite the changes of the other or commit them to the wrong issue. Git does not prevent this. The commands start from the latest `main` and give the branch its final name, which Claude Code's own way of creating a worktree does not. See [agents/claude-code-worktrees.md](../docs/research/agents/claude-code-worktrees.md).
 
-An agent copies an ignored file without asking, because a question each time would stop work that is safe, and three of the tools that we compared copy such files too. We do not use `.worktreeinclude`, because the documentation of Claude Code describes it only for worktrees that Claude Code creates itself. The cost is one more copy of each secret on the computer. We found no study that compares copying with other ways, so this is a guess that the trial project will test. See [version-control/ignored-files-in-worktrees.md](../docs/research/version-control/ignored-files-in-worktrees.md).
+An agent copies an ignored file without asking, because a question each time would stop work that is safe, and Cursor, Codex and Conductor copy such files too. We do not use `.worktreeinclude`, because the documentation of Claude Code describes it only for worktrees that Claude Code creates itself. The cost is one more copy of each secret on the computer. We found no study that compares copying with other ways, so this is a guess that the trial project will test. See [version-control/ignored-files-in-worktrees.md](../docs/research/version-control/ignored-files-in-worktrees.md).
 
 ## Updating from `main`
 

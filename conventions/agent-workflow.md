@@ -28,7 +28,13 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | [Test the current behaviour](#behaviour-that-no-test-covers) before you change the code | Behaviour that must stay the same and that no test covers | Evidence |
 | Build | Commit a [failing test](commits.md#a-failing-test-for-a-bug) before the fix | Bugs that a test can show | Evidence |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
+| Build | [Correct `spec.md` or `plan.md`](work-documents.md#departing-from-them) in the same commit as work that departs from it | Medium and large | Agreement |
+| Build | Let [only one agent at a time](#working-with-subagents) change files | All | Harm |
+| Build | [Ask before you copy an ignored file](branches.md#files-that-git-ignores) that gives access to production | Work that needs a file that Git ignores | Harm |
+| Build | Stop and tell the person when the [work size](issues.md#work-size) or the [risk level](issues.md#risk-level) turns out higher | All | Harm |
 | Build | [Prove that a failure is old](#a-failure-that-was-there-before) before you say so | All | Evidence |
+| Build | [Fix `main` first](merging.md#when-mise-run-check-fails-on-main), in an issue of its own, when `mise run check` fails there too | All | Harm |
+| Build | [Scan for secrets](secrets.md) before you push a cherry-pick, a revert, a rebase or a `git am` | All | Harm |
 | Build | Have a new agent [try a changed rule](work-documents.md#planmd) on made-up cases | Medium and large work that changes the meaning of a rule or instruction for agents | Evidence |
 | Build and later | [Stop trying and ask](#when-a-problem-does-not-give-way) when a problem does not give way | All | Agreement |
 | Verify | [Delete the documents](work-documents.md#deleting-them), after moving what still matters | Medium and large | Agreement |
@@ -36,6 +42,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Verify | [Check your own work](pull-requests.md#before-asking-for-review) | All | Evidence |
 | Verify | Open the [pull request](pull-requests.md#description), and check the [status](issues.md#status) of the issue | All | Agreement |
 | Verify | Have [a new agent review it](pull-requests.md#the-agents-review) | All, unless meaning and behaviour stay the same | Evidence |
+| Verify | [Search the earlier reviews](../REVIEW.md#finding-out-whether-a-problem-has-come-back) for each kind of problem that the review found | Reviews that found a real problem | Agreement |
 | Verify | [Tick the acceptance criteria](issues.md#ticking-the-acceptance-criteria) | All | Evidence |
 | Deploy | [Update the branch and pass on the decision brief](merging.md#who-merges). A person decides the merge | All | Harm |
 | Deploy | [Clean up](merging.md#cleaning-up) after the merge, then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Harm |
@@ -119,7 +126,7 @@ Whether a pull request with an old failure may be merged is in [merging.md](merg
 
 Stop trying to solve a problem in either of these cases:
 
-- **Someone else has to solve it.** You have evidence that you cannot remove the obstacle within what you are allowed to do, such as a missing permission or a missing secret. Ask at once. If the obstacle may be temporary, such as a lost connection, try the same thing once more first, and ask if it fails again.
+- **Someone else has to solve it.** You have evidence that you cannot remove the obstacle within what you are allowed to do, such as a missing permission, or a missing secret that you may not [provide yourself](branches.md#files-that-git-ignores). Ask at once. If the obstacle may be temporary, such as a lost connection, try the same thing once more first, and ask if it fails again.
 - **Three attempts in a row failed without progress.** This covers every problem that you could solve yourself. Go on with [the new agent](#after-three-attempts).
 
 Count like this:
@@ -196,7 +203,7 @@ For a vulnerability that is fixed in private, the [comments on the advisory](vul
 
 ## Lasting lessons
 
-Before you ask for review, ask yourself once: did this work show something that later work needs, and that the code, the tests and the tools do not already say? Often there is nothing. Then write nothing.
+Before you ask for review, ask yourself once: did this work show something that later work needs, and that the code, the tests and the tools do not already say? Often there is nothing. Then write nothing. A problem that the review finds later [has a search of its own](../REVIEW.md#finding-out-whether-a-problem-has-come-back).
 
 | What it is | Where it goes | Who decides |
 |---|---|---|
