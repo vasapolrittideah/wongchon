@@ -1,6 +1,6 @@
 # Prototypes
 
-When it is worth building a prototype before the design of a piece of work is settled, whether a coding agent asks a person first, and what is known about prototyping against specifying. A prototype here is code that is built quickly to find out whether an idea works, before the real build.
+When it is worth building a prototype before the design of a piece of work is settled, whether a coding agent asks a person first, what is known about prototyping against specifying, and where the code is kept while it is being tried. A prototype here is code that is built quickly to find out whether an idea works, before the real build.
 
 ## What the sources say
 
@@ -40,6 +40,25 @@ When it is worth building a prototype before the design of a piece of work is se
 - In simulated conversations, models that had tried to answer early relied too much on their early attempts and did not recover.
 - In a study of agents that fix issues, a standard plan improved the results, and a poor plan was worse than none.
 
+**Where the code is kept while it is being tried**
+
+| Source | Place | Reason |
+|---|---|---|
+| pstack | A scratch folder apart from the source of the product. It does not say whether that is outside the repository | The code is thrown away |
+| Matt Pocock's skills | In the project, next to the part that it is about, with a name that says prototype | The context is clear, and a design for a screen is judged on the real page |
+| BMAD-METHOD | The plan for the prototype names the folder or repository and the branch | Other changes must not get mixed in |
+| A team that builds insurance software | A separate repository | The code cannot reach the product by accident |
+
+superpowers and OpenAI's execution plans name no place for a prototype.
+
+**Facts that separate the places**
+
+- Claude Code can give a session a scratchpad, a folder outside the project that it writes to without a prompt. It lasts as long as the transcript of the session, but the operating system can clear it earlier, such as on a restart. It is missing in some setups, such as with an API key.
+- A cloud session loses files that exist only on its machine when that machine is reclaimed.
+- Node.js looks for packages in the folder of the file and in the folders above it, so a script outside the project does not find the packages of the project.
+- A squash merge leaves the single commits of a branch out of the history of `main`. GitHub still keeps the commits of a pull request, so in a public repository everyone can read code that was deleted before the merge.
+- GitHub's secret scanning reads the whole history of every branch. It does not see files that were never pushed.
+
 **Risks**
 
 - superpowers, BMAD-METHOD and agent-skills all warn that the code of a prototype can slip into the real product.
@@ -50,16 +69,26 @@ When it is worth building a prototype before the design of a piece of work is se
 
 - We found no controlled study in which agents prototype before a spec instead of specifying first, and none on whether the agent should ask before it does.
 - We found no measured cost in tokens for a prototype, no tested limit on its time or size, and no study of how often its code reaches the real product.
+- We found no measurement of whether the place of the code affects how often it ends up in the product. What the insurance team says about it comes from a single case without a comparison.
+- GitHub's pages that we read do not say how long it keeps the commits of a pull request.
 - The files of the tools show what their authors advise, not results.
 - The experiment from 1984 is small and older than coding agents. We read only its abstract.
 - The study of agents that design software used one model, which also graded the results. It measured how many trade-offs were considered, not the quality of the design. Its code came from another team, not from a prototype by the same agent.
 
+## What we observed
+
+We tested this on 2026-12-29, on macOS with Node.js 24.2.
+
+- A script in a folder inside a project could import a package from the `node_modules` folder of that project. The same script outside the project failed with `ERR_MODULE_NOT_FOUND`.
+- `refs/pull/173/head` of this repository could still be fetched after the pull request was merged and its branch deleted.
+
 ## Sources
 
-Read on 2026-12-29 by a research subagent. The author agent checked superpowers, pstack and Matt Pocock's skill, and the abstracts of the experiment from 1984, the simulated conversations and the agents that fix issues, against the original pages. It also checked the passages about code in the study of agents that design software. It did not check the rest again.
+Read on 2026-12-29 by a research subagent. The author agent checked superpowers, pstack and Matt Pocock's skill, and the abstracts of the experiment from 1984, the simulated conversations and the agents that fix issues, against the original pages. It also checked Claude Code's page on the scratchpad, the sentence of the insurance team on its repository, and the passages about code in the study of agents that design software. It did not check the rest again.
 
 - Before agents: [spikes in Extreme Programming](http://www.extremeprogramming.org/rules/spike.html), the [interview with the authors of The Pragmatic Programmer](https://www.artima.com/articles/tracer-bullets-and-prototypes), [Boehm's spiral model](https://www.cse.msu.edu/~cse435/Homework/HW3/boehm.pdf), [Shape Up](https://basecamp.com/shapeup/2.3-chapter-09) and [Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/)
 - Tools: [superpowers](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming/SKILL.md), [pstack](https://github.com/cursor/plugins/blob/572c11662fb2a377c3704d21a73bd0ab1034459f/pstack/skills/poteto-mode/playbooks/prototype.md), Matt Pocock's [skill](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype/SKILL.md) and [its documents](https://github.com/mattpocock/skills/blob/main/docs/engineering/prototype.md), [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmod-method/help/prototyping.md), [OpenAI's execution plans](https://developers.openai.com/cookbook/articles/codex_exec_plans), [agent-skills](https://github.com/addyosmani/agent-skills/blob/main/skills/spec-driven-development/SKILL.md) and [spec-kit](https://github.com/github/spec-kit/blob/main/templates/commands/plan.md)
+- Places: the [team that builds insurance software](https://arxiv.org/abs/2612.15607), Claude Code's [scratchpad](https://code.claude.com/docs/en/claude-directory#session-scratchpad-directory) and [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web#environment-expired), [how Node.js finds packages](https://nodejs.org/api/modules.html), GitHub on [merging](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges), on [the commits of a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/checking-out-pull-requests-locally) and on [secret scanning](https://docs.github.com/en/code-security/concepts/secret-security/about-secret-scanning), and the [plan for a prototype in BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/skills/method/bmod-method/doc-templates/template-prototype-plan.md)
 - Anthropic: [where to start with an AI-native SDLC](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) and [Thariq Shihipar on finding unknowns](https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns)
 - Studies: [prototyping and specifying in 1984](https://doi.org/10.1109/TSE.1984.5010238), [several prototypes at once](https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-submitted.pdf), [planning after a failed try](https://arxiv.org/abs/2605.07248), [what agents consider when they design](https://arxiv.org/abs/2605.04361), [models in long conversations](https://arxiv.org/abs/2505.06120), [plans for agents that fix issues](https://arxiv.org/abs/2604.12147) and [packages that do not exist](https://arxiv.org/abs/2406.10279)
 
