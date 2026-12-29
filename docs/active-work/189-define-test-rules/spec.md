@@ -67,7 +67,7 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 
 15. If the wanted behaviour is the same and an existing test is wrong, the agent may correct the test without asking only if a source other than the code and the test says what the right result is, such as an acceptance criterion, `spec.md` or official documentation. An old issue is no source, because a test counts more than an old issue. Without such a source, it asks a person first. A wrong test that has nothing to do with the change belongs to an issue of its own.
 16. The correction gets a commit of its own, apart from changes to the code. The agent breaks the behaviour for a moment to see that the corrected test fails, and undoes this before the commit. If a test fails in the commit between the correction and the change to the code, the two are pushed together. If the code is still wrong too, the corrected test already fails, and no break is needed.
-17. A test that passes and fails on the same code is repaired at its cause. As long as every check and limit stays, this needs no source, no commit of its own and no line in the pull request. Skipping it, a longer time limit and more retries weaken it, so requirement 14 applies.
+17. A test that passes and fails on the same code is repaired at its cause. As long as every check and limit stays, this needs no source, no break of the behaviour, no commit of its own and no line in the pull request. Skipping it, a longer time limit and more retries weaken it, so requirement 14 applies.
 
 **What the pull request says, and who checks**
 

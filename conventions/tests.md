@@ -62,7 +62,7 @@ A test is wrong if the wanted behaviour is the same, but the test expects someth
 
 A wrong test that has nothing to do with your change belongs in [an issue of its own](issues.md#one-issue-in-each-session).
 
-**A test that sometimes passes and sometimes fails on the same code** is wrong too. Repair the cause. As long as every check and limit stays, this needs no source, no commit of its own and no line in the pull request. To skip it, to give it more time or to repeat it until it passes would weaken it.
+**A test that sometimes passes and sometimes fails on the same code** is wrong too. Repair the cause. As long as every check and limit stays, the rules above for a correction do not apply, and the pull request needs no line. To skip it, to give it more time or to repeat it until it passes would weaken it.
 
 ## What the pull request says
 
