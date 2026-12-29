@@ -4,10 +4,10 @@ For [issue #189](https://github.com/vasapolrittideah/wongchon/issues/189), built
 
 ## Order
 
-1. Write `conventions/tests.md` with the four sections, the reasons and the costs (requirements 1 to 17 and 21).
-2. Add the file to the list in `AGENTS.md` and to the table in `CONTRIBUTING.md`, and add the line under When to ask in `AGENTS.md` (requirement 18, and the rule in `AGENTS.md` to list each file).
-3. Change `REVIEW.md`: the four points and the closing report (requirements 19 and 20).
-4. Change `conventions/agent-workflow.md`, `conventions/pull-requests.md`, `.github/pull_request_template.md`, `conventions/handoffs.md`, `conventions/evidence.md` and `conventions/commits.md` as the table in the spec says (requirements 8, 13, 14, 17 and 21).
+1. Write `conventions/tests.md` with the four sections, the reasons and the costs (requirements 1 to 18 and 22).
+2. Add the file to the list in `AGENTS.md` and to the table in `CONTRIBUTING.md`, and add the line under When to ask in `AGENTS.md` (requirement 19, and the rule in `AGENTS.md` to list each file).
+3. Change `REVIEW.md`: the four points and the closing report (requirements 20 and 21).
+4. Change `conventions/agent-workflow.md`, `conventions/pull-requests.md`, `.github/pull_request_template.md`, `conventions/handoffs.md`, `conventions/evidence.md`, `conventions/commits.md`, `conventions/issues.md`, `conventions/merging.md` and `conventions/work-documents.md` as the table in the spec says (requirements 8, 9, 14 to 16, 18 and 22).
 5. Add the term to `GLOSSARY.md`, the links to `docs/principles.md` and ADR-0001, and correct "Used by" in `docs/research/agents/weakened-and-wrong-tests.md`, `tests-from-acceptance-criteria.md` and `tests-and-regressions.md` (the rules on documents in `AGENTS.md`).
 6. Take the note on tests for Step 4.3 out of `ROADMAP.md`, keep its part on `/code-review` and security reviews, and name the new file in the row of the step (an acceptance criterion of the issue).
 7. Have a new agent try the rules on the cases below, and correct the text where an answer differs or something is unclear.
@@ -16,10 +16,10 @@ For [issue #189](https://github.com/vasapolrittideah/wongchon/issues/189), built
 
 | Requirement | Proof |
 |---|---|
-| 1 to 18 | Comparison of each requirement with the sentence that says it, in `conventions/tests.md`, `conventions/pull-requests.md` or `AGENTS.md`. The trial below, for the cases that it names |
-| 19 and 20 | Comparison with `REVIEW.md`, and cases 9 and 10 |
-| 21 | `git diff origin/main` shows only added links in the sections on a failing test for a bug and on behaviour that no test covers, and in `conventions/evidence.md` |
-| 22 | A search of the diff for thresholds, coverage, `/code-review` and "definition of done" finds no new rule |
+| 1 to 19 | Comparison of each requirement with the sentence that says it, in `conventions/tests.md`, `conventions/pull-requests.md`, `conventions/issues.md` or `AGENTS.md`. The trial below, for the cases that it names |
+| 20 and 21 | Comparison with `REVIEW.md`, and cases 9 and 10 |
+| 22 | `git diff origin/main` shows only links, and the sentences that lead to them, in the sections on a failing test for a bug and on behaviour that no test covers, and in `conventions/evidence.md` |
+| 23 | A search of the diff for thresholds, coverage, `/code-review` and "definition of done" finds no new rule |
 | The note in `ROADMAP.md` | `grep -n 'no weaker test' ROADMAP.md` finds nothing |
 | Links and format | `mise run check` passes |
 

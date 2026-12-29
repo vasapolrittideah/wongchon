@@ -199,6 +199,7 @@ A tick means that an agent checked the criterion and saw that it is met. In a [p
 - Tick only what you checked on the latest commit, or what the human confirmed in a parent issue. Never tick a box because the work should have met it.
 - If a criterion is not met, [stop and ask the human](pull-requests.md#before-asking-for-review).
 - If a criterion can only be checked after the merge, leave it unticked and write it as `NOT TESTED` under [Verification](pull-requests.md#verification). Check it after the merge, then tick it, or tell the human if it is not met.
+- If a criterion stays `NOT TESTED` because [only a person can judge it, or because it depends on an outside system](tests.md#when-no-automated-test-can-check-it), leave it unticked too. The line under Verification says why, and the human accepts it by deciding to merge.
 - If a later commit affects a criterion, check it again. Remove the tick if it is no longer met.
 
 `gh` has no command for a single box, so it replaces the whole text of the issue. Read the issue again just before the change, or you can overwrite what someone else has just written. Change only the boxes:

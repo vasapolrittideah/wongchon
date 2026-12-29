@@ -23,7 +23,7 @@ You may leave a criterion without an automated test, without asking, only for on
 Then:
 
 1. Test the part that a test can check, such as that the email is handed over for delivery.
-2. Check the rest as [evidence.md](evidence.md) says. What only a person can judge stays `NOT TESTED`. Say what the person has to look at, because the [decision brief](pull-requests.md#the-decision-brief) shows them that line before the merge.
+2. Check the rest as [evidence.md](evidence.md) says. What only a person can judge stays `NOT TESTED`. Say what the person has to look at, because the [decision brief](pull-requests.md#the-decision-brief) shows them that line before the merge. The box of the criterion [stays open](issues.md#ticking-the-acceptance-criteria).
 3. Name the criterion and the reason in its line under [Verification](pull-requests.md#verification).
 
 If a test would only be hard, slow or expensive to write, write it, or ask a person before you leave it out. After a yes, the line under Verification names the criterion, who said yes and when.

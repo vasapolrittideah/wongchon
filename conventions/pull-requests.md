@@ -100,7 +100,7 @@ Open a pull request when the work is finished, ready for review. [Pushing unfini
 
 The agent that wrote the change checks that:
 
-1. Every acceptance criterion in the issue is met, except any that [can only be checked after the merge](issues.md#ticking-the-acceptance-criteria). Every criterion about the behaviour of a feature has [a test, or a reason for having none](tests.md#tests-for-the-criteria). If one cannot be met, stop and ask the human. Then change the issue, or move that part to a new one, before asking for review.
+1. Every acceptance criterion in the issue is met, except any that [an agent cannot check before the merge](issues.md#ticking-the-acceptance-criteria). Every criterion about the behaviour of a feature has [a test, or a reason for having none](tests.md#tests-for-the-criteria). If one cannot be met, stop and ask the human. Then change the issue, or move that part to a new one, before asking for review.
 2. It has read the whole diff, and nothing in it is unrelated.
 3. No file in the repository still says something that the change made wrong. [Search for such statements](#searching-for-outdated-statements), also in the files that the change does not touch.
 4. `mise run check` passes, and so does CI, if there is CI. If the failure is also on `main`, [fix `main` first](merging.md#when-mise-run-check-fails-on-main).
