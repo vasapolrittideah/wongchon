@@ -27,6 +27,8 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build, or Design if the work is large | [Delete the prototype](prototypes.md#the-steps) | Medium and large, only with a prototype | Agreement |
 | Build | [Test the current behaviour](#behaviour-that-no-test-covers) before you change the code | Behaviour that must stay the same and that no test covers | Evidence |
 | Build | Commit a [failing test](commits.md#a-failing-test-for-a-bug) before the fix | Bugs that a test can show | Evidence |
+| Build | Write a [test for each criterion about behaviour](tests.md#tests-for-the-criteria), from the criterion and not from the code | Features | Evidence |
+| Build | [Ask before you weaken a test](tests.md#weakening-a-test), or correct one [without a source](tests.md#a-test-that-is-itself-wrong) that says it is wrong | All | Harm |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
 | Build | [Correct `spec.md` or `plan.md`](work-documents.md#departing-from-them) in the same commit as work that departs from it | Medium and large | Agreement |
 | Build | Let [only one agent at a time](#working-with-subagents) change files | All | Harm |
@@ -162,7 +164,7 @@ Write a message in chat from which the person can decide without reading the ses
 
 ### Until the person has decided
 
-- Go on with work that does not depend on the answer. Make no further attempt at that problem, and do not get around it, such as by turning off a test or making a check weaker.
+- Go on with work that does not depend on the answer. Make no further attempt at that problem, and do not get around it, such as by turning off a test or [making a check weaker](tests.md#weakening-a-test).
 - When no work is left that does not depend on the answer, [stop as with any unfinished work](#stopping-with-unfinished-work) and wait. The issue stays `In progress`.
 - Silence is not a yes, and neither is an answer that decides nothing. Then ask again, with a clearer question.
 

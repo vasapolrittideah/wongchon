@@ -87,7 +87,7 @@ Wongchon covers Git and GitHub in full. In the other parts of the [six stages](.
 |---|---|
 | How issues, branches, commits, pull requests, reviews and merges work | What to build |
 | Work that needs design has a `spec.md` that a person accepts | Which architecture is best |
-| Every criterion about the behaviour of a feature has a test | The test framework, or how to design a test |
+| Every criterion about the behaviour of a feature has a [test](../conventions/tests.md) | The test framework, or how to design a test |
 | A person allows every release, and the command that rolls it back has worked once before the first one | Where the product is deployed |
 | Where Wongchon's own files go | The [tech stack](../conventions/tech-stack.md) and the [structure of the code](../conventions/code-structure.md). The agent recommends them and a person chooses |
 

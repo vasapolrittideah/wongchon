@@ -74,7 +74,7 @@ Put backticks around code, and around names and values that must match exactly. 
 
 ## Checkpoint commits
 
-Commit after each finished piece of work, when nothing is broken. There are two exceptions: [unfinished work](#unfinished-work) and [a failing test for a bug](#a-failing-test-for-a-bug). In the body, say what was done and why, in one to three sentences. Do not list check results, except in a [progress note](#unfinished-work). They belong in CI and the pull request.
+Commit after each finished piece of work, when nothing is broken. There are three exceptions: [unfinished work](#unfinished-work), [a failing test for a bug](#a-failing-test-for-a-bug) and [the correction of a wrong test](tests.md#a-test-that-is-itself-wrong). In the body, say what was done and why, in one to three sentences. Do not list check results, except in a [progress note](#unfinished-work). They belong in CI and the pull request.
 
 ```text
 feat: send the password reset email
@@ -143,6 +143,6 @@ The next commit fixes this.
 Co-Authored-By: Claude <noreply@anthropic.com>
 ```
 
-Then fix the code in the next commit, without changing the test. Push the two commits together, because the [check before a push](../COMMANDS.md#git-hooks) fails while the bug is there.
+Then fix the code in the next commit, without changing the test. If the test itself turns out to be wrong, follow [the rules for that](tests.md#a-test-that-is-itself-wrong). Push the two commits together, because the [check before a push](../COMMANDS.md#git-hooks) fails while the bug is there.
 
 **Why:** checkpoint commits let a human follow what an agent is doing. After the merge, the pull request holds the full explanation, so nobody has to write a summary for `main`. The cost is that `git log` alone does not show the reason for a change. A test that never failed does not show that it catches the bug, so the failing test gets a commit of its own. Backticks show where a command or a name starts and ends. They do not count because GitHub's website hides them, although `git log` still shows them.

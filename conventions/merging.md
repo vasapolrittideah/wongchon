@@ -8,7 +8,7 @@ Squash merge is the only way to merge a pull request, so each one becomes a sing
 - No reviewer's "Request changes" is still open. That reviewer has approved since, or a person with write access has decided to dismiss the review. An agent never dismisses one without [asking first](../AGENTS.md#when-to-ask).
 - The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes on its last commit.
 - The title follows the [subject format](commits.md#subject), and the description matches the final code.
-- The [acceptance criteria in the issue are ticked](issues.md#ticking-the-acceptance-criteria), except any that can only be checked after the merge.
+- The [acceptance criteria in the issue are ticked](issues.md#ticking-the-acceptance-criteria), except any that an agent cannot check before the merge, for one of the reasons given there.
 - No line under Verification says `FAILED`. The one exception is a check that is not part of the check named `check`, such as one done by hand, if it also fails on `main` and this change does not make it worse. The line must say so, the failure must have its own issue, and the human must accept it. For a failure in `mise run check`, [fix `main` first](#when-mise-run-check-fails-on-main), unless the change is a [vulnerability fixed in private](#a-vulnerability-that-is-fixed-in-private).
 - The human knows about every `NOT TESTED` line and accepts it.
 
@@ -120,7 +120,7 @@ If the pull request was closed without merging, delete nothing and ask. After a 
 
 ### Archiving the sessions
 
-A session [works on one issue only](issues.md#one-issue-in-each-session), so nobody needs it once that issue is finished. An issue is finished when its pull request is merged, the issue is closed, every acceptance criterion is ticked and the [clean-up](#cleaning-up) is done. A [cancelled](cancelled-work.md) issue is finished when it is closed and its branch and worktree are removed. Until then, do not offer to archive anything.
+A session [works on one issue only](issues.md#one-issue-in-each-session), so nobody needs it once that issue is finished. An issue is finished when its pull request is merged, the issue is closed, every acceptance criterion is ticked or [stays open for a reason that the person accepted at the merge](issues.md#ticking-the-acceptance-criteria), and the [clean-up](#cleaning-up) is done. A [cancelled](cancelled-work.md) issue is finished when it is closed and its branch and worktree are removed. Until then, do not offer to archive anything.
 
 1. Find every session that worked on the issue, by its pull request, branch and title. A session can be linked to the pull request of another issue, so do not go by that alone. Claude Code's desktop app lists only the 20 most recent sessions unless you ask for more. It leaves out the current session, and those in the cloud, the terminal or VS Code.
 2. Find the side sessions that could be archived too. In the desktop app, these are nested under another session, because that session started them or because a person placed them there. They are archived with it if they share its worktree, or are idle and have no open pull request. The app does not know whether their work is done. We have not tested this for one that a person placed there.
