@@ -11,6 +11,7 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 | Where does each kind of content go? | Each has one place, as in the [table below](#where-each-kind-of-content-goes). The other files link to it | A `spec.md` that can be read alone and repeats the reasons and the criteria. Moving the acceptance criteria from the issue into `spec.md` | 2026-12-29 |
 | How fixed are the sections of `spec.md`? | [Two sections that are always there](#the-sections-of-specmd), and others only when a condition applies | Only a list of points to cover, under any headings. A full template with every section in every spec | 2026-12-29 |
 | How are concerns and decisions recorded? | In [three sections of their own](#concerns-and-decisions) | A marker at the unclear sentence, which the answer replaces. Asking only in chat, with only the result in `spec.md` | 2026-12-29 |
+| Where do options that were not chosen, and risks, go? | [Options beside each decision, and a section for risks when a condition applies](#options-that-were-not-chosen-and-risks) | A section for each in every spec. Neither in `spec.md`, only in chat or in the pull request | 2026-12-29 |
 
 ## Requirements
 
@@ -64,3 +65,16 @@ These rules apply to them:
 - **When the person accepts the spec** of medium work, one line at the top of the file says who accepted it and when. For large work, the merge shows it.
 
 **Why:** a person sees everything that needs a decision in one place, and a new session sees what is still open and who decided what. Of the 13 earlier specs in this repository, [eight had a section for this, under five names](../../research/documents/intent-and-spec-formats.md#what-we-observed). In a [study with 16 developers](../../research/documents/what-helps-in-a-spec.md#what-the-sources-say), plans that showed assumptions with their evidence made people feel better able to judge them, but the review took 18.0 minutes instead of 8.2. Models that are asked what is ambiguous also flag clear text, so the first rule limits what reaches the person. No study that we found compares a document with chat. The cost is up to three more sections, and text that moves when an answer comes.
+
+### Options that were not chosen, and risks
+
+1. **Options that were not chosen** have no section of their own:
+   - If a person decided, they are under What a person decided.
+   - If the agent decided, they are under What the agent filled in, with the reason, but only if there was another reasonable option.
+2. **Risks** is a section after Design:
+   - It is there when the [risk level](../../../conventions/issues.md#risk-level) of the work is High, or when a revert does not put everything back. In other work, it is there when there is something to say.
+   - Each item says what could break, and how the risk is reduced or the change undone. The riskiest comes first.
+   - A risk that a person has to decide about goes under To confirm.
+3. **When `spec.md` is deleted,** a risk that remains after the merge moves to [Risks in the pull request](../../../conventions/pull-requests.md#description), and work that is left becomes an issue. The [table for deleting it](../../../conventions/work-documents.md#deleting-them) gets a row for this.
+
+**Why:** an option is easiest to understand beside the decision that it lost to, and a section of its own would repeat What a person decided. The evidence is weak: we found [no study](../../research/documents/what-helps-in-a-spec.md#what-the-sources-say) that tests whether writing down either one helps. In one comparison, a section on risks appeared only when the format asked for it, but nobody measured whether it was useful. The condition for Risks is therefore a guess, based on the risk levels that we already have. The cost is that no single list shows all the options.
