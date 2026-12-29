@@ -50,8 +50,9 @@ Each point goes in one of the [sections of `spec.md`](work-documents.md#specmd):
 |---|---|
 | Has a real trade-off | To confirm. The person settles it before you ask for the yes to `spec.md` |
 | Was already named by the person, such as in "use this framework" | What a person decided. Do not ask again |
-| Has another reasonable option, but no real trade-off | What the agent filled in, with the option and the reason. The yes to `spec.md` covers it |
 | Has only one sensible answer | Design, with the reason. The yes to `spec.md` covers it |
+
+Any other open choice follows the ordinary rules for [`spec.md`](work-documents.md#specmd).
 
 Build nothing before the person has [accepted `spec.md`](work-documents.md#writing-them). Setting up the project and installing the packages of the stack count as building. Step 4.2 of the [roadmap](../ROADMAP.md) decides whether an agent may build a prototype first.
 

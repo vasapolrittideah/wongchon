@@ -16,7 +16,7 @@ How coding agents choose a language, a library or a service when nobody names on
 
 **What they recommend is not what they use**
 
-- In the study with eight models, no task on languages showed a significant link between the ranking that a model gave and the language that it then used. When the model ranked the languages in the same conversation first, its first choice became the most used one in 11 of 15 cases.
+- In the study with eight models, no task on languages showed a significant link between the ranking that a model gave and the language that it then used. For new projects, the models contradicted their own recommendation in 83% of the cases. When the model ranked the languages in the same conversation first, its first choice became the most used one in 11 of 15 cases.
 
 **Whether they ask**
 

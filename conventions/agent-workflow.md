@@ -17,7 +17,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Start | Check that you [may start](issues.md#starting-on-an-issue), and set the [status](issues.md#status) | All | Harm |
 | Start | Create or enter the [worktree](branches.md#one-worktree-for-each-branch), and [name the branch](branches.md#names) | All | Harm |
 | Start | Find out [what a proposal for a tech stack needs](tech-stack.md#what-to-know-first) | Work with such a proposal | Agreement |
-| Design, or Build if the work is small | [Read why the feature is as it is](#reading-before-a-change), before you design or change it | A feature that exists | Agreement |
+| Design, or Build if the work is small | [Read why the feature is as it is](#reading-before-a-change), before you design or change it | A feature that exists. For a new one, only follow the code around it | Agreement |
 | Design | [Propose the tech stack and the code structure](tech-stack.md) in `spec.md` | The first work that writes code in a project, and work that adds or changes one of the [six points](tech-stack.md#what-the-proposal-covers) | Agreement |
 | Design | Write [`intent.md` and `spec.md`](work-documents.md#writing-them), and wait for a yes | `intent.md`: large. `spec.md`: medium and large | Agreement |
 | Build | Write [`plan.md`](work-documents.md#writing-them) | Medium and large | Agreement |
@@ -64,7 +64,7 @@ You are responsible for the whole issue, including what a subagent writes.
 
 ## Reading before a change
 
-This applies when the work adds to, changes or removes the behaviour of a feature that exists. It is about code, not documents.
+This applies when the work adds to, changes or removes the behaviour of a feature that exists. It is about code, not documents. The last point below also applies to a new feature in a project that already has code.
 
 - **Read the tests** of the part that will change. They say what it must do now.
 - **Read the issue and the pull request behind the lines** that will change or go away. They say why.

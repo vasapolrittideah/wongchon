@@ -56,7 +56,7 @@ These rules come first because all later work depends on them.
 | 4.5 | What each project needs | Which documents, settings and tools Wongchon sets up in a project, and where its own files go | Not started |
 | 4.6 | Review of phase 1 | Git and GitHub rules updated to match the later decisions | Not started |
 
-Wongchon fixes only where its own files go. The agent proposes a code structure that follows the conventions of the project's stack, and a human approves it before Build.
+Wongchon fixes only where its own files go. The [code structure](conventions/code-structure.md) is proposed by the agent.
 
 ## Phase 5: Enforcement
 
