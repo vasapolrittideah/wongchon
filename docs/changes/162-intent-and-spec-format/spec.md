@@ -107,7 +107,6 @@ For [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162), which
 
 22. The documents of one piece of work are in one folder, `docs/active-work/<issue-number>-<short-description>/`. For large work, the number is that of the parent issue.
 23. No rule names `docs/changes/` any more. A link to an old file by its commit ID keeps the old path, because it would break otherwise.
-
 24. If another kind of temporary document is added to `docs/` later, the name of its folder starts with `active-`, or the name of the file if it has no folder. Temporary means that it is deleted when the work that it belongs to is done. Files inside such a folder, such as `spec.md`, keep their names.
 
 ### Ideas from agent-skills
