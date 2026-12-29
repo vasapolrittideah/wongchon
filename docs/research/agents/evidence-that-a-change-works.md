@@ -40,9 +40,9 @@ What agents and tools count as evidence that a finished change works, what happe
 **Instructions of its own for each project**
 
 - In BootstrapAgent, a tested recipe for setting up a repository lowered the tokens that Claude Code used later by 25.9%. Making one took about 43,800 tokens, the median of 212 repositories. It covers the setup, not the use of the product.
-- In SkillsBench, skills written by people raised the share of solved tasks by 16.6 points. Skills that the agent wrote by itself lowered it by 8.1 to 11.5 points.
-- In a study of `AGENTS.md` files, the files did not raise success significantly. Files written by a model raised the cost by 20% to 23%.
-- In a study of outdated files, agents followed the file and not the code in 90.1% of 320 runs. It tested conventions, not commands that start a product.
+- In SkillsBench, skills written by people raised the share of solved tasks by 16.6 points. Skills that the agent wrote by itself lowered it by 8.1 to 11.5 points. The agent wrote those before it solved the task, not from a run that had worked. Short skills did better than exhaustive ones.
+- In a study of `AGENTS.md` files, the files did not raise success in general. Agents followed the instructions in them well, but overviews of the repository did not help. Files written by a model raised the cost by 20% to 23%.
+- In a study of outdated files, agents followed the file and not the code in 90.1% of 320 runs. One sentence that puts the code first lowered this to 8.6%. It tested conventions, not commands that start a product.
 - Anthropic says that skills for verifying had the most measurable effect on the quality of its own results, but gives no numbers.
 
 ## Limits of the evidence
@@ -56,7 +56,7 @@ What agents and tools count as evidence that a finished change works, what happe
 
 ## Sources
 
-Read on 2026-12-29 by a research subagent. The author agent checked the documentation and the changelog of Claude Code, the skills of pstack and superpowers, the definition of done of agent-skills, the numbers of WatchPoint and of Anthropic's build, and the abstracts of OverclaimBench, Spec2Repo, WatchPoint, CATTest and the Microsoft study.
+Read on 2026-12-29 by a research subagent. The author agent checked the documentation and the changelog of Claude Code, the skills of pstack and superpowers, the definition of done of agent-skills, the numbers of WatchPoint and of Anthropic's build, and the abstracts of all the studies except the numbers that are not in them.
 
 - Claude Code: [skills](https://code.claude.com/docs/en/skills#run-and-verify-your-app), [changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) and [a copy of the text of `/verify`](https://github.com/Piebald-AI/claude-code-system-prompts/blob/467bbfc%5E/system-prompts/skill-verify-skill.md)
 - pstack: [prove it works](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) and [creating a verification skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md)
