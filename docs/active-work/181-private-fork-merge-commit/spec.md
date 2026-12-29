@@ -2,26 +2,14 @@
 
 For [issue #181](https://github.com/vasapolrittideah/wongchon/issues/181). The plan is in [plan.md](plan.md).
 
-## To confirm
+Accepted by @vasapolrittideah on 2026-12-29, together with `plan.md`.
 
-1. **How does the maintainer get past the ruleset?** Our ruleset on `main` blocks the merge, because the check named `check` can never run in a private fork and nobody may bypass the ruleset. It must be possible to merge a real fix. If the choice is wrong, either `main` is open for longer than needed, or attackers see a fix before it is merged.
+## What a person decided
 
-   | Option | For | Against |
-   |---|---|---|
-   | **A. A short bypass.** The agent asks, puts the admin role on the bypass list, the maintainer merges, and the same command empties the list again after the merge or after 15 minutes | Worked in our test. The fix stays private until the merge, and the rest of the ruleset stays as it is | For some minutes, the account of the maintainer, which the agents use too, can push to `main` without a check |
-   | **B. Admins can always bypass** | Nothing to do at the merge | Every agent that uses the account of an admin could always bypass every rule on `main` |
-   | **C. A public pull request** with the finished fix | The check runs, and `main` gets our usual commit | Everyone can read the fix while the check runs, before it is merged |
+@vasapolrittideah decided both on 2026-12-29:
 
-   Proposed: A.
-
-2. **What happens to the commits of the branch before the merge?** The whole message of every commit goes into the body of the commit on `main`, also of a `wip:` commit, and everyone can open the commits themselves by their ID after the merge. If the choice is wrong, notes about the weakness become public for good.
-
-   | Option | For | Against |
-   |---|---|---|
-   | **A. One clean commit.** After the review, the agent makes one commit of the branch and force pushes it in the private fork | `main` gets one readable message. The replaced commit could not be opened in the public repository in our test | An exception to the rule never to rewrite a pushed commit, and three more commands |
-   | **B. Leave the commits,** and write each message so that it can be public | No force push | One careless message is public for good, and the message on `main` is long and holds `wip:` |
-
-   Proposed: A.
+1. **How does the maintainer get past the ruleset?** With a short bypass: the agent asks, puts the admin role on the bypass list, the maintainer merges, and the same command empties the list again after the merge or after 15 minutes. Not chosen: admins can always bypass, because every agent with the account of an admin could then always bypass every rule on `main`, and a public pull request with the finished fix, because everyone could read the fix before it is merged.
+2. **What happens to the commits of the branch before the merge?** After the review, the agent makes one clean commit of the branch and force pushes it in the private fork. Not chosen: leaving the commits and writing each message so that it can be public, because one careless message would then be public for good.
 
 ## What the agent filled in
 

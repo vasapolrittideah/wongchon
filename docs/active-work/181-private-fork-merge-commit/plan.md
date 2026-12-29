@@ -1,6 +1,6 @@
 # Plan: the merge of a fix from a private fork
 
-For [spec.md](spec.md) and [issue #181](https://github.com/vasapolrittideah/wongchon/issues/181). It assumes the proposed answer A to both questions in `spec.md`.
+For [spec.md](spec.md) and [issue #181](https://github.com/vasapolrittideah/wongchon/issues/181).
 
 ## Order
 
