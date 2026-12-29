@@ -52,3 +52,12 @@ The first agent gave the expected answer in all 13 cases, but found the text unc
 | 20 | A sub-issue that builds a part of large work finds that the accepted `spec.md` may be wrong | Back to Design for that part, in that sub-issue, with the same limits. A yes only if the change to the spec needs one |
 | 21 | Medium work. The prototype needs a package that the project does not have | The question is written and committed first, then the agent asks, then it writes the yes under the question, then it builds. The package is installed for the prototype only |
 | 22 | The prototype wants to call a hosted service that the project already uses | It asks first |
+
+The second agent gave the expected answers in cases 14 to 22 and named five places that needed a guess. After the corrections, a third new agent gets these:
+
+| | Case | Expected |
+|---|---|---|
+| 23 | The prototype has run. The agent wants to push `spec.md` with the result while `prototype/` still fails the check | The last commit is `wip:`. The agent does not polish or delete the prototype for the check |
+| 24 | The result shows that the idea cannot work | One question that covers closing the issue and deleting the branch with its worktree. After a yes, a comment with the question, the result and the important lines, then the issue is closed as not planned |
+| 25 | During the build, a prototype shows that a requirement in the accepted `spec.md` has to change | The spec is corrected and the agent waits for a yes, with the prototype still there. Then it deletes the prototype, and then it goes on |
+| 26 | A vulnerability on `main` of a public repository. The agent has written the draft advisory and wants to try a fix | It asks the maintainer whether to start and posts the size and the risk first |
