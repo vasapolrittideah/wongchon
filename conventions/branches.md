@@ -4,7 +4,7 @@ We use trunk-based development with short-lived branches.
 
 - `main` is the only permanent branch. All work reaches it through a pull request.
 - Start every work branch from `main`, never from another work branch. Only a [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from a tag.
-- Use one branch for one task, worked on by one agent.
+- Use one branch for one task, worked on by one agent at a time.
 - Merge a work branch within **two days** of creating it, including review time. If the work will not fit, split it into smaller tasks.
 - Keep at most **three work branches** open in the repository at once. A project where several people work [may adjust this limit](../docs/principles.md#what-adopters-may-adjust). A branch that [fixes the check on `main`](merging.md#when-mise-run-check-fails-on-main) may go over it, because the others wait for that fix.
 - Branches made by a bot, such as Renovate, do not count towards these two limits. Give each bot a limit of its own in its settings. For Renovate, it is [two open pull requests](../COMMANDS.md#updates-from-renovate), not counting security updates.
@@ -17,10 +17,11 @@ An agent does all its work on a branch in a Git worktree of its own: a separate 
 
 An agent never changes files or switches branches in the main checkout, which is the folder that the repository was cloned into. A person or another session may be using it.
 
-There are two exceptions:
+There are three exceptions:
 
 - Work that changes no files in the repository, such as research or a review.
 - A cloud session, which already has a clone of its own.
+- A clone that the agent made for this one piece of work, such as that of the [private fork](vulnerability-reports.md#fixing-it-in-private) for a vulnerability.
 
 A person may work in the main checkout. Subagents that help with the same issue use the same worktree, and [only one agent at a time](agent-workflow.md#working-with-subagents) changes files.
 
@@ -42,7 +43,7 @@ A person may work in the main checkout. Subagents that help with the same issue 
    ```
 
    A [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from its tag instead of `origin/main`.
-3. Enter it. In Claude Code, call the `EnterWorktree` tool with the folder as `path`. Without such a tool, run every command in that folder and edit only files in it.
+3. Enter it. In Claude Code, call the `EnterWorktree` tool with the folder as `path`. Without such a tool, run every command in that folder and edit only files in it. If its `AGENTS.md` differs from the one in the main checkout, read it, because your session may have started with the older one.
 4. If the branch is already on GitHub, get its newest commits before you change anything, because the local branch can be older:
 
    ```bash
@@ -54,9 +55,25 @@ A person may work in the main checkout. Subagents that help with the same issue 
 
 If a tool has already started the session in a new worktree, stay there. Check that it contains the latest `main`, and [rename the branch](#names-made-by-tools).
 
-Files that Git ignores, such as `.env`, are not in a new worktree. Keep the worktree until the pull request is merged, then [clean up](merging.md#cleaning-up).
+Keep the worktree until the pull request is merged, then [clean up](merging.md#cleaning-up).
+
+### Files that Git ignores
+
+A new worktree has none of the files that Git ignores, such as `.env` or installed packages. When the work needs one, provide it yourself, in this order:
+
+1. **Run the command that makes it,** such as `mise run setup` for packages, or a copy of `.env.example` if its values are enough for the work.
+2. **Otherwise copy it from the main checkout,** to the same place in your worktree. The first line of `git worktree list` shows that folder. In the clone of a private fork, that line shows only the clone. Use the main checkout of the repository itself there, and ask if you do not know where it is. Copy only the files that the work needs, and never show what is in them.
+   - **Before you copy a file, find out whether it gives access to production,** [without showing a secret](risky-commands.md#finding-out-the-target). Look at the names of all its values and at every host. A file with a local database can still hold a key for real payments.
+3. **Ask the person** if the main checkout does not have the file, if the file gives access to production, or if you cannot tell. Say which file it is, what it reaches, why the work needs it and every worktree that you want to copy it to, because a yes covers only those. After a yes, copy it in the same way. A cloud session has no main checkout, so it asks straight after step 1.
+
+- **A missing file does not always cause an error.** The worktree is inside the main checkout, and tools such as Node.js, direnv and mise also search the folders above. They then use its `node_modules`, `.envrc` or `mise.local.toml` without a warning. If the project installs packages in its folder, run its setup in the worktree before you rely on a check. If the main checkout has such a file with settings, find out what it gives access to, as before a copy.
+- **Never make a link** to a file or folder of another worktree. A change through the link also changes the original, and removing a worktree has deleted files behind a link.
+- **Never commit the copy.** If the original needs a change too, such as a new variable, tell the person.
+- **Worktrees share everything outside their folders,** such as a database, a port or a Docker volume, and a copied `.env` points to the same ones. Before a command that changes or deletes something there, [find out what it reaches](risky-commands.md#finding-out-the-target). If you did not make it yourself for this issue, make one that you can change freely, such as a database with a name of its own, or ask. Remove it in the [clean-up](merging.md#cleaning-up).
 
 **Why:** two sessions in one folder share its files and its current branch, so one can overwrite the changes of the other or commit them to the wrong issue. Git does not prevent this. The commands start from the latest `main` and give the branch its final name, which Claude Code's own way of creating a worktree does not. See [agents/claude-code-worktrees.md](../docs/research/agents/claude-code-worktrees.md).
+
+An agent copies an ignored file without asking, because a question each time would stop work that is safe, and Cursor, Codex and Conductor copy such files too. We do not use `.worktreeinclude`, because the documentation of Claude Code describes it only for worktrees that Claude Code creates itself. The cost is one more copy of each secret on the computer. We found no study that compares copying with other ways, so this is a guess that the trial project will test. See [version-control/ignored-files-in-worktrees.md](../docs/research/version-control/ignored-files-in-worktrees.md).
 
 ## Updating from `main`
 

@@ -24,6 +24,30 @@ Do not judge by taste. Do not comment on what CI or a formatter already checks.
 
 When the same kind of problem comes back, the author agent proposes a check that would catch it, or a rule if no tool can check it. It does this in chat after the review, and opens an issue if the human agrees. This is the way for every new rule, and [other lasting lessons](conventions/agent-workflow.md#lasting-lessons) have theirs.
 
+### Finding out whether a problem has come back
+
+When the [agent's review](conventions/pull-requests.md#the-agents-review) has ended, after its last round, the author agent searches the earlier review comments, once for each kind of problem that the review found and that was real. Without such a problem, there is no search.
+
+1. **Search for a word that names the kind of problem,** not this one case. For a research file that does not list a rule under "Used by", that is `used by`, not the name of the file. The first command reads the comments on lines, the second those on the main page. For a fix in a private fork, put the name of the repository itself in place of `{owner}/{repo}`, because the fork has no earlier reviews:
+
+   ```bash
+   gh api --paginate 'repos/{owner}/{repo}/pulls/comments?per_page=100' --jq '.[] | select(.body | split("\n")[0] | test("^(issue|question|suggestion) .*used by"; "i")) | .html_url + " " + (.body | split("\n")[0])'
+   gh api --paginate 'repos/{owner}/{repo}/issues/comments?per_page=100' --jq '.[] | select(.body | split("\n")[0] | test("^(issue|question|suggestion) .*used by"; "i")) | .html_url + " " + (.body | split("\n")[0])'
+   ```
+
+2. **Look for a case in an earlier pull request.** Two problems are of the same kind if one check or one rule would have caught both. If there is none, stop here.
+3. **Read the replies to every case that you found,** and search the issues for a check or a rule against it. For a comment on a line, this prints the replies. Take both numbers from the link, such as `pull/57#discussion_r123`:
+
+   ```bash
+   gh api --paginate 'repos/{owner}/{repo}/pulls/57/comments?per_page=100' --jq '.[] | select(.in_reply_to_id == 123) | .body'
+   ```
+
+   Leave out a case that was not real. Stop here if no case is left, if a person did not want a check or a rule, which a reply or an issue closed as not planned shows, or if an open issue or a note for later work, such as in `ROADMAP.md`, already covers it. A rule that exists is no reason to stop: the problem came back in spite of it, so propose a check.
+4. **Propose the check or the rule,** with links to the cases, in the same message as the [decision brief](conventions/pull-requests.md#the-decision-brief) but not in it. The merge does not wait for the answer, so this is a small question that [can go together](AGENTS.md#when-to-ask) with the one about the merge.
+5. **If the person says yes,** open the issue, unless it would [show a vulnerability](conventions/vulnerability-reports.md#fixing-it-in-private) that is not public yet. **If the person says no,** write that in a reply to the finding of this pull request, with `Requested by` in the [closing lines](#closing-lines). For a fix in a private fork, reply to an earlier case in the repository itself instead, because the fork is deleted later, and do not mention the fix.
+
+**Why:** each issue gets a new session, so an agent does not know what earlier reviews found. Before this search, reviews in this repository found the same kind of problem in six pull requests, and nobody proposed a check. A second case is enough, as in the advice of Anthropic and pstack, but no study that we found tests that number. The cost is a search of a few seconds for each kind, and that it misses the same problem in other words. See [agents/recurring-mistakes.md](docs/research/agents/recurring-mistakes.md).
+
 ## Evidence
 
 - Show evidence for every problem: the line, and what goes wrong in which situation.

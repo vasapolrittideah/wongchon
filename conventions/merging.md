@@ -20,12 +20,14 @@ GitHub enforces only a part of this list, with the [ruleset on `main`](repositor
 
 An agent that meets such a failure does this:
 
-1. **Show that `main` fails too.** Run the check on the latest `main` in a temporary worktree, and compare the failures. Run this in the worktree of your branch:
+1. **Show that `main` fails too.** Run the check on the latest `main` in a temporary worktree, and compare the failures. If the check needs a file that Git ignores, [provide it](branches.md#files-that-git-ignores) there too, because a failure that comes only from a missing file is not the same failure. If the check uses a database that your branch has changed, give the temporary worktree another one, or your own change can make `main` fail too. Run this in the worktree of your branch:
 
    ```bash
    git fetch origin main
    git worktree add --detach ../42-main origin/main
+   # Provide the ignored files that the check needs in ../42-main
    mise -C ../42-main run --continue-on-error check
+   # Remove what you made only for this check, such as a database
    git worktree remove ../42-main
    ```
 
@@ -91,7 +93,7 @@ After either kind of merge, the agent removes the [worktree](branches.md#one-wor
    git merge-base --is-ancestor <local-branch> FETCH_HEAD
    ```
 
-2. List what is left in the worktree, with `git status --short --ignored`. Git deletes ignored files without a warning, so ask first if there is one that no command can make again, such as `.env`.
+2. List what is left in the worktree, with `git status --short --ignored`. Git deletes ignored files without a warning, so ask first if there is one that no command can make again, such as `.env`. The exception is a [copy that you made](branches.md#files-that-git-ignores) and that is still the same as the original, which `cmp .env <main-checkout>/.env` shows by printing nothing. Then remove what you [made for this issue outside the worktree](branches.md#files-that-git-ignores), such as a database, while you can still look up its name.
 3. Leave the worktree. In Claude Code, call the `ExitWorktree` tool with `keep`, because it does not remove a worktree that Git created.
 4. From the main checkout, remove the worktree and then the local branch:
 
