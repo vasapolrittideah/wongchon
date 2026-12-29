@@ -6,7 +6,7 @@ Whether a written plan improves the work of a coding agent, whether checking the
 
 **Whether a plan helps**
 
-- In 16,991 runs of SWE-agent with four models, a standard plan improved the results. A poor plan did more harm than no plan, and extra phases early in the plan could make the results worse. Repeating the plan every five steps helped. This plan is the same general list for every task: find the place, reproduce, fix, validate.
+- In 21,120 runs of SWE-agent with four models, a standard plan improved the results. A poor plan did more harm than no plan, and extra phases early in the plan could make the results worse. Repeating the plan every five steps helped. This plan is the same general list for every task: find the place, reproduce, fix, validate.
 - In another study, a list of tasks that the agent keeps up to date raised the success of the weakest model on SWE-bench by 11.6 percentage points. Two stronger models lost 2.0 and 0.4 points and cost about 30% and 32% less.
 - In a pilot with 50 tasks, Claude Code with Claude Opus 4.6 solved 35 without a plan and 35 in plan mode. The author ran it to test a plugin of their own, Planman.
 
@@ -17,9 +17,9 @@ Whether a written plan improves the work of a coding agent, whether checking the
 
 **Checking a plan before the build**
 
-- Planman adds a step in which the agent criticises its own plan. In the pilot it solved 37 of 50 tasks for $1.23 each, against 35 for $0.70 in plan mode. In the full test, on the 422 tasks where both setups gave a result, the gain was 3.3 percentage points, with a 95% interval from −0.24 to 6.40.
+- Planman adds a step in which the agent criticises its own plan. In the pilot it solved 37 of 50 tasks for $1.23 each, against 35 for $0.70 in plan mode. The full test compared Planman with Claude Code without a plan, not with plan mode. On the 422 tasks where both gave a result, the gain was 3.3 percentage points, with a 95% interval from −0.24 to 6.40. It is the effect of the plan and the check together.
 - With Claude Sonnet 4.5, a reviewer and a critic raised the share of solved tasks from 71.6% to 75.2% for about 4.5 times the tokens. We found no separate result for the plan.
-- One author first found that a review in a new session finds planted errors better than one in the same session (F1 of 28.6% against 24.6%). A later paper by the same author left out one doubtful run. The difference was then 28.6% against 27.1% and not significant (p = 0.26).
+- One author first found that a review in a new session finds planted errors better than one in the same session (F1 of 28.6% against 24.6%). The second version of that paper and a later one by the same author left out a doubtful run. The difference was then 28.6% against 27.1% and not significant (p = 0.26).
 - In a study with 248 people and everyday tasks, plans that looked plausible led people to trust an agent that was wrong. The agent used GPT-3.5.
 
 **Going on without the conversation**
@@ -55,9 +55,9 @@ On 2026-12-29 three new agents, one after the other, applied the rules for `plan
 
 Read on 2026-12-29 by a research subagent. The author agent checked every number above against the text of the source.
 
-- A plan: [plan compliance](https://arxiv.org/abs/2604.12147), [parts of an agent's setup](https://arxiv.org/abs/2609.20804) and [Planman](https://rusdyn.github.io/planman)
+- A plan: [plan compliance](https://arxiv.org/abs/2604.12147v3), version 3, [parts of an agent's setup](https://arxiv.org/abs/2609.20804) and [Planman](https://rusdyn.github.io/planman)
 - Wrong content: [GitBook's experiment](https://www.gitbook.com/research/docs-defect-experiment) and [Microsoft's test](https://developer.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/)
-- Checking: [a reviewer and a critic](https://arxiv.org/abs/2608.18167), [review in a new session](https://arxiv.org/abs/2603.12123), [the later paper](https://arxiv.org/abs/2610.01471) and [people and plans](https://arxiv.org/abs/2502.01390)
+- Checking: [a reviewer and a critic](https://arxiv.org/abs/2608.18167), review in a new session, in its [first](https://arxiv.org/abs/2603.12123v1) and [second version](https://arxiv.org/abs/2603.12123v2), [the later paper](https://arxiv.org/abs/2610.01471) and [people and plans](https://arxiv.org/abs/2502.01390)
 - Without the conversation: [handoffs between agents](https://arxiv.org/abs/2612.40097) and [short notes](https://arxiv.org/abs/2611.18642)
 - Testing rules: [Claude Code: skills](https://code.claude.com/docs/en/skills), [how to write skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) and [skills that make results worse](https://arxiv.org/abs/2607.22520)
 

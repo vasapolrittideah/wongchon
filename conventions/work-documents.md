@@ -123,7 +123,7 @@ A new session [counts a yes](agent-workflow.md#continuing-unfinished-work) only 
 | The rest of the work, because the risk became High during the build | The top of `plan.md`, or the issue if there is no file. This covers the Risks added to `spec.md` too |
 | A [difference](#departing-from-them) from a merged `spec.md`, found in a sub-issue | The top of the `plan.md` of that sub-issue |
 
-After a new yes to the same thing, replace the line. For a vulnerability that is fixed in private, the line goes in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents).
+After a new yes to the same thing, replace the line. For a vulnerability that is fixed in private, the line goes in a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents), and a new yes gets a new comment.
 
 ### Departing from them
 
