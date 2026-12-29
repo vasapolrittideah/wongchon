@@ -57,4 +57,4 @@ The sections of published formats are in [documents/intent-and-spec-formats.md](
 
 ## Used by
 
-- The format of `intent.md` and `spec.md`, which [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162) decides
+- [conventions/work-documents.md](../../../conventions/work-documents.md#what-they-contain): what `intent.md` and `spec.md` contain

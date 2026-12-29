@@ -97,4 +97,4 @@ Which work gets a spec is in [documents/which-work-needs-a-spec.md](which-work-n
 
 ## Used by
 
-- The format of `intent.md` and `spec.md`, which [issue #162](https://github.com/vasapolrittideah/wongchon/issues/162) decides
+- [conventions/work-documents.md](../../../conventions/work-documents.md#what-they-contain): what `intent.md` and `spec.md` contain

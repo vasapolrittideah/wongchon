@@ -107,7 +107,7 @@ Most of this moves in the pull request that builds each part. The last one goes 
 | Practice | Choice | What Wongchon does |
 |---|---|---|
 | Claude asks questions and drafts the intent, and the person corrects it | Take | |
-| Keep the intent in the repository of the product | Take | The folder and the format: Step 4.1 |
+| Keep the intent in the repository of the product | Take | In [`docs/active-work/`](../../conventions/work-documents.md#where-they-live), with [fixed sections](../../conventions/work-documents.md#intentmd) |
 | An intent is accepted when it is merged | Take | |
 | One `spec.md` holds requirements and design | Take | |
 | Claude marks its concerns in the spec, and the owner of each policy settles them | Change | The person in charge of the work settles all of them before the build |
@@ -149,7 +149,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 |---|---|---|
 | Start in plan mode and commit `plan.md` | Change | Only for medium and large work, and the file never reaches `main` |
 | Update `plan.md` in the same commit when the work departs from it | Take | When the agent asks first: [ADR-0005](0005-let-a-person-decide-from-a-brief.md) |
-| Ask what could break, what is riskiest and which options were left out. The plan is ready when someone who never saw the conversation could follow it | Later | Step 4.2 decides where the answers go, such as `spec.md` or the chat, and when a plan is ready. `plan.md` still holds only the plan |
+| Ask what could break, what is riskiest and which options were left out. The plan is ready when someone who never saw the conversation could follow it | Later | The answers go in [`spec.md`](../../conventions/work-documents.md#specmd). Step 4.2 decides when a plan is ready. `plan.md` still holds only the plan |
 | Auto mode for routine work only | Change | Allowed for all work, but not required. A command that affects production, real data or the work of others always asks first |
 | `CLAUDE.md` of less than a page | Change | Short, with links to the details, and no fixed length, because the [evidence on length conflicts](../research/agents/rules-and-strong-models.md) |
 | A mistake that Claude makes twice goes into `CLAUDE.md` | Change | First a check that catches it. A rule only [if no tool can check it](../../REVIEW.md#who-checks-what) |
