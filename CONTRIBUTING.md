@@ -14,6 +14,7 @@ Read the file for the work you are about to do.
 | Taking an issue from the start to the merge, as an agent | [conventions/agent-workflow.md](conventions/agent-workflow.md) |
 | Moving work from one stage to the next, or going back to an earlier one | [conventions/handoffs.md](conventions/handoffs.md) |
 | Writing or deleting `intent.md`, `spec.md` or `plan.md` | [conventions/work-documents.md](conventions/work-documents.md) |
+| Ending work for good before it is finished | [conventions/cancelled-work.md](conventions/cancelled-work.md) |
 | Trying something in code before the design is settled | [conventions/prototypes.md](conventions/prototypes.md) |
 | Proposing the tech stack of a project, or changing it | [conventions/tech-stack.md](conventions/tech-stack.md) |
 | Proposing the main folders of a project, or changing them | [conventions/code-structure.md](conventions/code-structure.md) |

@@ -108,11 +108,11 @@ For a vulnerability that is fixed in private, the agent [deletes the clone](vuln
 
 Do not update `main` in the main checkout, because a person or another session may be using that folder. Tell the person in chat to run `git pull --ff-only` there when it is on `main`. A new session that starts in that folder reads `AGENTS.md` from it, so it follows the old rules until then.
 
-If the pull request was closed without merging, delete nothing and ask.
+If the pull request was closed without merging, delete nothing and ask. After a yes, follow the steps for [removing a branch that is not merged](cancelled-work.md#removing-a-branch-and-its-worktree).
 
 ### Archiving the sessions
 
-A session [works on one issue only](issues.md#one-issue-in-each-session), so nobody needs it once that issue is finished. An issue is finished when its pull request is merged, the issue is closed, every acceptance criterion is ticked and the [clean-up](#cleaning-up) is done. Until then, do not offer to archive anything.
+A session [works on one issue only](issues.md#one-issue-in-each-session), so nobody needs it once that issue is finished. An issue is finished when its pull request is merged, the issue is closed, every acceptance criterion is ticked and the [clean-up](#cleaning-up) is done. A [cancelled](cancelled-work.md) issue is finished when it is closed and its branch and worktree are removed. Until then, do not offer to archive anything.
 
 1. Find every session that worked on the issue, by its pull request, branch and title. A session can be linked to the pull request of another issue, so do not go by that alone. Claude Code's desktop app lists only the 20 most recent sessions unless you ask for more. It leaves out the current session, and those in the cloud, the terminal or VS Code.
 2. Find the side sessions that could be archived too. In the desktop app, these are nested under another session, because that session started them or because a person placed them there. They are archived with it if they share its worktree, or are idle and have no open pull request. The app does not know whether their work is done. We have not tested this for one that a person placed there.

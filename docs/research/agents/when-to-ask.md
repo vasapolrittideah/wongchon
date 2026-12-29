@@ -61,3 +61,4 @@ Read on 2026-12-28. Research subagents found the pages, and the agent that wrote
 - [ADR-0005](../../decisions/0005-let-a-person-decide-from-a-brief.md)
 - [When to ask](../../../AGENTS.md#when-to-ask) in `AGENTS.md`
 - The rules in [conventions/prototypes.md](../../../conventions/prototypes.md)
+- The single question for [cancelled work](../../../conventions/cancelled-work.md#the-question)
