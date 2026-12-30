@@ -23,7 +23,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 
 - An effect that is certain, such as everyone having to sign in again, belongs in Summary. Risks is for what might happen.
 - **For a [breaking change](version-numbers.md#breaking-changes),** the last sentence of Summary says what users have to do, or what they can use instead of what no longer works. In a project with releases, the [notes block](#the-notes-block) says it too.
-- Do not add other sections. Open an issue for other work you found, comment on the line for a note about one place in the code, and leave out the rest.
+- Do not add other sections. Open an issue for other work you found, or [record it in private](vulnerability-reports.md#when-we-find-one-ourselves) if it may be a vulnerability in a public repository. Comment on the line for a note about one place in the code, and leave out the rest.
 - If a choice meets the [test for a decision record](../AGENTS.md#documents), write the record in the same pull request and only link to it here.
 - Before the merge, update the description to match the final code.
 - When an agent writes the description, add the [closing line](../CONTRIBUTING.md#text-written-by-an-agent) at the end.
@@ -175,7 +175,7 @@ Finding nothing does not prove that there is nothing.
 
 An agent that starts on the issue later follows its text. What to do depends on the [status](issues.md#status) of the issue:
 
-- **Nobody works on it** (`Backlog`, `Todo` or no status): correct the statement at once, before the merge, and nothing else. Read the issue again just before, because `gh` replaces its whole text. Name the issue and what you corrected under [Tradeoffs](#description), because the diff does not show it. If the pull request is closed without a merge, undo the correction.
+- **Nobody works on it** (`Backlog`, `Todo` or no status): correct the statement at once, before the merge, and nothing else. Read the issue again just before, because `gh` replaces its whole text. Name the issue and what you corrected under [Tradeoffs](#description), because the diff does not show it. If the pull request is closed without a merge, read the status again. Undo the correction only if still nobody works on the issue. Otherwise leave it, and tell the person in chat which statement is wrong again and what it said before.
 - **Another session works on it** (`In progress` or `In review`): do not change it. Tell the person in chat which statement becomes wrong and why. The agent that works on the issue looks for it when it [updates its branch from `main`](branches.md#what-the-new-commits-made-wrong).
 
 In both cases:
