@@ -4,7 +4,7 @@
 
 ## Context and problem statement
 
-Wongchon's rules exist only in this repository, in 34 files with about 174,000 tokens. A project that adopts Wongchon needs them where its agents, its people and its cloud sessions find them. A Claude Code plugin will bring skills and hooks, but each person has to install it, and [not every reader sees what is in it](../research/agents/where-claude-code-finds-rules.md#what-the-sources-say). Some of the text is only for this repository. Where is each rule, and which files of a project does Wongchon touch?
+Wongchon's rules exist only in this repository, in 34 files with about 174,000 tokens, estimated from their length. A project that adopts Wongchon needs them where its agents, its people and its cloud sessions find them. A Claude Code plugin will bring skills and hooks, but each person has to install it, and [not every reader sees what is in it](../research/agents/where-claude-code-finds-rules.md#what-the-sources-say). Some of the text is only for this repository. Where is each rule, and which files of a project does Wongchon touch?
 
 ## Considered options
 
@@ -27,7 +27,7 @@ What the options cost in every session:
 | Option | Tokens | Measured? |
 |---|---|---|
 | In the repository, with one file that every session loads | About 6,250 | Yes, with a draft of that file |
-| In the plugin, with the same instructions from a hook | About the same | No. We measured only the part that points to the rule files, about 2,100 in both places. A hook can add at most 10,000 characters, and the draft has 18,489 |
+| In the plugin, with the same instructions from a hook | About the same, but split into two texts, because a hook can add at most 10,000 characters at once and the draft has 18,489 | No. We measured only the part that points to the rule files, about 2,100 in both places |
 | In the plugin, with one skill for all files | About 50, but nothing says when to open which file | Yes |
 | In the plugin, with one skill for each file | About 1,600 | Yes |
 | A part in each place | Between these values | No, a guess |
@@ -40,7 +40,7 @@ What the options cost in every session:
 - **Files of its own for what is only for this repository,** because Wongchon then follows the text that projects get. The [five tools that we looked at](../research/tooling/delivering-rules-to-projects.md#what-the-sources-say) keep their own rules apart in the same way.
 - **A short reason,** because it helps an agent in a case that the rule does not name, while results of our own tests cost tokens in every project.
 - **A file in `.claude/rules/`,** because Claude Code loads it beside a project's own files, which then never have to be changed. Tools that write a block into such a file have [lost text of their users](../research/tooling/delivering-rules-to-projects.md#what-the-sources-say).
-- **`.wongchon/` with a dot,** because an ordinary search of the code then skips the rules, which are full of words such as "branch" and "test".
+- **`.wongchon/` with a dot,** because ripgrep, which Claude Code uses to search, then skips the rules, which are full of words such as "branch" and "test".
 - **The project owns its documents,** because an update can then replace Wongchon's files without touching anything that the project wrote.
 - **The review criteria beside the other rules,** because the agent's review opens the file that the rules name. Only [`/code-review` needs a file at the root](../research/agents/where-claude-code-finds-rules.md#what-we-observed), and no step of ours asks for that command.
 - **Later steps change the files,** because Steps 4.6 and 4.8 go through every rule anyway, and issues that are still open decide on many of the parts.

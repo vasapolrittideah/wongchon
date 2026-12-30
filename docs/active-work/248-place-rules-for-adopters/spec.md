@@ -130,7 +130,7 @@ The table comes from reading every file by section. Three subagents read 31 of t
 
 This goes in `AGENTS.md`, under Documents, with a link to the list:
 
-> - Projects get the rule files that `docs/project-contents.md` lists. When you add or change a rule there, write it so that it holds in any project. Put what is only for this repository in another file, such as a result of our own tests in `docs/research/` or a step of the roadmap in `ROADMAP.md`. The words about the trial project that [principle 6](../../principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess) asks for may stay. Correct the list in the same pull request when you add, rename or delete a rule file, or when you change a part that it names. **Why:** Wongchon follows the same text as every project, and a mixed file has to be taken apart later. Older text is still mixed, and the list shows where.
+> - Projects get the rule files that `docs/project-contents.md` lists. When you add or change a rule there, write it so that it holds in any project. What is only for this repository goes somewhere else: a result of our own tests in `docs/research/`, a step of the roadmap in `ROADMAP.md`, and a rule in this file or in one that the list keeps here. The words about the trial project that [principle 6](../../principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess) asks for may stay. A new rule file also gets a line under Read before you start. When you add, rename or delete a rule file, or make a row of the list wrong, correct the list in the same pull request. **Why:** Wongchon follows the same text as every project, and a mixed file has to be taken apart later. Older text is still mixed, and the list shows where.
 
 ### New terms
 

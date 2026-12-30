@@ -13,6 +13,7 @@ This is the one list of everything that a project gets when it adopts Wongchon, 
 | A list of the rule files, for people | `.wongchon/README.md` | Only an update of Wongchon | At the setup |
 | A short guide that links to `.wongchon/README.md` | `CONTRIBUTING.md` | The project | At the setup |
 | The project's commands | `COMMANDS.md` | The project | At the setup |
+| Skills and hooks | In the Wongchon plugin, which each person installs, and not in the repository | Only an update of Wongchon | Steps 5.1 to 5.3 decide which there are |
 | What agents need to know about the project, and its own rules | `AGENTS.md` | The project | When there is something to write |
 | The project's own terms | `GLOSSARY.md` | The project | With the first term |
 | The structure of the system | `ARCHITECTURE.md` | The project | When there is a structure to describe |
@@ -40,9 +41,9 @@ These files belong to the project and hold only what is about the project, inclu
 
 - **The project has one or both already.** They stay as they are. Claude Code loads `.claude/rules/wongchon.md` beside them.
 - **They contradict a rule of Wongchon,** such as with "push to `main`". The setup shows each place, and a person decides what to change. Claude may otherwise [follow either one](research/agents/where-claude-code-finds-rules.md#what-the-sources-say).
-- **The project wants another rule than Wongchon's.** Its `AGENTS.md` cannot replace one. The project [proposes the change to Wongchon](principles.md#what-adopters-may-adjust).
+- **The project wants another rule than Wongchon's.** Its `AGENTS.md` can only add rules on what Wongchon leaves open. A rule is not an addition if nobody can follow both, such as a ticket number in the subject of a commit, which the [rules for subjects](../conventions/commits.md#subject) do not allow. The project then [proposes the change to Wongchon](principles.md#what-adopters-may-adjust).
 
-A project does not define a term of Wongchon again in its own `GLOSSARY.md`. If it means something else, it uses another word. An agent reads both glossaries before it names something.
+A project does not define a term of Wongchon again in its own `GLOSSARY.md`. If it means something else, it uses another word there, such as "login session" instead of "session". An agent reads both glossaries before it names something.
 
 ## How an agent finds the rules
 
@@ -58,19 +59,22 @@ What we tried is in [agents/where-claude-code-finds-rules.md](research/agents/wh
 
 ## Where the rules of each file go
 
-A file in this table goes to `.wongchon/` under the same name, unless its row says otherwise. No text of a rule stays in the plugin. Hardly any file is ready: Steps 4.6 and 4.8 change them one by one. For every file, they also:
+A file from `conventions/` goes to `.wongchon/conventions/`, and one from the root to `.wongchon/`, under the same name, unless its row says otherwise. No text of a rule stays in the plugin. Hardly any file is ready: Steps 4.6 and 4.8 of the roadmap change them one by one. For every file that goes to a project, they also:
 
-- point links to `AGENTS.md` at `.claude/rules/wongchon.md`
+- point links to `AGENTS.md` at `.claude/rules/wongchon.md`, and links to rules in `COMMANDS.md` or `CONTRIBUTING.md` at the new files that these rules move to
+- leave links to research and decision records as they are, because the setup turns them into full addresses
 - shorten each reason to a [short reason](../GLOSSARY.md), and move the rest to the research file or the decision record that the rule links to
 - replace `main` where the default branch is meant
 
+The last column names what is particular to a file. "Nothing else" means that only the changes above and what the two columns before it name are left.
+
 | File | Stays only here | Decided by another issue | Has to change first |
 |---|---|---|---|
-| [AGENTS.md](../AGENTS.md), to `.claude/rules/wongchon.md` | The introduction. Under Read before you start: `ROADMAP.md`, `study-results.md`, `docs/principles.md` and `docs/research/`. Under How to work: weighing a rule against its tokens. Under Documents: `ROADMAP.md`, `conventions/`, the five bullets on `docs/research/`, and what concerns our own licence | The language of files ([#249](https://github.com/vasapolrittideah/wongchon/issues/249)). `mise run check` ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Before naming something, an agent reads both glossaries |
+| [AGENTS.md](../AGENTS.md), to `.claude/rules/wongchon.md` | The introduction. Under Read before you start: `ROADMAP.md`, `study-results.md`, `docs/principles.md` and `docs/research/`. Under How to work: weighing a rule against its tokens. Under Documents: `ROADMAP.md`, `conventions/`, the bullets on rule files and on `docs/research/`, and what concerns our own licence | The language of files ([#249](https://github.com/vasapolrittideah/wongchon/issues/249)). `mise run check` ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Before naming something, an agent reads both glossaries |
 | [REVIEW.md](../REVIEW.md) | The examples on research and the roadmap. Study results under Evidence | What CI checks ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Where a reviewer finds the rules of the project and those of Wongchon |
 | [COMMANDS.md](../COMMANDS.md), a project writes its own | Scripts, and the checks of `docs/research/` | Tools, updates, Git hooks, GitHub Actions, the version of mise ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | The six commands and When there is nothing to run yet move to `conventions/commands.md` |
 | [CONTRIBUTING.md](../CONTRIBUTING.md), a project writes its own | The introduction, and the line on `study-results.md` | The settings file of Claude Code ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Text written by an agent moves to `conventions/closing-lines.md`. The list of files moves to `.wongchon/README.md` |
-| [GLOSSARY.md](../GLOSSARY.md) | Adopter, Eval, Phase and Step. Some examples | - | It applies to words such as "plan" or "session" only when they are about the rules, not in the code of a product |
+| [GLOSSARY.md](../GLOSSARY.md) | Adopter, Eval, Phase and Step. Some examples | - | It asks for its words in code too. It has to say that they count in text about the work, and not for names in a product |
 | [agent-workflow.md](../conventions/agent-workflow.md) | The link to principle 2 | Commands ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Lasting lessons: a rule of the project goes in its `AGENTS.md` |
 | [branches.md](../conventions/branches.md) | - | The limit of three branches ([#249](https://github.com/vasapolrittideah/wongchon/issues/249)). Bots, setup and ruleset ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | An agent compares the rules of Wongchon with the main checkout too, not only `AGENTS.md` |
 | [cancelled-work.md](../conventions/cancelled-work.md) | - | - | Nothing else |
@@ -92,7 +96,7 @@ A file in this table goes to `.wongchon/` under the same name, unless its row sa
 | [repository-settings.md](../conventions/repository-settings.md) | Our own tests and our board | Every setting ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | The command for the ruleset replaces a ruleset named `main`. It must first show what a project already has |
 | [risky-commands.md](../conventions/risky-commands.md) | - | - | Nothing else |
 | [rollbacks.md](../conventions/rollbacks.md) | - | The command and its last test ([#249](https://github.com/vasapolrittideah/wongchon/issues/249)) | No case fits a project that is in production but has never tried a rollback |
-| [secrets.md](../conventions/secrets.md) | "This repository is public" | betterleaks and the script ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | The reason must hold in a private repository too |
+| [secrets.md](../conventions/secrets.md) | Both sentences that say that this repository or its file is public | betterleaks and the script ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | The reason must hold in a private repository too |
 | [security-scans.md](../conventions/security-scans.md) | What our scans cost, and that we have set up none | The weekly check, and the tools it counts on ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | The prompt names the path of the file, which differs in a project |
 | [study-results.md](../conventions/study-results.md) | All of it, only here | - | - |
 | [tech-stack.md](../conventions/tech-stack.md) | - | - | Nothing else |
