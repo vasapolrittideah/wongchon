@@ -38,6 +38,7 @@ run = [
   "arbitre --strict-exit --no-online --shellcheck= --pyflakes=",
   "zizmor --quiet --offline --strict-collection .",
   "python scripts/check_used_by.py",
+  "python scripts/check_trial_promises.py",
 ]
 
 [tasks.test]
