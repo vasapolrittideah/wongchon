@@ -7,9 +7,9 @@ This is the one list of everything that a project gets when it adopts Wongchon, 
 | What | Where in the project | Who changes it | When the project gets it |
 |---|---|---|---|
 | The instructions for every session | `.claude/rules/wongchon.md` | Only an update of Wongchon | At the setup |
-| The [rule files](../GLOSSARY.md) | `.wongchon/conventions/` | Only an update of Wongchon | At the setup |
 | The review criteria | `.wongchon/REVIEW.md` | Only an update of Wongchon | At the setup |
 | Wongchon's terms | `.wongchon/GLOSSARY.md` | Only an update of Wongchon | At the setup |
+| The other [rule files](../GLOSSARY.md) | `.wongchon/conventions/` | Only an update of Wongchon | At the setup |
 | A list of the rule files, for people | `.wongchon/README.md` | Only an update of Wongchon | At the setup |
 | A short guide that links to `.wongchon/README.md` | `CONTRIBUTING.md` | The project | At the setup |
 | The project's commands | `COMMANDS.md` | The project | At the setup |
@@ -43,6 +43,8 @@ These files belong to the project and hold only what is about the project, inclu
 - **They contradict a rule of Wongchon,** such as with "push to `main`". The setup shows each place, and a person decides what to change. Claude may otherwise [follow either one](research/agents/where-claude-code-finds-rules.md#what-the-sources-say).
 - **The project wants another rule than Wongchon's.** Its `AGENTS.md` can only add rules on what Wongchon leaves open. A rule is not an addition if nobody can follow both, such as a ticket number in the subject of a commit, which the [rules for subjects](../conventions/commits.md#subject) do not allow. The project then [proposes the change to Wongchon](principles.md#what-adopters-may-adjust).
 
+## The two glossaries
+
 A project does not define a term of Wongchon again in its own `GLOSSARY.md`. If it means something else, it uses another word there, such as "login session" instead of "session". An agent reads both glossaries before it names something.
 
 ## How an agent finds the rules
@@ -61,14 +63,14 @@ What we tried is in [agents/where-claude-code-finds-rules.md](research/agents/wh
 
 A file from `conventions/` goes to `.wongchon/conventions/`, and one from the root to `.wongchon/`, under the same name, unless its row says otherwise. No text of a rule stays in the plugin. Hardly any file is ready: Steps 4.6 and 4.8 of the roadmap change them one by one. For every file that goes to a project, they also:
 
-- point links to `AGENTS.md` at `.claude/rules/wongchon.md`, and links to rules in `COMMANDS.md` or `CONTRIBUTING.md` at the new files that these rules move to
-- leave links to research and decision records as they are, because the setup turns them into full addresses
+- point links to rules in `COMMANDS.md` or `CONTRIBUTING.md` at the new files that these rules move to
+- leave links to `AGENTS.md` and to files in `docs/` as they are, because they have to work here too. The setup points the first at `.claude/rules/wongchon.md`, and turns the others into full addresses
 - shorten each reason to a [short reason](../GLOSSARY.md), and move the rest to the research file or the decision record that the rule links to
 - replace `main` where the default branch is meant
 
-The last column names what is particular to a file. "Nothing else" means that only the changes above and what the two columns before it name are left.
+The last column names a problem of this one file. "Nothing else" means that only the changes above and what the two columns before it name are left.
 
-| File | Stays only here | Decided by another issue | Has to change first |
+| File | Stays only here | Decided by another issue | Problem to solve first |
 |---|---|---|---|
 | [AGENTS.md](../AGENTS.md), to `.claude/rules/wongchon.md` | The introduction. Under Read before you start: `ROADMAP.md`, `study-results.md`, `docs/principles.md` and `docs/research/`. Under How to work: weighing a rule against its tokens. Under Documents: `ROADMAP.md`, `conventions/`, the bullets on rule files and on `docs/research/`, and what concerns our own licence | The language of files ([#249](https://github.com/vasapolrittideah/wongchon/issues/249)). `mise run check` ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Before naming something, an agent reads both glossaries |
 | [REVIEW.md](../REVIEW.md) | The examples on research and the roadmap. Study results under Evidence | What CI checks ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Where a reviewer finds the rules of the project and those of Wongchon |
@@ -79,7 +81,7 @@ The last column names what is particular to a file. "Nothing else" means that on
 | [branches.md](../conventions/branches.md) | - | The limit of three branches ([#249](https://github.com/vasapolrittideah/wongchon/issues/249)). Bots, setup and ruleset ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | An agent compares the rules of Wongchon with the main checkout too, not only `AGENTS.md` |
 | [cancelled-work.md](../conventions/cancelled-work.md) | - | - | Nothing else |
 | [cloud-sessions.md](../conventions/cloud-sessions.md) | What we have not tried | Preparing the clone, and the check of descriptions ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | The commands that prepare a clone need arbitre in `mise.lock`, and stop without it |
-| [code-structure.md](../conventions/code-structure.md) | - | - | Nothing |
+| [code-structure.md](../conventions/code-structure.md) | - | - | Nothing, it is ready |
 | [commits.md](../conventions/commits.md) | - | The scopes ([#249](https://github.com/vasapolrittideah/wongchon/issues/249)). Git hooks and the check of titles ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Nothing else |
 | [evidence.md](../conventions/evidence.md) | - | - | Nothing else |
 | [handoffs.md](../conventions/handoffs.md) | - | - | Nothing else |

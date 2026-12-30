@@ -83,7 +83,7 @@ A rule file costs tokens only when an agent opens it, wherever it is. The longes
 
 ### Where the rules of each file go
 
-A file that this table does not call "only here" goes to `.wongchon/` under the same name. No rule text stays in the plugin. Two things hold for all files and are not repeated: links to `AGENTS.md` must lead to `.claude/rules/wongchon.md`, and results of our own tests leave the reasons.
+A file that this table does not call "only here" goes to `.wongchon/` under the same name. No rule text stays in the plugin. Two things hold for all files and are not repeated: links to `AGENTS.md` lead to `.claude/rules/wongchon.md` in a project, which the setup takes care of, and results of our own tests leave the reasons.
 
 | File | Stays only here | Decided by another issue | Has to change first |
 |---|---|---|---|
@@ -130,7 +130,7 @@ The table comes from reading every file by section. Three subagents read 31 of t
 
 This goes in `AGENTS.md`, under Documents, with a link to the list:
 
-> - Projects get the rule files that `docs/project-contents.md` lists. When you add or change a rule there, write it so that it holds in any project. What is only for this repository goes somewhere else: a result of our own tests in `docs/research/`, a step of the roadmap in `ROADMAP.md`, and a rule in this file or in one that the list keeps here. The words about the trial project that [principle 6](../../principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess) asks for may stay. A new rule file also gets a line under Read before you start. When you add, rename or delete a rule file, or make a row of the list wrong, correct the list in the same pull request. **Why:** Wongchon follows the same text as every project, and a mixed file has to be taken apart later. Older text is still mixed, and the list shows where.
+> - Projects get the rule files that `docs/project-contents.md` lists. When you add or change a rule in one of them, write it so that it holds in any project. What is only for this repository goes somewhere else: a result of our own tests in `docs/research/`, a step of the roadmap in `ROADMAP.md`, and a rule in a file that the list keeps here, or in this file if the list names its part as one that stays here. The words about the trial project that [principle 6](../../principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess) asks for may stay. A new rule file also gets a line under Read before you start. When you add, rename or delete a rule file, or make a row of the list wrong, correct the list in the same pull request. **Why:** Wongchon follows the same text as every project, and a mixed file has to be taken apart later. Older text is still mixed, and the list shows where.
 
 ### New terms
 
