@@ -87,7 +87,7 @@ Ask first, and wait for the answer, before you:
 - start work that nobody has asked for, or change what the work covers or what an acceptance criterion means
 - [weaken a test](conventions/tests.md#weakening-a-test), correct one without a source that says it is wrong, or leave out one that is only hard to write
 - [weaken a check](conventions/quality-bar.md#weakening-a-check), need an exception to one, or silence a finding without a source that says it is wrong
-- add to the quality bar a part or a number that [no accepted issue or `spec.md` names](conventions/quality-bar.md#what-it-contains), or change one
+- add to the quality bar a part or a number that [no accepted issue or `spec.md` names](conventions/quality-bar.md#what-it-contains), or change one other than to record a better value
 - settle an open choice that users will notice, that later work will follow as an example, or that is hard to undo
 - add a rule, or change what one means
 - resolve a person's comment, unless that person has [already confirmed it](conventions/pull-requests.md#comments), or close an issue without doing the work. One question covers all of a [cancelled piece of work](conventions/cancelled-work.md#the-question)

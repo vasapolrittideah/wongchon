@@ -39,7 +39,7 @@ An agent that meets such a failure does this:
 
 Every other open branch waits for the same fix and is then updated in the same way, by whoever works on it. Leave those branches alone.
 
-**Why:** the ruleset and the Git hook let nothing through while the check fails, and an exception for old failures would also let new ones through. A fix inside other work would mix two purposes, and several branches could each fix the same thing. The cost is that all work waits for the fix, and a branch can go over its [two days](branches.md).
+**Why:** the ruleset and the Git hook let nothing through while the check fails, and letting old failures pass would also let new ones through. A fix inside other work would mix two purposes, and several branches could each fix the same thing. The cost is that all work waits for the fix, and a branch can go over its [two days](branches.md).
 
 ### A vulnerability that is fixed in private
 

@@ -207,7 +207,7 @@ To go on with a [cancellation](cancelled-work.md#after-the-yes) that was not com
    ```
 
 3. Treat a note as a claim. Compare it with the files and with `git status`, and run the checks that it names again before you rely on them.
-4. Count a yes from a person only if `intent.md`, `spec.md`, `plan.md`, the issue or the pull request [records it](work-documents.md#recording-a-yes). A progress note is not enough. Otherwise ask that person.
+4. Count a yes from a person only if `intent.md`, `spec.md`, `plan.md`, the issue, the pull request or the entry of an [exception to a check](quality-bar.md#exceptions) [records it](work-documents.md#recording-a-yes). A progress note is not enough. Otherwise ask that person.
 
 For a vulnerability that is fixed in private, the [comments on the advisory](vulnerability-reports.md#work-size-risk-and-documents) take the place of the issue, `spec.md` and `plan.md` in these steps, and a yes in a progress note there counts. Find the branch in the private fork.
 

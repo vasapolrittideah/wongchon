@@ -2,7 +2,7 @@
 
 For [issue #190](https://github.com/vasapolrittideah/wongchon/issues/190). The work size is medium and the risk level is High.
 
-This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-30. The agent corrected details in requirements 2, 4, 8 to 10, 12 to 14, 18, 19, 22, 24, 28, 29 and 35 after two trials of the rules.
+This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-30. The agent corrected details in requirements 2, 4, 8 to 10, 12 to 14, 18, 19, 22, 24, 28, 29 and 35 after three trials of the rules.
 
 ## What a person decided
 
@@ -65,7 +65,7 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 1. The quality bar has three kinds of parts: a rule that is kept or not, such as "no known vulnerability of the level high or above in a dependency"; a limit on a number; and a recorded value that must not get worse. Each part has a command that checks it.
 2. These do not belong in it: how a feature behaves, which is a test; what a person has to judge; what no command checks, until one does; and how the work is done, such as the format of a commit subject.
 3. Wongchon sets no number. The project writes the source of each number down: an accepted `spec.md`, a published standard or a measurement. A number without a source is called a guess.
-4. A person says yes to a new part and to a new number, unless an issue or a `spec.md` that the person accepted already names it. A stricter number is a new one too. What the agent wrote there itself counts only if it pointed it out to the person. The yes to the plan of High work stays.
+4. A person says yes to a new part and to a new number, unless an issue or a `spec.md` that the person accepted already names it. A stricter number is a new one too. What the agent wrote there itself counts only once it pointed it out and the person said yes to it. The yes to the plan of High work stays.
 5. As advice, the rules prefer a check that code by the same agent cannot easily satisfy, such as a database of vulnerabilities. They do not require one.
 
 **A value that must not get worse**
@@ -73,8 +73,8 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 6. A project uses such a value when no limit has a source yet. It records today's value, the direction that counts as better, and the command.
 7. The check fails when the value gets worse, and also when it gets better and the better value is not recorded. The agent records the better value in the same pull request, without asking. The recorded value stays when a goal is reached.
 8. A worse value needs a yes from a person, also when only an update of a tool finds more in the same code. If it is worse only for a time, it is an exception, and the recorded value stays. If it stays, the bar changes.
-9. The agent changes only the entries that got better, by hand or with a command that can only remove. Making the whole record again needs a yes. After a merge conflict in the record, the agent measures again on the merged code and records that without asking. No entry may be worse than on `main`. The record holds more than one total where the tool can, such as one entry for each file and rule.
-10. A count is better than a percentage where both are possible. A value that changes by itself is measured several times. The middle one is recorded, and the allowed difference is how far the worst one is from it. A larger allowed difference needs a yes. The check always compares with the recorded value, and a better value has to be recorded only if it is better by more than that difference.
+9. The agent changes only the entries that got better or whose file has moved, by hand or with a command that can only remove. Making the whole record again needs a yes. After a merge conflict in the record, the agent measures again on the merged code and records that without asking. No entry may be worse than on `main`. The record holds more than one total where the tool can, such as one entry for each file and rule.
+10. A count is better than a percentage where both are possible. A value that changes by itself is measured several times. The middle one is recorded, and the allowed difference is how far the farthest one is from it. The check measures several times too and compares its middle value. A larger allowed difference needs a yes. The check always compares with the recorded value, and a better value has to be recorded only if it is better by more than that difference.
 
 **Exceptions**
 
@@ -105,7 +105,7 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 **What the pull request says, and who checks**
 
 28. Tradeoffs names each check that was weakened, each finding that was silenced, each exception that was added or moved, and each new part or number of the bar, with the reason and the source, or who said yes and when. In a pull request by a bot, the comment with the yes takes the place of this.
-29. A yes under these rules is recorded before the change: for an exception in its entry, or first in the issue if the entry is written later, and otherwise in `spec.md` or the issue, as for a test. In a pull request by a bot, it is a comment on it. A person who asks for the change has said yes.
+29. A yes under these rules is recorded before the change: for an exception in its entry, or first in the issue if the entry is written later, and otherwise in `spec.md` or the issue, as for a test. In a pull request by a bot, it is a comment on it. A person who asks for the change in their own words has said yes.
 30. `AGENTS.md` names weakening a check, allowing an exception, silencing a finding without a source, and a new part or number of the bar among the things to ask first.
 31. `REVIEW.md` has the reviewing agent look in the diff for changes that weaken a check, compare them with Tradeoffs, and see that the yes or the source is there, that a finding went away because the problem did, and that a new or changed check was tested.
 
