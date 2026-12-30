@@ -201,7 +201,7 @@ def find_problems(files: dict[str, str]) -> list[str]:
                     f"line {numbers[0] + 1}. Add: {entry}"
                 )
 
-        for line, file in entries:
+        for line, file in dict.fromkeys(entries):
             can_link_back = file.endswith(".md") and not file.startswith(".github/")
             if can_link_back and file not in users[research]:
                 problems.append(
