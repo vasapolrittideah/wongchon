@@ -2,7 +2,7 @@
 
 For [issue #190](https://github.com/vasapolrittideah/wongchon/issues/190). The work size is medium and the risk level is High.
 
-This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-30. The agent corrected details in requirements 2, 4, 8 to 10, 12 to 14, 18, 19, 22, 24, 28, 29 and 35 after three trials of the rules.
+This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-30. The agent corrected details in requirements 2, 4, 8 to 10, 12 to 14, 18, 19, 22, 24, 28, 29 and 35 after three trials of the rules, and @vasapolrittideah approved these corrections on 2026-12-30 too.
 
 ## What a person decided
 
