@@ -52,7 +52,7 @@ A project does not define a term of Wongchon again in its own `GLOSSARY.md`. If 
 | Where the agent works | How it finds them | What is still missing |
 |---|---|---|
 | Claude Code on a computer | `.claude/rules/wongchon.md` is in the context of every session, once a person has trusted the folder. It says which file in `.wongchon/` to open before which work | Step 5.4 has to bring the files into the project |
-| A subagent of Claude Code | The same, except in the built-in types Explore and Plan, which start without these files. The agent that starts one gives it the path of a rule that it needs | Nothing |
+| A subagent of Claude Code | The same, except in the built-in types Explore, Plan and `web-fetch`, which start without these files. The agent that starts one gives it the path of a rule that it needs | Nothing |
 | A cloud session hosted by Anthropic | The same as on a computer, because the files are in the repository. This is from the documentation. We have not tried it | The skills and hooks of the plugin, until Step 5.1 finds a way to bring them |
 | `/code-review`, and Anthropic's Code Review on GitHub | They do not find the review criteria in `.wongchon/`. The [agent's review](../conventions/pull-requests.md#the-agents-review) does not need either of them | A file at the root, if a later version is to support them |
 | Other agents, such as Codex | They do not read `.claude/rules/` | Phase 9 has to decide how they find the rules |
@@ -64,7 +64,10 @@ What we tried is in [agents/where-claude-code-finds-rules.md](research/agents/wh
 A file from `conventions/` goes to `.wongchon/conventions/`, and one from the root to `.wongchon/`, under the same name, unless its row says otherwise. No text of a rule stays in the plugin. Hardly any file is ready: Steps 4.6 and 4.8 of the roadmap change them one by one. For every file that goes to a project, they also:
 
 - point links to rules in `COMMANDS.md` or `CONTRIBUTING.md` at the new files that these rules move to
-- leave links to `AGENTS.md` and to files in `docs/` as they are, because they have to work here too. The setup points the first at `.claude/rules/wongchon.md`, and turns the others into full addresses. A link to a folder that a project has itself, such as `docs/decisions/`, stays relative
+- leave all other links as they are, because they have to work here too. The setup changes them for a project:
+  - a link to a rule in `AGENTS.md` leads to `.claude/rules/wongchon.md`
+  - a link to a file in `docs/` that a project does not get becomes a full address
+  - every other link stays relative, but its path fits the new place of the file. This covers links between the rule files, and links to files or folders that a project has itself, such as `COMMANDS.md` or `docs/decisions/`
 - shorten each reason to a [short reason](../GLOSSARY.md), and move the rest to the research file or the decision record that the rule links to
 - replace `main` where the default branch is meant
 
@@ -97,14 +100,14 @@ The last column names a problem of this one file. "Nothing else" means that only
 | [releases.md](../conventions/releases.md) | What we tried and did not try | The release tool ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)), its token ([#254](https://github.com/vasapolrittideah/wongchon/issues/254)) and its values ([#249](https://github.com/vasapolrittideah/wongchon/issues/249)) | It assumes that a project has no releases yet |
 | [repository-settings.md](../conventions/repository-settings.md) | Our own tests and our board | Every setting ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | The command for the ruleset replaces a ruleset named `main`. It must first show what a project already has |
 | [risky-commands.md](../conventions/risky-commands.md) | - | - | Nothing else |
-| [rollbacks.md](../conventions/rollbacks.md) | - | The command and its last test ([#249](https://github.com/vasapolrittideah/wongchon/issues/249)) | No case fits a project that is in production but has never tried a rollback |
+| [rollbacks.md](../conventions/rollbacks.md) | The step of the roadmap in its reason | The command and its last test ([#249](https://github.com/vasapolrittideah/wongchon/issues/249)) | No case fits a project that is in production but has never tried a rollback |
 | [secrets.md](../conventions/secrets.md) | Both sentences that say that this repository or its file is public | betterleaks and the script ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | The reason must hold in a private repository too |
 | [security-scans.md](../conventions/security-scans.md) | What our scans cost, and that we have set up none | The weekly check, and the tools it counts on ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | The prompt names the path of the file, which differs in a project |
 | [study-results.md](../conventions/study-results.md) | All of it, only here | - | - |
 | [tech-stack.md](../conventions/tech-stack.md) | - | - | Nothing else |
 | [tests.md](../conventions/tests.md) | - | - | Nothing else |
 | [version-numbers.md](../conventions/version-numbers.md) | - | - | It assumes that a project has no versions yet |
-| [vulnerability-reports.md](../conventions/vulnerability-reports.md) | Our two drafts | The steps past the ruleset ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Nothing else |
+| [vulnerability-reports.md](../conventions/vulnerability-reports.md) | What we tried and did not try | The steps past the ruleset ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Nothing else |
 | [work-documents.md](../conventions/work-documents.md) | What earlier specs and plans here looked like | - | Nothing else |
 
 When a step has done what a row asks for, it removes that text from the row.

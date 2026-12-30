@@ -8,11 +8,12 @@ From which places Claude Code and tools that review code take a project's writte
 
 - At the start of a session, Claude Code loads `CLAUDE.md`, and `AGENTS.md` if there is no `CLAUDE.md`. It also loads each file in `.claude/rules/` that names no `paths`, with the same priority as `.claude/CLAUDE.md`. A file there that names `paths` loads only with matching files.
 - A `CLAUDE.md` in the working folder or above it stops Claude Code from reading `AGENTS.md` by itself. So does a `.claude/CLAUDE.md` or a `CLAUDE.local.md`. A file in `.claude/rules/` does not, and loads beside either.
-- A subagent also gets these files, except the built-in types Explore and Plan and one that is set to leave them out.
+- A subagent also gets these files, except the built-in types Explore, Plan and `web-fetch`, and one that is set to leave them out.
 - If two of these files contradict each other, Claude may follow either one. `/doctor prompt-audit` looks for such places when a person runs it.
 - The documentation advises fewer than 200 lines for a `CLAUDE.md`. An imported file saves no context.
 - When a long conversation is compacted, the `CLAUDE.md` at the root and the rules without `paths` are read from the disk again. From version 2.1.345, Claude gets only the paths of up to five files that were changed last, not the text of files that it had read.
 - `.claude/` is one of the protected paths. In the modes `default` and `acceptEdits`, a person is asked before Claude changes a file there, and an `allow` rule does not change that. In the mode `auto`, the second model decides. The prompt can offer a yes for the whole session.
+- On macOS, Linux and WSL, Claude Code leaves out its Grep tool, which is built on ripgrep, and searches with `grep` in the shell. That runs an embedded `ugrep`, which skips files that Git ignores. On Windows, the Grep tool is there.
 
 **In a review**
 
@@ -97,6 +98,7 @@ A folder `.wongchon/` at the root behaved like this, also once each unless the t
 | An edit in the mode `acceptEdits` | Done, because only the folders on Claude Code's list are protected |
 | `rg` without options | Not found |
 | `git grep` | Found |
+| A question about where a word is used, without naming a tool | Found, in all of 4 runs. The agent used `grep` each time |
 
 **A review with `/code-review low`.** The criteria asked for a comment above each new function, and the change had a function without one. Each case was a repository of its own with a local `origin`:
 
@@ -128,7 +130,7 @@ The `REVIEW.md` of this repository had 46 links to other files on that day.
 
 Read on 2026-12-31 by a research subagent. We then checked these claims against the text of the pages.
 
-- Claude Code: [memory](https://code.claude.com/docs/en/memory), [what fills the context window](https://code.claude.com/docs/en/context-window), [plugin components](https://code.claude.com/docs/en/plugins/components), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [plugins in an organisation](https://code.claude.com/docs/en/plugins/org), [hooks](https://code.claude.com/docs/en/hooks), [subagents](https://code.claude.com/docs/en/sub-agents), [permission modes](https://code.claude.com/docs/en/permission-modes), [cloud environments](https://code.claude.com/docs/en/cloud-environments), [customising Code Review](https://code.claude.com/docs/en/code-review-customize), [`/code-review`](https://code.claude.com/docs/en/code-review-local) and the [changelog](https://code.claude.com/docs/en/changelog)
+- Claude Code: [memory](https://code.claude.com/docs/en/memory), [what fills the context window](https://code.claude.com/docs/en/context-window), [plugin components](https://code.claude.com/docs/en/plugins/components), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [plugins in an organisation](https://code.claude.com/docs/en/plugins/org), [hooks](https://code.claude.com/docs/en/hooks), [subagents](https://code.claude.com/docs/en/sub-agents), [tools](https://code.claude.com/docs/en/tools-reference), [permission modes](https://code.claude.com/docs/en/permission-modes), [cloud environments](https://code.claude.com/docs/en/cloud-environments), [customising Code Review](https://code.claude.com/docs/en/code-review-customize), [`/code-review`](https://code.claude.com/docs/en/code-review-local) and the [changelog](https://code.claude.com/docs/en/changelog)
 
 ## Used by
 
