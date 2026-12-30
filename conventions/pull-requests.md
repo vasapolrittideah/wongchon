@@ -113,7 +113,7 @@ The agent that wrote the change checks that:
 11. If it [weakened a test](tests.md#what-the-pull-request-says) or [a check](quality-bar.md#what-the-pull-request-says), or did something else that these two sections name, Tradeoffs names it, and each yes that it needed is [written down](work-documents.md#recording-a-yes).
 12. It has looked once for a [lasting lesson](agent-workflow.md#lasting-lessons).
 
-**After a fix for a finding of the [agent's review](#the-agents-review),** repeat points 3, 6, 9 and 10 for what the fix changed, before the next [round](#rounds) starts. After a [late fix](#late-fixes), repeat only points 9 and 10 and the check for a yes in point 6, because no round follows that would find a wrong number or a missing yes. Wait for the answer before a new agent checks the fix, or before you pass on the [decision brief](#the-decision-brief) if none does.
+**After a fix for a finding of the [agent's review](#the-agents-review),** repeat points 3, 6, 9, 10 and 11 for what the fix changed, before the next [round](#rounds) starts. After a [late fix](#late-fixes), repeat only points 9, 10 and 11 and the check for a yes in point 6, because no round follows that would find a wrong number or a missing yes. Wait for the answer before a new agent checks the fix, or before you pass on the [decision brief](#the-decision-brief) if none does.
 
 ### Searching for outdated statements
 

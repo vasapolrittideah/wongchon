@@ -29,7 +29,7 @@ When other processes and tools for agents count work as done, what they do with 
 - Agents do stop too early. In HandsOffBench, no run that the agent ended by itself had a full score, and the median was 71.3% (Figure 23). The authors propose a check of each requirement before the end, and did not test it.
 - Checking the own work against a list of requirements did not help in SatisFix. An agent that did so solved 44.25% of the tasks of DeepSWE, the same as without it. SatisFix, which asks the agent about the choices that it made, reached 50.22% (Table 2, GPT-5.6-Luna, the mean of four runs).
 - A separate judge helped an agent that sets up analysis tools. With a separate call to the same model, 89% of the tasks were done according to a check by hand, and 69% without a judge. With another model as the judge it was 80% (AnalysisBench, Table VI, DeepSeek-V3.2, one run).
-- An enforced gate with a separate checker showed no gain on short tasks. 15 of 15 tasks passed the hidden tests with it, and also with written rules only, at 1.60 times the tokens of the plain setup, which already had general rules and passed 14 (Table 13 of the gate study, the second batch). The authors say that the tasks were too easy to show a difference.
+- An enforced gate with a separate checker showed no gain on short tasks. 15 of 15 tasks passed the hidden tests with it, at 1.60 times the tokens of the plain setup, and also with written rules only, at 1.12 times. The plain setup already had general rules and passed 14 (Table 13 of the gate study, the second batch). The authors say that the tasks were too easy to show a difference.
 
 **One long list or several places**
 

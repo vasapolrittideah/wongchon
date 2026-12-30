@@ -67,6 +67,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 - What proves that a stage is done is in [handoffs.md](handoffs.md).
 - In work with sub-issues, each sub-issue goes through the table by itself. The [parent issue](issues.md#parent-issues-and-sub-issues) does not. The size of the parent decides which documents there are, and [work-documents.md](work-documents.md) says which sub-issue writes and deletes each.
 - A vulnerability that is fixed in private follows [its own steps](vulnerability-reports.md#fixing-it-in-private) where they differ.
+- An [issue that is only a check](issues.md#an-issue-that-is-only-a-check) does not go through the table. That section names its steps, but the rows for any stage still apply.
 
 ## Working with subagents
 
@@ -192,6 +193,7 @@ Work that ends for good instead of waiting is [cancelled work](cancelled-work.md
 - **If a person said not to push yet,** follow that, and say in chat that the work is only on this computer.
 - **With an open pull request,** do the same, but do not repeat what the pull request or its comments show. Once it is ready to merge, no note is needed.
 - **For a vulnerability that is fixed in private,** the note is a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents), and so is what a person has decided.
+- **For an [issue that is only a check](issues.md#an-issue-that-is-only-a-check),** the note is a comment on the issue, because there is no branch.
 
 ### Failed attempts
 

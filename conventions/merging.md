@@ -14,7 +14,7 @@ A pull request is **ready to merge** when the agent has done its part and only t
 6. **The title follows the [subject format](commits.md#subject),** and the description matches the final code.
 7. **Every acceptance criterion in the issue is [ticked](issues.md#ticking-the-acceptance-criteria),** or stays open for one of the reasons given there.
 8. **No line under Verification says `FAILED`.** The one exception is a check that is not part of the check named `check`, such as one done by hand, if it also fails on `main` and this change does not make it worse. The line must say so, and the failure must have its own issue. For a failure in `mise run check`, [fix `main` first](#when-mise-run-check-fails-on-main), unless the change is a [vulnerability fixed in private](#a-vulnerability-that-is-fixed-in-private).
-9. **The [decision brief](pull-requests.md#the-decision-brief) fits the last commit.** It names every `(blocking)` comment that is open, and every `NOT TESTED` and `FAILED` line. This includes every criterion that stays open, because each one has such a line.
+9. **The [decision brief](pull-requests.md#the-decision-brief) fits the last commit.** It names every `(blocking)` comment that the person has to settle from it, and every `NOT TESTED` and `FAILED` line. This includes every criterion that stays open, because each one has such a line.
 
 GitHub enforces only a part of this list, with the [ruleset on `main`](repository-settings.md#the-ruleset-on-main).
 
@@ -39,7 +39,7 @@ Some work ends in another way:
 | A [parent issue](issues.md#parent-issues-and-sub-issues) | Never, because it has no pull request. Each sub-issue follows the two lists above | Every sub-issue is closed, the documents are deleted, every criterion is ticked or [accepted by the person as open](issues.md#ticking-the-acceptance-criteria), and the person has closed the issue |
 | An [issue that is only a check](issues.md#an-issue-that-is-only-a-check) | Never, because it has no pull request | The result is in a comment, the issue for the check is closed, and one of these is true: the box in the first issue is ticked, an issue for the fix is open, or a person has decided about a criterion that nobody can check |
 | A change [without an issue](issues.md#when-an-issue-is-required) | The points on an issue and its criteria do not apply | It is merged, and the clean-up is finished. A bot removes its own branch |
-| A [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private) | The advisory takes the place of the issue, so the points on an issue and its criteria do not apply | It is merged, the clone is deleted, and the advisory is published |
+| A [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private) | The advisory takes the place of the issue, and its comments hold the acceptance criteria, if there are any. Each one is checked but not ticked, because [these comments are not edited](vulnerability-reports.md#work-size-risk-and-documents) | It is merged, the clone is deleted, and the advisory is published |
 | [Cancelled work](cancelled-work.md) | Never | Never. It ends when its issue is closed and its branch and worktree are removed |
 
 **A release is not part of either point.** Only the advisory of a fix in private can have to wait for one, because it is published [when people can get the fix](vulnerability-reports.md#fixing-it-in-private). One release can cover several issues, and [handoffs.md](handoffs.md#the-handoffs) says how to see whether a closed issue has reached users.

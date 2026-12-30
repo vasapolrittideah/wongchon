@@ -207,10 +207,10 @@ A tick means that an agent checked the criterion and saw that it is met. In a [p
 |---|---|
 | The check is only possible after the merge | Check it in the [clean-up](merging.md#cleaning-up), then tick it. If it is not possible by then, open an [issue that is only a check](#an-issue-that-is-only-a-check) and add the link behind the criterion. If the criterion is not met, tell the human and open a [new issue for the fix](handoffs.md#going-back-to-an-earlier-stage) |
 | [Only a person can judge it, or it depends on an outside system](tests.md#when-no-automated-test-can-check-it) that a test cannot reach | Nothing more. The human accepts it by deciding to merge |
-| A person did not give what the check needs, such as a permission or a test key, or said to go on without it | [Record the yes](work-documents.md#recording-a-yes) in the issue. Do not ask again |
-| Nobody can ever check it, and a person accepted that | See below |
+| A person said to go on without what the check needs, such as a permission or a test key | [Record the yes](work-documents.md#recording-a-yes) in the issue. Do not ask again |
+| Nobody can ever check it, or a person refused what the check needs, and a person accepted that it stays unproven | See below |
 
-**When nobody can ever check a criterion,** such as when an outside service was shut down for good, ask the human as soon as you know. Go on with work that does not depend on the answer, and have it before you ask for review. If you learn it only later, have it before you say that the pull request is [ready to merge](merging.md#ready-to-merge). The human can change the criterion into one that someone can check, drop it, accept that it stays unproven, or [cancel the work](cancelled-work.md). [Record the yes](work-documents.md#recording-a-yes) in the issue.
+**When nobody can ever check a criterion,** such as when an outside service was shut down for good, or when the human refuses what the check needs, ask the human what happens to it as soon as you know. Go on with work that does not depend on the answer, and have it before you ask for review. If you learn it only later, have it before you say that the pull request is [ready to merge](merging.md#ready-to-merge). The human can change the criterion into one that someone can check, drop it, accept that it stays unproven, or [cancel the work](cancelled-work.md). [Record the yes](work-documents.md#recording-a-yes) in the issue.
 
 `gh` has no command for a single box, so it replaces the whole text of the issue. Read the issue again just before the change, or you can overwrite what someone else has just written. Change only the boxes, and the link to an [issue for a check](#an-issue-that-is-only-a-check):
 

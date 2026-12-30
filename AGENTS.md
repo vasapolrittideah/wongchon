@@ -7,7 +7,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 ## Read before you start
 
 - Before changing anything, or opening an issue: [conventions/issues.md](conventions/issues.md).
-- Before starting on an issue: [conventions/agent-workflow.md](conventions/agent-workflow.md), which takes it from the start to the merge.
+- Before starting on an issue: [conventions/agent-workflow.md](conventions/agent-workflow.md), which takes it from the start until the work is done.
 - Each time you stop with unfinished work, even only to wait for an answer, and when you continue such work: [Stopping with unfinished work](conventions/agent-workflow.md#stopping-with-unfinished-work) and the section after it.
 - When work is to end for good before it is finished, or before you propose that: [conventions/cancelled-work.md](conventions/cancelled-work.md).
 - Before moving work to the next stage, and when you find a mistake from an earlier one: [conventions/handoffs.md](conventions/handoffs.md).
