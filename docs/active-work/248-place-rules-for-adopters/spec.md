@@ -1,15 +1,6 @@
 # Spec: where an adopter finds Wongchon's rules
 
-This is the spec for [issue #248](https://github.com/vasapolrittideah/wongchon/issues/248). It is not finished: a person settles the open choices one at a time.
-
-## To confirm
-
-These choices of the issue are still open. Each one gets its evidence and a proposal when its turn comes:
-
-1. Where the list of everything that a project gets is kept.
-   - **Options:** a document of its own, `docs/project-contents.md` (proposed). A section of `README.md`. The decision record of this issue. A data file that a script reads.
-   - **Evidence:** none from outside, because this is about our own documents. Issues #249 to #254 each add to the list, and Step 5.4 of the roadmap uses it for the setup.
-   - **If the choice is wrong:** the list moves in one pull request, because no project has it.
+This is the spec for [issue #248](https://github.com/vasapolrittideah/wongchon/issues/248). It is not finished: a person has settled every open choice, and the requirements and the full design follow.
 
 ## What a person decided
 
@@ -21,6 +12,7 @@ These choices of the issue are still open. Each one gets its evidence and a prop
 | Which file of a project holds the instructions that every session needs? | A file of Wongchon's own, `.claude/rules/wongchon.md`. Wongchon neither creates nor changes the project's `AGENTS.md` and `CLAUDE.md`, which hold only what is about the project. If they contradict the rules, the setup shows where, and a person decides | A block between two markers in one of these files. A line in `CLAUDE.md` that imports a file of Wongchon | @vasapolrittideah on 2026-12-31 |
 | Which folder of a project holds the rule files that are read when needed? | `.wongchon/` at the root, so that a search of the code does not find the rules. The instructions in `.claude/rules/wongchon.md` point to the files | `wongchon/` at the root. `.claude/wongchon/`. `docs/wongchon/` | @vasapolrittideah on 2026-12-31 |
 | Which documents does a project get, and who changes them? | Wongchon has files of its own, and the project's documents belong to the project. The [table under Design](#the-documents-of-a-project) names them. The review criteria are in `.wongchon/REVIEW.md` | Wongchon owns the documents at the root too. `REVIEW-WONGCHON.md` at the root, which `/code-review` would use | @vasapolrittideah on 2026-12-31 |
+| Where is the list of everything that a project gets? | In a document of its own in this repository, `docs/project-contents.md`. The issues for Step 4.5 add to it, and Step 5.4 uses it for the setup | A section of `README.md`. The decision record of this issue. A data file that a script reads | @vasapolrittideah on 2026-12-31 |
 
 The evidence is in [agents/where-claude-code-finds-rules.md](../../research/agents/where-claude-code-finds-rules.md) and [tooling/delivering-rules-to-projects.md](../../research/tooling/delivering-rules-to-projects.md).
 
