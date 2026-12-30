@@ -119,6 +119,8 @@ Search for at least these two things:
 - **Links to each section that the change touches.** The text around such a link often repeats what the section said.
 - **The old wording, and other words for the same fact.** Take them from the lines that the change removes or contradicts, such as a command, a label or the name of a setting.
 
+**After adding a finding to `docs/research/`:** read "Limits of the evidence" in that file, and in each file that cites the same source. A new finding can make a statement such as "we found no source" wrong.
+
 What to do with a statement that you find:
 
 - **The change made it wrong:** correct it in the same pull request.
@@ -127,7 +129,7 @@ What to do with a statement that you find:
 
 Finding nothing does not prove that there is nothing.
 
-**Why:** an agent that reads an outdated statement tends to [follow it](../docs/research/documents/requirements-after-a-merge.md), and a person may not learn of an addition that Tradeoffs leaves out. The agent's review kept finding both. Both checks are repeated after a fix because, in all four pull requests in which we looked at missing additions, at least one came from a fix after the first review. For outdated statements, that is a guess. We tried the search afterwards on four old pull requests. The first words found 6 of 7 outdated statements, and the results had about 22,400 characters together, which we guess is 5,600 tokens. A real search will probably find less, because we knew the statements when we chose the words. We have not measured what the comparison with `spec.md` costs. That the two checks save more than they cost, such as findings or a round of review, is a guess that the trial project will test. See [our test](../docs/research/pull-requests/code-review.md#what-we-observed).
+**Why:** an agent that reads an outdated statement tends to [follow it](../docs/research/documents/requirements-after-a-merge.md), and a person may not learn of an addition that Tradeoffs leaves out. The agent's review kept finding both. Both checks are repeated after a fix because, in all four pull requests in which we looked at missing additions, at least one came from a fix after the first review. For outdated statements, that is a guess. We tried the search afterwards on four old pull requests. The first words found 6 of 7 outdated statements, and the results had about 22,400 characters together, which we guess is 5,600 tokens. A real search will probably find less, because we knew the statements when we chose the words. The step for a new finding is there because an agent that only adds something may not notice that it contradicts anything. In one file, a statement that no source sets a number of review rounds stayed after such a source had been added. The step probably costs little: "Limits of the evidence" had about 730 characters in each research file on average on 2026-12-30, which we guess is 180 tokens. It does not find a contradiction in a file that cites other sources. We have not measured what the comparison with `spec.md` costs. That the two checks and this step save more than they cost, such as findings or a round of review, is a guess that the trial project will test. See [our test](../docs/research/pull-requests/code-review.md#what-we-observed).
 
 ## Review
 
