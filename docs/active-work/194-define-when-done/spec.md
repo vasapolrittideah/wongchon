@@ -1,5 +1,7 @@
 # Spec: when the work on an issue is done
 
+@vasapolrittideah said yes to this file and to `plan.md` on 2026-12-30.
+
 For [issue #194](https://github.com/vasapolrittideah/wongchon/issues/194). What will be done, in which order, and what proves it is in [plan.md](plan.md).
 
 ## What a person decided
