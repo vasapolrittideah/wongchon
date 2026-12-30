@@ -2,6 +2,8 @@
 
 For [issue #225](https://github.com/vasapolrittideah/wongchon/issues/225). The steps and the proof are in [plan.md](plan.md).
 
+`spec.md` and `plan.md`: approved by @vasapolrittideah on 2026-12-30.
+
 All counts are from 2026-12-30. A temporary script read all 113 merged pull requests, and the 308 versions of their descriptions that GitHub has kept. No pull request was closed without a merge, and none was opened by a bot.
 
 ## What a person decided
