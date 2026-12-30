@@ -221,6 +221,8 @@ We also counted how much text an agent would read in the Markdown files that a c
 
 The counts include the changed lines themselves, but not the results of a search.
 
+The author agent of [pull request #213](https://github.com/vasapolrittideah/wongchon/pull/213), which added this check, also used it on that pull request before the first review. It corrected one place, but [missed two](https://github.com/vasapolrittideah/wongchon/pull/213#discussion_r5094599452) in the same paragraph, which the first review found.
+
 ## Limits of the evidence
 
 - Our test is small: three pull requests with almost only documents, and one model. One agent, which knew the purpose of the test, decided which findings were the same and which were real. Every agent read the whole change, so the test does not show what later rounds find.
