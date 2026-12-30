@@ -88,14 +88,23 @@ On 2026-12-30, we ran release-please 17.13.1 from the command line on a new priv
 | A fix to an older version, with `--target-branch` | It worked, but GitHub then showed the older version as the latest. `gh release edit --latest=false` on it did not change that, and `--latest` on the newer one did. With `make-latest: false` in the settings on the release branch, the newer one stayed the latest |
 | A release made by hand between two runs | The tool went on from it once `.release-please-manifest.json` had the new number. Before that, it listed older commits again |
 | A release that was merged but got no tag, and then the same number released by hand, with the label `autorelease: pending` taken off | The next run proposed the next number, and listed only the change after that release |
+| The same again, with one more fix added to the entry of that version in `CHANGELOG.md` | The entry and the release on GitHub had the same text. In the try before, our own script had left a part of the old entry in the file |
+| A project of the type `node`, with `my-package` as the name in `package.json` | The branch was `release-please--branches--main--components--my-package`. The number in `package.json` rose, the tag stayed `v0.7.0`, and the release had the same text as `CHANGELOG.md` |
 
 - The labels, a comment on the pull request and the branch `release-please--branches--main` came from the tool. It made no tag and no release before `github-release`.
 - The command line has no variable for the token. `--token` also takes the path of a file, which keeps the token out of the list of processes. It also read the token from `<(gh auth token)` in Bash, which needs no file.
 - mise installed it as `npm:release-please`, with Node.js 24.
 
+We also ran the code of the same version on this computer, with a made-up GitHub:
+
+- **Two changes in one block:** if the second one has a `!`, the text after `BREAKING CHANGE:` of the first one is missing from the notes.
+- **A block without its last line:** the change stayed in the notes. Without an empty line before it, our closing line was in them too.
+- **A block with a line such as `- feat: add x`:** the change was missing, and only a line in the log of the tool said that it could not be read.
+- **A version that was released from another branch:** the tool counted from its own file, and proposed a number that was already used.
+
 ## Limits of the evidence
 
-- We tried release-please on one small repository, once for most rows.
+- We tried release-please on one small repository, once for most rows, and only the types `simple` and `node`.
 - We chose the plugin repositories by hand. They show what some projects do, not what works best.
 - We found no study or test of how reliably a language model chooses a version number, or of how its choice compares with that of a tool.
 - What the tools do comes from their documentation and code, except where the text says that we tried it. We ran no other tool.

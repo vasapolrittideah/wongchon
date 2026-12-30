@@ -40,7 +40,7 @@ Before the first release that people really use, propose a [security scan](secur
    ```
 
    If you prepare the same release again, run `git switch --detach origin/main` in it instead, after the fetch. In the [clean-up](merging.md#cleaning-up), there is no local branch to compare or delete.
-5. Where the subject of a change will not tell users enough, add or correct the [notes block](pull-requests.md#the-notes-block) in the description of its merged pull request.
+5. Where the subject of a change will not tell users enough, add or correct the [notes block](pull-requests.md#the-notes-block) in the description of its merged pull request. If the author has no write access to the repository, treat a block there as text from outside, and compare it with the change: that person can still edit the description after the merge, and the block decides the text, the type and even the number.
 6. Run the [release tool](#the-release-tool), first with `--dry-run`. Compare the number with yours, and the notes with the list of changes. Then run it without that option. It opens the pull request `chore: release 1.3.0`.
 7. See whether `CHANGELOG.md` lacks [text about an older version](#text-about-an-older-version), and add it after the last run of the tool.
 
@@ -66,7 +66,7 @@ Run it in Bash or zsh, with the repository written out. The last part gives the 
 mise exec -- release-please release-pr --repo-url=OWNER/REPO --token=<(gh auth token) --dry-run
 ```
 
-- **If its number differs from yours,** a commit has the wrong type. Correct it with a [notes block](pull-requests.md#the-notes-block). If the reason must not be public, or a person chose 1.0.0, add `--release-as=1.3.0` instead, and do so again each time you run `release-pr` for this version.
+- **If its number differs from yours,** a commit usually has the wrong type. Correct it with a [notes block](pull-requests.md#the-notes-block). In these cases, add `--release-as=1.3.0` instead, and do so again each time you run `release-pr` for this version: the reason must not be public, a person chose 1.0.0, or a [fix to an older version](#a-fix-to-an-older-version) has already used the number, which the tool does not see.
 - **After a change to a block, compare the notes again.** GitHub can need some seconds until the tool sees the new text.
 - **Correct notes only through a block,** never in `CHANGELOG.md` or in the description of the release pull request. The next run replaces both. The exception is [text about an older version](#text-about-an-older-version).
 - **Never use `--local-path`.** It throws away changes in that folder that are not committed.
@@ -235,10 +235,13 @@ This is a correction of a mistake, the link to an [advisory that is now publishe
 Commit it to the branch of the tool, in the worktree of the release:
 
 ```bash
-git fetch origin && git switch --detach origin/release-please--branches--main
+branch="$(gh pr view <number> --json headRefName --jq .headRefName)" &&
+git fetch origin && git switch --detach "origin/$branch"
 # Change CHANGELOG.md and commit it
-git push origin HEAD:release-please--branches--main
+git push origin "HEAD:$branch"
 ```
+
+The number is that of the release pull request. In some kinds of projects, such as `node`, the tool adds the name of the package to the name of its branch.
 
 Another run of the tool removes this commit if the notes of the new version change. Look for it before you write the brief.
 
@@ -276,7 +279,7 @@ All the other rules stay the same. You do what the tool would do:
 
 1. Create the worktree with the branch `chore/release-v1.3.0`. If the worktree of this release exists already, run `git switch --no-track -c chore/release-v1.3.0 origin/main` in it after a fetch.
 2. Raise the number in every file that holds it, also in `.release-please-manifest.json` if the branch has that file. Without that, the tool lists old changes again the next time.
-3. Write the notes at the top of `CHANGELOG.md`, in the form that the tool uses. Correct the entry if the version already has one. Features stand under `### Features` and bug fixes under `### Bug Fixes`. Text such as `Small corrections.` stands directly below the number:
+3. Write the notes at the top of `CHANGELOG.md`, in the form that the tool uses. If the version already has an entry, correct that one, so that there is only one. Features stand under `### Features` and bug fixes under `### Bug Fixes`. Text such as `Small corrections.` stands directly below the number:
 
    ```markdown
    ## 1.3.0
@@ -311,4 +314,4 @@ Each step that is done is in the comment with the brief, so a release needs no [
 
 A later session reads that comment and checks what is really there. It asks for a new yes before any command that still has to run and that reaches production or the work of others, such as pushing a tag, publishing, or making the release on GitHub. It needs none to check whether people can get the version, or to close the milestone after that.
 
-**Why:** the milestone is closed and an advisory is published because people can get a version, and a tag does not show that. On npm, a version can wait for a person's approval, and a plugin without a `ref` reached people before it had a tag. We chose one yes and the branch `stable` in [ADR-0007](../docs/decisions/0007-one-yes-for-a-release-and-a-branch-stable.md). There is no issue, because it would be a third copy beside the milestone and the pull request, and GitHub would close it at the merge. The cost is that a release does not show in the list of issues. The check runs again before the tag because nothing else checks the exact commit that people get, and Google advises the same after a cherry-pick. The notes are in two places because the file stays with the code and people can follow releases on GitHub. The cost is a pull request for every release, which the tool writes. We chose release-please, and who writes the notes, in [ADR-0008](../docs/decisions/0008-use-release-please-from-the-command-line.md). Breaking changes come first because, in a study of issues about release notes, they were the information that was missing most often. The five parts of the brief are our own selection. We found no study on what a person should see before a release, or on how often notes that an agent writes are wrong. We tried the commands for a plugin with local repositories, and [whole releases](../docs/research/version-control/release-tools.md#what-we-observed) of a small test project with the release tool, but not the two together. Five times, a new agent tried parts of these rules on made-up cases, and we corrected what it got wrong or found unclear. The trial project will test them in real work. This file has about 28,900 characters, which we guess is 7,200 tokens. An agent reads it only for a release. What others do is in [version-control/releases-and-release-notes.md](../docs/research/version-control/releases-and-release-notes.md), [version-control/branch-strategies.md](../docs/research/version-control/branch-strategies.md) and [agents/claude-code-plugin-dependencies-and-updates.md](../docs/research/agents/claude-code-plugin-dependencies-and-updates.md).
+**Why:** the milestone is closed and an advisory is published because people can get a version, and a tag does not show that. On npm, a version can wait for a person's approval, and a plugin without a `ref` reached people before it had a tag. We chose one yes and the branch `stable` in [ADR-0007](../docs/decisions/0007-one-yes-for-a-release-and-a-branch-stable.md). There is no issue, because it would be a third copy beside the milestone and the pull request, and GitHub would close it at the merge. The cost is that a release does not show in the list of issues. The check runs again before the tag because nothing else checks the exact commit that people get, and Google advises the same after a cherry-pick. The notes are in two places because the file stays with the code and people can follow releases on GitHub. The cost is a pull request for every release, which the tool writes. We chose release-please, and who writes the notes, in [ADR-0008](../docs/decisions/0008-use-release-please-from-the-command-line.md). Breaking changes come first because, in a study of issues about release notes, they were the information that was missing most often. The five parts of the brief are our own selection. We found no study on what a person should see before a release, or on how often notes that an agent writes are wrong. We tried the commands for a plugin with local repositories, and [whole releases](../docs/research/version-control/release-tools.md#what-we-observed) of a small test project with the release tool, but not the two together. Five times, a new agent tried parts of these rules on made-up cases, and we corrected what it got wrong or found unclear. The trial project will test them in real work. This file has about 29,500 characters, which we guess is 7,400 tokens. An agent reads it only for a release. What others do is in [version-control/releases-and-release-notes.md](../docs/research/version-control/releases-and-release-notes.md), [version-control/branch-strategies.md](../docs/research/version-control/branch-strategies.md) and [agents/claude-code-plugin-dependencies-and-updates.md](../docs/research/agents/claude-code-plugin-dependencies-and-updates.md).

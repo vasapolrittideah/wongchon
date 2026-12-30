@@ -117,7 +117,7 @@ The prefix comes from the [issue type](issues.md#type):
 
 - Use only these three prefixes, in this short form.
 - Use only lowercase letters, digits and single hyphens after the prefix. A dot is allowed inside a version number.
-- The branch of a [release](releases.md#preparing) is `release-please--branches--main`, which the release tool names, or `chore/release-v1.2.0` for a release [by hand](releases.md#releasing-by-hand). A [release branch](releases.md#a-fix-to-an-older-version), such as `release/v1.4.3`, is not a work branch and is the only one with that prefix.
+- The branch of a [release](releases.md#preparing) is `release-please--branches--main`, sometimes with the name of the package behind it, which the release tool names, or `chore/release-v1.2.0` for a release [by hand](releases.md#releasing-by-hand). A [release branch](releases.md#a-fix-to-an-older-version), such as `release/v1.4.3`, is not a work branch and is the only one with that prefix.
 - If the work [does not need an issue](issues.md#when-an-issue-is-required), use `chore/` and leave the number out: `chore/correct-readme-typos`.
 
 ### Names made by tools
