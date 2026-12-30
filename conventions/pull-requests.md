@@ -16,7 +16,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 
 | Section | When | What it says |
 |---|---|---|
-| Summary | Always | Why the change is needed, then what is different as a result. One to three sentences, with no list of files |
+| Summary | Always | Why the change is needed, then what is different as a result. One to five sentences, with no list of files |
 | Tradeoffs | Only when needed | Options you did not take, a [failed attempt](agent-workflow.md#failed-attempts) that still matters, each choice that you [made by yourself](../AGENTS.md#when-to-ask) and that a person may want to change, each existing test that you [weakened, corrected or changed with the wanted behaviour](tests.md#what-the-pull-request-says), each [weakened check, silenced finding, exception and new number of the quality bar](quality-bar.md#what-the-pull-request-says), or what was added to or changed from the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
 | Risks | Only when needed | What could go wrong after the merge, and when. Never only a rating such as "Low" |
 | Verification | Always | What you checked that CI cannot show, and what you could not check |
@@ -27,7 +27,9 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 - Before the merge, update the description to match the final code.
 - When an agent writes the description, add the [closing line](../CONTRIBUTING.md#text-written-by-an-agent) at the end.
 
-What others put in a description is in [pull-requests/descriptions.md](../docs/research/pull-requests/descriptions.md).
+CI checks [the format, but not everything about it](../COMMANDS.md#the-description-of-a-pull-request). If the [name of the branch](branches.md#names) has the number of an issue, it asks for `Closes` with that number.
+
+The limit of five sentences is a guess. With a limit of three, most summaries here [had exactly three](../docs/research/pull-requests/descriptions.md#what-we-observed), and the shorter ones had longer sentences. The cost is that summaries can get longer. What others put in a description is in [pull-requests/descriptions.md](../docs/research/pull-requests/descriptions.md).
 
 ### Verification
 
@@ -44,7 +46,7 @@ Write one bullet for each check. Start it with a result, and put problems first:
 - PASSED: requested a reset link; the email appeared in the local mail viewer.
 ```
 
-Write only results you saw, never ones you expect. Do not use checkboxes, use an emoji in place of the word, or paste output from CI.
+Write only results you saw, never ones you expect. A problem that you found and repaired is `PASSED`, with what you saw after the repair. Do not paste output from CI.
 
 A command that prints a message such as `No tests yet` has checked nothing, so never count it as `PASSED`. Write `NOT TESTED` if it should have checked something in this change, such as new code in a project that has no tests yet. Otherwise leave it out.
 
@@ -72,9 +74,10 @@ git log -1 --format=%H --diff-filter=d -- docs/active-work/42-reset-password-lin
 
 ### Creating it with `gh`
 
-`gh pr create` does not read the template when you pass a body. Copy the sections into a file, fill them in, and pass that file:
+`gh pr create` does not read the template when you pass a body. Copy the sections into a file, fill them in, and pass that file. The first command is optional. It checks the format of the file, with the name of the branch at the end:
 
 ```bash
+mise exec -- python scripts/check_description.py file pr.md feat/42-reset-password-link
 gh pr create --title 'feat: add a password reset link' --body-file pr.md
 ```
 

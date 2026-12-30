@@ -2,7 +2,7 @@ name: Pull request checks
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, edited]  # `edited` checks a changed title
+    types: [opened, synchronize, reopened, edited]  # `edited` checks a changed title or description
 
 permissions:
   contents: read
@@ -34,3 +34,6 @@ jobs:
         env:
           TITLE: ${{ github.event.pull_request.title }}
         run: mise exec -- python scripts/check_subject.py title "$TITLE"
+      - name: Check the description of the pull request
+        if: ${{ !cancelled() }}
+        run: mise exec -- python scripts/check_description.py event

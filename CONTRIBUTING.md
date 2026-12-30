@@ -2,7 +2,7 @@
 
 These are the Git and GitHub rules for this repository. They apply equally to humans and AI agents.
 
-So far, GitHub enforces only the [ruleset on `main`](conventions/repository-settings.md#the-ruleset-on-main), [squash merge](conventions/repository-settings.md#general-settings) and the format of pull request titles, and [Git hooks](COMMANDS.md#git-hooks) check commit messages. A scan for [secrets](conventions/secrets.md) runs in both places. Follow the other rules by hand. Enforcement is planned in the [roadmap](ROADMAP.md).
+So far, GitHub enforces only the [ruleset on `main`](conventions/repository-settings.md#the-ruleset-on-main), [squash merge](conventions/repository-settings.md#general-settings) and the format of pull request titles and [descriptions](COMMANDS.md#the-description-of-a-pull-request), and [Git hooks](COMMANDS.md#git-hooks) check commit messages. A scan for [secrets](conventions/secrets.md) runs in both places. Follow the other rules by hand. Enforcement is planned in the [roadmap](ROADMAP.md).
 
 ## Conventions
 
