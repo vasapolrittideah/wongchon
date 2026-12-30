@@ -87,7 +87,7 @@ Ask first, and wait for the answer, before you:
 - run a command that affects [production, real data or the work of others](conventions/risky-commands.md), or that reads real data or secrets from production. Find out first what it reaches, and ask if you cannot tell. Work on your own branch, such as pushing it, does not count
 - merge a pull request or release a version
 - start work that nobody has asked for, or change what the work covers or what an acceptance criterion means
-- ask for a review with an acceptance criterion that [nobody can ever check](conventions/issues.md#ticking-the-acceptance-criteria)
+- start the review of a pull request, or say that it is ready to merge, with an acceptance criterion that [nobody can ever check](conventions/issues.md#ticking-the-acceptance-criteria)
 - [weaken a test](conventions/tests.md#weakening-a-test), correct one without a source that says it is wrong, or leave out one that is only hard to write
 - [weaken a check](conventions/quality-bar.md#weakening-a-check), need an exception to one, or silence a finding without a source that says it is wrong
 - add to the quality bar a part or a number that [no accepted issue or `spec.md` names](conventions/quality-bar.md#what-it-contains), or change one other than to record a better value

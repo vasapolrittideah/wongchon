@@ -83,7 +83,7 @@ GitHub does not enforce this in a private repository on its Free plan. [Follow t
 
 Update a branch when:
 
-- it is ready to merge: the agent updates it just before it tells the human so, or asks for a yes
+- everything else for [ready to merge](merging.md#ready-to-merge) is true: the agent updates it just before it tells the human that it is ready, or asks for a yes
 - `main` has moved since then: the agent updates it again, or the human presses "Update branch" on GitHub
 - it has a conflict
 - it needs new code from `main`

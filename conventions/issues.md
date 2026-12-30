@@ -199,7 +199,7 @@ A tick means that an agent checked the criterion and saw that it is met. In a [p
 - Tick only what you checked on the latest commit, or what the human confirmed in a parent issue. Never tick a box because the work should have met it.
 - If a later commit affects a criterion, check it again. Remove the tick if it is no longer met.
 - **If a criterion is not met,** meet it. If you cannot, [stop and ask the human](pull-requests.md#before-asking-for-review). If the human accepts less than a target, [the criterion changes](measured-goals.md#when-to-stop) and is then met.
-- **In a parent issue,** the reasons below apply too, and the human accepts an open box when closing the issue.
+- **In a parent issue,** the reasons below apply too. It has no Verification and no clean-up, so name the open box and its reason in chat when you ask the human to check the criteria. A check that is not possible yet gets its issue then. The human accepts the open box by closing the parent.
 
 **A box may stay open only for one of these reasons.** That a check is hard, slow or expensive is none of them. Write each one as `NOT TESTED`, with the reason, under [Verification](pull-requests.md#verification):
 
@@ -232,9 +232,9 @@ The issue is a `Task` and changes nothing in the repository, so it has no branch
 
 When someone asks for the check on or after that day, set the [status](#status) to `In progress`, do it, and write what you did and saw in a comment. If it needs real data or access to production, [ask first](risky-commands.md).
 
-- **The criterion is met:** tick its box in the first issue too.
+- **The criterion is met:** tick its box in the first issue too, in a parent issue only after the human has confirmed it.
 - **It is not met:** open a [new issue for the fix](handoffs.md#going-back-to-an-earlier-stage) that links to both. Do not reopen the first one.
-- **It turns out that nobody can check it:** ask the human, as [above](#ticking-the-acceptance-criteria).
+- **It turns out that nobody can check it:** ask the human whether to change the criterion, drop it or accept it as unproven, and [record the yes](work-documents.md#recording-a-yes) in the first issue. A changed criterion that can only be checked later gets a new issue for its check.
 
 Then close the issue as completed, whatever the result was, because the check was made or the human has decided.
 
