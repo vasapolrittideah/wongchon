@@ -11,7 +11,6 @@ From which places Claude Code and tools that review code take a project's writte
 - A subagent also gets these files, except the built-in types Explore and Plan and one that is set to leave them out.
 - The documentation advises fewer than 200 lines for a `CLAUDE.md`. An imported file saves no context.
 - When a long conversation is compacted, the `CLAUDE.md` at the root and the rules without `paths` are read from the disk again. From version 2.1.345, Claude gets only the paths of up to five files that were changed last, not the text of files that it had read.
-
 - `.claude/` is one of the protected paths. In the modes `default` and `acceptEdits`, a person is asked before Claude changes a file there, and an `allow` rule does not change that. In the mode `auto`, the second model decides. The prompt can offer a yes for the whole session.
 
 **From a plugin**
