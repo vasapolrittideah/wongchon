@@ -8,6 +8,7 @@ How to run checks on a pull request with GitHub Actions, and how GitHub can requ
 
 - `pull_request` runs when a pull request is opened, reopened or gets new commits. Editing the title starts it only if the workflow lists the activity type `edited`, which also covers the description and the base branch.
 - A run that is started again gets the data of the original event, such as the old title. The action `amannn/action-semantic-pull-request`, which checks titles, reads the current title through the API for this reason.
+- `GITHUB_EVENT_PATH` names a file that holds the whole event, such as the title, the description, the branch, the author and whether it is a draft. The description can be `null`.
 - `pull_request` tests a trial merge of the branch and `main`. It does not run while there is a merge conflict.
 - `pull_request_target` can give code from outsiders access to secrets or a token that can write.
 - If a workflow is skipped because of a `paths` filter, a required check waits forever and blocks the merge.
@@ -45,6 +46,8 @@ How to run checks on a pull request with GitHub Actions, and how GitHub can requ
 - GitHub advises giving a workflow only the permissions it needs, and pinning actions to a full commit ID.
 - GitHub now also has a lock file for actions and calls it stronger than pinning. Renovate's support for it is experimental.
 - A pull request title can contain shell code. GitHub advises putting it in an environment variable instead of writing the expression into the script.
+- Linux limits one environment variable to 32 pages of memory, which is 131,072 bytes with pages of 4 KiB. Users quote an error of GitHub that limits a comment or description to 65,536 characters. That many Thai characters take about 196,000 bytes, so they would not fit.
+- `github.actor` is the account that acted last, and zizmor calls it easy to fake. It recommends `github.event.pull_request.user.login`, the account that opened the pull request.
 - `actions/checkout` stores its token for later steps unless `persist-credentials` is `false`.
 - Standard runners are free for public repositories. In private ones, the time of each job is rounded up to a full minute.
 
@@ -71,15 +74,17 @@ We read all 410 runs of [pull-request-checks.yml](../../../.github/workflows/pul
 - The pages on `require_extra_approval_for_unattributed_changes` name only Copilot. They do not say whether it covers other agents and apps, or commits by an agent in a person's pull request. In the repositories we looked at, it [did not seem to cover other apps](../pull-requests/approvals-and-unresolved-comments.md#what-we-observed).
 - We found no published numbers on how often the downloads by tombi fail. In our own first 16 finished runs, up to 2026-12-26, one failed because GitHub's file server answered with status 503. It passed when run again.
 - GitHub's statement that a repeated run gets the old data is from 2019. GitHub's current page confirms it only for the commit and the branch. For the title, the newer source is the code of the action that checks titles.
+- We found no documentation of the longest description that GitHub accepts. The number comes from users in a forum, and some of them report longer texts.
 - The effect of one merge on other open pull requests is our reading of GitHub's description, not a direct statement.
 
 ## Sources
 
-Read on 2026-12-26 by research subagents. The pages on cancelled runs, `concurrency` and the latest check suite were read on 2026-12-30.
+Read on 2026-12-26 by research subagents. The pages on cancelled runs, `concurrency`, the latest check suite, the file with the event, the size of a variable and the author were read on 2026-12-30.
 
 - GitHub on workflows: [events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [`GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token), [secure use](https://docs.github.com/en/actions/reference/security/secure-use), [script injection](https://docs.github.com/en/actions/concepts/security/script-injections), [skipped jobs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions), [repeated runs](https://blog.github.com/changelog/2019-09-30-github-actions-deterministic-re-runs-for-workflows/), [lock files for actions](https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/) and [cost](https://docs.github.com/en/billing/reference/actions-runner-pricing)
 - GitHub on requiring checks: [rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), [plans](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets), [the API](https://docs.github.com/en/rest/repos/rules), [the "Update branch" button](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-suggestions-to-update-pull-request-branches), [checks that never finish](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks), [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and [merge queues](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)
 - GitHub on cancelled runs: [`concurrency`](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency), [required checks and the latest check suite](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks), [the results of a check](https://docs.github.com/en/pull-requests/reference/status-checks) and [starting a run again](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)
+- The event: [`GITHUB_EVENT_PATH`](https://docs.github.com/en/actions/reference/workflows-and-actions/variables), [its content](https://github.com/github/rest-api-description/blob/main/descriptions/api.github.com/api.github.com.json), [the size of a variable on Linux](https://man7.org/linux/man-pages/man2/execve.2.html), [the longest text on GitHub](https://github.com/orgs/community/discussions/27190) and [zizmor on `github.actor`](https://docs.zizmor.sh/audits/#bot-conditions)
 - [`gh pr checks`: how it chooses between results](https://github.com/cli/cli/blob/trunk/pkg/cmd/pr/checks/aggregate.go)
 - [action-semantic-pull-request: reading the current title](https://github.com/amannn/action-semantic-pull-request/blob/main/src/index.js)
 - [actions/checkout](https://github.com/actions/checkout)
@@ -89,6 +94,7 @@ Read on 2026-12-26 by research subagents. The pages on cancelled runs, `concurre
 
 ## Used by
 
+- [scripts/check_description.py](../../../scripts/check_description.py), for the file with the event and the author
 - [pull-request-checks.yml](../../../.github/workflows/pull-request-checks.yml) and [COMMANDS.md](../../../COMMANDS.md)
 - [The ruleset on `main`](../../../conventions/repository-settings.md#the-ruleset-on-main) and [updating from `main`](../../../conventions/branches.md#updating-from-main)
 - [pull-requests/approvals-and-unresolved-comments.md](../pull-requests/approvals-and-unresolved-comments.md)

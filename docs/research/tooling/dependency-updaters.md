@@ -1,6 +1,6 @@
 # Dependency updaters
 
-This covers tools that open a pull request when a newer version of a tool or GitHub Action is available: how Renovate can run, what it can update here, its pull request titles and its timing, whether Dependabot supports mise, and how Dependabot alerts work together with Renovate.
+This covers tools that open a pull request when a newer version of a tool or GitHub Action is available: how Renovate can run, what it can update here, its pull request titles, descriptions and author, its timing, whether Dependabot supports mise, and how Dependabot alerts work together with Renovate.
 
 ## What the sources say
 
@@ -30,6 +30,13 @@ This covers tools that open a pull request when a newer version of a tool or Git
 - The default title has the scope `deps`, the word "dependency" and a `v` before the version. Settings can change all three.
 - Titles for security updates end with `[security]`. When Renovate closes a pull request itself, it adds a dash and `autoclosed`.
 - Without a settings file on `main`, Renovate first opens a pull request called `Configure Renovate`, with a capital letter. A settings file that is already there prevents it.
+
+**Descriptions and author**
+
+- The hosted app opens pull requests as `renovate[bot]`, an account of the type `Bot`. We saw this on a public pull request in another project.
+- We conclude that nobody else can use that name: a user name can hold only letters, digits and hyphens, and the name of a GitHub App is unique. No page says so directly.
+- When it runs, it replaces a description that differs from its own text. It can leave an edit for a while, because it skips the comparison if nothing else changed and its own last update is more than a day old.
+- `prHeader`, `prFooter` and `prBodyTemplate` add text or change the sections.
 
 **Timing and number**
 
@@ -77,7 +84,7 @@ On the same day we turned on Dependabot alerts in this repository through the AP
 
 ## Sources
 
-Read on 2026-12-27 by research subagents. The agent that added the part on Dependabot alerts checked it against the source of GitHub's and Renovate's documentation, except for the permission of the app and what Renovate does when the alerts are off.
+Read on 2026-12-27 by research subagents, and the pages on descriptions and the author on 2026-12-30. The agent that added the part on Dependabot alerts checked it against the source of GitHub's and Renovate's documentation, except for the permission of the app and what Renovate does when the alerts are off.
 
 - Running Renovate: [hosted app](https://docs.renovatebot.com/mend-hosted/overview/), [permissions](https://docs.renovatebot.com/security-and-permissions/), [how often the app runs](https://docs.renovatebot.com/mend-hosted/job-scheduling/), [settings of the app](https://docs.renovatebot.com/mend-hosted/hosted-apps-config/), [GitHub tokens](https://docs.renovatebot.com/modules/platform/github/), [the action](https://github.com/renovatebot/github-action/blob/main/README.md), [by hand](https://docs.renovatebot.com/getting-started/running/) and [the local dry run](https://docs.renovatebot.com/modules/platform/local/)
 - GitHub: [`GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token), [its permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax), [cost](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [lock files for actions](https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/)
@@ -85,6 +92,7 @@ Read on 2026-12-27 by research subagents. The agent that added the part on Depen
 - mise: [`mise lock`](https://mise.jdx.dev/dev-tools/mise-lock.html), [safe mode](https://mise.jdx.dev/security.html) and [releases](https://github.com/jdx/mise/releases)
 - Renovate and actions: [GitHub Actions manager](https://docs.renovatebot.com/modules/manager/github-actions/)
 - Titles: [settings](https://docs.renovatebot.com/configuration-options/), [code for titles](https://github.com/renovatebot/renovate/blob/main/lib/workers/repository/updates/generate.ts), [closing a pull request](https://github.com/renovatebot/renovate/blob/main/lib/workers/repository/finalize/prune.ts) and [the first pull request](https://docs.renovatebot.com/getting-started/installing-onboarding/)
+- Descriptions and author: [when it updates one](https://github.com/renovatebot/renovate/blob/main/lib/workers/repository/update/pr/index.ts), [how it compares](https://github.com/renovatebot/renovate/blob/main/lib/modules/platform/pr-body.ts), [when it skips that](https://github.com/renovatebot/renovate/blob/main/lib/workers/repository/update/pr/pr-fingerprint.ts), [its settings](https://github.com/renovatebot/renovate/blob/main/lib/config/options/index.ts), [the pull request we saw](https://github.com/jdx/fnox/pull/1484), [user names](https://docs.github.com/en/admin/managing-iam/iam-configuration-reference/username-considerations-for-external-authentication) and [names of apps](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
 - Timing: [schedules](https://docs.renovatebot.com/presets-schedule/), [minimum release age](https://docs.renovatebot.com/key-concepts/minimum-release-age/), [dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) and [detecting a ruleset](https://github.com/renovatebot/renovate/blob/main/lib/modules/platform/github/index.ts)
 - Dependabot: [supported tools](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories), [issue 12320](https://github.com/dependabot/dependabot-core/issues/12320) and [pull request 14500](https://github.com/dependabot/dependabot-core/pull/14500)
 - Dependabot alerts: [about alerts](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts), [security updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates), [turning them off in inactive repositories](https://github.blog/changelog/2026-11-10-dependabot-alerts-will-pause-on-inactive-repositories/), [files that the dependency graph reads](https://docs.github.com/en/code-security/reference/supply-chain-security/dependency-graph-supported-package-ecosystems) and [the API description](https://github.com/github/rest-api-description/blob/main/descriptions/api.github.com/api.github.com.json)
@@ -93,5 +101,6 @@ Read on 2026-12-27 by research subagents. The agent that added the part on Depen
 ## Used by
 
 - [renovate.json](../../../renovate.json) and [COMMANDS.md](../../../COMMANDS.md#updates-from-renovate)
+- [scripts/check_description.py](../../../scripts/check_description.py), which skips the descriptions of Renovate
 - The limits for bots in [branches.md](../../../conventions/branches.md)
 - The security features in [conventions/repository-settings.md](../../../conventions/repository-settings.md#security-features)

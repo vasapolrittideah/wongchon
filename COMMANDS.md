@@ -94,6 +94,7 @@ How these tools compare with others is in [tooling/formatters-and-linters-markdo
 - It never merges. A person decides, as for [any other pull request](conventions/merging.md#who-merges).
 - It does not update the [list of settings of rumdl](#tools-for-each-kind-of-file). If a new version of rumdl changes that list, the check of the pull request fails until someone generates the list again on its branch.
 - It does not update [mise itself](#the-version-of-mise).
+- It writes its own descriptions, so CI [does not check them](#the-description-of-a-pull-request).
 - When installing the app, choose "Only select repositories" and pick the ones that need it, so that it cannot change the others.
 
 **Why:** one group each week costs one review instead of many, but one bad update holds back the whole group. The schedule allows the whole of Monday, because Mend may run Renovate only once a day and does not say at what hour. Seven days gives others time to find a broken or harmful release. It is a starting value, not a number from a source. See [tooling/dependency-updaters.md](docs/research/tooling/dependency-updaters.md).
@@ -131,7 +132,7 @@ This is about the scripts of this repository. The language of the Claude Code pl
 
 ## In GitHub Actions
 
-The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, and checks the title and looks for secrets with the same scripts as the Git hook. The scan for secrets reads every commit of the pull request, not only the result. The workflow runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/repository-settings.md#the-ruleset-on-main) stops a merge until this check passes.
+The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, checks the [description](#the-description-of-a-pull-request), and checks the title and looks for secrets with the same scripts as the Git hook. The scan for secrets reads every commit of the pull request, not only the result. The workflow runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/repository-settings.md#the-ruleset-on-main) stops a merge until this check passes.
 
 Several runs for the same commit do not cancel each other. Each one runs to its end, and the newest one decides. If a person cancels the newest run by hand, the pull request stays blocked until that run is started again with `gh run rerun <run-id>`. `gh pr checks` may show only an older run that passed. This prints the newest run for a commit:
 
@@ -140,6 +141,26 @@ gh run list --workflow pull-request-checks.yml --commit <full-commit-id> --json 
 ```
 
 **Why:** a push and an edit of the description at the same moment start two runs, and GitHub does not guarantee their order. When runs still cancelled each other, the older one once cancelled the newest one and blocked the merge. The cost is that runs for outdated commits also run to the end, about half a minute each. See [tooling/github-actions-and-required-checks.md](docs/research/tooling/github-actions-and-required-checks.md#what-we-observed).
+
+### The description of a pull request
+
+[scripts/check_description.py](scripts/check_description.py) compares the description with the [rules for it](conventions/pull-requests.md#description), also in a draft: the `Closes` line, the sections and their order, the length of Summary, and the results under Verification. Each message says how to repair the problem. Edit the description, which starts a new run. A run that is started again reads the old description.
+
+It does not find these, so the author and the [review](REVIEW.md) look for them:
+
+- a text that is wrong or leaves something out
+- a missing `Closes` line when the name of the branch has no issue number, such as `claude/<name>` in a cloud session
+- a missing or wrong link to `spec.md`, or a missing line with a yes under it
+- a missing [closing line](CONTRIBUTING.md#text-written-by-an-agent) of an agent
+- a list of files in Summary
+- text between the first line and Summary
+- anything under Verification that is not a bullet at the left edge, such as a numbered or indented item with a checkbox or an emoji
+
+It usually counts too few sentences rather than too many. For example, it misses one that starts with a lowercase letter. The exception is an abbreviation that the script does not know, such as "dept.", which can count as an end. If a branch for work without an issue starts with a number, such as `chore/2026-report`, it takes that for the number of an issue.
+
+It skips a pull request that `renovate[bot]` opened, also after someone else pushed to that branch. It checks every other bot, until a person adds one to the script.
+
+**Why:** the length of Summary was the part of the format that descriptions broke most often. Of 15 pull requests whose summary was too long in some version, 7 were merged that way. The number in the branch shows whether an issue is needed, so nobody has to write that down. A false alarm blocks a merge, which is why the count of sentences usually errs in the other direction. The script reads the file with the event, because a long description may not fit in an environment variable. See [pull-requests/descriptions.md](docs/research/pull-requests/descriptions.md#what-we-observed) and [tooling/github-actions-and-required-checks.md](docs/research/tooling/github-actions-and-required-checks.md).
 
 ## The version of mise
 
