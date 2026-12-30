@@ -7,6 +7,8 @@ From which places Claude Code and tools that review code take a project's writte
 **From the repository**
 
 - At the start of a session, Claude Code loads `CLAUDE.md`, and `AGENTS.md` if there is no `CLAUDE.md`. It also loads each file in `.claude/rules/` that names no `paths`, with the same priority as `.claude/CLAUDE.md`. A file there that names `paths` loads only with matching files.
+- A `CLAUDE.md` in the working folder or above it stops Claude Code from reading `AGENTS.md` by itself. So does a `.claude/CLAUDE.md` or a `CLAUDE.local.md`. A file in `.claude/rules/` does not, and loads beside either.
+- A subagent also gets these files, except the built-in types Explore and Plan and one that is set to leave them out.
 - The documentation advises fewer than 200 lines for a `CLAUDE.md`. An imported file saves no context.
 - When a long conversation is compacted, the `CLAUDE.md` at the root and the rules without `paths` are read from the disk again. From version 2.1.345, Claude gets only the paths of up to five files that were changed last, not the text of files that it had read.
 
@@ -58,12 +60,23 @@ A token was about three characters. By that ratio, all 34 files with rules would
 
 In the mode `default`, a person would be asked at that point. `allowed-tools: Read` in the skill did not help in the one case that we tried, which was in a folder that nobody had trusted.
 
+**A file in `.claude/rules/`.** We put a file without `paths` there, beside the `CLAUDE.md` of this repository, and removed it after the test:
+
+| Case | Result |
+|---|---|
+| A new session | Had both files in its context |
+| A question whose answer was only in another file, to which the new file linked with "Before naming a team colour" | The agent opened that file and answered correctly, in both of 2 runs |
+| A `general-purpose` subagent | Had the new file in its context |
+| An `Explore` subagent | Did not |
+
 **Links between the rules.** On the same day, the 34 files with rules had 1,040 links to each other. The median file linked to 11 others.
 
 ## Limits of the evidence
 
 - The table of readers is from the documentation. We tried neither a cloud session nor Code Review.
 - We loaded the plugins with `--plugin-dir`, and did not install them. An installed plugin could behave differently.
+- The page on Code Review names `REVIEW.md`, `CLAUDE.md` and `AGENTS.md` as what a review reads for a project. We found no word on `.claude/rules/` there.
+- We did not try a file in `.claude/rules/` in a project that has only an `AGENTS.md`, because our test folder has a `CLAUDE.md`.
 - `CLAUDE.md` did not load in folders that nobody had trusted, so we measured its text through `--append-system-prompt-file`.
 - We found nothing in the documentation on whether reading a plugin's files needs permission.
 - None of this shows whether an agent follows a rule better from one place than from another. What is known about that is in [documents/locations-names-and-agent-reading.md](../documents/locations-names-and-agent-reading.md).
@@ -72,4 +85,4 @@ In the mode `default`, a person would be asked at that point. `allowed-tools: Re
 
 Read on 2026-12-31 by a research subagent. We then checked these claims against the text of the pages.
 
-- Claude Code: [memory](https://code.claude.com/docs/en/memory), [what fills the context window](https://code.claude.com/docs/en/context-window), [plugin components](https://code.claude.com/docs/en/plugins/components), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [plugins in an organisation](https://code.claude.com/docs/en/plugins/org), [hooks](https://code.claude.com/docs/en/hooks), [cloud environments](https://code.claude.com/docs/en/cloud-environments), [customising Code Review](https://code.claude.com/docs/en/code-review-customize) and the [changelog](https://code.claude.com/docs/en/changelog)
+- Claude Code: [memory](https://code.claude.com/docs/en/memory), [what fills the context window](https://code.claude.com/docs/en/context-window), [plugin components](https://code.claude.com/docs/en/plugins/components), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [plugins in an organisation](https://code.claude.com/docs/en/plugins/org), [hooks](https://code.claude.com/docs/en/hooks), [subagents](https://code.claude.com/docs/en/sub-agents), [cloud environments](https://code.claude.com/docs/en/cloud-environments), [customising Code Review](https://code.claude.com/docs/en/code-review-customize) and the [changelog](https://code.claude.com/docs/en/changelog)

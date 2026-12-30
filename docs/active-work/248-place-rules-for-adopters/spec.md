@@ -7,6 +7,9 @@ This is the spec for [issue #248](https://github.com/vasapolrittideah/wongchon/i
 These choices of the issue are still open. Each one gets its evidence and a proposal when its turn comes:
 
 1. What the project's `AGENTS.md` and `CLAUDE.md` hold, and what happens if the project already has them.
+   - **Options:** Wongchon's instructions are in a file of their own, `.claude/rules/wongchon.md`, and the project's two files stay as they are (proposed). A block between two markers in `AGENTS.md` or `CLAUDE.md`. One line in `CLAUDE.md` that imports a file of Wongchon.
+   - **Evidence:** [what loads, and our test](../../research/agents/where-claude-code-finds-rules.md#what-we-observed), and [problems with blocks](../../research/tooling/delivering-rules-to-projects.md#what-the-sources-say).
+   - **If the choice is wrong:** a tool that reads only `AGENTS.md` does not see the rules. A later version could add a line there.
 2. Where Wongchon's files go in the project's repository, and which documents every project gets.
 3. Where the list of everything that a project gets is kept.
 
