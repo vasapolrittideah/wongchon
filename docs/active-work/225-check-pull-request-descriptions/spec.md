@@ -25,6 +25,14 @@ A sentence was counted at each `.`, `!` or `?` that is followed by a space and a
 
 Proposed: all of them.
 
+**How long may Summary be?** @vasapolrittideah asked on 2026-12-30 whether five sentences would be better than three. The limit of three is from the first pull request of this repository, #1, and we found no source for it in `docs/research/pull-requests/`.
+
+- 78 of the 113 summaries have exactly three sentences, 28 have two and 7 have more. So most of them are at the limit.
+- Summaries with two sentences have 27.4 words in each on average, those with three 24.4, and those with four 21.3. This fits the guess that the limit leads to longer sentences, but does not prove it.
+- A limit of five would have found only #48, which was corrected before the merge, and #69. A limit of four would have found the same two.
+
+Proposed: one to five sentences. The cost is that summaries can get longer, because a limit tends to be used up.
+
 ### 2. How does a pull request without an issue pass?
 
 - **From the name of the branch.** A branch such as `chore/225-check-descriptions` needs exactly `Closes #225`. A branch without a number needs no such line. This follows from the [rule for names](../../../conventions/branches.md#names) that exists, and the number in the branch fitted the `Closes` line, or both were missing, in all 113 merged pull requests. It does not find a line that is missing when the branch has no number either, such as `claude/<name>` in a cloud session.
