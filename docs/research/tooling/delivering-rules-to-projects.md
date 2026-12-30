@@ -1,6 +1,6 @@
 # Delivering rules to projects
 
-How process tools for coding agents get their texts into the projects that use them: what they copy into the repository and what stays in the tool, how they change a file such as `AGENTS.md` that already exists, where their own files go, and what happens to copies later.
+How process tools for coding agents get their texts into the projects that use them: what they copy into the repository and what stays in the tool, how they change a file such as `AGENTS.md` that already exists, where their own files go, how they keep the rules for their own repository apart from the texts that they ship, and what happens to copies later.
 
 In short, the tools do not agree. Some copy their texts into the repository and some do not, and three of them have stopped writing a block into `AGENTS.md` or `CLAUDE.md` by default.
 
@@ -32,6 +32,14 @@ In short, the tools do not agree. Some copy their texts into the repository and 
 - BMAD-METHOD moved from `.bmad` to `_bmad`, and says that AI tools often skip folders that start with a dot. It gives no measurement.
 - spec-kit uses `.specify/`, OpenSpec `openspec/`, and superpowers `docs/superpowers/`. One project reported that its plans in `docs/` were published with its documentation.
 
+**Rules for the tool's own repository**
+
+- spec-kit, OpenSpec, BMAD-METHOD, superpowers and agent-skills all keep them in other files than the texts that they ship. For example, the script that copies superpowers for Codex leaves out `AGENTS.md` and `docs/`.
+- **Whole files were mixed up.** A guide of agent-skills told people to keep its root `AGENTS.md` in their own project, although that file is only for work on agent-skills. The file got a note on its scope, and the report was closed as completed. The npm package of BMAD-METHOD once contained `.claude/` and `test/`.
+- BMAD-METHOD and spec-kit also use their own tool for work on themselves. BMAD-METHOD tells agents to edit the source in `skills/`, and never the installed copy.
+- **Markers inside a text** let one file have several versions. GitHub Docs uses them against repetition, but advises avoiding them where a general wording will do, and repeating a paragraph if the source gets hard to read. A member of the Sphinx project says that its directive `only` has many structural problems and recommends it only for paragraphs.
+- Claude Code removes HTML comments from a `CLAUDE.md` before the model sees it, but they stay visible when an agent opens the file with the `Read` tool.
+
 **Copies and pointers later**
 
 - In a study of skills in public repositories, 1,295 copies were never changed. For 40.2% of them the source had been updated, and the update never arrived. Of 689 copies where both sides had changed, 62.3% went their own way.
@@ -43,6 +51,7 @@ In short, the tools do not agree. Some copy their texts into the repository and 
 - We found no comparison of copied rules with rules that stay in a tool, and no tool with a set of rules as large as ours.
 - The study counts copies that had no command for updating them. It is a preprint.
 - Reports in issues are the reporters' own. We installed and tried none of the tools.
+- No source that we found compares separate files with markers. That the five tools keep such rules in other files comes from their folders and scripts, not from a statement about why.
 - The test of Next.js used one model and few runs.
 
 ## Sources
@@ -55,5 +64,7 @@ Read on 2026-12-31 by a research subagent. We then checked these claims against 
 - superpowers: [the hook at the start](https://github.com/obra/superpowers/blob/main/hooks/session-start) and [issue 1690](https://github.com/obra/superpowers/issues/1690)
 - agent-skills: [getting started](https://github.com/addyosmani/agent-skills/blob/main/docs/getting-started.md)
 - Next.js: [guide for agents](https://github.com/vercel/next.js/blob/canary/docs/01-app/02-guides/ai-agents/index.mdx) and [pull request 95467](https://github.com/vercel/next.js/pull/95467)
+- On the tools' own rules: [the copy for Codex](https://github.com/obra/superpowers/blob/main/scripts/sync-to-codex-plugin.sh) of superpowers, [pull request 374](https://github.com/addyosmani/agent-skills/pull/374) and [issue 515](https://github.com/addyosmani/agent-skills/issues/515) of agent-skills, [`AGENTS.md`](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/AGENTS.md) and [issue 1870](https://github.com/bmad-code-org/BMAD-METHOD/issues/1870) of BMAD-METHOD, and [`CONTRIBUTING.md`](https://github.com/github/spec-kit/blob/main/CONTRIBUTING.md) of spec-kit
+- On markers: [versions in GitHub Docs](https://github.com/github/docs/blob/main/content/contributing/writing-for-github-docs/versioning-documentation.md), [issue 9819](https://github.com/sphinx-doc/sphinx/issues/9819) of Sphinx and [comments in `CLAUDE.md`](https://code.claude.com/docs/en/memory)
 - GitHub: [default files for an account](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)
 - The study: [copied skills](https://arxiv.org/html/2607.00911)
