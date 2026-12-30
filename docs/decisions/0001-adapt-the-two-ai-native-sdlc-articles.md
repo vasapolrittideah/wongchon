@@ -272,7 +272,7 @@ Adopters do not have to measure anything, unless they want low-risk work to merg
 - Bad, because no single document describes a whole feature. The reader needs the tests, the code or an old version in Git.
 - Bad, because something left out on purpose can be lost if there is no code to comment on. If agents miss this often in the trial, we add a short file for each feature.
 - Bad, because the agent waits for a person more often than the rules ask for now.
-- Bad, because the sizes, the deletion of specs and most limits are our own judgement. No study that we found tests them, so the trial has to.
+- Bad, because the sizes, the deletion of specs and most limits are our own judgement. No study that we found tests them, so the trial project will test them.
 
 ### Rules that change
 

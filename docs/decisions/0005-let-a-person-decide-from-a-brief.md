@@ -51,4 +51,4 @@ The reasons:
 - Bad, because a small fix after the last round can be wrong, and only the author agent has seen it. The brief says so.
 - Bad, because the brief of a person who works alone is only in a chat, so a warning that only the brief gave is lost. An issue for a problem after the merge [quotes the pull request](../../conventions/pull-requests.md#the-humans-review) instead. This was decided in [issue #155](https://github.com/vasapolrittideah/wongchon/issues/155), because posting every brief would cost tokens for each pull request.
 - Bad, because an agent will sometimes choose wrongly instead of asking, and the person sees it only before the merge.
-- Bad, because we found no study that compares a brief with reading the change. The levels, the minute and the limit of three questions are our own judgement, so the trial has to test them.
+- Bad, because we found no study that compares a brief with reading the change. The levels, the minute and the limit of three questions are our own judgement, so the trial project will test them.
