@@ -1,2 +1,8 @@
 # Settings for arbitre. This file also stops arbitre from using a person's own settings.
 profile: default
+
+ignores:
+  # @vasapolrittideah allowed this on 2026-12-30. It has no end date, because the workflow stays like this
+  - rule: concurrency-limits
+    file: .github/workflows/pull-request-checks.yml
+    reason: GitHub counts only the newest run for a commit, and an older run can cancel it and block the merge
