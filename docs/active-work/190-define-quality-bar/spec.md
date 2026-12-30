@@ -2,15 +2,7 @@
 
 For [issue #190](https://github.com/vasapolrittideah/wongchon/issues/190). The work size is medium and the risk level is High.
 
-This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-30. The agent corrected details in requirements 2, 4, 9, 10, 12, 13, 22, 29 and 35 after a trial of the rules. The question under "To confirm" came up in that trial too.
-
-## To confirm
-
-1. **Which of these changes have the risk level High, and does the yes to one also cover the plan?** Today, [every change to what the checks demand is High](../../../conventions/issues.md#risk-level), and High work waits for a yes to its plan.
-   - **Evidence:** in the trial, the agent could not tell whether a better recorded value makes the work High. By the text it does. Such work would then wait for a yes, although a person chose that a better value is recorded, and a wrong finding with a source is silenced, without asking. It also asked whether a person who allows something is asked a second time for the plan.
-   - **Options:** (A) Recording a better value and silencing one wrong finding with a source do not make work High. Everything else that changes what a check demands stays High, and the yes to it is also the yes to the plan for that change. (B) The rule on the risk level stays as it is.
-   - **If the choice is wrong:** with A, a real problem can be silenced with a misread source in work that no person approved beforehand, although the pull request names it. With B, the rules contradict each other, and a person is asked twice.
-   - **Proposal:** A.
+This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-30. The agent corrected details in requirements 2, 4, 9, 10, 12, 13, 22, 29 and 35 after a trial of the rules.
 
 ## What a person decided
 
@@ -47,6 +39,11 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
    - **Evidence:** in 92 public issues about CI jobs that wrongly showed success, 18% of the causes were an ignored exit code. agent-skills warns that `semgrep scan` and `axe` can report problems and still exit with 0. Its own sample check does not read the date of an exception. We found no study on how common silent checks are, and none that compares ways of testing them. See [tooling/checks-that-never-fail.md](../../research/tooling/checks-that-never-fail.md).
    - **Shown with the choice:** the test uses the same command as CI. It must fail on a known violation, pass on a clean example, and fail when the tool itself cannot run.
    - **Risk that stays:** a check that goes silent without such a change, such as after an update of the tool, stays unnoticed.
+
+6. **Which of these changes have the risk level High, and does the yes to one also cover the plan?** Decided by @vasapolrittideah on 2026-12-30, after the yes above. The trial of the rules had shown that [the rule on the risk level](../../../conventions/issues.md#risk-level) contradicted choices 2 and 4.
+   - **Chosen:** recording a better value and silencing one wrong finding with a source do not make work High. Everything else that changes what a check demands stays High, and the yes to it is also the yes to the plan for that change.
+   - **Not chosen:** leaving the rule as it is, because the two files would contradict each other, and a person could be asked twice.
+   - **Risk that stays:** a real problem can be silenced with a misread source in work that no person approved beforehand. The pull request names it before the merge.
 
 ## What the agent filled in
 
@@ -112,6 +109,10 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 30. `AGENTS.md` names weakening a check, allowing an exception, silencing a finding without a source, and a new part or number of the bar among the things to ask first.
 31. `REVIEW.md` has the reviewing agent look in the diff for changes that weaken a check, compare them with Tradeoffs, and see that the yes or the source is there, that a finding went away because the problem did, and that a new or changed check was tested.
 
+**The risk level**
+
+36. A better value that is recorded, and one wrong finding that is silenced with a source, do not make a change High. Every other change to what a check demands stays High. The yes to weaken a check, to an exception, or to a part or number of the bar is also the yes to the plan for that change.
+
 **What stays the same, and edge cases**
 
 32. The meaning of `conventions/tests.md` does not change. A part of the bar whose command is an automated test follows both files.
@@ -139,6 +140,7 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 | ADR-0001 | A link to the rules |
 | ADR-0003 | The table below, because that record says that the ideas are reused |
 | `GLOSSARY.md` | "Quality bar" links to the rules. "Weaken a test" covers a check too. New: "Check", "Exception", "Finding" and "Recorded value" |
+| `conventions/issues.md` and `AGENTS.md` | Requirement 36 |
 | `conventions/branches.md` | A conflict in a recorded value is solved by measuring again |
 | `ROADMAP.md` | The two notes on the quality bar for Step 4.3 go, and the row of the step names the new file. A note for Step 6.2 says what the trial counts. The notes for Steps 4.5 and 5.3 stay |
 | `docs/research/` | "Used by" in the files that the rules rely on |

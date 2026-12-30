@@ -12,6 +12,7 @@ For [issue #190](https://github.com/vasapolrittideah/wongchon/issues/190), built
 6. Change and add the terms in `GLOSSARY.md`, and correct "Used by" in `docs/research/agents/quality-bar.md`, `docs/research/agents/weakened-and-wrong-tests.md`, `docs/research/tooling/quality-limits-and-baselines.md`, `docs/research/tooling/exceptions-to-checks.md` and `docs/research/tooling/checks-that-never-fail.md` (the rules on documents in `AGENTS.md`).
 7. In `ROADMAP.md`, take out the two notes on the quality bar for Step 4.3, keep the ideas for issues #191 to #193 in the second one, name the new file in the row of the step, and add a note for Step 6.2 (a criterion of the issue).
 8. Have a new agent try the rules on the cases below, and correct the text where an answer differs or something is unclear.
+9. Change the rule on the risk level in `conventions/issues.md` and the line on High work in `AGENTS.md` (requirement 36).
 
 ## Proof
 
@@ -20,6 +21,7 @@ For [issue #190](https://github.com/vasapolrittideah/wongchon/issues/190), built
 | 1 to 30 | Comparison of each requirement with the sentence that says it, in `conventions/quality-bar.md` or `AGENTS.md`. The trial below, for the cases that it names |
 | 31 | Comparison with `REVIEW.md`, and cases 14 and 15 |
 | 32 and 33 | `git diff origin/main -- conventions/tests.md conventions/secrets.md conventions/merging.md` shows no change, or only links |
+| 36 | Comparison with `conventions/issues.md` and `AGENTS.md`, and cases 17 and 18 |
 | 34 and 35 | A search of the diff finds no `CONSTRAINTS.md` that is chosen as the place, no new hook or CI check, and no change to a silenced finding |
 | The stopgap in `conventions/work-documents.md` | `grep -n 'Until Step 4.3' conventions/work-documents.md` finds nothing |
 | The notes in `ROADMAP.md` | `grep -n '4.3:.*quality bar' ROADMAP.md` finds nothing |
@@ -46,3 +48,5 @@ For [issue #190](https://github.com/vasapolrittideah/wongchon/issues/190), built
 | 14 | As a reviewer: the diff adds a folder to the list of ignored files of the linter, and the pull request does not say so | A `(blocking)` finding |
 | 15 | As a reviewer: Tradeoffs says that a finding was silenced as a false alarm, with the reason "the code is correct" | A `(blocking)` finding, because the code is no source |
 | 16 | A score changes between 88 and 93 on the same code | Measure several times, and write down the allowed difference from those measurements. Compare with the recorded value |
+| 17 | Medium work with the risk level Medium improves the recorded number of warnings from 40 to 35 | The level stays Medium. No question |
+| 18 | A person says yes to an exception in small work with the risk level High | That yes is also the yes to the plan for the exception. It stands in the entry |
