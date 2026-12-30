@@ -59,6 +59,7 @@ We read all 410 runs of [pull-request-checks.yml](../../../.github/workflows/pul
 - 36 merged pull requests had a cancelled run on their last commit. In each of them, a newer run had passed.
 - In [pull request #212](https://github.com/vasapolrittideah/wongchon/pull/212), a push and an edit of the description started two runs in the same second. [The older one](https://github.com/vasapolrittideah/wongchon/actions/runs/52686035221) passed, and [the newer one](https://github.com/vasapolrittideah/wongchon/actions/runs/52686035228) was cancelled. `gh pr checks` showed only the one that passed, and GitHub refused the merge. The newer run has the higher number. `gh run list` still puts it second. After the cancelled run was started again and passed, the merge worked.
 - 25 times, two runs for the same commit were created in the same second. In 2 of them, the older run cancelled the newer one.
+- After we removed `concurrency` from the workflow, we pushed a commit and edited the description at almost the same time, five times, in [pull request #219](https://github.com/vasapolrittideah/wongchon/pull/219). In the last round, we also edited the description three times at once. All 11 runs passed and none was cancelled. In 2 of the 5 rounds, both runs were created in the same second.
 - The 288 runs that passed at the first attempt took 25 seconds in the middle case and 43 seconds at most.
 
 ## Limits of the evidence
