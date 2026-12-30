@@ -6,10 +6,7 @@ This is the spec for [issue #248](https://github.com/vasapolrittideah/wongchon/i
 
 These choices of the issue are still open. Each one gets its evidence and a proposal when its turn comes:
 
-1. Where Wongchon's files go in the project's repository, and which documents every project gets. The folder comes first, then the documents.
-   - **Options for the folder:** `.wongchon/` at the root (suggested by @vasapolrittideah, and proposed), `wongchon/` at the root, `.claude/wongchon/` or `docs/wongchon/`. It cannot be `.claude/rules/`, because every session would load all the files there.
-   - **Evidence:** [our test of the three folders](../../research/agents/where-claude-code-finds-rules.md#what-we-observed), and [what other tools chose](../../research/tooling/delivering-rules-to-projects.md#what-the-sources-say).
-   - **If the choice is wrong:** the files can move in a later version, but links to them from issues and pull requests of a project break.
+1. Which documents every project gets, and which of them Wongchon keeps up to date.
 2. Where the list of everything that a project gets is kept.
 
 ## What a person decided
@@ -20,6 +17,7 @@ These choices of the issue are still open. Each one gets its evidence and a prop
 | How are the rules that are only for this repository kept apart from those for every project? | In files of their own. A file that projects get holds nothing that is only for this repository, and Wongchon follows the same text | Markers inside a file and a script that removes the marked parts. Two copies kept by hand | @vasapolrittideah on 2026-12-31 |
 | How much of the reasons under "Why" do projects get? | A short reason in the rule file, which helps to apply the rule in cases that it does not name. The rest stays in this repository, and the rule file links to it | All of each reason. No reasons, only a link | @vasapolrittideah on 2026-12-31 |
 | Which file of a project holds the instructions that every session needs? | A file of Wongchon's own, `.claude/rules/wongchon.md`. Wongchon neither creates nor changes the project's `AGENTS.md` and `CLAUDE.md`, which hold only what is about the project. If they contradict the rules, the setup shows where, and a person decides | A block between two markers in one of these files. A line in `CLAUDE.md` that imports a file of Wongchon | @vasapolrittideah on 2026-12-31 |
+| Which folder of a project holds the rule files that are read when needed? | `.wongchon/` at the root, so that a search of the code does not find the rules. The instructions in `.claude/rules/wongchon.md` point to the files | `wongchon/` at the root. `.claude/wongchon/`. `docs/wongchon/` | @vasapolrittideah on 2026-12-31 |
 
 The evidence is in [agents/where-claude-code-finds-rules.md](../../research/agents/where-claude-code-finds-rules.md) and [tooling/delivering-rules-to-projects.md](../../research/tooling/delivering-rules-to-projects.md).
 
