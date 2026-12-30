@@ -17,6 +17,7 @@ These never count:
 | What changed | Evidence |
 |---|---|
 | Any code except comments, or a setting of the product | A test that covers the behaviour that the change could affect, even if nothing should change, and [use of the product](#using-the-product) where the next section asks for it |
+| A number that is the goal of the work, such as the speed of a page | Also the [last measurement](measured-goals.md#the-finished-work) of the old and the new version in turn |
 | Documents, and comments in code | A comparison with a source that you name, such as the code, the official documentation or the text that a person approved. Run each command that the text tells the reader to run, or write `NOT TESTED` for one that you cannot or [may not](risky-commands.md) run |
 | Settings of a tool, such as a linter | What the [proof](work-documents.md#planmd) of such a settings file asks for, also in work without a `plan.md`. For a tool that can stop a change, that is the [test of a check](quality-bar.md#testing-a-check) |
 | Rules and instructions that agents follow | The same as for documents. If their meaning changes in work that has a `plan.md`, also the trial by a new agent that a [proof](work-documents.md#planmd) asks for |

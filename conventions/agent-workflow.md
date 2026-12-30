@@ -31,6 +31,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | [Ask before you weaken a test](tests.md#weakening-a-test), or correct one [without a source](tests.md#a-test-that-is-itself-wrong) that says it is wrong | All | Harm |
 | Build | [Ask before you weaken a check](quality-bar.md#weakening-a-check), need an [exception](quality-bar.md#exceptions) to one, or silence a finding [without a source](quality-bar.md#a-finding-that-is-wrong) that says it is wrong | All | Harm |
 | Build | [See a check fail](quality-bar.md#testing-a-check) before you rely on it | Work that adds a check, or changes its command, its settings or how CI runs it | Evidence |
+| Build | Write the [target, what must not get worse, the way of measuring with the first values, and the limit](measured-goals.md#before-the-first-change) in the issue before the first change | Work with a number as its goal | Agreement, and evidence for the first values |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
 | Build | [Correct `spec.md` or `plan.md`](work-documents.md#departing-from-them) in the same commit as work that departs from it | Medium and large | Agreement |
 | Build | Let [only one agent at a time](#working-with-subagents) change files | All | Harm |
@@ -40,8 +41,10 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | [Fix `main` first](merging.md#when-mise-run-check-fails-on-main), in an issue of its own, when `mise run check` fails there too | All | Harm |
 | Build | [Scan for secrets](secrets.md) before you push a cherry-pick, a revert, a rebase or a `git am` | All | Harm |
 | Build | Have a new agent [try a changed rule](work-documents.md#planmd) on made-up cases | Medium and large work that changes the meaning of a rule or instruction for agents | Evidence |
+| Build | [Stop at the target or at the limit](measured-goals.md#when-to-stop), and ask if the work is not finished | Work with a number as its goal | Agreement |
 | Build and later | [Stop trying and ask](#when-a-problem-does-not-give-way) when a problem does not give way | All | Agreement |
 | Verify | [Use the product and collect the evidence](evidence.md) that the finished change works | All. The product only for a change to it that is not Low | Evidence |
+| Verify | [Measure the result anew](measured-goals.md#the-finished-work), against the code without the work | Work with a number as its goal | Evidence |
 | Verify | [Delete the documents](work-documents.md#deleting-them), after moving what still matters | Medium and large | Agreement |
 | Verify | Look once for a [lasting lesson](#lasting-lessons) | All | Agreement |
 | Verify | [Check your own work](pull-requests.md#before-asking-for-review) | All | Evidence |
@@ -146,7 +149,7 @@ Count like this:
 
 A round of the [agent's review](pull-requests.md#rounds) is not an attempt. If a check fails for the first time after the fix for a finding, that is a new problem with a count of zero.
 
-This does not cover work with a number as its goal, such as making something faster.
+This does not cover the changes that you try in work with a number as its goal, such as making something faster. They have [a limit of their own](measured-goals.md#when-to-stop).
 
 ### After three attempts
 
