@@ -73,11 +73,47 @@ When the [agent's review](conventions/pull-requests.md#the-agents-review) has en
 ## Evidence
 
 - Show evidence for every problem: the line, and what goes wrong in which situation.
-- Try to prove yourself wrong before you report a problem. If you cannot tell, ask a `question`.
+- Try to prove yourself wrong before you report a problem. If you cannot tell, ask a `question`. For a problem in code, [the steps below](#proving-a-finding-about-code) say how.
 - Say that something is correct only if you checked it, and name what you checked it against.
 - Open an outside source only when a decision depends on it: to check a statement that the pull request adds or changes, or a fact that your own finding needs.
 - An agent ends its review with what it checked, against what, and what it did not check. What matters for the decision goes in the [decision brief](#risk-and-the-decision-brief).
 - "No problems found" is a valid result. Do not look for something to say.
+
+### Proving a finding about code
+
+This applies to an agent that reviews, in every [round](conventions/pull-requests.md#rounds), look at new commits and check of [late fixes](conventions/pull-requests.md#late-fixes). It covers each finding that says that code does something wrong when it runs. Code includes a script, a test, a setting, and a command that a document tells the reader to run.
+
+1. **Look at the callers and the tests,** whatever the label will be: the code that calls the changed part, and its tests. Look once for each finding, and read only what bears on it. Drop the finding only if you see the line that rules the problem out. A test that passes does not rule it out by itself, because it can be wrong or miss the case. If you are still unsure, ask a `question`.
+2. **Choose the label** from the [consequence](#comments), and not from whether you can run the code.
+3. **If it is an `issue (blocking)`, show the problem with a run before you post it.** The other labels need no run.
+
+These need no run either, even if they block, because reading shows them: something that is missing altogether, such as a criterion that nothing in the change meets, a wrong statement, a broken rule that does no harm yet, and a problem of design.
+
+**A run counts** only if all of this is true:
+
+- **It runs the code of the commit that you review,** unchanged, and not an imitation or a corrected version. You may add a test or a script beside it. The one exception is a finding that a test misses a fault: break the behaviour in the copy, and show that the test still passes.
+- **It fails because of the problem that you name,** and not because of something else, such as a missing package.
+- **The expected result has a source** other than your own belief, such as an acceptance criterion, `spec.md` or official documentation.
+
+In the comment, give the command, with the test or script if you wrote one, the result, and the expected result with its source. It must show no secret and no real data.
+
+**Work in a copy** of that commit, in a new temporary folder outside the repository. Delete the folder afterwards, and never commit or push from it. How you make the copy is up to you. A clone or `git archive` keeps more apart than a second worktree, which shares its branches, stashes and settings with the repository.
+
+- The copy separates only files. If the run needs a file that Git ignores, or something shared such as a database, follow the [rules for a worktree](conventions/branches.md#files-that-git-ignores). The rules on [risky commands](conventions/risky-commands.md) apply too.
+- **Do not run the code of a pull request whose author has no write access to the repository.** A test or an install script in it can do harm.
+
+**When a run cannot show the problem,** the finding stays `issue (blocking)`. Say in the comment that you did not run it and why, and go from line to line to show how the problem happens. Only these reasons count:
+
+- The problem appears too rarely, such as when two requests have to meet at the same moment.
+- The run needs something that you do not have, such as an outside service.
+- A rule forbids the run.
+- The copy still does not run after three attempts to repair it. That a run takes time or work is no reason.
+
+**If the run created the situation that you describe and the problem did not appear,** check the finding again. Drop it if it is no problem. If you still cannot tell, ask a `question` that gives the result of the run.
+
+**Why:** a wrong `(blocking)` finding holds up a merge, so it needs the strongest evidence. In one study, a valid run confirmed 18 of 30 real flaws and no false alarm. The other 12 show why a finding without a run is not dropped. A run can mislead too: in another study, Claude Code claimed a proof for 92 of 96 false bug reports, which is why not every run counts. The look at the callers and the tests is the only check that the rules name for a `(non-blocking)` finding. It is narrow, because Copilot's reviews became about 20% cheaper when they read only the ranges that matter. We found no study that measures these rules themselves.
+
+Reviewers here ran something for eight of ten findings about files that are not Markdown, before any rule asked for it. Up to 2026-12-30, 114 of 395 labelled findings were `(blocking)`, most of them about documents, so few reviews here need a run. In a study of large systems, checking one bug report cost $1.26 to $5.02. We have not measured the cost in our own reviews of real changes. That it is less than the cost of a wrong finding that blocks is a guess, and so are the three attempts. The trial project will test them. The cost is also that nobody sees a real problem that a reviewer dropped after misreading a caller. See [pull-requests/checking-findings-before-posting.md](docs/research/pull-requests/checking-findings-before-posting.md).
 
 ## Risk and the decision brief
 
