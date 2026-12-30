@@ -57,5 +57,5 @@ Read on 2026-12-27. A research subagent found the pages, and the agent that wrot
 
 ## Used by
 
-- [The ruleset on `main`](../../../conventions/repository-settings.md#the-ruleset-on-main) and [before merging](../../../conventions/merging.md#before-merging)
+- [The ruleset on `main`](../../../conventions/repository-settings.md#the-ruleset-on-main) and [before merging](../../../conventions/merging.md#ready-to-merge)
 - [Comments](../../../conventions/pull-requests.md#comments) in `conventions/pull-requests.md`

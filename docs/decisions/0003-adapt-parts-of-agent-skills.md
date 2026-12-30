@@ -102,6 +102,17 @@ Wongchon does not take this skill, but reuses its ideas. The skill settles where
 | `performance-optimization` | Change one thing at a time, then keep or revert it | Change | Only the result is fixed: no change without a real gain stays. When it is undone is [up to the agent](../principles.md#2-strict-about-results-free-in-the-way-of-working) |
 | `performance-optimization` | Log every attempt in the pull request or in `PERF.md` | Leave out | The rules on [failed attempts](../../conventions/agent-workflow.md#failed-attempts) already keep what later work would repeat. A file would go out of date, and studies [do not agree](../research/agents/work-towards-a-measured-number.md) on whether a full history helps |
 
+### Ideas for when work is done
+
+@vasapolrittideah decided on where the end is, and on one list with conditions, on 2026-12-30, in [issue #194](https://github.com/vasapolrittideah/wongchon/issues/194). The agent chose the rest. [conventions/merging.md](../../conventions/merging.md#ready-to-merge) holds the rules.
+
+| File | Idea | Choice | What Wongchon does, and why |
+|---|---|---|---|
+| `definition-of-done.md` | Work needs its own acceptance criteria and a fixed list for the whole project | Take | The criteria are one point of the list |
+| `definition-of-done.md` | A person approves before the merge | Change | It is not a point of the list for the agent. The list says when the agent has done its part, and the decision comes after it |
+| `definition-of-done.md` | Levels for a task, a feature and a release | Leave out | The levels do not fit the sentence that every change meets the whole list. Wongchon has one list, and a point says itself when it applies |
+| `definition-of-done.md` | Points on the quality of code, such as names and duplicated logic | Leave out | How to write code well is [not decided by Wongchon](../principles.md#scope) |
+
 ### Adopters who also install agent-skills
 
 Wongchon neither needs nor supports agent-skills. An adopter may install it, but gets the conflicts above. Wongchon's rules apply where the two disagree, but we cannot promise that a model follows them. The guide for adopters, which Phase 7 of the roadmap writes, will name the conflicts.

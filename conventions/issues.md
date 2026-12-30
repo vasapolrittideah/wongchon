@@ -73,7 +73,7 @@ End an issue with a Sources section only when it relies on facts from outside th
 
 ## Splitting the work
 
-- One issue leads to one pull request.
+- One issue leads to one pull request. The exception is an [issue that is only a check](#an-issue-that-is-only-a-check).
 - Split the work if it will not fit within the [branch time limit](branches.md), or if the title needs "and" to join two pieces of work.
 - Make each issue something that can be checked on its own.
 
@@ -158,7 +158,7 @@ Claude Code's desktop app nests a session that an agent starts under the one tha
 - **For another issue, or for work that needs no issue,** it gives the new session a worktree of its own and only what the work needs, not a copy of the conversation. It then moves the session to the top level at once. If it cannot, it asks the person to do so.
 - **For the same issue,** the session may stay nested.
 
-Subagents belong to the session that started them. When the issue is finished, the agent asks whether to [archive its sessions](merging.md#archiving-the-sessions).
+Subagents belong to the session that started them. When the work on the issue is [done](merging.md#done) or has ended because it was cancelled, the agent asks whether to [archive its sessions](merging.md#archiving-the-sessions).
 
 **Why:** an agent such as Claude Code sends the whole conversation with every request. After nine unrelated issues, the tenth would pay for the history of all nine and have it in its context without needing it. Related issues would gain from sharing a session, but "related" is hard to judge, and one fixed rule also shows when a session can be archived. The cost is that a new session reads the rules and files again and does not see the earlier conversation. We have not measured either side. See [agents/workflow.md](../docs/research/agents/workflow.md).
 
@@ -188,7 +188,7 @@ GitHub gives every new issue a status and changes most of them by itself. The ag
 
 Read the status from the issue itself, as above. Search can be a little behind.
 
-Do not set `Draft` or `Todo` yourself, because they [have no use here](#starting-on-an-issue). Never set `Done` by hand, because that closes the issue.
+Do not set `Draft` or `Todo` yourself, because they [have no use here](#starting-on-an-issue). Never set `Done` by hand, because that closes the issue. GitHub's `Done` says only that the issue is closed, and not that the work is [done](merging.md#done).
 
 ## Ticking the acceptance criteria
 
@@ -197,18 +197,46 @@ The author agent ticks the acceptance criteria in the issue after the [agent's r
 A tick means that an agent checked the criterion and saw that it is met. In a [parent issue](#parent-issues-and-sub-issues), it means that a human checked the criterion and confirmed it in chat. A tick is not an approval. That is still the human's decision to merge.
 
 - Tick only what you checked on the latest commit, or what the human confirmed in a parent issue. Never tick a box because the work should have met it.
-- If a criterion is not met, [stop and ask the human](pull-requests.md#before-asking-for-review).
-- If a criterion can only be checked after the merge, leave it unticked and write it as `NOT TESTED` under [Verification](pull-requests.md#verification). Check it after the merge, then tick it, or tell the human if it is not met.
-- If a criterion stays `NOT TESTED` because [only a person can judge it, or because it depends on an outside system](tests.md#when-no-automated-test-can-check-it), leave it unticked too. The line under Verification says why, and the human accepts it by deciding to merge.
 - If a later commit affects a criterion, check it again. Remove the tick if it is no longer met.
+- **If a criterion is not met,** meet it. If you cannot, [stop and ask the human](pull-requests.md#before-asking-for-review). If the human accepts less than a target, [the criterion changes](measured-goals.md#when-to-stop) and is then met.
+- **In a parent issue,** the reasons below apply too. It has no Verification and no clean-up, so name the open box and its reason in chat when you ask the human to check the criteria. A check that is not possible yet gets its issue then. The human accepts the open box by closing the parent.
 
-`gh` has no command for a single box, so it replaces the whole text of the issue. Read the issue again just before the change, or you can overwrite what someone else has just written. Change only the boxes:
+**A box may stay open only for one of these reasons.** That a check is hard, slow or expensive is none of them. Write each one as `NOT TESTED`, with the reason, under [Verification](pull-requests.md#verification):
+
+| Reason | What to do |
+|---|---|
+| The check is only possible after the merge | Check it in the [clean-up](merging.md#cleaning-up), then tick it. If it is not possible by then, open an [issue that is only a check](#an-issue-that-is-only-a-check) and add the link behind the criterion. If the criterion is not met, tell the human and open a [new issue for the fix](handoffs.md#going-back-to-an-earlier-stage) |
+| [Only a person can judge it, or it depends on an outside system](tests.md#when-no-automated-test-can-check-it) that a test cannot reach | Nothing more. The human accepts it by deciding to merge |
+| A person said to go on without what the check needs, such as a permission or a test key | [Record the yes](work-documents.md#recording-a-yes) in the issue. Do not ask again |
+| Nobody can ever check it, or a person refused what the check needs, and a person accepted that it stays unproven | See below |
+
+**When nobody can ever check a criterion,** such as when an outside service was shut down for good, or when the human refuses what the check needs, ask the human what happens to it as soon as you know. Go on with work that does not depend on the answer, and have it before you ask for review. If you learn it only later, have it before you say that the pull request is [ready to merge](merging.md#ready-to-merge). The human can change the criterion into one that someone can check, drop it, accept that it stays unproven, or [cancel the work](cancelled-work.md). [Record the yes](work-documents.md#recording-a-yes) in the issue.
+
+`gh` has no command for a single box, so it replaces the whole text of the issue. Read the issue again just before the change, or you can overwrite what someone else has just written. Change only the boxes, and the link to an [issue for a check](#an-issue-that-is-only-a-check):
 
 ```bash
 gh issue view 42 --json body --jq .body > issue.md
 # In issue.md, change "- [ ]" to "- [x]" for each criterion that is met
 gh issue edit 42 --body-file issue.md
 ```
+
+### An issue that is only a check
+
+This is for a criterion that can be checked only some time after the merge, such as the speed with real users over three weeks. The first work is then [done](merging.md#done) without it.
+
+The issue is a `Task` and changes nothing in the repository, so it has no branch and no pull request. It says:
+
+- which criterion of which issue it checks, with a link
+- how to check it, and which result counts as met
+- from which day on the check is possible
+
+When someone asks for the check on or after that day, set the [status](#status) to `In progress`, do it, and write what you did and saw in a comment. If it needs real data or access to production, [ask first](risky-commands.md).
+
+- **The criterion is met:** tick its box in the first issue too, in a parent issue only after the human has confirmed it.
+- **It is not met:** open a [new issue for the fix](handoffs.md#going-back-to-an-earlier-stage) that links to both. Do not reopen the first one.
+- **It turns out that nobody can check it:** ask the human whether to change the criterion, drop it or accept it as unproven, and [record the yes](work-documents.md#recording-a-yes) in the first issue. A changed criterion that can only be checked later gets a new issue for its check.
+
+Then close the issue as completed, whatever the result was, because the check was made or the human has decided.
 
 ## Starting on an issue
 
@@ -224,7 +252,7 @@ No label or status marks an issue as ready. An agent may start when all three ar
 
 Issues have no priority. Do not set GitHub's Priority field or add a label for it.
 
-If the human has not said what comes next, propose the issue with the lowest number that is in the [milestone](milestones.md) of the next version, is not blocked and has not been started. If there is no milestone, choose from all open issues in the same way. Skip parent issues, because the work is in their sub-issues. Work that the [roadmap](../ROADMAP.md) lists still follows the order of its steps.
+If the human has not said what comes next, propose the issue with the lowest number that is in the [milestone](milestones.md) of the next version, is not blocked and has not been started. If there is no milestone, choose from all open issues in the same way. Skip parent issues, because the work is in their sub-issues, and an [issue that is only a check](#an-issue-that-is-only-a-check) until its day has come. Work that the [roadmap](../ROADMAP.md) lists still follows the order of its steps.
 
 For urgent work, the human says so in chat. An urgent fix to a released version gets a [milestone](milestones.md) of its own, such as `v1.2.1`.
 
@@ -255,4 +283,4 @@ Leave out `--parent` and `--blocked-by` when they do not apply. When an agent wr
 
 If the command fails, check whether the issue exists before running it again. `gh` creates the issue first, then sets its type and links, so a second run can create a duplicate.
 
-**Why:** one issue for each pull request keeps a clear path from a commit back to the reason for it. Clear criteria tell an agent when to stop and a reviewer what to check. Saying what each source is used for lets a reader check one statement without opening every link. GitHub allows only one type for each issue, so an issue cannot be marked as two sorts of work. The status shows the one thing GitHub cannot see by itself, which is work that has started but has no pull request yet. The boxes are ticked after the agent's review because an agent tends to call its own work finished too early, and by then a second agent has compared the change with the criteria. The board shows the issues directly, while a GitHub Project must first be set up to add them and follow their status. A second tracker would be another record to keep correct. Priority is left out because the milestone and Blocked by already say most of what comes next.
+**Why:** one issue for each pull request keeps a clear path from a commit back to the reason for it. Clear criteria tell an agent when to stop and a reviewer what to check. Saying what each source is used for lets a reader check one statement without opening every link. GitHub allows only one type for each issue, so an issue cannot be marked as two sorts of work. The status shows the one thing GitHub cannot see by itself, which is work that has started but has no pull request yet. The boxes are ticked after the agent's review because an agent tends to call its own work finished too early, and by then a second agent has compared the change with the criteria. A check that has to wait gets an issue of its own, because an open issue still shows it, while a closed one with an open box is easy to forget. That someone then asks for it is a guess, because nothing reminds anyone of the day. A criterion that nobody can check leads to a question at once, because the work itself may no longer make sense without it. The board shows the issues directly, while a GitHub Project must first be set up to add them and follow their status. A second tracker would be another record to keep correct. Priority is left out because the milestone and Blocked by already say most of what comes next.

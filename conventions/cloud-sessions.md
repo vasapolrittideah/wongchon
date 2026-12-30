@@ -78,7 +78,7 @@ After opening a pull request, always do two things:
 |---|---|
 | Read the comments on lines | `gh api --paginate 'repos/{owner}/{repo}/pulls/57/comments' --jq 'map({id, in_reply_to_id, path, line, body})'` |
 | Read the comments on the main page | `gh api --paginate 'repos/{owner}/{repo}/issues/57/comments' --jq 'map({id, body})'` |
-| Read submitted reviews, and see whether a "Request changes" is [still open](merging.md#before-merging) | `gh api --paginate 'repos/{owner}/{repo}/pulls/57/reviews' --jq 'map({id, user: .user.login, state, body})'` |
+| Read submitted reviews, and see whether a "Request changes" is [still open](merging.md#ready-to-merge) | `gh api --paginate 'repos/{owner}/{repo}/pulls/57/reviews' --jq 'map({id, user: .user.login, state, body})'` |
 | See which comments on lines are resolved | `gh api 'repos/{owner}/{repo}/pulls/57/ccr/review_threads'` |
 | Comment on a line | `gh api 'repos/{owner}/{repo}/pulls/57/comments' -F body=@comment.md -f commit_id=<full-commit-id> -f path=<file> -F line=<line> -f side=RIGHT --jq .id` |
 | Comment on the main page | `gh api 'repos/{owner}/{repo}/issues/57/comments' -F body=@comment.md --jq .id` |

@@ -11,7 +11,7 @@ Read the file for the work you are about to do.
 | Work | Rules |
 |---|---|
 | Opening, splitting, choosing or starting an issue | [conventions/issues.md](conventions/issues.md) |
-| Taking an issue from the start to the merge, as an agent | [conventions/agent-workflow.md](conventions/agent-workflow.md) |
+| Taking an issue from the start until the work is done, as an agent | [conventions/agent-workflow.md](conventions/agent-workflow.md) |
 | Moving work from one stage to the next, or going back to an earlier one | [conventions/handoffs.md](conventions/handoffs.md) |
 | Writing or deleting `intent.md`, `spec.md` or `plan.md` | [conventions/work-documents.md](conventions/work-documents.md) |
 | Ending work for good before it is finished | [conventions/cancelled-work.md](conventions/cancelled-work.md) |
@@ -29,7 +29,7 @@ Read the file for the work you are about to do.
 | Adding or changing a result of a study in `docs/research/` | [conventions/study-results.md](conventions/study-results.md) |
 | Opening a pull request, or having it reviewed | [conventions/pull-requests.md](conventions/pull-requests.md) |
 | Reviewing a pull request | [REVIEW.md](REVIEW.md) |
-| Merging a pull request, or cleaning up after it | [conventions/merging.md](conventions/merging.md) |
+| Finding out whether work is ready to merge or done, merging a pull request, or cleaning up after it | [conventions/merging.md](conventions/merging.md) |
 | Setting up a repository on GitHub, or changing its settings | [conventions/repository-settings.md](conventions/repository-settings.md) |
 | Working in a Claude Code cloud session | [conventions/cloud-sessions.md](conventions/cloud-sessions.md) |
 | Running a command that affects production, real data or the work of others, as an agent | [conventions/risky-commands.md](conventions/risky-commands.md) |

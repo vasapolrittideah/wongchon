@@ -7,7 +7,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 ## Read before you start
 
 - Before changing anything, or opening an issue: [conventions/issues.md](conventions/issues.md).
-- Before starting on an issue: [conventions/agent-workflow.md](conventions/agent-workflow.md), which takes it from the start to the merge.
+- Before starting on an issue: [conventions/agent-workflow.md](conventions/agent-workflow.md), which takes it from the start until the work is done.
 - Each time you stop with unfinished work, even only to wait for an answer, and when you continue such work: [Stopping with unfinished work](conventions/agent-workflow.md#stopping-with-unfinished-work) and the section after it.
 - When work is to end for good before it is finished, or before you propose that: [conventions/cancelled-work.md](conventions/cancelled-work.md).
 - Before moving work to the next stage, and when you find a mistake from an earlier one: [conventions/handoffs.md](conventions/handoffs.md).
@@ -24,7 +24,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - When a change is finished and you check that it works, and before you build or change a screen: [conventions/evidence.md](conventions/evidence.md).
 - Before opening or updating a pull request, or answering a review: [conventions/pull-requests.md](conventions/pull-requests.md).
 - Before reviewing, running a review command such as `/code-review`, or posting a comment on a pull request: [REVIEW.md](REVIEW.md) and the [review rules](conventions/pull-requests.md#review).
-- Before merging, or cleaning up after a merge: [conventions/merging.md](conventions/merging.md).
+- Before you say that a pull request is [ready to merge](conventions/merging.md#ready-to-merge) or that work is [done](conventions/merging.md#done), before merging, and when cleaning up after a merge: [conventions/merging.md](conventions/merging.md).
 - Before changing a setting of a repository on GitHub, or setting up a new one: [conventions/repository-settings.md](conventions/repository-settings.md).
 - Before a command that changes, deletes or sends something outside your own worktree, that deletes something there which Git cannot bring back, or that reads real data or secrets from production, and before any command whose target you do not know: [conventions/risky-commands.md](conventions/risky-commands.md). You do not need it for what [When to ask](#when-to-ask) lets you do without asking.
 - When a scan finds a secret, when GitHub blocks a push, or before recording a false alarm: [conventions/secrets.md](conventions/secrets.md).
@@ -65,7 +65,7 @@ Chats do not last, but files, issues, pull requests, comments and commits do. Wr
 
 ## When to ask
 
-When the human has asked for a piece of work or agreed to it, carry it through until its pull request is ready to merge, except where the second list says to wait. Do these without asking, and report them in chat:
+When the human has asked for a piece of work or agreed to it, carry it through until its pull request is [ready to merge](conventions/merging.md#ready-to-merge), except where the second list says to wait. Do these without asking, and report them in chat:
 
 - Open the issue, after searching for one that already covers the work. Open one too for other work that you find, or that the review leaves for later, but do not start on it. The exception is a vulnerability in a public repository, which an issue would show to everyone: [record it in private](conventions/vulnerability-reports.md#when-we-find-one-ourselves).
 - Propose the [work size](conventions/issues.md#work-size) and the [risk level](conventions/issues.md#risk-level).
@@ -87,6 +87,7 @@ Ask first, and wait for the answer, before you:
 - run a command that affects [production, real data or the work of others](conventions/risky-commands.md), or that reads real data or secrets from production. Find out first what it reaches, and ask if you cannot tell. Work on your own branch, such as pushing it, does not count
 - merge a pull request or release a version
 - start work that nobody has asked for, or change what the work covers or what an acceptance criterion means
+- start the review of a pull request, or say that it is ready to merge, with an acceptance criterion that [nobody can ever check](conventions/issues.md#ticking-the-acceptance-criteria)
 - [weaken a test](conventions/tests.md#weakening-a-test), correct one without a source that says it is wrong, or leave out one that is only hard to write
 - [weaken a check](conventions/quality-bar.md#weakening-a-check), need an exception to one, or silence a finding without a source that says it is wrong
 - add to the quality bar a part or a number that [no accepted issue or `spec.md` names](conventions/quality-bar.md#what-it-contains), or change one other than to record a better value
@@ -124,7 +125,7 @@ How to ask:
 - Start every file in `docs/research/` with a heading on line 1 and an introduction on line 3: one paragraph, on a single line, that says what the file covers. Update it when the file covers something new.
 - [docs/decisions/](docs/decisions/) holds what we chose and why. Link to the research file instead of repeating it. Use the sections of [MADR's short template](https://github.com/adr/madr/blob/4.0.0/template/adr-template-minimal.md), with the options that were not chosen, and name the file with the next number, such as `0002-short-title.md`. In text and in links, call a record only by its number, such as ADR-0002, and never anything else, such as "record 0002" or a description of what it says.
 - When a new decision record replaces an older one, delete the older file in the same pull request. In the new record, say which one it replaces and why, and link to the last version of the old file by its [full commit ID](conventions/pull-requests.md#link-to-specmd). Then search the repository for the old number, and make every other link and mention fit the new record. If only a part is replaced, keep the older record and put a link to the new one in place of that part. Name the part in the new record, and update the links and mentions of it elsewhere in the same way. Never use the number of a deleted record again. **Why:** agents tend to [follow a document that is out of date](docs/research/documents/requirements-after-a-merge.md). `mise run check` finds a link to a deleted file, but not a link to a record that no longer applies. The cost is that links from old issues and pull requests can break.
-- `docs/active-work/` holds the [documents of work that is still being done](conventions/work-documents.md), with one folder for each piece of work. Delete the folder when the work is done.
-- If you add another kind of temporary document to `docs/`, one that is deleted when its work is done, start the name of its folder with `active-`, or the name of the file if it has no folder. Files inside such a folder need no such name.
+- `docs/active-work/` holds the [documents of work that is still being done](conventions/work-documents.md), with one folder for each piece of work. Delete the folder when the work is finished.
+- If you add another kind of temporary document to `docs/`, one that is deleted when its work is finished, start the name of its folder with `active-`, or the name of the file if it has no folder. Files inside such a folder need no such name.
 - When you adapt text or code from another project, even if you reword it, add its source, copyright notice and licence text to `THIRD_PARTY_NOTICES.md` at the root, with the files of ours that use it. Create the file for the first one. An idea described in our own words needs no entry. Keep the licence of a whole copied file beside it, as in `schemas/`. Do not put adapted text in a file that Wongchon copies into an adopter's repository. If the file cannot do without it, put the notice and the licence text in that file. Never add anything to [LICENSE](LICENSE). **Why:** our licence, MIT-0, does not cover the work of others, the file at the root does not travel with a copied file, and GitHub may not recognise a `LICENSE` with other text in it. See [ADR-0004](docs/decisions/0004-use-mit-0-as-the-licence.md).
 - Create a document when there is something to put in it. Do not add empty placeholders.
