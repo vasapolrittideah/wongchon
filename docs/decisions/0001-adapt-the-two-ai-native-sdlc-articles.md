@@ -176,12 +176,12 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | Done means that the checks ran and their output is shown | Take | [Verification](../../conventions/pull-requests.md#verification) in the pull request, without the output of CI |
 | A subagent with a fresh context does the last check | Take | [The agent's review](../../conventions/pull-requests.md#the-agents-review) |
 | Claude reviews every pull request with `REVIEW.md` | Take | With a subagent, not the managed Code Review, which needs a Team or Enterprise plan |
-| `/security-review` and an open source GitHub Action for security reviews, for teams without the managed products | Later | Step 4.3, for high-risk work |
+| `/security-review` and an open source GitHub Action for security reviews, for teams without the managed products | Change | The agent that reviews gets [security instructions](../../REVIEW.md#security), for code and for instructions that agents follow, whatever the risk. A person can still [ask for the command](../../conventions/pull-requests.md#review-commands). The action needs an API key |
 | Review findings do not block by themselves | Change | A `(blocking)` one is [settled before the merge](../../REVIEW.md#comments) |
 | A limit on small remarks | Leave out | They are marked `(non-blocking)`, and the reviewer is told not to look for something to say |
 | Adjust the review once a month | Change | When the same kind of problem comes back |
 | A faster set when tests take more than two minutes | Change | The idea without the number, because the article gives no reason for it |
-| Run `/code-review` before the pull request | Later | Step 4.3 |
+| Run `/code-review` before the pull request | Leave out | Only [when a person asks for it](../../conventions/pull-requests.md#review-commands), because we found no measurement of what it finds or costs. Step 6.2 tests it |
 | Run `/verify` before the pull request | Leave out | The agent [uses the product](../../conventions/evidence.md#using-the-product) itself, because only a person can start `/verify`. See [the research](../research/agents/evidence-that-a-change-works.md) |
 | Test the reviewer on a small set of past problems | Take | Collected from the start of the trial, with some changes that have no problem. Runs when the review rules or the model change |
 | Make evals from past pull requests with `/eval-builder` | Later | Step 6.2 |

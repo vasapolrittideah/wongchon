@@ -22,7 +22,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before adding or changing a check, its settings, a limit, a recorded value or an exception, before silencing a finding, and when you cannot make a check pass: [conventions/quality-bar.md](conventions/quality-bar.md).
 - When a change is finished and you check that it works, and before you build or change a screen: [conventions/evidence.md](conventions/evidence.md).
 - Before opening or updating a pull request, or answering a review: [conventions/pull-requests.md](conventions/pull-requests.md).
-- Before reviewing, or posting a comment on a pull request: [REVIEW.md](REVIEW.md) and the [review rules](conventions/pull-requests.md#review).
+- Before reviewing, running a review command such as `/code-review`, or posting a comment on a pull request: [REVIEW.md](REVIEW.md) and the [review rules](conventions/pull-requests.md#review).
 - Before merging, or cleaning up after a merge: [conventions/merging.md](conventions/merging.md).
 - Before changing a setting of a repository on GitHub, or setting up a new one: [conventions/repository-settings.md](conventions/repository-settings.md).
 - Before a command that changes, deletes or sends something outside your own worktree, that deletes something there which Git cannot bring back, or that reads real data or secrets from production, and before any command whose target you do not know: [conventions/risky-commands.md](conventions/risky-commands.md). You do not need it for what [When to ask](#when-to-ask) lets you do without asking.

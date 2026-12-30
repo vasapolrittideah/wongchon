@@ -47,6 +47,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Verify | [Check your own work](pull-requests.md#before-asking-for-review) | All | Evidence |
 | Verify | Open the [pull request](pull-requests.md#description), and check the [status](issues.md#status) of the issue | All | Agreement |
 | Verify | Have [a new agent review it](pull-requests.md#the-agents-review) | All, unless meaning and behaviour stay the same | Evidence |
+| Verify | [Let a review command only report](pull-requests.md#review-commands), and keep a vulnerability that `main` has too out of the public | Only when a person asks for `/code-review` or a similar command | Harm |
 | Verify | [Search the earlier reviews](../REVIEW.md#finding-out-whether-a-problem-has-come-back) for each kind of problem that the review found | Reviews that found a real problem | Agreement |
 | Verify | [Tick the acceptance criteria](issues.md#ticking-the-acceptance-criteria) | All | Evidence |
 | Deploy | [Update the branch and pass on the decision brief](merging.md#who-merges). A person decides the merge | All | Harm |

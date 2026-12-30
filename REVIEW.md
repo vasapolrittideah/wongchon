@@ -6,7 +6,7 @@ These criteria apply to every review of a pull request, by a human or an agent. 
 
 - Does the change meet the acceptance criteria in the issue?
 - If the pull request links to a `spec.md`, does the change match it?
-- Is it correct and safe?
+- Is it correct and safe? [Security](#security) says when to look for vulnerabilities, and for which.
 - Do the [tests](#tests) fit the criteria, and was none weakened without saying so?
 - Was no [check](#checks) weakened without saying so?
 - Does it follow the rules in `AGENTS.md`, `CONTRIBUTING.md` and `conventions/`?
@@ -34,6 +34,32 @@ This applies when the change touches a check: its command, its settings, a limit
 2. Each one has the yes of a person. A new part or number can have an accepted issue or `spec.md` that [names it in a way that counts](conventions/quality-bar.md#what-it-contains) instead, and a single [wrong finding](conventions/quality-bar.md#a-finding-that-is-wrong) a source other than the code and the result of the check.
 3. Where the change made a finding go away, the problem is gone too, and not only the message.
 4. A new check, or one whose command, settings or run in CI changed, was [seen to fail](conventions/quality-bar.md#testing-a-check), with the results under Verification.
+
+### Security
+
+This applies when the change touches something that a program runs or reads, such as code, a script, a setting, a workflow, a list of dependencies or a command that a document tells the reader to run. It also applies when it changes instructions that agents follow, such as `AGENTS.md`, a file in `conventions/`, a skill, a hook or a prompt. The risk level plays no part. It does not apply when the change touches only documents that explain something, such as a research file or a roadmap, and no such command. When unsure, it applies.
+
+Look for these in what you have to read anyway, in each round, look at new commits and check of late fixes:
+
+| Subject | What can go wrong |
+|---|---|
+| Signing in and permissions | Someone can see or do something without the right to it, or the check is only where the user can get around it |
+| Data from outside | Text from a user, a file, a request or an issue reaches a command, a query, a file path, a page or a parser without protection |
+| Secrets and personal data | They end up in the code, a log, an error, a link or a public place |
+| Encryption and random values | A weak or home-made method, or a value that must be secret can be guessed |
+| A new way in | An endpoint, a public setting or a dependency that is open to more people than it should be, or whose origin is unclear |
+| Workflows and settings of tools | Text from outside is run, or a token may do more than the job needs |
+| Instructions for agents | An agent may reach or do more without a question, follows text from outside, or loses a check or a question that protected something |
+
+- **Follow the data and the permissions that the change touches** from where they enter to where they are used, also in files that the change does not touch.
+- **Judge what the change does.** A description, a comment or a commit that says that something is safe proves nothing.
+- **A finding says who could do what,** and what harm that does. If you cannot say that, ask a `question` at most. If it is about code, [prove it](#proving-a-finding-about-code) as well.
+- **Before you post one,** check whether [`main` or a released version has it too](conventions/vulnerability-reports.md#in-a-review). In a public repository, such a finding is not posted, not even as a `question`.
+- **If a person has accepted exactly that,** such as more freedom for agents in the version of `spec.md` that has the yes, it is no finding. Name it under Warnings in the [decision brief](conventions/pull-requests.md#the-decision-brief). What was added to that file after the yes is not accepted, so it can be a finding.
+
+Where you say [what you checked](#evidence), name the subjects that the change touches and what you checked each one against, or say that it touches none. Finding nothing does not prove that there is nothing.
+
+**Why:** in one study, general security instructions raised the attacks that a review tool blocked from 29.2% to 50.7%, and lowered the harmless changes that it accepted from 93.0% to 89.3%. A separate security tool found 7.7 points more flaws than the same model that was told to look for security failures, at about ten times the cost. So the agent that reviews anyway gets the instructions. They cover ordinary work too, because most commits that added a vulnerability in another study were bug fixes, enhancements or refactoring. They cover instructions for agents, because a changed rule can give every later agent more freedom. No study that we found measures whether that helps. The cost is about 3,900 characters to read for each review, which we guess is 980 tokens and less than 1% of a first round, and that one agent looks at many things at once. What following them costs is not measured, and that they find enough is a guess that the trial project will test. See [security/reviews-of-changes.md](docs/research/security/reviews-of-changes.md).
 
 ## Who checks what
 
