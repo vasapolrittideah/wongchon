@@ -80,7 +80,7 @@ class ProblemsTest(unittest.TestCase):
             f"{RESEARCH}:5",
             f"lists {RULE}",
             "[agents/memory.md](../docs/research/agents/memory.md)",
-            "Remove the entry only if it does not",
+            "Remove the entry only if there is no such text",
         )
 
     def test_files_that_need_no_link_back(self):

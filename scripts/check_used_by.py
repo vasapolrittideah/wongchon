@@ -212,9 +212,9 @@ def find_problems(files: dict[str, str]) -> list[str]:
             if can_link_back and file not in users[research]:
                 problems.append(
                     f'{research}:{line + 1}: "Used by" lists {file}, which has no link to this '
-                    "file. If it relies on this research, add a link there: "
+                    "file. If a text there relies on this research, add the link to it: "
                     f"[{research.removeprefix(RESEARCH)}]({path_from(file, research)}). "
-                    "Remove the entry only if it does not."
+                    "Remove the entry only if there is no such text."
                 )
 
     for number in sorted({link.line for link in links.get(ROADMAP, []) if link.path in users}):
