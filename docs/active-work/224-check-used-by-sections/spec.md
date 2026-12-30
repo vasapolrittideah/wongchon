@@ -6,7 +6,7 @@ For [issue #224](https://github.com/vasapolrittideah/wongchon/issues/224). This 
 
 1. **How exact is an entry?**
    - Evidence: `ROADMAP.md` has about 44,000 characters and no heading for each note. The findings in #140 and #165 were about the step or phase of a note there, while the file itself was listed. Of the 27 research files that `ROADMAP.md` links to and that list it, 24 name the same steps as the notes with the link, and 3 differ.
-   - Evidence on other files: in 25 cases, the entry names the section with the rule, while the link stands in another section, such as a "Why" at the end that covers the whole file. A check on sections would call these wrong.
+   - Evidence on other files: in 21 cases, the entry names the section with the rule, while the link stands in another section, such as a "Why" at the end that covers the whole file. A check on sections would call these wrong.
    - If the choice is wrong: a reader has to search a long file, or the check demands more upkeep than it is worth.
    - Proposal: name the file, and for a note in `ROADMAP.md` also its step or phase. Naming the section of another file stays free.
 2. **Who writes the list?**
