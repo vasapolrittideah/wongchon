@@ -69,6 +69,11 @@ How a reviewer can check a finding about code before posting it: by running the 
 - In a made-up repository, a stash, a branch and a setting that were made in a second worktree appeared in the original too. We did not see this with a clone or with `git archive`.
 - A second worktree had none of the installed packages, and `git worktree remove` needed `--force` once it held a new file.
 
+**A trial of our rules.** On the same day, one new agent with Claude Opus 5.6 reviewed a made-up pull request with the first version of the rules in `REVIEW.md`. The change had three short Python files, one real fault and one apparent fault that a caller prevents:
+
+- It showed the real fault with a test in a copy made with `git archive`, and gave the command, the result and the expected result from the issue. It dropped the apparent one after it had read the caller. The made-up repository was unchanged afterwards, and the copy was gone.
+- The whole review used about 99,000 tokens and made 8 calls of a tool, some with several commands. Reading the rules is part of this. The share of the run is not known.
+
 ## Limits of the evidence
 
 - We found no study that compares the same reviewer with and without a rule to run each finding, none that measures reading the callers and the tests by itself, and none that compares what to do with a finding that a run cannot show.
@@ -79,6 +84,7 @@ How a reviewer can check a finding about code before posting it: by running the 
 - The largest group of false alarms in SWR-Bench is wider than callers that already prevent a problem. The scores in SWE-PRBench come from a model as the judge, and the context was put in the prompt instead of being looked up.
 - The companies describe their own tools. GitHub gives no rate of false alarms.
 - We read only the parts of the studies and pages that these statements rely on.
+- Our trial was a single review of a change made for it, so it shows that an agent can follow the rules and not what they bring. The fault was easy to find and to run, and the code needed no packages.
 - Our count covers one repository with almost only documents. One agent sorted the comments. That each finding was real is taken from the reply that says it was fixed.
 
 ## Sources
