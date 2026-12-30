@@ -68,3 +68,4 @@ Read on 2026-12-29 by a research subagent. The author agent checked the numbers 
 ## Used by
 
 - The rules for [weakening a test](../../../conventions/tests.md#weakening-a-test) and for [a test that is itself wrong](../../../conventions/tests.md#a-test-that-is-itself-wrong)
+- The examples for [weakening a check](../../../conventions/quality-bar.md#weakening-a-check)

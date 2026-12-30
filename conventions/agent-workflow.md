@@ -29,6 +29,8 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | Commit a [failing test](commits.md#a-failing-test-for-a-bug) before the fix | Bugs that a test can show | Evidence |
 | Build | Write a [test for each criterion about behaviour](tests.md#tests-for-the-criteria), from the criterion and not from the code | Features | Evidence |
 | Build | [Ask before you weaken a test](tests.md#weakening-a-test), or correct one [without a source](tests.md#a-test-that-is-itself-wrong) that says it is wrong | All | Harm |
+| Build | [Ask before you weaken a check](quality-bar.md#weakening-a-check), need an [exception](quality-bar.md#exceptions) to one, or silence a finding [without a source](quality-bar.md#a-finding-that-is-wrong) that says it is wrong | All | Harm |
+| Build | [See a check fail](quality-bar.md#testing-a-check) before you rely on it | Work that adds a check, or changes its command, its settings or how CI runs it | Evidence |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
 | Build | [Correct `spec.md` or `plan.md`](work-documents.md#departing-from-them) in the same commit as work that departs from it | Medium and large | Agreement |
 | Build | Let [only one agent at a time](#working-with-subagents) change files | All | Harm |
@@ -164,7 +166,7 @@ Write a message in chat from which the person can decide without reading the ses
 
 ### Until the person has decided
 
-- Go on with work that does not depend on the answer. Make no further attempt at that problem, and do not get around it, such as by turning off a test or [making a check weaker](tests.md#weakening-a-test).
+- Go on with work that does not depend on the answer. Make no further attempt at that problem, and do not get around it, such as by turning off a test or [making a check weaker](quality-bar.md#weakening-a-check).
 - When no work is left that does not depend on the answer, [stop as with any unfinished work](#stopping-with-unfinished-work) and wait. The issue stays `In progress`.
 - Silence is not a yes, and neither is an answer that decides nothing. Then ask again, with a clearer question.
 
@@ -205,7 +207,7 @@ To go on with a [cancellation](cancelled-work.md#after-the-yes) that was not com
    ```
 
 3. Treat a note as a claim. Compare it with the files and with `git status`, and run the checks that it names again before you rely on them.
-4. Count a yes from a person only if `intent.md`, `spec.md`, `plan.md`, the issue or the pull request [records it](work-documents.md#recording-a-yes). A progress note is not enough. Otherwise ask that person.
+4. Count a yes from a person only if `intent.md`, `spec.md`, `plan.md`, the issue, the pull request or the entry of an [exception to a check](quality-bar.md#exceptions) [records it](work-documents.md#recording-a-yes). A progress note is not enough. Otherwise ask that person.
 
 For a vulnerability that is fixed in private, the [comments on the advisory](vulnerability-reports.md#work-size-risk-and-documents) take the place of the issue, `spec.md` and `plan.md` in these steps, and a yes in a progress note there counts. Find the branch in the private fork.
 

@@ -23,6 +23,7 @@ Read the file for the work you are about to do.
 | Creating, naming, splitting or updating a branch, or its worktree | [conventions/branches.md](conventions/branches.md) |
 | Writing a commit | [conventions/commits.md](conventions/commits.md) |
 | Adding, changing or deleting a test | [conventions/tests.md](conventions/tests.md) |
+| Setting a minimum for quality, changing a check, or allowing an exception to one | [conventions/quality-bar.md](conventions/quality-bar.md) |
 | Showing that a finished change works | [conventions/evidence.md](conventions/evidence.md) |
 | Opening a pull request, or having it reviewed | [conventions/pull-requests.md](conventions/pull-requests.md) |
 | Reviewing a pull request | [REVIEW.md](REVIEW.md) |

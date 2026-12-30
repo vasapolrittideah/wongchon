@@ -90,7 +90,7 @@ A proof that you have carried out on the finished change is [evidence](evidence.
 
 "Read it again" does not count unless the plan says what is compared with what. If something cannot be proven, say so in the plan, with the reason. In two cases, the proof is fixed:
 
-- **A settings file of a tool:** run the real tool on a case that must pass and on one that must be refused, such as a right and a wrong commit subject for a check on commit messages. A setting of the product always needs a test instead, [as code does](evidence.md#what-counts).
+- **A settings file of a tool:** run the real tool on a case that must pass and on one that must be refused, such as a right and a wrong commit subject for a check on commit messages. If the tool can stop a change, [testing a check](quality-bar.md#testing-a-check) asks for more. A setting of the product always needs a test instead, [as code does](evidence.md#what-counts).
 - **A rule or instruction that agents follow, when its meaning changes:** besides the other proof, a new agent tries the new text on made-up cases. A plan that is ready already holds the cases and the expected answers. Do not show them to that agent, and tell it not to open the folder of the work or the Git history. If an answer differs or something is unclear, correct the text, and have a new agent try that part again. If the expected answer was wrong, correct it in the plan instead. The result goes under [Verification](pull-requests.md#verification). You do not have to keep the cases after the work.
 
 **A plan is ready** when someone who never saw the conversation could build from the repository, the issue, `spec.md` and `plan.md`. Check every plan yourself against these five points, before the build and before you ask for a yes. Correct what you find. The result is not written down, and no other agent has to read the plan.
@@ -128,6 +128,8 @@ A new session [counts a yes](agent-workflow.md#continuing-unfinished-work) only 
 | The approach for small work | The issue, on the line after the [risk](issues.md#risk-level). The line also sums up the approach: `Plan: add the new role to the check in one place and test every role. Approved by @account-name on 2026-12-29.` |
 | The rest of the work, because the risk became High during the build | The top of `plan.md`, or the issue if there is no file. This covers the Risks added to `spec.md` too |
 | [Weakening a test](tests.md#weakening-a-test), correcting one without a source, or leaving out one that is only hard to write | `spec.md`, or the line after the [risk](issues.md#risk-level) in the issue if there is no such file, before you change or leave out the test. The pull request then [names it too](tests.md#what-the-pull-request-says) |
+| [Weakening a check](quality-bar.md#weakening-a-check), silencing a finding without a source, or a new part or number of the quality bar | The same place as for a test, before the change. In a pull request by a bot, a comment on it. The pull request then [names it too](quality-bar.md#what-the-pull-request-says) |
+| An [exception](quality-bar.md#exceptions) to a check, or a new date for one | The entry of the exception. If someone writes it later, such as in another session, the issue for that work first |
 | [Cancelling work](cancelled-work.md#after-the-yes) | A comment on the parent issue, or on the issue if it has no parent. For [one dropped part](cancelled-work.md#one-dropped-part), on its sub-issue |
 | A [difference](#departing-from-them) from a merged `spec.md`, found in a sub-issue | The top of the `plan.md` of that sub-issue |
 
@@ -153,7 +155,7 @@ Before you delete `spec.md` or `intent.md`, go through it point by point and mov
 | What the file holds | Where it goes |
 |---|---|
 | Behaviour that must stay true | A test |
-| A number for quality that must be kept | The quality bar. Until Step 4.3 of the roadmap defines it, a test or another check |
+| A number for quality that must be kept | The [quality bar](quality-bar.md#what-it-contains), with a command that checks it. That section says when the number still needs a yes |
 | The reason for an important choice | A decision record, if it meets the [test](../AGENTS.md#documents) |
 | The reason for a small choice, or something left out on purpose | A comment in the code, and a test if possible |
 | What a prototype showed | The place for the reason for a choice, important or small. What it does not prove goes to [Risks](pull-requests.md#description) in the pull request, if it still matters |
