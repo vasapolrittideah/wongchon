@@ -115,7 +115,7 @@ Wongchon does not take this skill, but reuses its ideas. The skill settles where
 
 ### Adopters who also install agent-skills
 
-Wongchon neither needs nor supports agent-skills. An adopter may install it, but gets the conflicts above. Wongchon's rules apply where the two disagree, but we cannot promise that a model follows them. The guide for adopters, which Phase 7 of the roadmap writes, will name the conflicts.
+Wongchon neither needs nor supports agent-skills. An adopter may install it, but gets the conflicts above. Wongchon's rules apply where the two disagree, but we cannot promise that a model follows them. The guide for adopters, which Step 7.2 of the roadmap writes, will name the conflicts.
 
 ### Consequences
 

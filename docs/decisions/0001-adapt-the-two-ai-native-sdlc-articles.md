@@ -141,7 +141,7 @@ Later, low-risk work should merge without a person's approval, as the second art
 - The agent rarely rates high-risk work as low.
 - Little of the merged work has to be reverted or fixed later.
 
-Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides every merge.
+Step 6.3 sets the numbers, and Phase 8 decides. Until then a person decides every merge.
 
 ### Build
 
@@ -184,7 +184,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | Run `/code-review` before the pull request | Leave out | Only [when a person asks for it](../../conventions/pull-requests.md#review-commands), because we [found no measurement](../research/pull-requests/code-review.md#limits-of-the-evidence) of what it finds or costs. The trial project will test it |
 | Run `/verify` before the pull request | Leave out | The agent [uses the product](../../conventions/evidence.md#using-the-product) itself, because only a person can start `/verify`. See [the research](../research/agents/evidence-that-a-change-works.md) |
 | Test the reviewer on a small set of past problems | Take | Collected from the start of the trial, with some changes that have no problem. Runs when the review rules or the model change |
-| Make evals from past pull requests with `/eval-builder` | Later | Step 6.2 |
+| Make evals from past pull requests with `/eval-builder` | Later | Step 6.4 |
 | Test changes to the setup with 20 to 50 tasks | Later | Phase 8, when there is enough work on code |
 | Replace cases that no longer show a difference | Take | When the set is large enough |
 | Record sessions, so that they can become evals | Change | Keep only the cases where the review missed something |
@@ -243,7 +243,7 @@ For a feature, every criterion about behaviour has [a test](../../conventions/te
 
 ### Measuring
 
-Wongchon measures four things in the trial. Step 6.2 decides exactly how, and what counts as a pass.
+Wongchon measures four things in the trial. Step 6.3 decides exactly how, and what counts as a pass.
 
 - **Speed:** the time from the start of an issue to its merge.
 - **Quality:** the share of merged work that is reverted or fixed later.
@@ -254,7 +254,7 @@ Wongchon measures four things in the trial. Step 6.2 decides exactly how, and wh
 |---|---|---|
 | One number for speed and one for quality | Take | The last two in the list are for the goal of merging low-risk work |
 | Early and late signals for every practice | Leave out | Too much work, and too little data in a small project |
-| Set a goal as a number at the start | Change | Measure how things are first. The goal: Step 6.2 |
+| Set a goal as a number at the start | Change | Measure how things are first. The goal: Step 6.3 |
 | Count pull requests | Leave out | The number can grow while the work gets no better |
 | Measure the value of the code, such as its complexity | Leave out | We measure only a few things |
 | Find the slowest stage from one to three months of data | Change | Only if speed does not improve |
