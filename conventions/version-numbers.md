@@ -1,6 +1,6 @@
 # Version numbers
 
-This applies to every project that releases versions. A project [without releases](handoffs.md#the-handoffs), where each merge goes to its users at once, has no version numbers, tags or milestones.
+This applies to every project that releases versions. A project [without releases](handoffs.md#the-handoffs), where each merge goes to its users at once, has no version numbers, tags or milestones. Only the section on [breaking changes](#breaking-changes) applies there too, because the title of a pull request marks them in every project.
 
 ## Choosing the number
 
@@ -11,7 +11,7 @@ Compare what is released now with the last released version. The change that is 
 | Since the last version | From 1.0.0 on | Below 1.0.0 |
 |---|---|---|
 | A [breaking change](#breaking-changes) | `1.4.2` → `2.0.0` | `0.4.2` → `0.5.0` |
-| A feature: something added or changed that people who use the product can see | `1.4.2` → `1.5.0` | `0.4.2` → `0.5.0` |
+| A feature: something added or changed that people who use the product can see, other than a fix | `1.4.2` → `1.5.0` | `0.4.2` → `0.5.0` |
 | Anything else, such as a fix or an updated dependency | `1.4.2` → `1.4.3` | `0.4.2` → `0.4.3` |
 
 - **The change itself decides,** and not the commit on `main`. Its subject can have a wrong type or lack the `!`, and the merge of a [vulnerability fixed in private](vulnerability-reports.md#one-commit-before-the-merge) has no type. A change that was merged and taken out again since the last version does not count.
@@ -44,6 +44,8 @@ Name the tag `v` and the number, such as `v1.2.0`. The [milestone](milestones.md
 claude plugin tag
 ```
 
+The other steps of a release, such as who changes `plugin.json` and pushes the tags, are [not decided yet](../CONTRIBUTING.md#not-decided-yet).
+
 ## What is merged leads
 
 The title of a milestone is a plan. If it does not fit [what is merged](#choosing-the-number), change the title, never the number. The one exception is 1.0.0, because a person decides it.
@@ -52,4 +54,4 @@ The title of a milestone is a plan. If it does not fit [what is merged](#choosin
 2. **Before a release,** [compare the two again](milestones.md#at-a-release). The number can now be lower too, such as when a planned feature is not finished.
 3. **Tell the person each time** which milestone has a new title, and which change is the reason. For a breaking change, say that it can also be taken out of `main` before the release.
 
-**Why:** the number is a promise to the people who use the product, and a milestone is a plan that can change. Semantic Versioning fits our commit types, and npm, Cargo and Claude Code read its three numbers. It asks for a declared API, which many products do not have, so we use one test that fits all of them. It is close to the one that GitLab uses. A list of promises in each project would be clearer for its users, but would be one more document to keep correct. Below 1.0.0, features and breaking changes raise the same number, so that only one thing differs from the rules after it. The cost is that `0.5.0` does not show which of the two it holds. Some projects, such as Arduino CLI, let a feature raise only the third number there. You ask when you are not sure because, in one study, language models found changes in behaviour less well than changes in the form of the code. A plugin always gets its second tag because its author may not know who depends on it. That costs one command, and Claude Code's documentation asks for it only when another plugin needs it. The examples for a plugin and the exception for 1.0.0 are our own judgement, and the trial project will test these rules. This file has about 5,700 characters, which we guess is 1,400 tokens. See [ADR-0006](../docs/decisions/0006-use-semantic-versioning-and-v-tags.md), [version-control/version-numbers-and-tags.md](../docs/research/version-control/version-numbers-and-tags.md) and [agents/claude-code-plugin-dependencies-and-updates.md](../docs/research/agents/claude-code-plugin-dependencies-and-updates.md).
+**Why:** the number is a promise to the people who use the product, and a milestone is a plan that can change. Semantic Versioning fits our commit types, and npm, Cargo and Claude Code read its three numbers. It asks for a declared API, which many products do not have, so we use one test that fits all of them. It is close to the one that GitLab uses. A list of promises in each project would be clearer for its users, but would be one more document to keep correct. Below 1.0.0, features and breaking changes raise the same number, so that only one thing differs from the rules after it. The cost is that `0.5.0` does not show which of the two it holds. Some projects, such as Arduino CLI, let a feature raise only the third number there. You ask when you are not sure because, in one study, language models found changes in behaviour less well than changes in the form of the code. A plugin always gets its second tag because its author may not know who depends on it. That costs one command, and Claude Code's documentation asks for it only when another plugin needs it. The examples for a plugin and the exception for 1.0.0 are our own judgement, and the trial project will test these rules. This file has about 6,000 characters, which we guess is 1,500 tokens. See [ADR-0006](../docs/decisions/0006-use-semantic-versioning-and-v-tags.md), [version-control/version-numbers-and-tags.md](../docs/research/version-control/version-numbers-and-tags.md) and [agents/claude-code-plugin-dependencies-and-updates.md](../docs/research/agents/claude-code-plugin-dependencies-and-updates.md).

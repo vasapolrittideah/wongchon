@@ -47,3 +47,7 @@ The plan for [issue #230](https://github.com/vasapolrittideah/wongchon/issues/23
 | 19 | The same, but the fix takes away an option that people use | The agent asks |
 | 20 | A new command-line tool in a Node.js package is released for the first time | The tag is `v0.1.0`, and `package.json` holds `0.1.0` |
 | 21 | An agent merged a change to an API and cannot tell whether someone relies on the old form | It should have asked before the merge. The number follows the answer |
+| 22 | The last version is `v1.2.3`. The only change since then is a fix that people can see: a total that was wrong is now right | `v1.2.4` |
+| 23 | `v1.3.0` is the newest version. A fix was made for the milestone `v1.2.4`, merged into `main` and cherry-picked to the release branch. `v1.4.0` is planned | The issue stays in `v1.2.4`, also at the release of `v1.4.0` |
+| 24 | A project without releases removes a page | Breaking, so the title has a `!`. No version number |
+| 25 | A plugin is about to be released, and someone asks who pushes the tags | Not decided yet, so the agent asks |

@@ -33,11 +33,11 @@ Add an issue only if it has a pull request of its own:
 gh issue edit 42 --milestone "v1.2.0"
 ```
 
-**What is merged goes out with the next version,** whether or not someone planned it. After a merge, the agent adds the issue to the milestone of the next version from `main`, if it has no milestone or one for a later version. It does this in the [clean-up](merging.md#cleaning-up), and tells the person if it moved the issue from a later version. If no version is planned, it leaves the issue as it is.
+**What is merged goes out with the next version,** whether or not someone planned it. After a merge, the agent adds the issue to the milestone of the next version from `main`, if it has no milestone or one for a later version. It does this in the [clean-up](merging.md#cleaning-up), and tells the person if it moved the issue from a later version. If no version is planned, it leaves the issue as it is. An issue can be in only one milestone, so a fix that also goes into an older version stays in the milestone of the older one.
 
 ## At a release
 
-1. **Before the release, compare the milestone with what the version will hold:** everything merged since the last version, or the fixes on the [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) of an older one. Add each issue that is missing, and check that the title still has [the right number](version-numbers.md#choosing-the-number). If not, [rename the milestone](version-numbers.md#what-is-merged-leads) before the next step, because the next version may need the old title.
+1. **Before the release, compare the milestone with what the version will hold:** everything merged since the last version, or the fixes on the [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) of an older one. Add each issue that has no milestone or one for a later version, and check that the title still has [the right number](version-numbers.md#choosing-the-number). If not, [rename the milestone](version-numbers.md#what-is-merged-leads) before the next step, because the next version may need the old title.
 2. **Then move every issue that is still open** to the milestone of the next version. Create that milestone if it does not exist. The agent lists these issues when it asks a human to approve the release. If one of them must be [done](merging.md#done) first, the release waits.
 3. **After the version is published,** the agent closes the milestone straight away. The approval of the release covers this, so it does not ask again.
 
