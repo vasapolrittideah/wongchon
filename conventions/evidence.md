@@ -18,9 +18,34 @@ These never count:
 |---|---|
 | Any code except comments, or a setting of the product | A test that covers the behaviour that the change could affect, even if nothing should change, and [use of the product](#using-the-product) where the next section asks for it |
 | A number that is the goal of the work, such as the speed of a page | Also the [last measurement](measured-goals.md#the-finished-work) of the old and the new version in turn |
-| Documents, and comments in code | A comparison with a source that you name, such as the code, the official documentation or the text that a person approved. Run each command that the text tells the reader to run, or write `NOT TESTED` for one that you cannot or [may not](risky-commands.md) run |
+| Documents, and comments in code | A comparison with a source that you name, such as the code, the official documentation or the text that a person approved. Run each command that the text tells the reader to run, in [every case that the text names](#commands-in-a-text) |
 | Settings of a tool, such as a linter | What the [proof](work-documents.md#planmd) of such a settings file asks for, also in work without a `plan.md`. For a tool that can stop a change, that is the [test of a check](quality-bar.md#testing-a-check) |
 | Rules and instructions that agents follow | The same as for documents. If their meaning changes in work that has a `plan.md`, also the trial by a new agent that a [proof](work-documents.md#planmd) asks for |
+
+### Commands in a text
+
+Run each command that the text tells the reader to run. If its result depends on the case, run it in every case that the text names. Under [Verification](pull-requests.md#verification), write `NOT TESTED`, with the reason, for each command or case that you did not try, such as one that you cannot or [may not](risky-commands.md) run.
+
+**A case that the text names** is a situation or a value that can differ when a reader runs the command, and that the file gives in one of these two places:
+
+1. **At the command:** the step or paragraph that introduces it, the comments in its block, and the text after it up to the next step or block. The opposite counts too, so "if the database is new" names two cases: a new one and an existing one.
+2. **In the settings of a tool,** anywhere in the file. This applies when the command uses something that the tool makes, such as a file or a branch, and the file says that a setting of the tool depends on the project or the person. Every value that the file gives for that setting counts, also one that is only an example.
+
+These are not cases:
+
+- a situation for which the text sends the reader to another step
+- a difference that changes only what the reader writes in a file
+- something that happens only after the command has finished
+- a name or a number that only stands for the reader's own, such as the `42` in the name of a branch
+
+For example, a step says: "Run `./load.sh build/data.csv`. If the database is new, run `./create.sh` first." Another paragraph of the file says that the tool that makes `build/data.csv` has a setting for the region, which depends on the customer, "such as `eu`". The sample settings have `us`. The cases for `./load.sh` are a new database, an existing one, `us` and `eu`. The region `asia` is not a case, because the file does not name it.
+
+How to try them:
+
+- **You do not have to try combinations,** and one run can cover several cases.
+- **If the words are wide,** such as "the branch already exists", try one example, and say under Verification which one.
+- **If the reader has to do something between two commands of a block,** such as change a file, run the commands before and after it in separate shells. An agent runs them in separate calls, and a variable from the first is [then lost](../docs/research/agents/evidence-that-a-change-works.md#what-the-sources-say).
+- **You do not have to look for cases that the text does not name,** such as another state of the files. If you know one that changes the result, name it in the text and try it. The others are left to the [review](pull-requests.md#the-agents-review).
 
 ## Using the product
 
@@ -96,6 +121,8 @@ In a cloud session, [`gh pr` does not work](cloud-sessions.md). Show the picture
 **Why:** the checks that run by themselves cover only what someone wrote a test for, and an agent that writes both the code and its tests can make the same mistake in both. In one study, 79.2% of the runs ended with all of the agent's own tests passing, but delivered only 60% of what was asked. In another, which was built to provoke this, agents left files unread in 67.9% of the runs, and most of those reports were misleading. Statements therefore do not count without what was done and seen. The risk level decides when the product is used, because it already covers mistakes that nobody meant to make, and because agents would otherwise judge by themselves whether a test is enough. We found no test with a current Claude model that compares using the product with only running tests. In a study of web tasks with other models, observations from the running app helped little over all tasks. The result of a stronger model was lower with them, but the authors say that this could be chance.
 
 Notes are written only when they are needed and only after something worked, because a tested recipe for setting up a repository saved a quarter of the tokens in one study, while instructions that an agent wrote before the work made results worse in another. Notes can go out of date, and agents tend to follow them anyway. `/verify` is not a step because it would make the work wait for a person, and we found no measurement of what it adds.
+
+A command is tried in each case that the text names because reviews found [four commands](../docs/research/agents/evidence-that-a-change-works.md#what-we-observed) that failed in a case that their author had probably not tried. In our trial on the old texts, the rule led to two of the four: a value that the same file gave as an example, and a variable that was lost between two calls. It missed a branch that was only on GitHub, because one that is also on the computer is an example of the same wide words, and a new file in an untracked or ignored folder, which the text did not name. Such cases are left to the review, because a list of all states of the files has no end, and we guess that two agents would write different ones. The review found all four. Only two places count because, with an earlier text that counted every value in the file, two agents listed more cases and agreed less. The cost is about 3,800 characters more to read for each issue, which we guess is 950 tokens, and the time for the extra runs, which we have not measured. That this saves more than it costs is a guess that the trial project will test.
 
 A screen is compared in two ways because models that only look miss much: in one test with pairs of pictures, the best model found 40.7% of the changes. That reading values finds more is our conclusion from separate studies. Pictures are attached only for screens, because they help a person to judge how something looks, and each one can show private data.
 
