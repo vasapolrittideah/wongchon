@@ -38,8 +38,10 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 4. **`--fix` is not used either.** It changes files before the author agent has checked whether a finding is real. The other option was to allow it, because Git can undo the changes.
 5. **Before the pull request is open, nothing is posted.** The author agent fixes the real problems at once, as with [its own check](../../../conventions/pull-requests.md#before-asking-for-review). The other option was to keep them for the pull request, but the diff that the reviewer sees no longer has them.
 6. **The author agent adds the label and `(blocking)` or `(non-blocking)` to a finding of a command,** because the commands use other names. It changes nothing else, and says which command found it. A problem that already has a comment gets no second one.
-7. **An agent uses a level that costs more, such as `max` or `ultra`, only if the person named it.** `ultra` runs in the cloud and [can cost money](https://code.claude.com/docs/en/ultrareview) on top of the plan.
+7. **An agent gives `/code-review` the level that the person named, or `medium` if they named none.** Without a level, the command [repeats the last one that was typed](https://code.claude.com/docs/en/code-review-local#tune-effort-and-arguments), which can be `max`, and `ultra` [can cost money](https://code.claude.com/docs/en/ultrareview) on top of the plan. `medium` is a guess. The other option was `high`.
 8. **Seven subjects** say what the reviewer looks for. They are chosen from [the list in GitLab's handbook](https://handbook.gitlab.com/handbook/security/product-security/security-platforms-architecture/application-security/appsec-reviews/), the prompt of `/security-review` and our own rules. The other option was a longer list like GitLab's, but Wongchon leaves [knowledge about engineering](../../principles.md#scope) to other tools.
+9. **More freedom for agents that a person has accepted is no finding.** The brief names it instead. The other option was a finding each time, but many changes here give agents a new rule that a person has just accepted.
+10. **The person hears in chat what a command found,** and which findings the author agent holds to be wrong. The other option was only the pull request, but no other agent checks what the author agent says about them.
 
 ## Requirements
 

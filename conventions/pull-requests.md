@@ -191,13 +191,14 @@ The new agent reads only the late fixes and the earlier comments. Its findings a
 
 Claude Code has commands of its own for a review, such as `/code-review` for bugs and `/security-review` for vulnerabilities. No step asks for one, and an agent does not start one by itself. When a person asks for one, the author agent:
 
-1. **Lets the command only report.** It posts nothing and changes no file, so leave out options such as `--comment`, `--post` and `--fix`. If a person wants to type the command, tell them to leave these out too. Use a level that costs more, such as `max` or `ultra`, only if the person named it.
+1. **Lets the command only report.** It posts nothing and changes no file, so leave out options such as `--comment`, `--post` and `--fix`. If a person wants to type the command, tell them to leave these out too. Give `/code-review` the level that the person named, or `medium` if they named none. Without a level, it repeats the last one that was typed, which can be `max`.
 2. **Checks each vulnerability** before it posts anything: does [`main` or a released version](vulnerability-reports.md#in-a-review) have it too? In a public repository, record it in private and do not post it.
-3. **Posts every other finding** on the pull request, also one that is wrong. Add the [label and whether it blocks](../REVIEW.md#comments), and say which command found it. Change nothing else in it, and leave out a problem that already has a comment.
-4. **Settles them** like the [comments](#comments) of the agent's review.
+3. **Posts every other finding** on the pull request, also one that is wrong. Add the [label and whether it blocks](../REVIEW.md#comments), chosen from what the finding says and not from whether you agree, and say which command found it. Do not change what it says, and leave out a problem that already has a comment.
+4. **Settles them** like the [comments](#comments) of the agent's review. A wrong one gets a reply with the reason.
+5. **Tells the person in chat** what the command found, and which findings are wrong and why. If it found nothing, that is all, and nothing is posted.
 
 - If no pull request is open yet, fix the real problems and post nothing. Step 2 still applies.
-- The command is not a [round](#rounds). The next round covers a fix for one of its findings. If none is left, it is a [late fix](#late-fixes).
+- The command is not a [round](#rounds). The next round covers a fix for one of its findings. If none is left, it is a [late fix](#late-fixes) that the person asked for, also when late fixes have already been checked once.
 
 ### The decision brief
 

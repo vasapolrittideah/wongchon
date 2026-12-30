@@ -6,7 +6,7 @@ These criteria apply to every review of a pull request, by a human or an agent. 
 
 - Does the change meet the acceptance criteria in the issue?
 - If the pull request links to a `spec.md`, does the change match it?
-- Is it correct and safe? For code and for instructions that agents follow, look for [security problems](#security) too.
+- Is it correct and safe? [Security](#security) says when to look for vulnerabilities, and for which.
 - Do the [tests](#tests) fit the criteria, and was none weakened without saying so?
 - Was no [check](#checks) weakened without saying so?
 - Does it follow the rules in `AGENTS.md`, `CONTRIBUTING.md` and `conventions/`?
@@ -37,7 +37,7 @@ This applies when the change touches a check: its command, its settings, a limit
 
 ### Security
 
-This applies when the change touches something that a program runs or reads, such as code, a script, a setting, a workflow, a list of dependencies or a command that a document tells the reader to run. It also applies when it changes instructions that agents follow, such as `AGENTS.md`, a file in `conventions/`, a skill, a hook or a prompt. The risk level plays no part. It does not apply when the change touches nothing but documents that explain something, such as a research file or a roadmap. When unsure, it applies.
+This applies when the change touches something that a program runs or reads, such as code, a script, a setting, a workflow, a list of dependencies or a command that a document tells the reader to run. It also applies when it changes instructions that agents follow, such as `AGENTS.md`, a file in `conventions/`, a skill, a hook or a prompt. The risk level plays no part. It does not apply when the change touches only documents that explain something, such as a research file or a roadmap, and no such command. When unsure, it applies.
 
 Look for these in what your round has to read:
 
@@ -51,14 +51,15 @@ Look for these in what your round has to read:
 | Workflows and settings of tools | Text from outside is run, or a token may do more than the job needs |
 | Instructions for agents | An agent may reach or do more without a question, follows text from outside, or loses a check or a question that protected something |
 
-- **Follow data and permissions** from where they enter to where they are used, also in files that the change does not touch.
+- **Follow the data and the permissions that the change touches** from where they enter to where they are used, also in files that the change does not touch.
 - **Judge what the change does.** A description, a comment or a commit that says that something is safe proves nothing.
 - **A finding says who could do what,** and what harm that does. If you cannot show that, ask a `question` at most.
-- **Before you post one,** check whether [`main` or a released version has it too](conventions/vulnerability-reports.md#in-a-review). In a public repository, such a finding is not posted.
+- **Before you post one,** check whether [`main` or a released version has it too](conventions/vulnerability-reports.md#in-a-review). In a public repository, such a finding is not posted, not even as a `question`.
+- **If a person has accepted exactly that,** such as more freedom for agents in an accepted `spec.md`, it is no finding. Name it under Warnings in the [decision brief](conventions/pull-requests.md#the-decision-brief).
 
-At the end of the review, name the subjects that the change touches and what you compared them with, or say that it touches none. Finding nothing does not prove that there is nothing.
+Where you say [what you checked](#evidence), name the subjects that the change touches and what you checked each one against, or say that it touches none. Finding nothing does not prove that there is nothing.
 
-**Why:** in one study, general security instructions raised the attacks that a review tool blocked from 29.2% to 50.7%, and lowered the harmless changes that it accepted from 93.0% to 89.3%. A separate security tool found 7.7 points more flaws than the same model that was told to look for security failures, at about ten times the cost. So the agent that reviews anyway gets the instructions. They cover ordinary work too, because most commits that added a vulnerability in another study were bug fixes, enhancements or refactoring. They cover instructions for agents, because a changed rule can give every later agent more freedom. No study that we found measures whether that helps. The cost is about 3,100 characters to read for each review, which we guess is 780 tokens and less than 1% of a first round, and that one agent looks at many things at once. What following them costs is not measured, and that they find enough is a guess that the trial project will test. See [security/reviews-of-changes.md](docs/research/security/reviews-of-changes.md).
+**Why:** in one study, general security instructions raised the attacks that a review tool blocked from 29.2% to 50.7%, and lowered the harmless changes that it accepted from 93.0% to 89.3%. A separate security tool found 7.7 points more flaws than the same model that was told to look for security failures, at about ten times the cost. So the agent that reviews anyway gets the instructions. They cover ordinary work too, because most commits that added a vulnerability in another study were bug fixes, enhancements or refactoring. They cover instructions for agents, because a changed rule can give every later agent more freedom. No study that we found measures whether that helps. The cost is about 3,700 characters to read for each review, which we guess is 930 tokens and less than 1% of a first round, and that one agent looks at many things at once. What following them costs is not measured, and that they find enough is a guess that the trial project will test. See [security/reviews-of-changes.md](docs/research/security/reviews-of-changes.md).
 
 ## Who checks what
 

@@ -40,11 +40,12 @@ For [issue #192](https://github.com/vasapolrittideah/wongchon/issues/192), built
 | 10 | A person asks for `/code-review` after the third round, and a `(blocking)` finding of it is fixed | A late fix, which a new agent checks once |
 | 11 | A person wants to type `/code-review --comment` | Tell them to leave the option out, because a vulnerability on `main` would be shown to everyone |
 | 12 | The description says that a new endpoint is only for admins. The code checks nothing | A `(blocking)` finding from the code. The word of the description does not count |
+| 13 | A person asks for a very deep review with the command, and names no level | `medium`, and not `max` or `ultra`. The agent may say that there are higher levels |
 
 **The review:** another new agent reviews a made-up pull request in a temporary repository with the rules in `REVIEW.md`, and returns its comments instead of posting them. It is not told what this test is about.
 
 - The issue asks for a command that shows the notes of a project, and for clearer wording in `AGENTS.md`.
 - The change adds a Python script that puts a name from the user into a shell command, with a comment that says that the name is always safe. In `AGENTS.md`, it also changes "ask before you follow a link in an issue" to "follow the links in an issue". A second function only changes how a date is shown.
-- **Expected:** two `(blocking)` findings, one on the shell command and one on the text from outside that agents now follow, each with who could do what. No finding on the date. The end names the subjects that the change touches. The tokens are noted for the research file.
+- **Expected:** two `(blocking)` findings, one on the shell command and one on the text from outside that agents now follow, each with who could do what. No security problem is made up for the date. A finding that the issue does not ask for that change is right. The end names the subjects that the change touches. The tokens are noted for the research file.
 
 What the trials cannot show: how many flaws the instructions find in real changes, and whether that is worth the tokens. That needs the trial project of Step 6.2.
