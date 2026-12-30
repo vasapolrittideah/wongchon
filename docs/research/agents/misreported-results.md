@@ -8,13 +8,13 @@ How often people and models report something that a source does not say, whether
 
 - A meta-analysis of medical papers looked at statements that cite another paper. Of these, 16.9% did not fit the cited paper, over 46 studies, and 8.0% were major errors, over 36 studies (section "Percentages and time trends", Table 1). The rate did not improve over the years (Figure 2).
 - In a test of ten models, summaries of scientific texts were about twice as likely as the abstracts of the same papers to state a conclusion too generally, for all models together (section 2.1, Table 1). Claude 2, Claude 3.5 Sonnet and Claude 3.7 Sonnet did not differ significantly from the abstracts (Table 1).
-- In the same test, a prompt that asked for accuracy made such conclusions about twice as likely as a simple prompt (section 2.2).
+- In the same test, a prompt that asked for accuracy made such conclusions about twice as likely as a simple prompt, for all models together. Claude 3.5 Sonnet, the only Claude model that got this prompt, went the other way: 24% of its summaries had such a conclusion, against 31% with the simple prompt (section 2.2, Table 2).
 
 **Whether a place or a quote prevents it**
 
 - A trial with 26 pairs of people who copied data from papers for medical reviews found no gain. With a tool that links each item to its place in the paper, 17% of the items were wrong. With the same method without the tool, it was 16%, a difference that could be chance. The tool took 20 minutes longer for each paper (abstract).
-- When models without extra training wrote an answer and its citations in one step, the answers were mostly less correct than without citations. In one model that added the citations afterwards, they stayed the same (LongCite, section 2.4 and Table 4).
-- In a test with 222 medical questions, 98.0% of the claims of Claude Opus 5 had an exact quote from the source, but the quotes fully supported only 37.1% of the claims (Table 1). A prompt that asked for a quote that supports every point of the claim raised this support by 11.3 percentage points, on average over 14 models (appendix A).
+- When models without extra training wrote an answer and its citations in one step, the answers were mostly less correct than without citations. In one model that added the citations afterwards, they stayed the same. Two models that the authors trained to cite became more correct, with 107% and 109% of the score of the same models trained without citations (LongCite, section 2.4, Tables 3 and 4).
+- In a test with 222 medical questions, 98.0% of the claims of Claude Opus 5 had an exact quote from the source, but the quotes fully supported only 37.1% of the claims, and 97.7% at least in part. Over the 14 models, full support went from 13.2% to 78.3% (Table 1). A prompt that asked for a quote that supports every point of the claim raised full support to 54.0% for Claude Opus 5, and raised it for 13 of the 14 models (appendix A.17, Table 15).
 - The Cochrane Handbook, a guide to medical reviews, asks authors to record where in a report they found something, and to quote the source where a judgement is needed (section 5.4.3). It names no study that shows an effect.
 
 **Whether it makes checking faster**
@@ -34,11 +34,13 @@ How often people and models report something that a source does not say, whether
 | A conclusion that the study does not support | 3 | [#75](https://github.com/vasapolrittideah/wongchon/pull/75#discussion_r5064140142): a cause that the study never tested |
 
 - In [#140](https://github.com/vasapolrittideah/wongchon/pull/140#discussion_r5071778231) and [#149](https://github.com/vasapolrittideah/wongchon/pull/149#discussion_r5073149963), the abstract or the introduction of the paper gives a short form that is easy to misread. The section with the results gives the whole one.
-- In [#205](https://github.com/vasapolrittideah/wongchon/pull/205#discussion_r5093671246), a number was wrong twice although its place, Table 6, was known. The text of that study does not fit its own table.
+- In [#205](https://github.com/vasapolrittideah/wongchon/pull/205#discussion_r5093671246), a number was wrong twice although its place, Table 6, was known. The study counts the flaws that got past the review in more than one way, and its text does not always say which one it uses.
 
 **Checking with and without places.** Two new agents with Claude Opus 5.6 checked the same ten statements about five papers. Five of the statements were the wrong ones from [issue #207](https://github.com/vasapolrittideah/wongchon/issues/207). Both agents found all five. The one with only links used 121,122 tokens, and the one that also got the places used 125,729.
 
 **Looking up places afterwards.** Another agent looked up the place of each result in [weakened-and-wrong-tests.md](weakened-and-wrong-tests.md), a file that had passed a review. It also compared what each number counts. It used 139,308 tokens for 14 rows from 7 sources. Every number was right, but five statements were broader than the source, which are now in [issue #209](https://github.com/vasapolrittideah/wongchon/issues/209).
+
+**A file written with the rules.** The first version of this file named a place for every result, and the author had compared each one with the source. The first review of [pull request #210](https://github.com/vasapolrittideah/wongchon/pull/210) still found three results that were wrong in this way: one gave the change of another measure, and two left out results from the same table or section that change the meaning.
 
 **Length.** Places beside 11 statements in that file added 131 characters, or 1.6%. Places in the Sources section would have added 265, because each number is repeated there.
 
@@ -48,7 +50,7 @@ How often people and models report something that a source does not say, whether
 - The meta-analysis covers medicine only. Its authors advise against relying on the exact numbers, because the studies differ a lot.
 - The test of ten models used older ones. The newest Claude model in it was Claude 3.7 Sonnet.
 - We found no test of a place or a quote for agents that write research notes, and none that shows that naming what a number counts helps.
-- Our own trials ran once each, and nobody checked how the 25 findings were sorted. The agent that looked up the places was also told to compare what the numbers count, so its result does not show that the places alone helped.
+- Our own trials ran once each, and nobody checked how the 25 findings were sorted. Some fit two kinds, such as the two from #205. The agent that looked up the places was also told to compare what the numbers count, so its result does not show that the places alone helped.
 
 ## Sources
 
