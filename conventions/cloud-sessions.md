@@ -97,7 +97,7 @@ It cannot delete a branch on GitHub or create a tag. It must not fix a vulnerabi
 | Deleting the branch after a merge | GitHub, because of the [repository settings](repository-settings.md#general-settings). Check that it is gone |
 | Deleting a branch that was not merged | The person, or an agent on a computer. It [asks first](../AGENTS.md#when-to-ask) |
 | [Releasing a version](releases.md#the-steps), which needs a tag. The [release tool](releases.md#the-release-tool) probably does not work there either, because it uses GitHub's GraphQL API. We have not tried it | An agent on a computer does the whole release |
-| [Rolling production back](rollbacks.md), for which it probably has no access. We have not tried it | The person on the website of the host, or an agent on a computer |
+| [Rolling production back](rollbacks.md) with a command of the host, for which it probably has no access. We have not tried it | The person on the website of the host, or an agent on a computer |
 | Attaching a [picture](evidence.md#what-to-show) to a pull request. We have not tried it, but `gh pr` does not work there and we [found no other command](../docs/research/pull-requests/evidence-and-pictures.md) | Nobody has to. The agent shows the picture in chat, and says so under Verification |
 | Fixing a vulnerability [in private](vulnerability-reports.md#fixing-it-in-private) | The person, or an agent on a computer |
 | [Archiving the sessions](merging.md#archiving-the-sessions) | The person |

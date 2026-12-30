@@ -22,14 +22,14 @@ How often others practise rolling production back and what shows that it worked,
 
 **What has been measured**
 
-- In 152 severe incidents of Microsoft Teams, a rollback was the most common way to end the effect, with 22.4%. Correcting code or settings by hand took significantly longer. About 35% of the severe incidents were left out, because they had no complete report.
-- In a study of cloud services for generative AI, a rollback ended 15.2% of the incidents.
-- Between 2010 and 2017, new versions of programs set off 37% of Google's outages, and changes of settings 31%.
-- In an exercise at Google, going back failed because nobody had ever tested it, which made the outage longer. This is one case.
+- In 152 severe incidents of Microsoft Teams, a rollback was the most common way to end the effect, with 22.4%. A change of the infrastructure came next, with 21.1% (Figure 2). The study uses the word widely: 35% of these rollbacks reverted code, 24% reverted a setting by hand, and 41% went back to an older build (section 3, "Rollback"). So about 9% of all the incidents ended with an older build, by our own calculation. Correcting code or settings by hand took significantly longer than a rollback (Finding 6). About 35% of the recent severe incidents were left out, because they had no complete report (the text before section 3).
+- In a study of severe incidents of Microsoft's cloud services for generative AI, a rollback was only the third most common way. It ended 15.2%, of which 8.9 points were code or a library and 6.3 points were settings (section VII-B). Improvised fixes ended 22.4% (section VII-E), and 19.7% ended by themselves (section VII-G).
+- Between 2010 and 2017, new versions of programs set off 37% of Google's outages, and changes of settings 31% (Table C-1).
+- In an exercise at Google, the steps for going back had faults, because they had not been tested in a test environment. This made the outage longer (chapter "Emergency Response"). This is one case.
 
 **What a rollback does not undo**
 
-- **Data in a new form:** Amazon calls this its most common reason why a rollback is not possible. It uses two deployments: first every server learns to read the new form, and only later do servers write it. A study of 123 failed upgrades in distributed systems traces about two thirds to versions that did not fit together, and 60% of those to stored data.
+- **Data in a new form:** Amazon calls this its most common reason why a rollback is not possible. It uses two deployments: first every server learns to read the new form, and only later do servers write it. A study of 123 failed upgrades in distributed systems traces about two thirds to versions that did not fit together (Finding 5), and 60% of those to stored data (section 4.1).
 - **The structure of a database:** Google and DORA advise adding the new structure beside the old one, so that the program can go back without the database. This is called parallel change, or expand and contract. Data that exists only in the new structure is still lost after the switch.
 - **Down migrations,** which undo a migration, bring the structure back, but not data that the migration changed. The documentation of Prisma says so. That of Flyway warns about migrations that delete something, says that undoing does not help after one that stopped halfway, and suggests that the database stays compatible with the older program. Atlas, which sells another way, advises against writing them in advance, because undoing an added column deletes what it holds.
 - **A step that deletes data:** GitLab runs these separately and later. After them, it does not go back to an earlier version, and a command checks this first.
@@ -54,7 +54,7 @@ How often others practise rolling production back and what shows that it worked,
 
 - AWS advises one central place, such as a repository, a named owner, and a trial by someone who did not write it.
 - Google advises using the same system for urgent and for ordinary releases, so that it is used all the time. It warns that instructions go out of date as quickly as production changes.
-- Google's book on reliability says that written instructions make repairs about three times as fast as improvising. It gives no data or method for this.
+- Google's book on reliability says that written instructions make repairs about three times as fast as improvising (chapter "Introduction", in the paragraph on the "playbook"). It gives no data or method for this.
 
 ## Limits of the evidence
 
@@ -66,7 +66,7 @@ How often others practise rolling production back and what shows that it worked,
 
 ## Sources
 
-Read on 2026-12-30 by a research subagent. The PDFs were read as extracted text, so their figures were not checked. We then compared the statements of Google on practising and on going back first, of GitLab on practising, of Amazon, Prisma and Flyway, and the numbers on Microsoft Teams with the text of their sources.
+Read on 2026-12-30 by a research subagent. The PDFs were read as extracted text, so their figures were not checked. We then compared the statements of Google on practising and on going back first, of GitLab on practising, of Amazon, Prisma and Flyway, and every number under "What has been measured" with the text of their sources, and also the numbers on failed upgrades and on written instructions.
 
 - Google: [releases and rollbacks](https://cloud.google.com/blog/products/gcp/reliable-releases-and-rollbacks-cre-life-lessons), [emergency response](https://sre.google/sre-book/emergency-response/), [introduction to the book](https://sre.google/sre-book/introduction/), [on-call](https://sre.google/workbook/on-call/), [what set off outages](https://sre.google/workbook/postmortem-analysis/), [plan for a launch](https://sre.google/static/pdf/CreatingProductionLaunchPlan.pdf), [mobile apps](https://static.googleusercontent.com/media/sre.google/en//static/pdf/EngineeringReliableMobileApplications.pdf) and [recovery in secure systems](https://google.github.io/building-secure-and-reliable-systems/raw/ch09.html)
 - GitLab: [template for a monthly release](https://gitlab.com/gitlab-org/release-tools/-/raw/master/templates/monthly.md.erb), [practising a rollback](https://gitlab.com/gitlab-org/release/docs/-/raw/master/runbooks/recurring-rollback-practice.md), [doing one](https://gitlab.com/gitlab-org/release/docs/-/raw/master/runbooks/rollback-a-deployment.md), [which changes need a plan](https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/change-management/) and [the template for it](https://gitlab.com/gitlab-com/gl-infra/production/-/raw/master/.gitlab/issue_templates/change_management.md)
