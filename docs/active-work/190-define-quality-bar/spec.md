@@ -2,7 +2,7 @@
 
 For [issue #190](https://github.com/vasapolrittideah/wongchon/issues/190). The work size is medium and the risk level is High.
 
-The order of the work and what proves it are in [plan.md](plan.md).
+This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-30.
 
 ## What a person decided
 
