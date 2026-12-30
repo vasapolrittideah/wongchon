@@ -103,6 +103,34 @@ Do not update it at other times, because each update starts the check again. Eve
 
 What GitHub checks before a merge is in [tooling/github-actions-and-required-checks.md](../docs/research/tooling/github-actions-and-required-checks.md), and how each way of updating a branch behaved is in [pull-requests/merge-methods.md](../docs/research/pull-requests/merge-methods.md).
 
+### What the new commits made wrong
+
+New commits on `main` can make something wrong that your own work says, and Git reports no conflict if the lines are different. So the agent that works on a branch looks for this at each update. It is not needed for the pull request of a bot or of a [release](releases.md#preparing). Do it before the update, in the worktree of the branch:
+
+```bash
+git fetch origin main
+git log --oneline HEAD..origin/main
+git diff -U0 --word-diff=porcelain HEAD...origin/main | grep '^-'
+```
+
+If the branch has already been updated, such as with the button on GitHub, put the ID of its last commit before the update in place of `HEAD`.
+
+1. **If the second command prints nothing,** `main` has no new commits, and there is nothing to check.
+2. **Otherwise choose the words to search for.** The third command prints only the words that the new commits removed or changed, below the name of each file. Take the names, numbers, commands, labels and headings from them that your work could mention. A commit that only adds something removes no words, so take the main words of a subject too if it is about the same thing as your work.
+3. **Search for them in your own work:** the change, your issue and the description of the pull request. A number [can be inside a range or a list](pull-requests.md#searching-for-outdated-statements). Put your own numbers in place of `42` and `57`:
+
+   ```bash
+   export words='expiry_hours|#reset-links'
+   git diff origin/main...HEAD | grep '^+' | grep -i -E "$words"
+   for number in 42 57; do
+     gh api "repos/{owner}/{repo}/issues/$number" --jq '.number as $n | (.title, (.body // "" | splits("\r?\n"))) | select(test(env.words; "i")) | "#\($n) \(.)"'
+   done
+   ```
+
+4. **Correct what is wrong now.** If that would change what the work covers or what an acceptance criterion means, [ask first](../AGENTS.md#when-to-ask). The next [round](pull-requests.md#rounds) of the review covers the correction. If none is left, it is a [late fix](pull-requests.md#late-fixes).
+
+**Why:** if one pull request moves a choice from Step 5.3 to Step 5.5 while another adds a sentence that names Step 5.3 for it, the wrong sentence reaches `main` without a conflict. Only the agent of the second one can correct it, because the first one is not merged yet when its agent searches, and [one agent at a time](#branches) works on a branch. We have not looked for a real case. Of the 125 pull requests merged by 2026-12-30, 27 were open while another one was merged. For these, the third command printed a median of about 480 characters, which we guess is 120 tokens, while the whole diff had about 28,800. We have not measured the search itself, or a project with much code. With its reasons, this section adds about 3,100 characters to this file, a guess of 780 tokens. That the check saves more than it costs is a guess that the trial project will test. It misses the same fact in other words, and nobody does it if a person presses "Update branch" and merges before the agent has looked. See [our test](../docs/research/pull-requests/code-review.md#what-we-observed).
+
 ## Names
 
 Name a work branch `prefix/issue-number-short-description`, such as `feat/42-reset-password-link`. This follows the Conventional Branch format.

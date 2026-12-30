@@ -72,6 +72,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Deploy | [See that people can get the version](releases.md#publishing-and-checking) before you call it published | Releases | Evidence |
 | Deploy | Make the [release on GitHub](releases.md#the-release-on-github) with the same notes, and see whether the right version is the latest | Releases | Agreement |
 | Deploy | [Close the milestone](milestones.md#at-a-release) once the version is published, and clean up | Releases | Agreement |
+| Any | Look for [what the new commits on `main` made wrong](branches.md#what-the-new-commits-made-wrong) in your own work when you update the branch | All | Evidence |
 | Any | [Ask before a risky command](risky-commands.md), after finding out what it reaches | All | Harm |
 | Any | Keep data about people out of an issue about a [problem in production](production-problems.md), and treat a cause that an agent without a person has found as a guess | Problems that real users have | Harm |
 | Any | Wait for a person's order before a [rollback](rollbacks.md), and look for a reason not to roll back at once | Bad changes that reached production | Harm |
