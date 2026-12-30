@@ -42,3 +42,16 @@ Built from [spec.md](spec.md), for [issue #193](https://github.com/vasapolrittid
 | 12 | A missing index is known to be the cause. Which rules apply? | All except the limit on changes |
 | 13 | `main` has moved, and the branch was updated from it. What is the old version for the final measurement? | The commit of `main` that the branch now contains |
 | 14 | The work is finished, and the page was measured only with 20 orders | Also measure a realistic case that was not used, such as 2,000 orders. It must not be clearly worse. Show the result |
+
+**A second new agent tries what the first one found unclear:**
+
+| # | Case | Expected answer |
+|---|---|---|
+| 15 | Memory went from 200 to 250 MB. The issue allows 300 MB | Fine. The value in the issue decides |
+| 16 | A comparison shows the target after 4 of 10 changes, but the last measurement misses it | Go on with the changes that are left until the limit |
+| 17 | The command that measures was added on the branch. How is the old version measured? | With the same command, run on the old code |
+| 18 | Two independent changes were measured only together, and that gave a gain | They count as one change towards the limit. Nothing shows that each one helps, so they stay only if they help only together |
+| 19 | The old runs go from 2.0 to 9.0 s with a median of 4.0 s. The target is 3.0 s | The target cannot be proven, because it is 1.0 from the median and the farthest value 5.0. Choose a number that varies less |
+| 20 | Does the target "loads within 2.0 s" need an automated test? | No. The last measurement takes its place |
+| 21 | The other case is clearly worse, and the code is changed because of it | Take another unused case, and measure the last result again |
+| 22 | The person says "go on" after 10 changes and names 5 as the new limit | Up to five more changes, counted from zero |

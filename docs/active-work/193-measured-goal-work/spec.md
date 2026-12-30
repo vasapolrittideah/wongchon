@@ -1,6 +1,6 @@
 # Spec: work with a number as its goal
 
-@vasapolrittideah said yes to this file and to `plan.md` on 2026-12-30.
+@vasapolrittideah said yes to this file and to `plan.md` on 2026-12-30, and later that day to the row on automated tests.
 
 For [issue #193](https://github.com/vasapolrittideah/wongchon/issues/193). What will be done, in which order, and what proves it is in [plan.md](plan.md).
 
@@ -16,6 +16,7 @@ For [issue #193](https://github.com/vasapolrittideah/wongchon/issues/193). What 
 | Where is a change without a clear gain written down? | Where the existing rules on failed attempts say | A table of every change in the pull request. A file of its own, such as `PERF.md` |
 | When does the agent stop if it has not reached the target? | At a limit on the number of changes, which stands in the issue. The agent proposes it before the start, and the person can change it | The agent's own judgement. A fixed number in the rule |
 | Does the agent also measure one realistic case that it did not use while it chose its changes? | Yes, once, on the finished work. The case must not be clearly worse, and the pull request shows its result. It is left out if there is only one case, such as the size of a build | No such measurement |
+| Does the target also need an automated test? | No. The last measurement takes the place of a test for the target and for the numbers that must not get worse. Behaviour still needs its tests | A test in CI for every target |
 
 ## What the agent filled in
 
@@ -47,7 +48,7 @@ What must always be true:
 4. They define a real gain so that two agents with the same measurements reach the same answer.
 5. They say that the finished work holds only changes with a real gain, how the final result is measured, and that one more case is measured that the agent did not use while it chose its changes.
 6. They say when the agent stops, and what it does if the target is not reached.
-7. They say what the pull request shows.
+7. They say what the pull request shows, and that the last measurement takes the place of an automated test for the numbers.
 
 What must not happen:
 
@@ -95,6 +96,7 @@ The rest of the change:
 | `conventions/agent-workflow.md` | Rows in the table of steps, with the exception in principle 2. A link in place of the sentence that such work is not covered |
 | `conventions/issues.md`, `conventions/work-documents.md` | Where the four things stand, and where a yes to a proposed target goes |
 | `conventions/evidence.md`, `conventions/quality-bar.md`, `REVIEW.md` | A link where a reader would look for the rule |
+| `conventions/tests.md`, `REVIEW.md` | The numbers of such work need no test |
 | `docs/research/agents/work-towards-a-measured-number.md` | What tools prescribe, and what studies of agents found. The part on improvement loops moves here from `docs/research/agents/workflow.md` |
 | `docs/research/tooling/comparing-varying-measurements.md` | How much measurements vary, how tools compare them, and our simulation |
 | `docs/decisions/0003-adapt-parts-of-agent-skills.md`, `GLOSSARY.md`, `ROADMAP.md` | As in requirements 13 to 15 |

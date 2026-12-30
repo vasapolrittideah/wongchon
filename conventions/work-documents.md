@@ -27,7 +27,7 @@ The folder can also hold [`prototype/`](prototypes.md), with code that was built
 | The people and systems that it affects, and the constraints | Issue | `intent.md` |
 | What will not be done | Issue | `intent.md` |
 | The acceptance criteria | Issue | Parent issue |
-| The [target, the way of measuring and the limit](measured-goals.md#before-the-first-change) of work with a number as its goal | Issue | The sub-issue that does this work |
+| The [target, what must not get worse, the way of measuring and the limit](measured-goals.md#before-the-first-change) of work with a number as its goal | Issue | The sub-issue that does this work |
 | The behaviour in detail, and the design | `spec.md` | `spec.md` |
 
 An acceptance criterion says what must be true when the work is done, such as "customers can set a new password from a link". A requirement in `spec.md` says exactly how it behaves, such as "a link works once and expires after one hour".

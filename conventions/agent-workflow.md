@@ -31,7 +31,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | [Ask before you weaken a test](tests.md#weakening-a-test), or correct one [without a source](tests.md#a-test-that-is-itself-wrong) that says it is wrong | All | Harm |
 | Build | [Ask before you weaken a check](quality-bar.md#weakening-a-check), need an [exception](quality-bar.md#exceptions) to one, or silence a finding [without a source](quality-bar.md#a-finding-that-is-wrong) that says it is wrong | All | Harm |
 | Build | [See a check fail](quality-bar.md#testing-a-check) before you rely on it | Work that adds a check, or changes its command, its settings or how CI runs it | Evidence |
-| Build | Write the [target, the way of measuring with the first values, and the limit](measured-goals.md#before-the-first-change) in the issue before the first change | Work with a number as its goal | Agreement, and evidence for the first values |
+| Build | Write the [target, what must not get worse, the way of measuring with the first values, and the limit](measured-goals.md#before-the-first-change) in the issue before the first change | Work with a number as its goal | Agreement, and evidence for the first values |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
 | Build | [Correct `spec.md` or `plan.md`](work-documents.md#departing-from-them) in the same commit as work that departs from it | Medium and large | Agreement |
 | Build | Let [only one agent at a time](#working-with-subagents) change files | All | Harm |
