@@ -4,11 +4,12 @@ An issue describes one piece of work: why it is needed, and how we will know it 
 
 ## When an issue is required
 
-Open an issue before starting any change. There are only three exceptions:
+Open an issue before starting any change. There are only four exceptions:
 
 - Fixing typos, broken links or formatting, when the meaning and behaviour stay the same.
 - Dependency updates that a bot opens as a pull request.
 - Fixing a vulnerability [in private](vulnerability-reports.md#fixing-it-in-private), because an issue would make it public.
+- A [release](releases.md#preparing). Its milestone and its pull request already hold everything that an issue would.
 
 When unsure, open an issue.
 
@@ -147,6 +148,8 @@ Record it with GitHub's **Blocked by** relationship. Do not only mention it in t
 A session works on one issue only. There are no exceptions, not even for small issues that change the same files. One issue can still take several sessions, such as one to plan and one to build.
 
 Working on an issue means planning how to do it, or changing the repository for it. A session may still read, open and update other issues.
+
+A [release](releases.md#preparing) also gets a session of its own, although it has no issue.
 
 - **The agent finds other work:** it opens an issue and leaves the work for another session. For a vulnerability in a public repository, it [records it in private](vulnerability-reports.md#when-we-find-one-ourselves) instead.
 - **A person asks for work on another issue:** the agent opens the issue if there is none, and offers to start a new session for it. It starts the session only if the person agrees. If it has no tool for that, it asks the person to start one.

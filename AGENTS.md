@@ -14,7 +14,8 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before starting medium or large work, or writing or deleting an `intent.md`, `spec.md` or `plan.md`: [conventions/work-documents.md](conventions/work-documents.md).
 - Before the first work that writes code in a project, or work that adds to or changes its tech stack or main folders: [conventions/tech-stack.md](conventions/tech-stack.md), with [conventions/code-structure.md](conventions/code-structure.md).
 - When a question about the design can only be answered by trying something, before you write any code for it: [conventions/prototypes.md](conventions/prototypes.md).
-- Before creating or changing a milestone, adding an issue to one, or releasing a version: [conventions/milestones.md](conventions/milestones.md).
+- Before creating or changing a milestone, or adding an issue to one: [conventions/milestones.md](conventions/milestones.md).
+- Before proposing or preparing a release, setting a tag or publishing a version, and when you go on with a release: [conventions/releases.md](conventions/releases.md).
 - Before choosing a version number or naming a tag, and when a change could stop something from working for the people who use the product: [conventions/version-numbers.md](conventions/version-numbers.md).
 - Before adding or deleting a label, or closing an issue without doing the work: [conventions/labels.md](conventions/labels.md).
 - Before creating a branch, pushing one for the first time, or updating one from `main`: [conventions/branches.md](conventions/branches.md).
@@ -32,7 +33,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - When you find a vulnerability or someone reports one in private, or before fixing one: [conventions/vulnerability-reports.md](conventions/vulnerability-reports.md).
 - Before setting up a clone, writing a script, or adding or changing a command: [COMMANDS.md](COMMANDS.md).
 - At the start of a Claude Code cloud session, where `gh pr` and `gh issue` do not work: [conventions/cloud-sessions.md](conventions/cloud-sessions.md).
-- Before any other Git or GitHub work, such as a release: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Before any other Git or GitHub work: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Before starting or proposing work: [ROADMAP.md](ROADMAP.md).
 - Before naming something or writing a document: [GLOSSARY.md](GLOSSARY.md).
 - Before adding or changing a result of a study in `docs/research/`, or reporting one for it: [conventions/study-results.md](conventions/study-results.md).
@@ -86,7 +87,7 @@ Ask first, and wait for the answer, before you:
 - depart from a `spec.md` that a person accepted, or from a plan for High work that a person approved, if that changes a requirement, something that users notice, a choice that a person settled, or how a risk is controlled
 - build a prototype that goes [beyond the limits](conventions/prototypes.md#the-limits)
 - run a command that affects [production, real data or the work of others](conventions/risky-commands.md), or that reads real data or secrets from production. Find out first what it reaches, and ask if you cannot tell. Work on your own branch, such as pushing it, does not count
-- merge a pull request or release a version
+- merge a pull request or release a version. For a release, [one yes](conventions/releases.md#what-the-yes-covers) covers both
 - start work that nobody has asked for, or change what the work covers or what an acceptance criterion means
 - start the review of a pull request, or say that it is ready to merge, with an acceptance criterion that [nobody can ever check](conventions/issues.md#ticking-the-acceptance-criteria)
 - [weaken a test](conventions/tests.md#weakening-a-test), correct one without a source that says it is wrong, or leave out one that is only hard to write

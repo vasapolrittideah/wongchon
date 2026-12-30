@@ -4,7 +4,7 @@ Squash merge is the only way to merge a pull request, so each one becomes a sing
 
 ## Ready to merge
 
-A pull request is **ready to merge** when the agent has done its part and only the decision of a person is left. Check every point on the last commit before you say so. A point with a condition applies only to such work.
+A pull request is **ready to merge** when the agent has done its part and only the decision of a person is left. Check every point on the last commit before you say so. A point with a condition applies only to such work. For the pull request of a release, [releases.md](releases.md#preparing) says which points it leaves out.
 
 1. **The change is finished.** Everything under [Before asking for review](pull-requests.md#before-asking-for-review) was checked, and repeated after each fix as that section says. This covers the tests, the evidence and each yes that the work needed.
 2. **The [agent's review](pull-requests.md#the-agents-review) has ended,** with its look at [security](../REVIEW.md#security), unless the change skips that review. [Late fixes](pull-requests.md#late-fixes) were checked where the rules ask for it. If a person asked for a [review command](pull-requests.md#review-commands), its findings are posted.
@@ -40,9 +40,10 @@ Some work ends in another way:
 | An [issue that is only a check](issues.md#an-issue-that-is-only-a-check) | Never, because it has no pull request | The result is in a comment, the issue for the check is closed, and one of these is true: the box in the first issue is ticked, an issue for the fix is open, or a person has decided about a criterion that nobody can check |
 | A change [without an issue](issues.md#when-an-issue-is-required) | The points on an issue and its criteria do not apply | It is merged, and the clean-up is finished. A bot removes its own branch |
 | A [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private) | The advisory takes the place of the issue, and its comments hold the acceptance criteria, if there are any. Each one is checked but not ticked, because [these comments are not edited](vulnerability-reports.md#work-size-risk-and-documents) | It is merged, the clone is deleted, and the advisory is published |
+| A [release](releases.md) | The points on the agent's review, on an issue and on the decision brief can fall away, [as its rules say](releases.md#preparing) | The version is [published](releases.md#publishing-and-checking), its milestone is closed, and the clean-up is finished |
 | [Cancelled work](cancelled-work.md) | Never | Never. It ends when its issue is closed and its branch and worktree are removed |
 
-**A release is not part of either point.** Only the advisory of a fix in private can have to wait for one, because it is published [when people can get the fix](vulnerability-reports.md#fixing-it-in-private). One release can cover several issues, and [handoffs.md](handoffs.md#the-handoffs) says how to see whether a closed issue has reached users.
+**A release is not part of either point for the work on an issue.** Only the advisory of a fix in private can have to wait for one, because it is published [when people can get the fix](vulnerability-reports.md#fixing-it-in-private). One release can cover several issues, and [handoffs.md](handoffs.md#the-handoffs) says how to see whether a closed issue has reached users.
 
 **Why:** the rules used "finished" for four different moments, from before the review to after the clean-up. An agent could then stop too early, or say that work was over while a check was still ahead. There are two points because the second needs the decision of a person, and the first does not. "Ready to merge" therefore holds nothing that waits for the person who decides the merge. Another person who reviews can still hold it up. Both lists stand here, and not in a file of their own, because an agent reads this file for every issue anyway. In several benchmarks, agents stopped too early, but we found no study that tests a definition of done, and checking the own work against a list did not help in the closest one. The lists therefore do not replace the review by another agent and the decision of a person. That they help at all is a guess that the trial project will test. The cost is about 5,600 characters more in this file. See [work-tracking/definitions-of-done.md](../docs/research/work-tracking/definitions-of-done.md).
 
@@ -89,6 +90,8 @@ If the check before a push stops the push to the private fork, push the work as 
 ## Who merges
 
 A human decides every merge. There are two ways to do it, and both must give the [same commit](#the-commit-on-main). The one exception is the fix for a [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private). The maintainer merges it on the page of the advisory, where GitHub runs no check, and [past the ruleset](vulnerability-reports.md#merging-past-the-ruleset). How others match the approval of a person to the risk is in [pull-requests/code-review.md](../docs/research/pull-requests/code-review.md).
+
+For a [release](releases.md#what-the-yes-covers), one yes covers the merge and every step after it. The [release brief](releases.md#the-release-brief) takes the place of the decision brief, and the clean-up comes last.
 
 ### A human merges on GitHub
 

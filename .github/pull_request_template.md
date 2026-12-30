@@ -3,7 +3,7 @@ Closes #
 
 ## Summary
 
-<!-- Why the change is needed, then what is different as a result. One to five sentences. -->
+<!-- Why the change is needed, then what is different as a result. One to five sentences. For a breaking change, the last one says what users have to do. -->
 
 ## Tradeoffs
 
