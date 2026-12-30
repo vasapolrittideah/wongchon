@@ -43,7 +43,7 @@ This is what each skill covers, with its advice on process where it has some. Al
 | `api-and-interface-design` | APIs and other interfaces that stay stable | |
 | `browser-testing-with-devtools` | Checks in a real browser with Chrome DevTools | |
 | `ci-cd-and-automation` | Pipelines and deployment | At least one approval. Merge automatically once the checks pass and the change is approved. For updates of dependencies it names Dependabot and Renovate, with a sample for Dependabot |
-| `code-review-and-quality` | Review on several axes | A verdict that can be "Approve", labels such as `Nit:`, and a change that may start from another unmerged one. The reviewer changes one condition in the code to see whether a test fails. Check a finding against the callers and the tests before reporting it, and accept a review without findings |
+| `code-review-and-quality` | Review on several axes | A verdict that can be "Approve", labels such as `Nit:`, and a change that may start from another unmerged one. The reviewer changes one condition in the code to see whether a test fails. Check a finding [against the callers, guards and tests](../pull-requests/checking-findings-before-posting.md) before reporting it, and accept a review without findings |
 | `code-simplification` | Making code clearer without changing what it does | |
 | `constraint-driven-development` | A [quality bar](quality-bar.md) in `CONSTRAINTS.md` | An interview with the user about which qualities matter |
 | `context-engineering` | Rules files and what an agent has in context | What to save before a session ends: scope and decisions, the state of the tasks, changed files, results of checks and open questions |

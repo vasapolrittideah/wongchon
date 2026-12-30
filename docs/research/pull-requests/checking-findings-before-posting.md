@@ -10,7 +10,7 @@ How a reviewer can check a finding about code before posting it: by running the 
 |---|---|---|
 | pstack's `interrogate` skill | Every finding needs a run against the real code. This leaves out style, naming, structure and risks that need a future change. A lead agent repeats each command | Dropped. The report gives the number and the reasons |
 | pstack's rules for findings of Bugbot | By reading. A plausible problem with correctness, security or a race is fixed without a run | A person is asked when in doubt |
-| Claude Code Review | A step compares the finding with the code. The documentation does not say that it runs anything | Filtered out |
+| Claude Code Review | By reading only. A step compares the finding with the code, and the review does not build or run the code | Filtered out |
 | `/code-review ultra` | Each finding is "independently reproduced and verified", in a cloud sandbox. How is not described | Not said |
 | Anthropic's `/security-review` command | By reading only. It tells the agent not to run commands to reproduce a problem | Dropped if the confidence is low |
 | Codex Security | By a run where possible | Kept. The documentation says to look closer before dismissing it |
@@ -61,6 +61,7 @@ How a reviewer can check a finding about code before posting it: by running the 
 
 - 395 comments started a thread with a label, and 114 of them were `(blocking)`.
 - Ten were about a file that is not Markdown: scripts, their tests and settings, in pull requests 30, 48, 50, 58, 68 and 69. For eight of them, the reviewer described a run that showed the problem. No rule had asked for it. All ten led to a fix.
+- Six of these ten were `(blocking)`. At least six more `(blocking)` comments were about a command in a document that gave a wrong or incomplete result, in pull requests 60, 102, 123, 180 and 182. We did not sort all comments on documents, so there can be more.
 - Reviewers also ran commands from documents, mostly in a copy or a made-up repository. In [pull request 180](https://github.com/vasapolrittideah/wongchon/pull/180), such a run showed that a check in `conventions/vulnerability-reports.md` missed a commit in three cases.
 
 **Copies in a temporary folder.** On the same day, with Git 2.54.0 on macOS:
