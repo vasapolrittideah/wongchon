@@ -2,6 +2,8 @@
 
 For [issue #191](https://github.com/vasapolrittideah/wongchon/issues/191). The work size is medium and the risk level is High.
 
+This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-30.
+
 ## What a person decided
 
 1. **Which findings about code does a reviewer have to prove by running something?** Decided by @vasapolrittideah on 2026-12-30.
