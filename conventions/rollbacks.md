@@ -17,11 +17,11 @@ The project's `COMMANDS.md` has a section with the fixed name `Rolling back prod
 4. **What it does not put back,** such as a database, environment variables or a payment.
 5. **What the next merge does:** whether it deploys over the rollback, how to turn automatic deployments off, and how to turn them on again. Hosts [differ in this](../docs/research/version-control/rollbacks-on-hosts-registries-and-github.md#what-the-sources-say).
 
-Beside it stands the short [runbook](production-problems.md#the-runbook) for a product that does not work.
-
 Never write a secret or a private host there. Whoever changes the way of deploying corrects the section in the same pull request. If the section is missing, an issue of its own adds it.
 
 If the product cannot be rolled back at all, such as a mobile app that people have installed, the section says so, and what to do instead. Such a project practises nothing.
+
+The short [runbook](production-problems.md#the-runbook) for a product that does not work is a section of its own, beside `Rolling back production`.
 
 ## Practising
 

@@ -14,7 +14,7 @@ Judge a command by what it reaches when it runs, not by its name. Look at its op
 - **Real data:** data about real people, or data that cannot be made again once it is lost, wherever it is. This includes staging and the person's own computer.
 - **The work of others:** whatever you did not make yourself for this issue, such as a Docker volume of another project or a test system that several people share. In your own worktree, only two things count, because Git cannot bring them back: changes that a person has not committed, and ignored files that no command can make again, such as `.env`. A [copy that you made](branches.md#files-that-git-ignores) and that is still the same as the original does not count.
 
-**Reading** is risky only when it takes real data or secrets out of production, whether you show them or copy them. An agent that a script starts has nobody to ask. It gets only the [allowed fields](production-problems.md#what-the-agent-may-read) of a problem, which hold neither, and reads nothing else from production.
+**Reading** is risky only when it takes real data or secrets out of production, whether you show them or copy them. An agent that a script starts because of a problem in production has nobody to ask. It gets only the [allowed fields](production-problems.md#what-the-agent-may-read) of a problem, which hold neither, and reads nothing else from production.
 
 | Risky | Not risky |
 |---|---|
