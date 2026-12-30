@@ -42,3 +42,4 @@ Read on 2026-12-25 by research subagents.
 
 - The [size](../../../conventions/pull-requests.md#size) and [draft](../../../conventions/pull-requests.md#drafts) rules in `conventions/pull-requests.md`
 - The note for step 6.2 in [ROADMAP.md](../../../ROADMAP.md)
+- [COMMANDS.md](../../../COMMANDS.md) and [pull-request-checks.yml](../../../.github/workflows/pull-request-checks.yml), for the check that also looks for a `plan.md` in a draft

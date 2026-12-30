@@ -170,7 +170,7 @@ It skips a pull request that `renovate[bot]` opened, also after someone else pus
 - **It is not part of `mise run check`,** because the [hook before a push](#git-hooks) runs that command, and a work branch with a `plan.md` has to be pushed.
 - **It does not find** a plan with another name or in another folder, a `spec.md` of medium work, or a folder that should have been deleted. The author [looks for the last two](conventions/pull-requests.md#before-asking-for-review).
 
-**Why:** the rule has no exception, so a script can check it. No `plan.md` had reached `main` by 2026-12-30, so this is a cheap guard and not the repair of a mistake that keeps coming back. A check that skipped drafts would leave a gap, because the workflow does not start when a draft is marked as ready.
+**Why:** the rule has no exception, so a script can check it. No `plan.md` had reached `main` by 2026-12-30, so this is a cheap guard and not the repair of a mistake that keeps coming back. A check that skipped drafts would leave a gap, because marking a draft as ready does not start the workflow. That is our reading of GitHub's documentation, and we have not tested it. See [pull-requests/size-and-drafts.md](docs/research/pull-requests/size-and-drafts.md).
 
 ## The version of mise
 
