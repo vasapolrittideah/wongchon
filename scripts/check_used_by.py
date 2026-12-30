@@ -2,6 +2,9 @@
 
 The rule is in AGENTS.md, under Documents. What this cannot find is in COMMANDS.md.
 
+People write the entries, because most of them also say what the research is used for, which no
+command can know. So this only reports, and changes no file.
+
 python scripts/check_used_by.py
 """
 
@@ -192,6 +195,7 @@ def find_problems(files: dict[str, str]) -> list[str]:
             if file in listed:
                 if file == ROADMAP:
                     problems += find_step_problems(research, expected, named)
+            # The section is for finding the rules that rely on a fact, not other research
             elif not file.startswith((RESEARCH, TEMPORARY)):
                 entry = f"[{file}]({path_from(research, file)})"
                 if expected:
@@ -202,6 +206,8 @@ def find_problems(files: dict[str, str]) -> list[str]:
                 )
 
         for line, file in dict.fromkeys(entries):
+            # Settings and scripts often cannot hold such a link. Nor does this ask for one in
+            # `.github/`, whose files are templates and workflows
             can_link_back = file.endswith(".md") and not file.startswith(".github/")
             if can_link_back and file not in users[research]:
                 problems.append(
