@@ -1,8 +1,8 @@
 # Quality bar
 
-This file says what a project's quality bar contains, how an exception to it works, and when a check may change. It does not choose the tools. Where a project keeps its bar is still open: Step 4.5 of the [roadmap](../ROADMAP.md) decides it.
+This file says what a project's quality bar contains, how an exception to it works, and when a check may change. It does not choose the tools. Where a project keeps its bar, its recorded values and its exceptions is still open: Step 4.5 of the [roadmap](../ROADMAP.md) decides it. Until then, propose a place to the person together with the first part or exception.
 
-A **check** here is a command that can stop a change, in a Git hook, in `mise run check` or in CI. The sections on [weakening](#weakening-a-check) and [testing](#testing-a-check) a check cover every check, also in a project that has no quality bar yet. A check that is an automated test follows [tests.md](tests.md) too.
+A **check** here is a command that can stop a change, in a Git hook, in `mise run check` or in CI. The sections on [weakening](#weakening-a-check) and [testing](#testing-a-check) a check cover every check, also in a project that has no quality bar yet. A **finding** is one problem that a check reports. A check that is an automated test follows [tests.md](tests.md) too.
 
 ## What it contains
 
@@ -19,11 +19,11 @@ These do not belong in it:
 - **How a feature behaves.** That is [a test](tests.md#tests-for-the-criteria).
 - **What a person has to judge,** such as whether a text is friendly.
 - **What no command checks.** It can join the bar once a command does.
-- **How agents work.** That is a rule in `AGENTS.md` or `conventions/`.
+- **How the work is done,** such as the format of a commit subject. That is a rule in `AGENTS.md` or `conventions/`, also if a check enforces it.
 
 **Wongchon sets no number.** Each number comes from the project, which writes down its source: a `spec.md` that a person accepted, a published standard, or a measurement. If a number has no source, call it a guess.
 
-**Ask a person before you add a part, or set or change a number,** unless an issue or a `spec.md` that the person accepted already names it. A [better recorded value](#a-value-that-must-not-get-worse) needs no yes.
+**Ask a person before you add a part, or set or change a number,** also to a stricter one, because all later work has to meet it. You need not ask if an issue or a `spec.md` that the person accepted already names it, or to record a [better value](#a-value-that-must-not-get-worse).
 
 Where you can choose, prefer a check that your own code cannot easily satisfy, such as one that asks a database of vulnerabilities. This is only advice.
 
@@ -38,11 +38,12 @@ Use this when no limit has a source yet. Record the value that you measure today
 | Gets worse | Fails | Repair the cause, or ask a person |
 
 - **A worse value needs a yes,** also when only an update of a tool finds more in the same code. If it is worse only for a time, it is an [exception](#exceptions). If it is to stay, the bar changes.
+- **Record more than one total where the tool can,** such as one entry for each file and rule. A total hides a new problem behind an old one that was solved.
 - **Change only the entries that got better,** by hand or with a command that can only remove entries. Making the whole record again would accept every new problem with it, so it needs a yes.
-- **After a merge conflict in the record,** measure again on the merged code and record that. It must not be worse than the value on `main`.
+- **After a merge conflict in the record,** measure again on the merged code and record that, without asking. No entry may be worse than on `main`.
 - **When a goal is reached, keep the recorded value.** Without it, the value can get worse again.
 - **Prefer a count to a percentage.** The share of covered lines can fall when code is only removed. The number of lines that are not covered does not.
-- **If the value changes by itself,** such as a score for speed, measure it several times and write down the allowed difference that these measurements show. Always compare with the recorded value, not with the last run. A better value has to be recorded only if it is better by more than this difference.
+- **If the value changes by itself,** such as a score for speed, measure it several times. Record the middle one of these values, and as the allowed difference, how far the worst of them is from it. A change that stays within this difference passes, in either direction. Always compare with the recorded value, not with the last run.
 
 ## Exceptions
 
@@ -54,12 +55,14 @@ After the yes, write an entry with:
 - the narrowest place that it covers, such as one file or one dependency
 - the reason
 - who allowed it, and when
-- the date on which it ends. Propose one from the work that will remove it
-- the issue that will remove it
+- the date on which it ends. Propose one from the work that will remove it. If nobody can know that yet, propose the day on which to look again
+- the issue that will remove it. It stays open until then, so it is never the one that your pull request closes
+
+If the check fails on `main` too, such as for a vulnerability that was just published, follow [the rule for that](merging.md#when-mise-run-check-fails-on-main) first. The exception is then the fix, and goes in the issue for it.
 
 **After its date, the check fails again.** If the tool knows no date, add a check that reads it. An entry whose date is missing or cannot be read must fail too.
 
-- **To move the date,** ask again, and replace the old yes in the entry with the new one. The check then usually fails on `main` too, so follow [the rule for that](merging.md#when-mise-run-check-fails-on-main). The fix there can be the new date.
+- **To move the date,** ask again, and replace the old yes in the entry with the new one. A date that has passed usually fails on `main` too, so the new date goes in the issue for that failure. Ask for it as soon as you find the failure, whatever you are working on.
 - **When the finding is gone,** remove the entry in the same pull request.
 - **What should stay for good** is no exception. It is a change of the bar or of the check, and it needs a yes too.
 - **A secret** follows [secrets.md](secrets.md), and a vulnerability that is not public follows [vulnerability-reports.md](vulnerability-reports.md). Never write an entry for either under this section.
@@ -80,7 +83,7 @@ After the yes, write an entry with:
 
 The table gives examples. For anything else, the sentence above it decides.
 
-**Weaken a check only after a yes from a person,** and [record it](work-documents.md#recording-a-yes). Code that makes the finding go away while the problem stays, such as the type `any` in place of the right type, counts in the same way. The only case without a yes is a single [wrong finding](#a-finding-that-is-wrong).
+**Weaken a check only after a yes from a person,** and [record it](work-documents.md#recording-a-yes). If the person asked for it, that is the yes. Code that makes the finding go away while the problem stays, such as the type `any` in place of the right type, counts in the same way. The only case without a yes is a single [wrong finding](#a-finding-that-is-wrong).
 
 ### When a check fails
 
@@ -97,7 +100,7 @@ The table gives examples. For anything else, the sentence above it decides.
 
 ### A finding that is wrong
 
-A finding is wrong if the check reports a problem that is not there. **Silence it without asking only if a source other than the code and the result of the check shows this,** such as `spec.md`, the official documentation of a library, or a false alarm that the documentation of the tool describes. That you are sure is no source. Without a source, ask a person first.
+A finding is wrong if the check reports a problem that is not there. **Silence it without asking only if a source other than the code and the result of the check shows this,** such as `spec.md`, the official documentation of a library, or a false alarm that the documentation of the tool describes. That you are sure is no source. Without a source, ask a person first. After a yes, write who gave it and when in place of the source.
 
 Silence only this finding, in the narrowest place that the tool allows, and write the reason and the source next to it. To turn off the whole rule always needs a yes. For a secret, the [stricter rule](secrets.md#false-alarms) applies.
 

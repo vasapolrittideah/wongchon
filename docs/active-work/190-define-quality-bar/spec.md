@@ -2,7 +2,15 @@
 
 For [issue #190](https://github.com/vasapolrittideah/wongchon/issues/190). The work size is medium and the risk level is High.
 
-This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-30.
+This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-30. The agent corrected details in requirements 2, 4, 9, 10, 12, 13, 22, 29 and 35 after a trial of the rules. The question under "To confirm" came up in that trial too.
+
+## To confirm
+
+1. **Which of these changes have the risk level High, and does the yes to one also cover the plan?** Today, [every change to what the checks demand is High](../../../conventions/issues.md#risk-level), and High work waits for a yes to its plan.
+   - **Evidence:** in the trial, the agent could not tell whether a better recorded value makes the work High. By the text it does. Such work would then wait for a yes, although a person chose that a better value is recorded, and a wrong finding with a source is silenced, without asking. It also asked whether a person who allows something is asked a second time for the plan.
+   - **Options:** (A) Recording a better value and silencing one wrong finding with a source do not make work High. Everything else that changes what a check demands stays High, and the yes to it is also the yes to the plan for that change. (B) The rule on the risk level stays as it is.
+   - **If the choice is wrong:** with A, a real problem can be silenced with a misread source in work that no person approved beforehand, although the pull request names it. With B, the rules contradict each other, and a person is asked twice.
+   - **Proposal:** A.
 
 ## What a person decided
 
@@ -58,9 +66,9 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 **What the quality bar contains**
 
 1. The quality bar has three kinds of parts: a rule that is kept or not, such as "no known vulnerability of the level high or above in a dependency"; a limit on a number; and a recorded value that must not get worse. Each part has a command that checks it.
-2. These do not belong in it: how a feature behaves, which is a test; what a person has to judge; what no command checks, until one does; and how agents work.
+2. These do not belong in it: how a feature behaves, which is a test; what a person has to judge; what no command checks, until one does; and how the work is done, such as the format of a commit subject.
 3. Wongchon sets no number. The project writes the source of each number down: an accepted `spec.md`, a published standard or a measurement. A number without a source is called a guess.
-4. A person says yes to a new part and to a new number, unless an issue or a `spec.md` that the person accepted already names it.
+4. A person says yes to a new part and to a new number, unless an issue or a `spec.md` that the person accepted already names it. A stricter number is a new one too.
 5. As advice, the rules prefer a check that code by the same agent cannot easily satisfy, such as a database of vulnerabilities. They do not require one.
 
 **A value that must not get worse**
@@ -68,14 +76,14 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 6. A project uses such a value when no limit has a source yet. It records today's value, the direction that counts as better, and the command.
 7. The check fails when the value gets worse, and also when it gets better and the better value is not recorded. The agent records the better value in the same pull request, without asking. The recorded value stays when a goal is reached.
 8. A worse value needs a yes from a person, also when only an update of a tool finds more in the same code. If it is worse only for a time, it is an exception. If it stays, the bar changes.
-9. The agent changes only the entries that got better, by hand or with a command that can only remove. Making the whole record again needs a yes. After a merge conflict in the record, the agent measures again on the merged code. The result may not be worse than the value on `main`.
-10. A count is better than a percentage where both are possible. A value that changes by itself is measured several times, and the project writes down the allowed difference, taken from those measurements. The check always compares with the recorded value, and a better value has to be recorded only if it is better by more than that difference.
+9. The agent changes only the entries that got better, by hand or with a command that can only remove. Making the whole record again needs a yes. After a merge conflict in the record, the agent measures again on the merged code and records that without asking. No entry may be worse than on `main`. The record holds more than one total where the tool can, such as one entry for each file and rule.
+10. A count is better than a percentage where both are possible. A value that changes by itself is measured several times. The middle one is recorded, and the allowed difference is how far the worst one is from it. The check always compares with the recorded value, and a better value has to be recorded only if it is better by more than that difference.
 
 **Exceptions**
 
 11. An exception lets a real finding stay for a time. Only a person allows one. The agent may propose it.
-12. The entry names the check and the rule, the narrowest place that it covers, the reason, who allowed it and when, the date on which it ends, and the issue that will remove it. The agent proposes the date from the work that removes it.
-13. After the date, the check fails again. If the tool knows no date, the project adds a check that reads it. An entry whose date is missing or cannot be read fails too.
+12. The entry names the check and the rule, the narrowest place that it covers, the reason, who allowed it and when, the date on which it ends, and the issue that will remove it. The agent proposes the date from the work that removes it, or the day on which to look again if nobody can know that yet. The issue stays open until the finding is gone.
+13. If the finding makes the check fail on `main` too, the exception goes in the issue for that failure. After the date, the check fails again. If the tool knows no date, the project adds a check that reads it. An entry whose date is missing or cannot be read fails too.
 14. A person can move the date with a new yes, which replaces the old one in the entry. When the finding is gone, the agent removes the entry in the same pull request.
 15. Something that should stay for good is no exception. It is a change of the bar, which needs a yes from a person.
 16. A secret and a vulnerability that is not public follow their own rules, and get no entry under these.
@@ -87,7 +95,7 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 19. The rules name these examples that do not weaken a check: a stricter limit; a better value that is recorded; an entry that is removed because it is no longer needed; another tool that finds at least the same; removing the check of something that the project no longer has.
 20. Code that makes a finding go away while the problem stays, such as the type `any`, counts in the same way.
 21. An agent weakens a check only after a yes from a person. The one exception is requirement 22.
-22. The agent may silence one finding without asking if a source other than the code and the result of the check shows that the finding is wrong, such as official documentation, `spec.md`, or a known false alarm in the documentation of the tool. It silences the narrowest place that the tool allows, and writes the reason and the source next to it.
+22. The agent may silence one finding without asking if a source other than the code and the result of the check shows that the finding is wrong, such as official documentation, `spec.md`, or a known false alarm in the documentation of the tool. It silences the narrowest place that the tool allows, and writes the reason and the source next to it. After a yes without a source, who gave it and when stand there instead.
 23. When a check fails, the agent first solves the problem itself and then looks whether the problem is gone, not only the message. If that does not work, it takes one of three ways: silence a wrong finding under requirement 22, propose an exception for a real one, or propose a change of the bar. Until a person answers, it does not get around the check.
 
 **Testing a check**
@@ -100,7 +108,7 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 **What the pull request says, and who checks**
 
 28. Tradeoffs names each check that was weakened, each finding that was silenced, each exception that was added or moved, and each new part or number of the bar, with the reason and the source, or who said yes and when.
-29. A yes under these rules is recorded before the change: for an exception in its entry, and otherwise in `spec.md` or the issue, as for a test.
+29. A yes under these rules is recorded before the change: for an exception in its entry, and otherwise in `spec.md` or the issue, as for a test. In a pull request by a bot, it is a comment on it. A person who asks for the change has said yes.
 30. `AGENTS.md` names weakening a check, allowing an exception, silencing a finding without a source, and a new part or number of the bar among the things to ask first.
 31. `REVIEW.md` has the reviewing agent look in the diff for changes that weaken a check, compare them with Tradeoffs, and see that the yes or the source is there, that a finding went away because the problem did, and that a new or changed check was tested.
 
@@ -109,7 +117,7 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 32. The meaning of `conventions/tests.md` does not change. A part of the bar whose command is an automated test follows both files.
 33. The rules on false alarms for secrets, on a check that fails on `main`, and on GitHub's push protection do not change.
 34. Findings that were silenced before these rules need no new entry until someone changes them.
-35. The rules do not say where a project keeps its bar, its records and its exceptions (Step 4.5 of the roadmap), or which hooks and CI checks block (Steps 5.2 and 5.3). This repository gets no quality bar.
+35. The rules do not say where a project keeps its bar, its records and its exceptions (Step 4.5 of the roadmap). Until then, the agent proposes a place to the person. They do not say either which hooks and CI checks block (Steps 5.2 and 5.3). This repository gets no quality bar.
 
 ## Design
 
@@ -130,7 +138,8 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 | `docs/principles.md` | A row under Scope: Wongchon decides what a quality bar contains, but not its numbers |
 | ADR-0001 | A link to the rules |
 | ADR-0003 | The table below, because that record says that the ideas are reused |
-| `GLOSSARY.md` | "Quality bar" links to the rules. "Weaken a test" covers a check too. New: "Check", "Exception" and "Recorded value" |
+| `GLOSSARY.md` | "Quality bar" links to the rules. "Weaken a test" covers a check too. New: "Check", "Exception", "Finding" and "Recorded value" |
+| `conventions/branches.md` | A conflict in a recorded value is solved by measuring again |
 | `ROADMAP.md` | The two notes on the quality bar for Step 4.3 go, and the row of the step names the new file. A note for Step 6.2 says what the trial counts. The notes for Steps 4.5 and 5.3 stay |
 | `docs/research/` | "Used by" in the files that the rules rely on |
 

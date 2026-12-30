@@ -19,7 +19,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before creating a branch, pushing one for the first time, or updating one from `main`: [conventions/branches.md](conventions/branches.md).
 - Before committing, or proposing a commit subject or pull request title: [conventions/commits.md](conventions/commits.md).
 - Before adding, changing or deleting a test, and when a test fails: [conventions/tests.md](conventions/tests.md).
-- Before adding or changing a check, its limit, its settings or an exception to it, before silencing a finding, and when you cannot make a check pass: [conventions/quality-bar.md](conventions/quality-bar.md).
+- Before adding or changing a check, its settings, a limit, a recorded value or an exception, before silencing a finding, and when you cannot make a check pass: [conventions/quality-bar.md](conventions/quality-bar.md).
 - When a change is finished and you check that it works, and before you build or change a screen: [conventions/evidence.md](conventions/evidence.md).
 - Before opening or updating a pull request, or answering a review: [conventions/pull-requests.md](conventions/pull-requests.md).
 - Before reviewing, or posting a comment on a pull request: [REVIEW.md](REVIEW.md) and the [review rules](conventions/pull-requests.md#review).
@@ -86,7 +86,7 @@ Ask first, and wait for the answer, before you:
 - merge a pull request or release a version
 - start work that nobody has asked for, or change what the work covers or what an acceptance criterion means
 - [weaken a test](conventions/tests.md#weakening-a-test), correct one without a source that says it is wrong, or leave out one that is only hard to write
-- [weaken a check](conventions/quality-bar.md#weakening-a-check), allow an exception to one, silence a finding without a source that says it is wrong, or add a part or a number to the quality bar
+- [weaken a check](conventions/quality-bar.md#weakening-a-check), allow an exception to one, silence a finding without a source that says it is wrong, or add a part to the quality bar or change a number in it, unless an issue or `spec.md` that the person accepted names it
 - settle an open choice that users will notice, that later work will follow as an example, or that is hard to undo
 - add a rule, or change what one means
 - resolve a person's comment, unless that person has [already confirmed it](conventions/pull-requests.md#comments), or close an issue without doing the work. One question covers all of a [cancelled piece of work](conventions/cancelled-work.md#the-question)

@@ -96,7 +96,7 @@ Do not update it at other times, because each update starts the check again. Eve
   gh pr update-branch 57
   ```
 
-- **With a conflict,** merge `main` in your local copy instead, then fix and check the result before pushing.
+- **With a conflict,** merge `main` in your local copy instead, then fix and check the result before pushing. For a conflict in a [recorded value](quality-bar.md#a-value-that-must-not-get-worse), measure it again.
 - **Before the first push,** you may rebase.
 - Renovate rebases its own branches. The rule against rebasing is for people and agents.
 - Keep the merge message that Git writes. It never reaches `main`, so it does not follow our commit format.
