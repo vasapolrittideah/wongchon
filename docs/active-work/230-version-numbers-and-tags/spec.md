@@ -2,6 +2,8 @@
 
 The spec for [issue #230](https://github.com/vasapolrittideah/wongchon/issues/230). How it will be built is in [plan.md](plan.md).
 
+`spec.md` and `plan.md` were approved by @vasapolrittideah on 2026-12-30.
+
 ## What a person decided
 
 | Question | Chosen | Not chosen | Who and when |
