@@ -198,6 +198,31 @@ On 2026-12-29 and 2026-12-30, we looked at kinds of problem that reviews in this
 
 *A new finding contradicts an older statement in a research file.* On 2026-12-30, an agent compared ten of the 84 research files with each other and with the page on best practices for Claude Code, which all ten cite. It used about 174,000 tokens and found one contradiction: this file said that no source sets a number of review rounds, although a source that does had been added on 2026-12-28. The older statement was under "Limits of the evidence". The agent also noticed that a statement about `REVIEW.md` in this file did not match the documentation. We checked both against the sources and corrected them. Neither changed a rule.
 
+*Words that a change left as they were seem to mean something else.* On 2026-12-30, we looked at five pull requests in which a review had found this. We found them by searching the text of all review comments for phrases such as "now seems to mean", "can now be read as" and "no longer says". We read each change as it was when the review found the problem:
+
+| Pull request | What the change did | Where the unclear words were |
+|---|---|---|
+| [137](https://github.com/vasapolrittideah/wongchon/pull/137#discussion_r5071176611) | Removed "The maintainer of Wongchon" from line 3 of decision records | "the maintainer" in five lines of three records, 4 to 36 lines further down |
+| [161](https://github.com/vasapolrittideah/wongchon/pull/161#discussion_r5075056160) | Added a sentence that names a second thing | "it" in the next sentence of the same list item |
+| [201](https://github.com/vasapolrittideah/wongchon/pull/201#discussion_r5093243459) | Removed a sentence that named a skill | "the whole skill" in the same list item |
+| [205](https://github.com/vasapolrittideah/wongchon/pull/205#discussion_r5093671887) | Added a sentence, in a fix after the first review | "Name it" in the next sentence of the same list item |
+| [210](https://github.com/vasapolrittideah/wongchon/pull/210#discussion_r5094472172) | Added a paragraph, in a fix after the first review | "that file" in the next paragraph |
+
+- For all but 137, `git diff` with its default settings already showed the unclear words.
+- For 137, a search for `maintainer` in the four records that the change touched found the five lines and nothing else. The results had about 2,000 characters. For 201, a search for `skill` in `ROADMAP.md` gave 12 lines with about 5,500 characters.
+
+We also counted how much text an agent would read in the Markdown files that a commit changed, for the last 15 commits on `main` up to [b793556](https://github.com/vasapolrittideah/wongchon/commit/b7935562d355b9d1d11e585bcb3c372736505017):
+
+| What the agent reads | Median characters for each commit | Would have reached the words in |
+|---|---|---|
+| The whole files | About 129,500 | All five |
+| Every section with a change, from one heading to the next | About 58,900 | All but 137 |
+| The changed lines, with the nearest line that is not empty before and after them | About 15,800 | All but 137. With the search, all five |
+
+The counts include the changed lines themselves, but not the results of a search.
+
+The author agent of [pull request #213](https://github.com/vasapolrittideah/wongchon/pull/213), which added this check, also used it on that pull request before the first review. Two places in one paragraph of `conventions/pull-requests.md` were unclear. The author agent noticed one of them, but its correction, from "Both checks" to "These two checks", was still unclear. It missed the other, "the search". The first review [found both](https://github.com/vasapolrittideah/wongchon/pull/213#discussion_r5094599452).
+
 ## Limits of the evidence
 
 - Our test is small: three pull requests with almost only documents, and one model. One agent, which knew the purpose of the test, decided which findings were the same and which were real. Every agent read the whole change, so the test does not show what later rounds find.
@@ -210,6 +235,7 @@ On 2026-12-29 and 2026-12-30, we looked at kinds of problem that reviews in this
 - The study with 265 security flaws did not measure how many findings were false. Anthropic's harness reported 8.4 findings for each change, against 2.5 for the direct review. Their instructions and budgets differed too, so the study does not show that the separate review itself caused the gain.
 - Our counts from 2026-12-28 cover one repository with mostly documents. One agent sorted the comments into rounds by their commit and time, and nobody checked whether each finding was real.
 - In our test of the search for outdated statements, the agent that chose the words already knew the statements. It covers only statements that a review had found, so it does not show how many are never found, or how much a search for an unknown statement costs.
+- Our look at words that seem to mean something else covers five cases, which we knew when we compared the ways to find them. A review comment that uses other phrases than those we searched for can be missing. The comparison shows which text would have held the words, not that an agent would have noticed them. In four of the five, they were in the diff that the author agent was supposed to read.
 - The study of work reports and the tests of terminal agents and file reviews are not about fixes after a review. The test with a separate critic used coding tasks, and its critic was a different model from the ones that did the work.
 - We found no study of new findings in a second round on an almost unchanged pull request. Our rule for late findings is our own design.
 - We read most pages through a tool that summarises them, and some papers only in part.
