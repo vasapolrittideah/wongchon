@@ -12,7 +12,7 @@ Do not add a label. The commit type in the title already shows what sort of work
 
 ## Description
 
-Start from the [template](../.github/pull_request_template.md). Put `Closes #42` on the first line, or remove that line if the work [does not need an issue](issues.md#when-an-issue-is-required). Then use these sections, in this order:
+Start from the [template](../.github/pull_request_template.md). Put `Closes #42` alone on the first line, or remove that line if the work [does not need an issue](issues.md#when-an-issue-is-required). Then use these sections, in this order:
 
 | Section | When | What it says |
 |---|---|---|
@@ -74,7 +74,7 @@ git log -1 --format=%H --diff-filter=d -- docs/active-work/42-reset-password-lin
 
 ### Creating it with `gh`
 
-`gh pr create` does not read the template when you pass a body. Copy the sections into a file, fill them in, and pass that file. The first command is optional. It checks the format of the file, with the name of the branch at the end:
+`gh pr create` does not read the template when you pass a body. Copy the sections into a file, fill them in, and pass that file. The first command is optional. It checks the format of the file, with the name of the branch at the end, and prints nothing if the format is right:
 
 ```bash
 mise exec -- python scripts/check_description.py file pr.md feat/42-reset-password-link
@@ -99,6 +99,7 @@ Over **400 changed lines**, split the work or explain why not. This is not a cap
 Open a pull request when the work is finished, ready for review. [Pushing unfinished work](agent-workflow.md#stopping-with-unfinished-work) needs none. Use a draft only when unfinished work needs something that only a pull request gives, such as a run of the check on GitHub:
 
 - Commit it as [`wip:`](commits.md#unfinished-work), but give the pull request a normal title.
+- Write the description in the usual [format](#description), because CI checks it in a draft too. Work that is not finished or not checked yet is `NOT TESTED`, with what is still missing.
 - A draft counts towards the [two-day and three-branch limits](branches.md).
 
 What others say about the size of a pull request and about drafts is in [pull-requests/size-and-drafts.md](../docs/research/pull-requests/size-and-drafts.md).
