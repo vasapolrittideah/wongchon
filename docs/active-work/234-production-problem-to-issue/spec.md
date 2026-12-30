@@ -1,10 +1,8 @@
 # Spec: how a problem in production becomes an issue
 
+`spec.md` and `plan.md` approved together by @vasapolrittideah on 2026-12-30.
+
 For [issue #234](https://github.com/vasapolrittideah/wongchon/issues/234). The facts behind it are in [agents-that-read-production-data.md](../../research/agents/agents-that-read-production-data.md) and [production-signals-and-alerts.md](../../research/tooling/production-signals-and-alerts.md).
-
-## To confirm
-
-**May a possible vulnerability also send a message straight to the person?** The choice below keeps such messages for urgent problems. But in a public repository, a possible vulnerability is recorded in a [draft advisory](../../../conventions/vulnerability-reports.md#recording-it-in-a-draft-advisory) and not in an issue, and we found no page of GitHub that promises a notification for a draft. The existing rule tells the maintainer in chat, and a script has no chat. Without a message, nobody may see the draft. With one, there are a few more messages, also for false alarms. The message says only that a new draft is waiting, and nothing about the problem. Proposed: yes, one message for each new draft.
 
 ## What a person decided
 
@@ -48,6 +46,8 @@ Not chosen: opening the old issue again, because one issue would then lead to se
 Not chosen: only GitHub's notifications, because an issue that a script opens with the account of the person may tell nobody, and a message for every new issue. Decided by @vasapolrittideah on 2026-12-30.
 
 **Does each alert need a runbook?** Only the urgent message for a failed check from outside. The runbook has three lines in the project's `COMMANDS.md`, beside `Rolling back production`: what the message means, what to look at first, and how to stop the harm. No other alert has one. Not chosen: a file for every alert, as agent-skills asks, because the files go out of date as fast as production changes, and no runbook at all. "Whom to tell" is replaced, because a person who works alone has nobody else to call. Decided by @vasapolrittideah on 2026-12-30.
+
+**May a possible vulnerability also send a message straight to the person?** Yes, one message for each new draft advisory, although it is not always urgent. It says only that a new draft is waiting. We found no page of GitHub that promises a notification for a draft, and a script has no chat in which it could tell the person. Not chosen: no message, because nobody may then see the draft. Decided by @vasapolrittideah on 2026-12-30.
 
 ## What the agent filled in
 
