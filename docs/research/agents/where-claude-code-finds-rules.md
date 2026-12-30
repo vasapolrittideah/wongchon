@@ -129,3 +129,9 @@ The `REVIEW.md` of this repository had 46 links to other files on that day.
 Read on 2026-12-31 by a research subagent. We then checked these claims against the text of the pages.
 
 - Claude Code: [memory](https://code.claude.com/docs/en/memory), [what fills the context window](https://code.claude.com/docs/en/context-window), [plugin components](https://code.claude.com/docs/en/plugins/components), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [plugins in an organisation](https://code.claude.com/docs/en/plugins/org), [hooks](https://code.claude.com/docs/en/hooks), [subagents](https://code.claude.com/docs/en/sub-agents), [permission modes](https://code.claude.com/docs/en/permission-modes), [cloud environments](https://code.claude.com/docs/en/cloud-environments), [customising Code Review](https://code.claude.com/docs/en/code-review-customize), [`/code-review`](https://code.claude.com/docs/en/code-review-local) and the [changelog](https://code.claude.com/docs/en/changelog)
+
+## Used by
+
+- [ADR-0009](../../decisions/0009-keep-the-rules-in-the-project.md)
+- [docs/project-contents.md](../../project-contents.md)
+- The note for step 5.4 in [ROADMAP.md](../../../ROADMAP.md)

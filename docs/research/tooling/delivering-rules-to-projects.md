@@ -68,3 +68,7 @@ Read on 2026-12-31 by a research subagent. We then checked these claims against 
 - On markers: [versions in GitHub Docs](https://github.com/github/docs/blob/main/content/contributing/writing-for-github-docs/versioning-documentation.md), [issue 9819](https://github.com/sphinx-doc/sphinx/issues/9819) of Sphinx and [comments in `CLAUDE.md`](https://code.claude.com/docs/en/memory)
 - GitHub: [default files for an account](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)
 - The study: [copied skills](https://arxiv.org/html/2607.00911v2)
+
+## Used by
+
+- [ADR-0009](../../decisions/0009-keep-the-rules-in-the-project.md)
