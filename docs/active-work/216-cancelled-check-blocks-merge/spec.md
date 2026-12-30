@@ -4,13 +4,9 @@ Issue: [#216](https://github.com/vasapolrittideah/wongchon/issues/216). Plan: [p
 
 `spec.md` and `plan.md` approved by @vasapolrittideah on 2026-12-30.
 
-## To confirm
+## What a person decided
 
-1. **How should the workflow pass arbitre, which `mise run check` runs on it?** Its rule [`concurrency-limits`](https://github.com/jdx/arbitre/blob/v3.1.0/docs/checks.md#concurrency-limits) reports a workflow without `concurrency`, so the approved change makes `mise run check` fail. The agent had tried only zizmor before the yes. Both options passed arbitre and zizmor in a copy of the repository:
-   - **Silence this one rule for this one file,** with an entry under `ignores` in `.github/arbitre.yaml` that gives the reason. The approved change stays as it is, and a second workflow without `concurrency` is still reported. If this is wrong, a later problem that the rule would find in this file stays unnoticed. The rule is about wasted time on runners, and its advice to cancel is what caused the bug.
-   - **Keep `concurrency`, with `queue: max` in place of `cancel-in-progress: true`.** Nothing is silenced, and no run is cancelled until 100 wait. But each run waits for the one before it, about 25 seconds for each. This differs from the approved change.
-
-   Proposal: the first option.
+- **How the workflow passes arbitre, which `mise run check` runs on it.** Its rule [`concurrency-limits`](https://github.com/jdx/arbitre/blob/v3.1.0/docs/checks.md#concurrency-limits) reports a workflow without `concurrency`, which the first yes did not cover. @vasapolrittideah chose on 2026-12-30 to silence this one rule for this one file. Not chosen: `concurrency` with `queue: max`, where no run is cancelled but each one waits for the one before it, about 25 seconds for each.
 
 ## What the agent filled in
 
@@ -35,8 +31,9 @@ Issue: [#216](https://github.com/vasapolrittideah/wongchon/issues/216). Plan: [p
 5. A comment in the workflow says why it has no `concurrency`, so that nobody adds it again without knowing the reason.
 6. [`COMMANDS.md`](../../../COMMANDS.md) says that runs do not cancel each other, and what to do if a person cancels one by hand.
 7. [`github-actions-and-required-checks.md`](../../research/tooling/github-actions-and-required-checks.md) says what a cancelled run does to a required check, with GitHub's documentation and what we observed.
+8. arbitre does not report the missing `concurrency` in this workflow. It still reports it in any other workflow, and every other rule still applies to this one. The entry in `.github/arbitre.yaml` gives the reason, and says who allowed it and when.
 
-What must not happen is covered by requirements 1 and 3, and edge cases by requirements 2, 3 and 6.
+What must not happen is covered by requirements 1, 3 and 8, and edge cases by requirements 2, 3 and 6.
 
 ## Design
 
@@ -50,7 +47,7 @@ What must not happen is covered by requirements 1 and 3, and edge cases by requi
 
 **The cost.** Up to now, 116 runs were cancelled in four days. They would run to the end instead. A run that passed took 25 seconds in the middle case and 43 seconds at most. Standard runners are free for this public repository. In a private one, GitHub rounds each job up to a full minute.
 
-**The linters.** zizmor reports nothing for the file without `concurrency`. Only its stricter mode `--persona pedantic`, which we do not use, [advises a limit](https://docs.zizmor.sh/audits/#concurrency-limits). arbitre does report it, as the question under To confirm says.
+**The linters.** zizmor reports nothing for the file without `concurrency`. Only its stricter mode `--persona pedantic`, which we do not use, [advises a limit](https://docs.zizmor.sh/audits/#concurrency-limits). arbitre does report it, so an entry under `ignores` in `.github/arbitre.yaml` silences its rule `concurrency-limits` for this file. The rule is about wasted time on runners, and its advice to cancel is what caused the bug. The entry has no end date, because the workflow is to stay without `concurrency`.
 
 ## Risks
 
