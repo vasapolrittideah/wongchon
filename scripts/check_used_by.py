@@ -29,6 +29,8 @@ INLINE = re.compile(r"(?<!\\)\]\(\s*(?:<([^>]*)>|([^)\s]+))")
 REFERENCE = re.compile(r"(?<!\\)\[([^\[\]]*)\](?:\[([^\[\]]*)\]|(?![\[(:]))")
 ITEM = re.compile(r"(\s*)(?:[-*+]|\d+[.)])\s+")
 STEP = re.compile(r"(?<![\w.])\d+\.\d+(?!\.?\w)")
+# Only after the word, because an entry can hold other numbers, such as "Claude Opus 5.6"
+STEPS = re.compile(r"\bsteps?\s+((?:(?:\s*,\s*|\s+)?(?:and\s+)?\d+\.\d+(?!\.?\w))+)", re.IGNORECASE)
 PHASES = re.compile(r"\bphases?\s+((?:(?:\s*,\s*|\s+)?(?:and\s+)?\d+\b(?!\.\d))+)", re.IGNORECASE)
 
 
@@ -41,7 +43,15 @@ def without_code(text: str) -> list[str]:
     """Return the lines, with code and comments blanked out so that no link in them counts."""
     lines = []
     fence = ""
+    in_list, after_blank = False, True
     for line in text.split("\n"):
+        # Four spaces make a block of code, but not in a list or in the middle of a paragraph
+        if not fence and after_blank and not in_list and re.match(r" {0,3}\t| {4}", line):
+            lines.append("")
+            continue
+        if line.strip() and not fence:
+            in_list = bool(ITEM.match(line)) or (in_list and line[0].isspace())
+        after_blank = not line.strip()
         match = FENCE.match(line)
         if fence:
             if match and match[1].startswith(fence) and not line[match.end() :].strip():
@@ -95,7 +105,9 @@ def find_section(lines: list[str]) -> tuple[int, set[int]]:
 def find_steps(text: str) -> set[str]:
     """Return the steps and phases that a text names, such as "Step 4.5" and "Phase 8"."""
     text = re.sub(r"\]\([^)]*\)", "]", text)  # A path can hold numbers too
-    steps = {f"Step {number}" for number in STEP.findall(text)}
+    steps = {
+        f"Step {number}" for numbers in STEPS.findall(text) for number in STEP.findall(numbers)
+    }
     for numbers in PHASES.findall(text):
         steps |= {f"Phase {number}" for number in re.findall(r"\d+", numbers)}
     if re.search(r"\ball steps\b", text, re.IGNORECASE):
@@ -115,7 +127,8 @@ def steps_of_lines(lines: list[str]) -> list[set[str] | None]:
         item = ITEM.match(line)
         if item and not item[1]:
             label = re.match(r"\*\*([^*]+)\*\*", line[item.end() :])
-            current = (find_steps(label[1]) if label else set()) or None
+            bare = {f"Step {number}" for number in STEP.findall(label[1])} if label else set()
+            current = (bare | find_steps(label[1]) if label else set()) or None
         elif row := re.match(r"\|\s*(\d+(?:\.\d+)?)\s*\|", line):
             current = {f"{'Step' if '.' in row[1] else 'Phase'} {row[1]}"}
         elif line and not line[0].isspace():

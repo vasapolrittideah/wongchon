@@ -145,6 +145,16 @@ class RoadmapTest(unittest.TestCase):
             with self.subTest(roadmap=roadmap):
                 self.assertEqual(self.problems(roadmap, words), [])
 
+    def test_other_numbers_in_an_entry(self):
+        roadmap = f"- **4.5:** see {self.LINK}.\n- **5.6:** decide."
+        for words in (
+            "The note for Step 4.5 on Claude Opus 5.6 in ",
+            "On Python 3.14 and 29.2%, the note for Step 4.5 in ",
+            "The note for step 4.5, which quotes 5.6 points, in ",
+        ):
+            with self.subTest(words=words):
+                self.assertEqual(self.problems(roadmap, words), [])
+
     def test_step_is_missing(self):
         roadmap = f"- **4.5:** a {self.LINK}\n- **Phase 7:** b {self.LINK}"
         (problem,) = self.problems(roadmap, "The note for Step 4.5 in ")
@@ -170,7 +180,8 @@ class RoadmapTest(unittest.TestCase):
                 {"Step 4.4", "Step 4.5", "Step 5.3", "Phase 8"},
             ),
             ("Phases 7, 8 and 9", {"Phase 7", "Phase 8", "Phase 9"}),
-            ("Phase 7 and 4.5", {"Phase 7", "Step 4.5"}),
+            ("Phase 7 and Step 4.5, on Opus 5.6", {"Phase 7", "Step 4.5"}),
+            ("Phase 7 and 4.5", {"Phase 7"}),
             ("Version 1.2.3 of 2026-12-30, v4.5", set()),
             ("[the note](notes-4.5.md)", set()),
         ):
@@ -201,6 +212,9 @@ class LinkTest(unittest.TestCase):
             f"See [`name`].\n\n[`name`]: {path}",
             f"```text\ncode\n```\n\n[a]({path})",
             f"| a | [b]({path}) |",
+            f"Text that goes on\n    [a]({path})",
+            f"- Item\n\n    [a]({path})",
+            f"1. Item\n   - Nested\n\n     [a]({path})",
         )
 
     def test_not_links(self):
@@ -211,6 +225,9 @@ class LinkTest(unittest.TestCase):
             f"`[a]({path})`",
             f"``[a]({path}) ` ``",
             f"```markdown\n[a]({path})\n```",
+            f"Example:\n\n    [a]({path})\n\n    [b]({path})",
+            f"\t[a]({path})",
+            f"- Item\n\nText\n\n    [a]({path})",
             f"- Item\n\n  ~~~~\n  ~~~\n  [a]({path})\n  ~~~~",
             f"<!-- one\n[a]({path}) -->",
             f"[a]: {path}",
