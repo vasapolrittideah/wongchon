@@ -148,6 +148,10 @@ class DescriptionTest(unittest.TestCase):
         self.assert_problems(
             self.change("- The mail", "Text\n---\n\n- The mail"), "leave a line empty above it"
         )
+        self.assert_problems(
+            self.change("- The mail", "Two\nlines\n---\n\n- The mail"),
+            "leave a line empty above it",
+        )
 
     def test_lines_that_are_no_headings(self):
         for text in (
@@ -162,6 +166,11 @@ class DescriptionTest(unittest.TestCase):
             "```text\ncode\n```\n---",
             "<!-- A comment -->\n---",
             "<details>\n<summary>Log</summary>\n---\n</details>",
+            "| A | B |\n|---|---|\n| 1 | 2 |\n---",
+            '<img width="800" alt="Page" src="https://example.com/a.png" />\n---',
+            "Text\n> A quote\n---",
+            "[1]: https://example.com\n---",
+            "<pre>\nlog\n\n# comment\n</pre>",
             "Text\n\n    ## code",
             "#42 is the issue",
         ):
@@ -222,6 +231,8 @@ class DescriptionTest(unittest.TestCase):
             "10) A block:\n\n    ```\n    ## Other\n    ```",
             "> ```\n> ## Other\n> ```",
             "- ```\n  ## Other",
+            "```markdown\n1. Run it:\n\n    ```bash\n    ## Other\n    ```\n```",
+            "The script reads <!-- as a start.",
             "<!--\n## Other\n\nCloses #1\n-->",
             "<!--\n```\n-->",
         ):

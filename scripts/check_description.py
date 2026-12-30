@@ -23,30 +23,59 @@ EXEMPT = "renovate[bot]"
 
 # From conventions/branches.md. A name from a tool, such as `claude/2-fixes`, holds no issue number
 BRANCH = re.compile(r"(?:feat|fix|chore)/([0-9]+)(?:-.*)?")
-FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
-FENCE_END = re.compile(r"[\s>]*(`{3,}|~{3,})\s*")
 CODE = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)")
 COMMENT = re.compile(r"<!--.*?-->")
-QUOTE = re.compile(r"(?: {0,3}> ?)+")
-ITEM = re.compile(r" {0,3}(?:[-*+]|\d{1,9}[.)])(?: {1,4}(?=\S)| (?= )|$)")
+
+# The parts of Markdown that decide what is a heading, from https://spec.commonmark.org/0.31.2/
+QUOTE = re.compile(r" {0,3}> ?")
+ITEM = re.compile(r" {0,3}(?:[-*+]|(\d{1,9})[.)])(?: {1,4}(?=\S)| (?= )|$)")
+FENCE = re.compile(r" {0,3}(`{3,}(?!.*`)|~{3,}).*")
 HEADING = re.compile(r" {0,3}(#{1,6})(?:\s+(.*?))?(?:\s+#+)?\s*")
 UNDERLINE = re.compile(r" {0,3}(?:=+|-+)\s*")
-RULE = re.compile(r"\s*([-*_])(?:\s*\1){2,}\s*")
-# Until the next empty line, GitHub reads no Markdown below such a tag
+RULE = re.compile(r" {0,3}([-*_])(?:\s*\1){2,}\s*")
+TABLE = re.compile(r"(?=.*[|:]) {0,3}\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*")
+LINK_TARGET = re.compile(r" {0,3}\[[^\]]+\]:\s*\S.*")
+RAW_HTML = re.compile(r" {0,3}<(?:pre|script|style|textarea)(?:[\s>]|$)", re.IGNORECASE)
+RAW_HTML_END = re.compile(r"</(?:pre|script|style|textarea)>", re.IGNORECASE)
 HTML = re.compile(
-    r" {0,3}</?(?:blockquote|center|details|div|h[1-6]|hr|li|ol|p|pre|summary|table|td|th|tr|ul)\b",
+    r" {0,3}</?(?:blockquote|center|dd|details|div|dl|dt|figcaption|figure|h[1-6]|hr|iframe|li|ol|p|"
+    r"section|summary|table|tbody|td|tfoot|th|thead|tr|ul)(?:[\s>]|/>|$)",
     re.IGNORECASE,
 )
+# Such a line starts HTML only if no text stands directly above it
+HTML_TAG = re.compile(r" {0,3}</?[a-z][a-z0-9-]*(?:\s[^<>]*)?/?>\s*", re.IGNORECASE)
 HTML_HEADING = re.compile(r"<h[1-6]\b", re.IGNORECASE)
 BULLET = re.compile(r"[-*+](?:\s+(.*))?")
-SENTENCE_END = re.compile(r"[.!?]+[)\]\"'*_”’]*(?:\s+|$)")
+SENTENCE_END = re.compile(r"(?<![.!?])[.!?]+[)\]\"'*_”’]*(?:\s+|$)")
 # Also a single letter, as in "U.S." and "e.g."
 ABBREVIATION = re.compile(r"\b(?:[a-z]|approx|cf|dr|etc|fig|mr|mrs|ms|no|vs)$", re.IGNORECASE)
 
 
 class Heading(NamedTuple):
     name: str
-    marks: str  # Such as "##", or empty for a heading that is written in another way
+    marks: str  # "##" at the left edge, "---" for a line below the text, or empty for any other
+
+
+def enter(line: str, containers: list[int]) -> tuple[int, str]:
+    """Return how many of the open quotes and list items hold this line, and the text inside them.
+
+    A list item is the width of its marker, such as 2 for "- ", and a quote is 0.
+    """
+    for depth, width in enumerate(containers):
+        if width:
+            if line[:width].strip():
+                return depth, line
+            line = line[width:]
+        else:
+            mark = QUOTE.match(line)
+            if not mark:
+                return depth, line
+            line = line[mark.end() :]
+    return len(containers), line
+
+
+def count_cells(row: str) -> int:
+    return len(re.findall(r"(?<!\\)\|", row.strip().strip("|"))) + 1
 
 
 def read_markdown(text: str) -> tuple[list[str], dict[int, Heading]]:
@@ -57,72 +86,91 @@ def read_markdown(text: str) -> tuple[list[str], dict[int, Heading]]:
     """
     lines: list[str] = []
     headings: dict[int, Heading] = {}
-    items: list[int] = []  # The column where the text of each open list item starts
-    paragraph = None  # The number and the place of the first line of the open paragraph
-    fence, in_comment, in_html = "", False, False
+    containers: list[int] = []  # The open quotes and list items, see enter()
+    paragraph = None  # The number of the first line of the open paragraph
+    above = ""  # The line above, if it belongs to that paragraph
+    in_table = False
+    end = None  # What ends the open block of code, comment or HTML
+    hidden = False  # Whether the lines of that block are left out
     for number, line in enumerate(text.expandtabs(4).split("\n")):
-        indent = len(line) - len(line.lstrip())
-        # A block of code also ends where the list item around it ends
-        if fence and not (line.strip() and items and indent < items[-1]):
-            end = FENCE_END.fullmatch(line)
-            if end and end[1].startswith(fence):
-                fence = ""
-            lines.append("")
+        depth, rest = enter(line, containers)
+        inside = depth == len(containers)
+        if end and inside:
+            if end.search(rest):
+                end = None
+            lines.append("" if hidden else line)
             continue
-        fence = ""
-        if in_comment:
-            _, end, line = line.partition("-->")
-            in_comment = not end
-        line = COMMENT.sub("", CODE.sub("CODE", line))
-        if not in_comment:
-            line, start, _ = line.partition("<!--")
-            in_comment = bool(start)
-        lines.append(line)
-        if not line.strip():
-            paragraph, in_html = None, False
-        if in_html or not line.strip():
+        end = None
+        lines.append(COMMENT.sub("", CODE.sub("CODE", line)))
+        if not rest.strip():
+            containers = containers[:depth]
+            paragraph, in_table = None, False
             continue
 
-        # Take off the quote and the list items around the text of this line
-        still_open = [column for column in items if column <= indent]
-        quoted = QUOTE.match(line)
-        columns = [] if quoted else still_open.copy()
-        start = quoted.end() if quoted else (columns or [0])[-1]
-        rest = line[start:]
-        if (
-            paragraph
-            and UNDERLINE.fullmatch(rest)
-            and paragraph[1:] == (bool(quoted), len(columns))
-        ):
-            headings[paragraph[0]] = Heading(lines[paragraph[0]].strip(), "")
+        if paragraph is not None and inside and UNDERLINE.fullmatch(rest):
+            marks = "---" if "-" in rest else ""
+            headings[paragraph] = Heading(lines[paragraph].strip(), marks)
             paragraph = None
             continue
-        in_item = False
-        while not RULE.fullmatch(rest) and (item := ITEM.match(rest)):
-            in_item = True
-            start += item.end()
-            columns.append(start if rest[: item.end()].endswith(" ") else start + 1)
-            rest = line[start:]
+        is_table = TABLE.fullmatch(rest) and count_cells(above) == count_cells(rest)
+        if paragraph is not None and inside and is_table:
+            paragraph, in_table = None, True
+            continue
 
-        heading = HEADING.fullmatch(rest)
-        opening = FENCE.match(rest)
-        if opening and "`" in rest[opening.end() :]:
-            opening = None
-        starts_block = in_item or heading or opening or HTML.match(rest) or RULE.fullmatch(rest)
-        if paragraph and not starts_block:
-            continue  # The paragraph goes on, also with less indentation
-        paragraph = None
-        items = still_open if quoted else columns
-        if heading:
-            at_edge = not (quoted or columns)
-            headings[number] = Heading(heading[2] or "", heading[1] if at_edge else "")
-        elif opening:
-            fence = opening[1]
-            lines[-1] = line[:start] + "CODE"
-        elif HTML.match(rest):
-            in_html = True
-        elif rest and not RULE.fullmatch(rest) and not rest.startswith("    "):
-            paragraph = number, bool(quoted), len(columns)
+        # Open the quotes and list items that start on this line
+        opened: list[int] = []
+        while not RULE.fullmatch(rest):
+            item = ITEM.match(rest)
+            if mark := QUOTE.match(rest):
+                opened.append(0)
+                rest = rest[mark.end() :]
+            elif (
+                item
+                and (
+                    paragraph is None
+                    or not inside
+                    or opened
+                    # Directly below text, only these start a list
+                    or (item[1] in (None, "1") and rest[item.end() :])
+                )
+            ):
+                opened.append(item.end() + (not item[0].endswith(" ")))
+                rest = rest[item.end() :]
+            else:
+                break
+
+        code, heading = FENCE.fullmatch(rest), HEADING.fullmatch(rest)
+        text_above = paragraph is not None and not opened
+        html = HTML.match(rest) or (not (text_above and inside) and HTML_TAG.fullmatch(rest))
+        raw, comment = RAW_HTML.match(rest), re.match(r" {0,3}<!--", rest)
+        if not (opened or code or heading or html or raw or comment or RULE.fullmatch(rest)):
+            if text_above:
+                above = rest  # The paragraph goes on, also with less indentation
+                continue
+            if in_table and inside:
+                continue
+        paragraph, in_table = None, False
+        containers = containers[:depth] + opened
+        if code:
+            end, hidden = re.compile(rf"^ {{0,3}}{code[1]}{code[1][0]}*\s*$"), True
+            lines[-1] = line[: len(line) - len(rest)] + "CODE"
+        elif comment or raw:
+            end, hidden = re.compile("-->") if comment else RAW_HTML_END, True
+            if end.search(rest):
+                end = None
+            else:
+                lines[-1] = line[: len(line) - len(rest)]
+        elif html:
+            end, hidden = re.compile(r"^\s*$"), False
+        elif heading:
+            headings[number] = Heading(heading[2] or "", "" if containers else heading[1])
+        elif not (
+            RULE.fullmatch(rest)
+            or LINK_TARGET.fullmatch(rest)
+            or rest.startswith("    ")
+            or not rest.strip()
+        ):
+            paragraph, above = number, rest
     for number, line in enumerate(lines):
         if HTML_HEADING.search(line):
             headings.setdefault(number, Heading(line.strip(), ""))
@@ -190,13 +238,13 @@ def find_sections(
         if not heading:
             current.append(number)
             continue
-        if heading.name not in SECTIONS or not heading.marks:
+        if heading.name not in SECTIONS or not heading.marks.startswith("#"):
             # The lines below it stay in the section above, so that they are still checked
             problem = (
                 f"{quote(line)} is a heading, but not one of ours. Use only {allowed}, at the left "
                 "edge. Move the text below it to one of them, or leave it out."
             )
-            if not heading.marks and re.match(r"\s*-+\s*$", "".join(raw[number + 1 : number + 2])):
+            if heading.marks == "---":
                 problem += " If you want a line and not a heading, leave a line empty above it."
             problems.append(problem)
             continue
