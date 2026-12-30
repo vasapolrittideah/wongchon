@@ -23,7 +23,7 @@ These do not belong in it:
 
 **Wongchon sets no number.** Each number comes from the project, which writes down its source: a `spec.md` that a person accepted, a published standard, or a measurement. If a number has no source, call it a guess.
 
-**Ask a person before you add a part, or set or change a number,** also to a stricter one, because all later work has to meet it. You need not ask if an issue or a `spec.md` that the person accepted already names it, or to record a [better value](#a-value-that-must-not-get-worse). A part or number that you wrote there yourself counts only once you pointed it out and the person said yes to it. In an accepted `spec.md`, that is what stands under What a person decided or What the agent filled in. In an issue, it is what a [recorded yes](work-documents.md#recording-a-yes) names. Work with the [risk level](issues.md#risk-level) High still needs its yes to the plan.
+**Ask a person before you add a part, or set or change a number,** also to a stricter one, because all later work has to meet it. You need not ask if an issue or a `spec.md` that the person accepted already names it, or to record a [better value](#a-value-that-must-not-get-worse). A part or number that an agent wrote there, in this session or an earlier one, counts only once it was pointed out to the person and the person said yes to it. In an accepted `spec.md`, that is what stands under What a person decided or What the agent filled in. In an issue, it is what a [recorded yes](work-documents.md#recording-a-yes) names. Work with the [risk level](issues.md#risk-level) High still needs its yes to the plan. If a change under this file makes other work High, ask for both in one question.
 
 Where you can choose, prefer a check that your own code cannot easily satisfy, such as one that asks a database of vulnerabilities. This is only advice.
 
@@ -40,7 +40,7 @@ Use this when no limit has a source yet. Record the value that you measure today
 - **A worse value needs a yes,** also when only an update of a tool finds more in the same code. If it is worse only for a time, it is an [exception](#exceptions): the recorded value stays, and the entry covers what is worse. If it is to stay, the bar changes.
 - **Record more than one total where the tool can,** such as one entry for each file and rule. A total hides a new problem behind an old one that was solved. If you know that your change added a problem that the record hides, solve it too.
 - **Change only the entries that got better or whose file has moved,** by hand or with a command that can only remove entries. Making the whole record again would accept every new problem with it, so it needs a yes.
-- **After a merge conflict in the record,** measure again on the merged code and record that, without asking. No entry may be worse than on `main`.
+- **After a merge conflict in the record,** measure again on the merged code and record that, without asking. No entry may be worse than on `main`. For a value that changes by itself, keep the one from `main` unless the new one is better by more than the allowed difference.
 - **When a goal is reached, keep the recorded value.** Without it, the value can get worse again.
 - **Prefer a count to a percentage.** The share of covered lines can fall when code is only removed. The number of lines that are not covered does not.
 - **If the value changes by itself,** such as a score for speed, measure it several times. Record the middle one of these values, and as the allowed difference, how far the farthest of them is from it. The check measures several times too, and passes if its middle value stays within this difference of the recorded one, in either direction. When you record a better value later, the allowed difference stays as it is. To change it, also to a smaller one, needs a yes.
@@ -83,7 +83,7 @@ If the check fails on `main` too, such as for a vulnerability that was just publ
 
 The table gives examples. For anything else, the sentence above it decides.
 
-**Weaken a check only after a yes from a person,** and [record it](work-documents.md#recording-a-yes). If the person asked for it in their own words, that is the yes. A line that you wrote into an issue yourself is not. Code that makes the finding go away while the problem stays, such as the type `any` in place of the right type, counts in the same way. The only case without a yes is a single [wrong finding](#a-finding-that-is-wrong).
+**Weaken a check only after a yes from a person,** and [record it](work-documents.md#recording-a-yes). If the person asked for it in their own words, that is the yes. A line that an agent wrote into an issue is not. Code that makes the finding go away while the problem stays, such as the type `any` in place of the right type, counts in the same way. The only case without a yes is a single [wrong finding](#a-finding-that-is-wrong).
 
 ### When a check fails
 
@@ -115,7 +115,7 @@ Run the same command as CI, and look at whether it reports success or failure:
 | A known violation | Fail |
 | A clean example. For a limit, a value just within it | Pass |
 | A situation in which the tool cannot run, such as a settings file with an error | Fail |
-| For a recorded value: a better one that is not recorded | Fail |
+| For a recorded value: a better one that is not recorded, and that is outside the allowed difference if there is one | Fail |
 | For exceptions: an entry whose date has passed, and one without a date | Fail |
 
 - **Read in the workflow** that nothing ignores the failure, such as `continue-on-error` or `|| true`. A run on your computer does not show it.

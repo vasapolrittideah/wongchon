@@ -155,7 +155,7 @@ Before you delete `spec.md` or `intent.md`, go through it point by point and mov
 | What the file holds | Where it goes |
 |---|---|
 | Behaviour that must stay true | A test |
-| A number for quality that must be kept | The [quality bar](quality-bar.md#what-it-contains), with a command that checks it |
+| A number for quality that must be kept | The [quality bar](quality-bar.md#what-it-contains), with a command that checks it. That section says when the number still needs a yes |
 | The reason for an important choice | A decision record, if it meets the [test](../AGENTS.md#documents) |
 | The reason for a small choice, or something left out on purpose | A comment in the code, and a test if possible |
 | What a prototype showed | The place for the reason for a choice, important or small. What it does not prove goes to [Risks](pull-requests.md#description) in the pull request, if it still matters |

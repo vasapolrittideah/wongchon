@@ -31,7 +31,7 @@ At the end of the review, say which test you compared with which criterion.
 This applies when the change touches a check: its command, its settings, a limit, a recorded value, an exception, a comment that silences a finding, or the workflow that runs it. The rules are in [conventions/quality-bar.md](conventions/quality-bar.md). Look for these in the diff yourself, and check by reading that:
 
 1. Everything that [weakens a check](conventions/quality-bar.md#weakening-a-check), and every silenced finding, exception and new part or number of the quality bar, is [named under Tradeoffs](conventions/quality-bar.md#what-the-pull-request-says).
-2. Each one has the yes of a person. A new part or number can have an accepted issue or `spec.md` that names it instead, and a single [wrong finding](conventions/quality-bar.md#a-finding-that-is-wrong) a source other than the code and the result of the check.
+2. Each one has the yes of a person. A new part or number can have an accepted issue or `spec.md` that [names it in a way that counts](conventions/quality-bar.md#what-it-contains) instead, and a single [wrong finding](conventions/quality-bar.md#a-finding-that-is-wrong) a source other than the code and the result of the check.
 3. Where the change made a finding go away, the problem is gone too, and not only the message.
 4. A new check, or one whose command, settings or run in CI changed, was [seen to fail](conventions/quality-bar.md#testing-a-check), with the results under Verification.
 
