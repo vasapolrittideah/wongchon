@@ -102,6 +102,7 @@ When the [agent's review](conventions/pull-requests.md#the-agents-review) has en
 - Try to prove yourself wrong before you report a problem. If you cannot tell, ask a `question`. For a problem in code, [the steps below](#proving-a-finding-about-code) say how.
 - Say that something is correct only if you checked it, and name what you checked it against.
 - Open an outside source only when a decision depends on it: to check a statement that the pull request adds or changes, or a fact that your own finding needs.
+- For each [result of a study](conventions/study-results.md) that the pull request adds or changes in `docs/research/`, open the source at the place that the text names. Compare the number, what the number counts, whether the source draws the conclusion, and whether something else in that table or section changes the meaning. A place alone proves nothing.
 - An agent ends its review with what it checked, against what, and what it did not check. What matters for the decision goes in the [decision brief](#risk-and-the-decision-brief).
 - "No problems found" is a valid result. Do not look for something to say.
 
