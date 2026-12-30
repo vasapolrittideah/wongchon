@@ -1,6 +1,6 @@
 # Claude Code plugin dependencies and updates
 
-How a Claude Code plugin can depend on another plugin and fix its version, what it can turn off in that plugin, what a plugin costs in context, how a new version of a plugin reaches the people who installed it, and which files an update replaces.
+How a Claude Code plugin can depend on another plugin and fix its version, what it can turn off in that plugin, what a plugin costs in context, how its releases are tagged, how a new version of a plugin reaches the people who installed it, and which files an update replaces.
 
 ## What the sources say
 
@@ -13,6 +13,16 @@ How a Claude Code plugin can depend on another plugin and fix its version, what 
 - By default, Claude Code does not install a dependency from another marketplace. The marketplace of the plugin that the person installs must name the other one in `allowCrossMarketplaceDependenciesOn`. This is not needed if the person has already installed and enabled the dependency at the same scope.
 - Claude Code refuses to disable a plugin while another enabled plugin needs it.
 - `optionalDependencies` install together with a plugin, and can be disabled or uninstalled on their own. We found them only in the changelog.
+
+**Tagging a release**
+
+- `claude plugin tag` makes the tag `<plugin>--v<version>` on the current commit. It first checks the plugin, that `plugin.json` and the entry in the marketplace name the same version, that there are no changes that are not committed, and that the tag does not exist yet. It pushes the tag only with `--push`.
+- The documentation asks for such a tag when other plugins set a range of versions on this one.
+- The tags have a second use. If the newest release does not support a person's version of Claude Code, Claude Code looks for an earlier one that does among the five highest tags. This needs Claude Code 2.1.323 or later, a source from Git, and no fixed `ref` or `sha`.
+- The repository that hosts the plugin gets the tags. For a plugin that a marketplace lists by a relative path, that is the repository of the marketplace.
+- A past release can be tagged later, by checking out its commit first.
+- For a plugin whose source is `npm`, `archive` or `command`, a range does not use tags.
+- A `version` in `plugin.json` is not checked against Semantic Versioning, but `claude plugin tag` [refuses one that does not fit it](../version-control/version-numbers-and-tags.md#what-we-observed).
 
 **Turning off parts of another plugin**
 
@@ -45,17 +55,19 @@ How a Claude Code plugin can depend on another plugin and fix its version, what 
 
 ## Limits of the evidence
 
-- This is documentation, with two reports from users. We tested none of it.
+- This is documentation, with two reports from users. We tested only `claude plugin tag`.
 - We searched only the pages on dependencies, loading and the manifest for files written into a project, so another page may cover them.
 
 ## Sources
 
-Read on 2026-12-27 and 2026-12-28 by two research subagents. We then checked these claims against the text of the pages.
+Read on 2026-12-27 and 2026-12-28 by two research subagents, and the pages on tagging a release on 2026-12-30. We then checked these claims against the text of the pages.
 
-- Claude Code: [plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [the plugin manifest](https://code.claude.com/docs/en/plugins/manifest-reference), [marketplaces](https://code.claude.com/docs/en/plugins/marketplace-reference), [installing plugins](https://code.claude.com/docs/en/plugins/install), [measuring a plugin](https://code.claude.com/docs/en/plugins/measure), [skills](https://code.claude.com/docs/en/skills), [features](https://code.claude.com/docs/en/features-overview), [hooks](https://code.claude.com/docs/en/hooks), [events for mods](https://code.claude.com/docs/en/plugins/mods/events), [managing mods](https://code.claude.com/docs/en/plugins/mods/admin), the [type declarations for mods](https://github.com/anthropics/claude-code/blob/main/mods/types/claude-code.d.ts) and the [changelog](https://code.claude.com/docs/en/changelog)
+- Claude Code: [plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies), [publishing a plugin](https://code.claude.com/docs/en/plugins/publish), [the commands for plugins](https://code.claude.com/docs/en/plugins/cli-reference), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [the plugin manifest](https://code.claude.com/docs/en/plugins/manifest-reference), [marketplaces](https://code.claude.com/docs/en/plugins/marketplace-reference), [installing plugins](https://code.claude.com/docs/en/plugins/install), [measuring a plugin](https://code.claude.com/docs/en/plugins/measure), [skills](https://code.claude.com/docs/en/skills), [features](https://code.claude.com/docs/en/features-overview), [hooks](https://code.claude.com/docs/en/hooks), [events for mods](https://code.claude.com/docs/en/plugins/mods/events), [managing mods](https://code.claude.com/docs/en/plugins/mods/admin), the [type declarations for mods](https://github.com/anthropics/claude-code/blob/main/mods/types/claude-code.d.ts) and the [changelog](https://code.claude.com/docs/en/changelog)
 - Claude Code issues: [98220](https://github.com/anthropics/claude-code/issues/98220) on hiding single skills of a plugin, and [108920](https://github.com/anthropics/claude-code/issues/108920) on deny rules
 
 ## Used by
 
 - [ADR-0003](../../decisions/0003-adapt-parts-of-agent-skills.md)
+- [ADR-0006](../../decisions/0006-use-semantic-versioning-and-v-tags.md)
+- The rule for the tag of a plugin in [conventions/version-numbers.md](../../../conventions/version-numbers.md)
 - The note for step 5.4 in [ROADMAP.md](../../../ROADMAP.md)
