@@ -27,6 +27,8 @@ Some steps also depend on something outside:
 
 A release has a session of its own but [no issue](issues.md#when-an-issue-is-required). If the current session has worked on an issue, offer to [start a new one](issues.md#one-issue-in-each-session).
 
+Before the first release that people really use, propose a [security scan](security-scans.md#the-monthly-scan), and start the steps below only when the person has decided what happens to the findings.
+
 1. Follow the [milestone steps](milestones.md#at-a-release) that come before a release. They also settle [the number](version-numbers.md#choosing-the-number). If nothing was merged since the last version, say so and stop.
 2. Create a [worktree](branches.md#one-worktree-for-each-branch) with a branch such as `chore/release-v1.3.0`.
 3. Raise the number in every file that holds it, such as `package.json` or `plugin.json`, and add the [notes](#release-notes) to `CHANGELOG.md`. If the project has a release tool, it does this.

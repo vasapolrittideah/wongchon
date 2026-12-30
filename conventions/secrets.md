@@ -14,6 +14,8 @@ This scan does not read [every file](#what-the-scan-can-miss). If it leaves out 
 
 ## When the scan finds something
 
+These steps are also for a secret that a [security scan](security-scans.md) finds. If it is in an old commit, follow the steps for a pushed one. The check on GitHub reads only the commits of a pull request, so for an old commit only the `history` scan above fails until you add the fingerprint.
+
 1. **Do not repeat the value** in chat, an issue, a pull request or a commit message. Give only the file, the line and the commit, which the scan prints.
 2. **Do not try the value** to see whether it still works. For the same reason, never run betterleaks with `--validate` or `--analyze`, or its commands `validate`, `analyze` and `revoke`.
 3. **Decide whether it is real.** An agent asks the human, unless it made up the value itself. When unsure, treat it as real.
