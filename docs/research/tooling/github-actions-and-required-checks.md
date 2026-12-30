@@ -8,7 +8,7 @@ How to run checks on a pull request with GitHub Actions, and how GitHub can requ
 
 - `pull_request` runs when a pull request is opened, reopened or gets new commits. Editing the title starts it only if the workflow lists the activity type `edited`, which also covers the description and the base branch.
 - A run that is started again gets the data of the original event, such as the old title. The action `amannn/action-semantic-pull-request`, which checks titles, reads the current title through the API for this reason.
-- It tests a trial merge of the branch and `main`. It does not run while there is a merge conflict.
+- `pull_request` tests a trial merge of the branch and `main`. It does not run while there is a merge conflict.
 - `pull_request_target` can give code from outsiders access to secrets or a token that can write.
 - If a workflow is skipped because of a `paths` filter, a required check waits forever and blocks the merge.
 - Pushes made with the workflow's own `GITHUB_TOKEN` do not start other workflows in the usual way. Pushes with a personal token do.
@@ -27,7 +27,7 @@ How to run checks on a pull request with GitHub Actions, and how GitHub can requ
 - A job that is skipped by a condition counts as passed, even if the check is required.
 - If a check is required but no workflow reports it, the pull request cannot be merged.
 - The results `success`, `skipped` and `neutral` meet the requirement. `cancelled` is a result of its own and is not one of them.
-- For each workflow, only the latest check suite counts, and each run has a check suite of its own. A result in an older run does not count, although the API and the list of checks can still show it. So a cancelled run blocks the merge if it is the newest one for the commit, and does not matter if a newer one passed. This is our conclusion.
+- For each workflow, only the latest check suite counts, and each run has a check suite of its own. A result in an older run does not count, although the API and the list of checks can still show it. We conclude that a cancelled run blocks the merge if it is the newest one for the commit, and does not matter if a newer one passed.
 - `gh pr checks` shows one result for each check, workflow and event: the one that started last. That can be another one than GitHub counts.
 - GitHub shows the "Update branch" button only if the branch must be up to date, or if a repository setting always suggests updates.
 - In a ruleset, only those on the bypass list can bypass it. The owner can still edit or delete the ruleset.
