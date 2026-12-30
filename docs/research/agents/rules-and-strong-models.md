@@ -98,5 +98,5 @@ Found on 2026-12-26 by a research subagent. We then checked every number and cla
 ## Used by
 
 - [ADR-0002](../../decisions/0002-fix-the-rules-and-free-the-way-of-working.md)
-- The notes for steps 4.6 and 6.2 in [ROADMAP.md](../../../ROADMAP.md)
+- The notes for steps 4.6 and 6.4 in [ROADMAP.md](../../../ROADMAP.md)
 - The row on the length of `CLAUDE.md` in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#build)

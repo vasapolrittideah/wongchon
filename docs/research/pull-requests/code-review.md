@@ -261,6 +261,6 @@ Read on 2026-12-25 by research subagents. The sources on several reviews of the 
 - The [review rules](../../../conventions/pull-requests.md#review) and [Before asking for review](../../../conventions/pull-requests.md#before-asking-for-review) in `conventions/pull-requests.md`
 - [REVIEW.md](../../../REVIEW.md), and its place at the root in [AGENTS.md](../../../AGENTS.md#documents)
 - The row on `/code-review` in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#verify-and-evals)
-- The notes for step 6.2 in [ROADMAP.md](../../../ROADMAP.md)
+- The notes for steps 6.2 and 6.4 in [ROADMAP.md](../../../ROADMAP.md)
 - [Who merges](../../../conventions/merging.md#who-merges) in `conventions/merging.md`
 - [conventions/vulnerability-reports.md](../../../conventions/vulnerability-reports.md#when-we-find-one-ourselves)

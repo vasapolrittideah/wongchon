@@ -63,5 +63,5 @@ Whether Wongchon depends on agent-skills, adapts it or has skills of its own was
 - Bad, because a project that needs one other rule has to convince Wongchon or do without it.
 - Bad, because an adjustable value is a promise: later versions have to keep accepting it.
 - Bad, because weaker models may do worse without detailed steps.
-- Bad, because some existing rules may not fit. Step 4.6 compares each of them with the principles.
+- Bad, because some existing rules may not fit. Steps 4.6 and 4.8 compare each of them with the principles.
 - Bad, because we found no comparison of fixed and adjustable rules, so this is a judgement that the trial project will test.

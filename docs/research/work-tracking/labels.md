@@ -83,4 +83,4 @@ Read on 2026-12-24 and 2026-12-25 by research subagents.
 ## Used by
 
 - The label rules in [conventions/labels.md](../../../conventions/labels.md)
-- The notes for Step 5.3 and for Phase 8 in [ROADMAP.md](../../../ROADMAP.md)
+- The notes for Step 5.5 and for Phase 8 in [ROADMAP.md](../../../ROADMAP.md)

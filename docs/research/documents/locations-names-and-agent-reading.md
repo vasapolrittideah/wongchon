@@ -105,4 +105,4 @@ Read on 2026-12-24 by a research subagent. The page on Claude Code's memory and 
 - The document rules in [AGENTS.md](../../../AGENTS.md)
 - The place of [conventions/agent-workflow.md](../../../conventions/agent-workflow.md)
 - [GLOSSARY.md](../../../GLOSSARY.md)
-- The list of documents created when needed, and the notes for steps 4.5 and 5.3, in [ROADMAP.md](../../../ROADMAP.md)
+- The list of documents created when needed, and the notes for steps 4.5 and 5.5, in [ROADMAP.md](../../../ROADMAP.md)

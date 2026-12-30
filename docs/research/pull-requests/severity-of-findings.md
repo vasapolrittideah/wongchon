@@ -87,4 +87,4 @@ Read on 2026-12-28. A research subagent found the pages, and the agent that wrot
 ## Used by
 
 - The [criteria for blocking comments](../../../REVIEW.md#comments) in `REVIEW.md`
-- The note for step 6.2 in [ROADMAP.md](../../../ROADMAP.md)
+- The note for step 6.4 in [ROADMAP.md](../../../ROADMAP.md)
