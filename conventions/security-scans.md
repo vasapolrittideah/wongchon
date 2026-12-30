@@ -62,7 +62,7 @@ A scheduled task in Claude Code's desktop app starts it, on the computer of one 
 - **Never scan the code in GitHub Actions or another CI.** In a public repository, everyone could read the result. In a private one, the plugin would need an API key that costs extra, and the reports would not stay together. A scheduled task in the cloud does not keep them together either. If the computer is often off, the person starts the scan by hand.
 - **Never delete the folder.** The plugin compares each scan with the last report there. The rules for [cleaning up](merging.md#cleaning-up) do not cover it.
 - **If the computer was off,** the app makes up for a run that it missed in the last seven days. If step 1 shows that a month was left out although the code had changed, tell the person.
-- **Before the first release that people really use,** propose a scan of the commit that is meant for it. An earlier scan is enough if step 2 shows that no code has changed since. The person decides for each finding whether it is fixed before the release. These fixes need no new scan, because each one is reviewed. Other changes to the code do.
+- **Before the first release that people really use,** propose a scan of the newest `main`, before the [release is prepared](releases.md#preparing). An earlier scan is enough if step 2 shows that no code has changed since. The person decides for each finding whether it is fixed before the release. These fixes need no new scan, because each one is reviewed. Neither does the pull request of the release, if it changes only the version number and the notes. Any other change to the code does.
 - **If the plugin is gone or no longer works,** ask the person. Do not choose another tool.
 
 ### One part at a time
