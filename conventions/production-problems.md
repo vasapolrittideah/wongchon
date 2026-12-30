@@ -95,7 +95,7 @@ Many drafts can turn out to be ordinary bugs, because "unsure" and no answer lea
 
 - **An ordinary bug:** the person, or an agent that they ask, opens an [issue](#what-the-issue-holds) with the hidden line that holds the key, which the draft has too. Then they close the draft. The script follows the issue from then on.
 - **No problem at all:** the person closes the draft.
-- **There is no draft, because it could not be created:** the person looks at the error in the tool and tells the script which of the two it is. For a bug, the script opens the issue.
+- **There is no draft, because it could not be created:** the person looks at the error in the tool and tells the script which of the two it is. For a bug, the script opens the issue. Otherwise, it treats the problem like a draft that was closed without a fix.
 
 The script writes at the end of each draft what the person does in the first two cases, so that they see it when they decide.
 
