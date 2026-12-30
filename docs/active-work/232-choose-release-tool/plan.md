@@ -4,7 +4,7 @@ It builds [spec.md](spec.md) for [issue #232](https://github.com/vasapolrittidea
 
 ## Order
 
-1. **The check on descriptions.** Add failing tests to `scripts/test_check_description.py`: a description of release-please passes on `release-please--branches--main` and on `release-please--branches--release/v1.4.3`, and is refused on `chore/release-v1.3.0` and on `feat/42-release-please--branches--main`. Then change `scripts/check_description.py` and the section in `COMMANDS.md`. Leave this step out if the answer under To confirm is no, and write a note for Phase 7 in `ROADMAP.md` instead. Requirement 11.
+1. **The check on descriptions.** Add failing tests to `scripts/test_check_description.py`: a description of release-please passes on `release-please--branches--main` and on `release-please--branches--release/v1.4.3`, and is refused on `chore/release-v1.3.0` and on `feat/42-release-please--branches--main`. Then change `scripts/check_description.py` and the section in `COMMANDS.md`. Requirement 11.
 2. **The release rules.** Change `conventions/releases.md`: the tool with its settings and commands, the steps, Preparing, the yes, the release on GitHub, the notes, the fix to an older version, what to do when something fails, and releasing by hand. Requirements 1, 2, 4, 6, 7, 8, 10, 12 and 13.
 3. **The rules around it.** Change `conventions/pull-requests.md`, `version-numbers.md`, `milestones.md`, `labels.md`, `branches.md`, `cloud-sessions.md` and `agent-workflow.md`, all in `conventions/`. Requirements 3, 4, 5, 9 and 12.
 4. **The decision record.** Write `docs/decisions/0008-use-release-please-from-the-command-line.md`. Requirement 1.

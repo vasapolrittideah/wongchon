@@ -2,12 +2,7 @@
 
 This is the spec for [issue #232](https://github.com/vasapolrittideah/wongchon/issues/232).
 
-## To confirm
-
-1. **May our check on descriptions skip the pull request of release-please?** This weakens a [check](../../../conventions/quality-bar.md#weakening-a-check).
-   - Evidence: the tool puts the notes in the description and reads them from there after the merge. On 2026-12-30, [check_description.py](../../../scripts/check_description.py) refused such a description, because it has other headings and no Summary. Every pull request of a release would fail.
-   - If the choice is wrong: someone who names a branch like the tool does gets around the check on the format. The review still reads the description.
-   - Proposed: the script skips a branch whose name starts with `release-please--branches--`, as it already skips Renovate. Otherwise, the script stays as it is, and the first release in Phase 7 of the roadmap has to solve this.
+`spec.md` and `plan.md` approved by @vasapolrittideah on 2026-12-30, including another trial in the test repository `wongchon-release-test`.
 
 ## What a person decided
 
@@ -15,6 +10,7 @@ This is the spec for [issue #232](https://github.com/vasapolrittideah/wongchon/i
 - **Who writes `CHANGELOG.md`?** The tool. Where the subject of a commit does not tell users enough, the agent writes the text in the description of the merged pull request that made the change. Internal work, such as a `chore`, stays hidden. Not chosen: an agent that rewrites the notes after the last run, and notes from the subjects alone. Decided by @vasapolrittideah on 2026-12-30.
 - **Who closes the milestone?** The agent, as before. Not chosen: a workflow that starts at the release on GitHub. Decided by @vasapolrittideah on 2026-12-30.
 - **What happens when the tool does not work for a project or a version?** The agent does the same steps by hand with `git` and `gh`. Not chosen: asking each time. Decided by @vasapolrittideah on 2026-12-30.
+- **What does our check on descriptions do with the pull request of release-please?** [check_description.py](../../../scripts/check_description.py) skips a branch whose name starts with `release-please--branches--`, as it already skips Renovate. This weakens the check: someone who names a branch like that gets around it. Not chosen: leaving the script as it is until the first release. Decided by @vasapolrittideah on 2026-12-30.
 
 ## What the agent filled in
 
@@ -103,7 +99,7 @@ There is no code to link to. The prototype was a few commands in a temporary fol
 | `conventions/milestones.md` | Why the agent closes the milestone and no workflow does |
 | `conventions/labels.md`, `conventions/branches.md` | The labels and the branch of the tool. The branch may be replaced by the tool, as Renovate does with its own |
 | `conventions/cloud-sessions.md`, `conventions/agent-workflow.md` | A cloud session does not prepare a release. The rows on releases name the tool |
-| `scripts/check_description.py` with its tests, `COMMANDS.md` | The branch of the tool is skipped, if the answer is yes |
+| `scripts/check_description.py` with its tests, `COMMANDS.md` | The branch of the tool is skipped |
 | `docs/decisions/0008-use-release-please-from-the-command-line.md` | The choice of the tool, how it runs, and who writes the notes, with the options that were not chosen |
 | `docs/research/`, `GLOSSARY.md`, `ROADMAP.md` | The results of the trial, the new term, and Step 4.4. A note for Step 4.5 says what setup has to add |
 
