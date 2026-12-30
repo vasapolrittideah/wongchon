@@ -62,14 +62,14 @@ test -f "$(git rev-parse --git-path hooks/commit-msg)"
 Read the result of the check on a commit like this. If there are several runs, the newest one counts, and this shows only that one:
 
 ```bash
-gh api 'repos/{owner}/{repo}/commits/<full-commit-id>/check-runs' --jq '.check_runs | max_by(.started_at) | [.name, .status, .conclusion] | @tsv'
+gh api 'repos/{owner}/{repo}/commits/<full-commit-id>/check-runs' --jq '.check_runs | max_by(.check_suite.id) | [.name, .status, .conclusion] | @tsv'
 ```
 
 Give the branch [our name](branches.md#names) before the first push. If the session's own instructions let it push only to a branch such as `claude/<name>`, keep that name.
 
 After opening a pull request, always do two things:
 
-1. **Send the description once more,** with the command for editing it. Claude Code puts a link to the session in the [closing line](../CONTRIBUTING.md#text-written-by-an-agent) when the pull request is opened, and this puts our line back. It also starts the check again, so an older run can show `cancelled`.
+1. **Send the description once more,** with the command for editing it. Claude Code puts a link to the session in the [closing line](../CONTRIBUTING.md#text-written-by-an-agent) when the pull request is opened, and this puts our line back. It also starts the check again, so the commit has two runs, and the newest one counts.
 2. **Set the [status of the issue](issues.md#status) to `In review`,** or, for a draft, when you mark it as ready. GitHub does not do it for a pull request from a cloud session.
 
 ### Reviews
