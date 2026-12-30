@@ -6,9 +6,8 @@ For [issue #233](https://github.com/vasapolrittideah/wongchon/issues/233). This 
 
 A person settles these one at a time, in this order:
 
-1. What applies to a project that has no releases but deploys each merge.
-2. Whether some work needs a plan for its rollback, and what happens to the template in agent-skills.
-3. What happens to `main`, the milestone, the bad version and the issues after a rollback.
+1. Whether some work needs a plan for its rollback, and what happens to the template in agent-skills.
+2. What happens to `main`, the milestone, the bad version and the issues after a rollback.
 
 ## What a person decided
 
@@ -65,3 +64,12 @@ In these cases, and when the agent cannot tell whether one of them applies, it s
 - **Release a fix with a higher number,** because only that reaches people whose lockfile names the bad version.
 
 Not chosen: always rolling back first, and letting a person choose anew each time without a default. Decided by @vasapolrittideah on 2026-12-30.
+
+**What applies to a project that has no releases but deploys each merge?** The same rules, also for the practice. A rollback is practised before the first real users come, when the way of deploying has changed, and when a rollback last worked more than three months ago. These points differ, because there is no release brief:
+
+- **When the agent checks it:** while it writes the decision brief of a pull request that will be deployed.
+- **Where the date is:** the section "Rolling back production" in `COMMANDS.md` gets a sixth line, only in such a project, that says when a rollback last worked.
+- **When it is overdue:** the brief says so and proposes the practice, but the merge does not wait, so that an urgent fix is not held up. Only the first practice has to be finished before real users come.
+- **The command:** that of the host, which goes back to an earlier build. If the host has none, a pull request that reverts the change is the rollback. It is slower, because it waits for CI and for a person's yes to the merge.
+
+Not chosen: no practice, and a practice without the limit of three months. Decided by @vasapolrittideah on 2026-12-30.
