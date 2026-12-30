@@ -237,6 +237,34 @@ The author agent of [pull request #213](https://github.com/vasapolrittideah/wong
 
 We also ran the commands on three real updates, two in pull request 213 and one in pull request 244. The removed words had 550, 430 and 605 characters. We found nothing wrong in the two pull requests, but searched for only a few words.
 
+*Two rules contradict each other.* On 2026-12-31, we looked at five pull requests in which a review had found this. We found four of them by searching the first lines of all review comments for "contradict" and "while the rule". The fifth, 258, was found in its own review. We read each one at the commit that the review comment names, and first compared which text would have held the other rule:
+
+| What the agent reads for the changed rule | Would have reached the other rule in | Characters for 33, 104, 118, 223 and 258 |
+|---|---|---|
+| The sections that the rule links to | 258 | 0; 3,382; 0; 3,098; 8,713 |
+| The same, and the section that holds the rule | 118 and 258 | 824; 4,263; 2,165; 5,790; 11,811 |
+| The lines that a search for its subject prints | All but 258 | 2,163; 10,028; 1,474; 6,929; 15,295 |
+| The last two together | All five | The sum of both |
+| Every changed file with rules, in full | All five | 13,723; 82,207; 31,456; 277,434; 164,455 |
+
+- We searched for `round`, `vulnerab`, `plan\.md`, `\(blocking\)` and `late fix`, in this order. We knew the other rule when we chose them. In 223, a search for `decision brief` missed the other rule, and in 33, one for `two agents` did.
+- The numbers in the first three rows are for one rule, and those in the last row for the whole pull request.
+
+Then five new agents with Claude Opus 5.6 tried the check, one on each pull request. Each had only the files before and after the change and the text of the check, and did not know what the review had found:
+
+| Pull request | Noticed the contradiction that the review had found | Where it saw the other rule | Contradictions reported in all | Tokens |
+|---|---|---|---|---|
+| [33](https://github.com/vasapolrittideah/wongchon/pull/33#discussion_r5058515095) | Yes | The change, and a search for `round` | 3 | 103,748 |
+| [104](https://github.com/vasapolrittideah/wongchon/pull/104#discussion_r5065687342) | No, although a search for `vulnerab` had printed it | | 5 | 132,354 |
+| [118](https://github.com/vasapolrittideah/wongchon/pull/118#discussion_r5067210806) | Yes | The change, in the same section | 8 | 157,259 |
+| [223](https://github.com/vasapolrittideah/wongchon/pull/223#discussion_r5095402108) | Yes | The change, and a linked section | 3 | 208,108 |
+| [258](https://github.com/vasapolrittideah/wongchon/pull/258#discussion_r5100848814) | Yes | A link | 2 | 162,536 |
+
+- We did not check whether each of the other 17 reported contradictions is real. We saw that four cases are still in the rules, and opened [issue #260](https://github.com/vasapolrittideah/wongchon/issues/260) for them.
+- The tokens include reading the change, which the agent that wrote it already knows. At least four of the five agents also read more than the check allows, such as whole files.
+- Three agents noticed that a pattern with `\b` finds nothing in `git grep -E` on macOS, and shows no error. We saw the same: in the Markdown files at 4105ee5, `\bworktree` was in no file, and `worktree` in 39.
+- After the trial, we changed the text of the check where the agents had to guess: where a section ends, that new rules are compared with each other, which subject to search for when the rule is an exception, and what to do when a search prints too much. Nobody has tried the new text on these pull requests.
+
 ## Limits of the evidence
 
 - Our test is small: three pull requests with almost only documents, and one model. One agent, which knew the purpose of the test, decided which findings were the same and which were real. Every agent read the whole change, so the test does not show what later rounds find.
@@ -251,6 +279,7 @@ We also ran the commands on three real updates, two in pull request 213 and one 
 - In our test of the search for outdated statements, the agent that chose the words already knew the statements. It covers only statements that a review had found, so it does not show how many are never found, or how much a search for an unknown statement costs.
 - Our measurements of the search in open issues and of the check after an update show only what the commands print. They do not show how often either finds something, or what it costs to choose the words. All of them come from one repository with mostly documents. The time when a pull request was opened is later than the start of its branch, so more than 27 may have been behind `main`.
 - Our look at words that seem to mean something else covers five cases, which we knew when we compared the ways to find them. A review comment that uses other phrases than those we searched for can be missing. The comparison shows which text would have held the words, not that an agent would have noticed them. In four of the five, they were in the diff that the author agent was supposed to read.
+- Our look at rules that contradict each other covers five cases that a review had found, so it does not show how many are never found. Each agent tried the check once, on one repository. Their instructions said to look for contradictions and nothing else, while an author agent has twelve other points to check.
 - The study of work reports and the tests of terminal agents and file reviews are not about fixes after a review. The test with a separate critic used coding tasks, and its critic was a different model from the ones that did the work.
 - We found no study of new findings in a second round on an almost unchanged pull request. Our rule for late findings is our own design.
 - We read most pages through a tool that summarises them, and some papers only in part.
