@@ -7,11 +7,17 @@ How to run checks on a pull request with GitHub Actions, and how GitHub can requ
 **When a workflow runs**
 
 - `pull_request` runs when a pull request is opened, reopened or gets new commits. Editing the title starts it only if the workflow lists the activity type `edited`, which also covers the description and the base branch.
-- A run that is started again gets the data of the original event, such as the old title.
+- A run that is started again gets the data of the original event, such as the old title. The action `amannn/action-semantic-pull-request`, which checks titles, reads the current title through the API for this reason.
 - It tests a trial merge of the branch and `main`. It does not run while there is a merge conflict.
 - `pull_request_target` can give code from outsiders access to secrets or a token that can write.
 - If a workflow is skipped because of a `paths` filter, a required check waits forever and blocks the merge.
 - Pushes made with the workflow's own `GITHUB_TOKEN` do not start other workflows in the usual way. Pushes with a personal token do.
+
+**When runs cancel each other**
+
+- Runs with the same `concurrency` group do not run at the same time. With `cancel-in-progress: true`, a new run cancels the one that is running.
+- Without it, one run can wait. A third run cancels the one that waits and takes its place. `queue: max` lets up to 100 wait instead.
+- The order follows the time when each run began to wait for the group, not the time of its event. GitHub does not guarantee it, so an older run can cancel a newer one.
 
 **Requiring a check**
 
@@ -20,6 +26,9 @@ How to run checks on a pull request with GitHub Actions, and how GitHub can requ
 - The name of the job becomes the name of the check. Two workflows should not use the same job name, because the results are then ambiguous.
 - A job that is skipped by a condition counts as passed, even if the check is required.
 - If a check is required but no workflow reports it, the pull request cannot be merged.
+- The results `success`, `skipped` and `neutral` meet the requirement. `cancelled` is a result of its own and is not one of them.
+- For each workflow, only the latest check suite counts, and each run has a check suite of its own. A result in an older run does not count, although the API and the list of checks can still show it. So a cancelled run blocks the merge if it is the newest one for the commit, and does not matter if a newer one passed. This is our conclusion.
+- `gh pr checks` shows one result for each check, workflow and event: the one that started last. That can be another one than GitHub counts.
 - GitHub shows the "Update branch" button only if the branch must be up to date, or if a repository setting always suggests updates.
 - In a ruleset, only those on the bypass list can bypass it. The owner can still edit or delete the ruleset.
 - Rulesets and protected branches need a paid plan in a private repository. A merge queue needs an organization.
@@ -43,20 +52,34 @@ How to run checks on a pull request with GitHub Actions, and how GitHub can requ
 
 - tombi waits at most five seconds for each download. We found no retry in its code.
 
+## What we observed
+
+We read all 410 runs of [pull-request-checks.yml](../../../.github/workflows/pull-request-checks.yml) and the merged pull requests on 2026-12-30. Until then, a new run of this workflow cancelled the one before it.
+
+- 36 merged pull requests had a cancelled run on their last commit. In each of them, a newer run had passed.
+- In [pull request #212](https://github.com/vasapolrittideah/wongchon/pull/212), a push and an edit of the description started two runs in the same second. [The older one](https://github.com/vasapolrittideah/wongchon/actions/runs/52686035221) passed, and [the newer one](https://github.com/vasapolrittideah/wongchon/actions/runs/52686035228) was cancelled. `gh pr checks` showed only the one that passed, and GitHub refused the merge. The newer run has the higher number. `gh run list` still puts it second. After the cancelled run was started again and passed, the merge worked.
+- 25 times, two runs for the same commit were created in the same second. In 2 of them, the older run cancelled the newer one.
+- The 288 runs that passed at the first attempt took 25 seconds in the middle case and 43 seconds at most.
+
 ## Limits of the evidence
 
+- No page that we found says directly that a cancelled run blocks a merge, or whether the latest check suite is the one with the newest time or the highest number.
+- Pull request #212 is the only case of a blocked merge that we saw. Nobody has caused the reversed order on purpose.
 - The documentation does not say directly that an owner cannot bypass a ruleset with an empty bypass list.
 - The pages on `require_extra_approval_for_unattributed_changes` name only Copilot. They do not say whether it covers other agents and apps, or commits by an agent in a person's pull request. In the repositories we looked at, it [did not seem to cover other apps](../pull-requests/approvals-and-unresolved-comments.md#what-we-observed).
 - We found no published numbers on how often the downloads by tombi fail. In our own first 16 finished runs, up to 2026-12-26, one failed because GitHub's file server answered with status 503. It passed when run again.
-- The statement that a repeated run gets the old data is from 2019. We found nothing newer.
+- GitHub's statement that a repeated run gets the old data is from 2019. GitHub's current page confirms it only for the commit and the branch. For the title, the newer source is the code of the action that checks titles.
 - The effect of one merge on other open pull requests is our reading of GitHub's description, not a direct statement.
 
 ## Sources
 
-Read on 2026-12-26 by research subagents.
+Read on 2026-12-26 by research subagents. The pages on cancelled runs, `concurrency` and the latest check suite were read on 2026-12-30.
 
 - GitHub on workflows: [events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [`GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token), [secure use](https://docs.github.com/en/actions/reference/security/secure-use), [script injection](https://docs.github.com/en/actions/concepts/security/script-injections), [skipped jobs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions), [repeated runs](https://blog.github.com/changelog/2019-09-30-github-actions-deterministic-re-runs-for-workflows/), [lock files for actions](https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/) and [cost](https://docs.github.com/en/billing/reference/actions-runner-pricing)
 - GitHub on requiring checks: [rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), [plans](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets), [the API](https://docs.github.com/en/rest/repos/rules), [the "Update branch" button](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-suggestions-to-update-pull-request-branches), [checks that never finish](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks), [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and [merge queues](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)
+- GitHub on cancelled runs: [`concurrency`](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency), [required checks and the latest check suite](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks), [the results of a check](https://docs.github.com/en/pull-requests/reference/status-checks) and [starting a run again](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)
+- [`gh pr checks`: how it chooses between results](https://github.com/cli/cli/blob/trunk/pkg/cmd/pr/checks/aggregate.go)
+- [action-semantic-pull-request: reading the current title](https://github.com/amannn/action-semantic-pull-request/blob/main/src/index.js)
 - [actions/checkout](https://github.com/actions/checkout)
 - mise: [mise-action](https://github.com/jdx/mise-action/blob/v5.7.0/action.yml), [mise in CI](https://mise.jdx.dev/continuous-integration.html), [installing mise](https://mise.jdx.dev/installing-mise.html) and [the install script](https://mise.run)
 - [Renovate: GitHub Actions](https://docs.renovatebot.com/modules/manager/github-actions/)
