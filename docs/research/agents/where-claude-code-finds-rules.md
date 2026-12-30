@@ -79,6 +79,15 @@ In the mode `default`, a person would be asked at that point. `allowed-tools: Re
 
 When we only asked which files mention a word, the agent also found the file in `.claude/wongchon/`. We did not try to change a file there with a shell command.
 
+A folder `.wongchon/` at the root behaved like this, also once each unless the table says otherwise:
+
+| Case | Result |
+|---|---|
+| A question whose answer was in a file there, to which a file in `.claude/rules/` linked | The agent opened it and answered correctly, in both of 2 runs |
+| An edit in the mode `acceptEdits` | Done, because only the folders on Claude Code's list are protected |
+| `rg` without options | Not found |
+| `git grep` | Found |
+
 **Links between the rules.** On the same day, the 34 files with rules had 1,040 links to each other. The median file linked to 11 others.
 
 ## Limits of the evidence
