@@ -46,11 +46,21 @@ Proposed: the name of the branch.
 - **The check skips the description if Renovate opened the pull request.**
 - **It skips it for every bot.**
 
-Proposed: only Renovate, so that another bot is a choice that someone makes.
+Correcting the description by hand does not work, because Renovate [usually writes its own again](https://github.com/renovatebot/renovate/blob/main/lib/workers/repository/update/pr/index.ts). Its settings could add our headings, but the text below them would say nothing.
+
+Proposed: only Renovate, so that another bot is a choice that someone makes. The check would look for the author `renovate[bot]` in `pull_request.user.login`. zizmor [recommends this field](https://docs.zizmor.sh/audits/#bot-conditions) over `github.actor`, which can be faked. We conclude that nobody else can open a pull request under this name, because a user name cannot hold brackets and the name of an app is unique, but no page says so directly.
 
 ### 3. Does a draft have to pass?
 
 - **Yes, like any other.** The check needs no further rule, and the author can write `NOT TESTED` for what is not done.
-- **No, only once it is ready for review.** The workflow then also has to start when a draft becomes ready.
+- **No, only once it is ready for review.** The workflow then also has to start on `ready_for_review`, or the pass of the draft would stay until the next push or edit.
 
 Proposed: yes.
+
+## Facts for the design
+
+A subagent read these sources on 2026-12-30.
+
+- **The script should read the description from the file that `GITHUB_EVENT_PATH` names,** which [holds the whole event](https://docs.github.com/en/actions/reference/workflows-and-actions/variables). An environment variable, as the title uses, would be too small for some descriptions: Linux [allows 32 pages](https://man7.org/linux/man-pages/man2/execve.2.html) for one, which is 131,072 bytes with pages of 4 KiB. Users quote an [error of GitHub](https://github.com/orgs/community/discussions/27190) that names a maximum of 65,536 characters, and that many Thai characters take about 196,000 bytes. We found no documentation of the maximum.
+- **An empty description can be `null`,** as the [description of GitHub's API](https://github.com/github/rest-api-description/blob/main/descriptions/api.github.com/api.github.com.json) allows. The script treats it like an empty text.
+- **We found no tool that checks fixed headings in a fixed order,** in a short search. [nearform's check for linked issues](https://github.com/nearform-actions/github-action-check-linked-issues) lets a pull request pass by a label or by the name of its branch.
