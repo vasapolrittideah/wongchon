@@ -4,16 +4,14 @@ This is the spec for [issue #232](https://github.com/vasapolrittideah/wongchon/i
 
 ## To confirm
 
-1. **Where do the notes that an agent writes go, so that the tool does not replace them?** The [prototype](#what-a-prototype-showed) showed that two ways work. If the choice is wrong, notes are lost or people read a list of commits.
-   - Proposed: the agent corrects `CHANGELOG.md` and the description of the release pull request after the last run. The text is then the same in both places and in our order. Another run deletes it, so the agent keeps a copy.
-   - Otherwise: the agent writes the text in the descriptions of the merged pull requests that made the changes. It survives another run, but the layout is that of the tool, and a breaking change is listed twice.
-2. **Who closes the milestone?** release-please [does not](../../research/version-control/release-tools.md#what-the-sources-say). Proposed: the agent, as now. A workflow could start only at the release on GitHub, and in a project where that release starts the publishing, it would close the milestone too early.
-3. **What does a project do if release-please does not work for it?** Proposed: the agent does the same steps by hand with `git` and `gh`. The prototype showed that this is needed in every project for one case, a version that holds only a commit without a type, and that the tool goes on from such a release.
-4. **What does our check on descriptions do with the pull request of release-please?** The notes have to be in the description, but [check_description.py](../../../scripts/check_description.py) refuses their headings and bullets. On 2026-12-30 we ran it on such a text, and it failed for these two reasons. This depends on the first question.
+1. **What does our check on descriptions do with the pull request of release-please?** The notes have to be in the description, but [check_description.py](../../../scripts/check_description.py) refuses their headings and bullets. On 2026-12-30 we ran it on such a text, and it failed for these two reasons.
 
 ## What a person decided
 
 - **Which tool prepares a release?** release-please, run from the command line and not as a GitHub action. Its labels and the name of its branch are accepted. Not chosen: no tool, with an agent that uses `git` and `gh`, and git-cliff, which only proposes the number and a draft. Decided by @vasapolrittideah on 2026-12-30.
+- **Who writes `CHANGELOG.md`?** The tool. Where the subject of a commit does not tell users enough, the agent writes the text in the description of the merged pull request that made the change. Internal work, such as a `chore`, stays hidden. Not chosen: an agent that rewrites the notes after the last run, and notes from the subjects alone. Decided by @vasapolrittideah on 2026-12-30.
+- **Who closes the milestone?** The agent, as before. Not chosen: a workflow that starts at the release on GitHub. Decided by @vasapolrittideah on 2026-12-30.
+- **What happens when the tool does not work for a project or a version?** The agent does the same steps by hand with `git` and `gh`. Not chosen: asking each time. Decided by @vasapolrittideah on 2026-12-30.
 
 ## What a prototype showed
 
