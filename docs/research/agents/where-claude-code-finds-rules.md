@@ -13,6 +13,12 @@ From which places Claude Code and tools that review code take a project's writte
 - When a long conversation is compacted, the `CLAUDE.md` at the root and the rules without `paths` are read from the disk again. From version 2.1.345, Claude gets only the paths of up to five files that were changed last, not the text of files that it had read.
 - `.claude/` is one of the protected paths. In the modes `default` and `acceptEdits`, a person is asked before Claude changes a file there, and an `allow` rule does not change that. In the mode `auto`, the second model decides. The prompt can offer a yes for the whole session.
 
+**In a review**
+
+- `/code-review` on a computer follows the `REVIEW.md` at the root, as it is on the default branch of `origin`. It needs version 2.1.333 or later.
+- Anthropic's Code Review reads the same file. A line that holds only `@` and a file name includes another file, which must be at the root too. The exception is the `SKILL.md` of a skill in the repository. A Markdown link is not followed.
+- Code Review includes files only from a protected branch, and at most eight. It ignores the whole `REVIEW.md` if that file and the included ones have more than 64 links to other files.
+
 **From a plugin**
 
 - A plugin has no field for rules that always load, and a `CLAUDE.md` in it is not loaded. A user's [request for a `rules/` folder](https://github.com/anthropics/claude-code/issues/14200) is open.
@@ -88,6 +94,17 @@ A folder `.wongchon/` at the root behaved like this, also once each unless the t
 | `rg` without options | Not found |
 | `git grep` | Found |
 
+**A review with `/code-review low`.** The criteria asked for a comment above each new function, and the change had a function without one. Each case was a repository of its own with a local `origin`:
+
+| Place of the criteria | Rule applied |
+|---|---|
+| In `REVIEW.md` itself | In 2 of 2 runs |
+| In `.wongchon/review.md`, with a Markdown link in `REVIEW.md` | In 0 of 2 runs. One of them said that a linked file does not count |
+| In `.wongchon/review.md`, with an `@` line in `REVIEW.md` | In 0 of 2 runs |
+| In `review-wongchon.md` at the root, with an `@` line in `REVIEW.md` | In 2 of 2 runs |
+
+The `REVIEW.md` of this repository had 46 links to other files on that day.
+
 **Links between the rules.** On the same day, the 34 files with rules had 1,040 links to each other. The median file linked to 11 others.
 
 ## Limits of the evidence
@@ -104,4 +121,4 @@ A folder `.wongchon/` at the root behaved like this, also once each unless the t
 
 Read on 2026-12-31 by a research subagent. We then checked these claims against the text of the pages.
 
-- Claude Code: [memory](https://code.claude.com/docs/en/memory), [what fills the context window](https://code.claude.com/docs/en/context-window), [plugin components](https://code.claude.com/docs/en/plugins/components), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [plugins in an organisation](https://code.claude.com/docs/en/plugins/org), [hooks](https://code.claude.com/docs/en/hooks), [subagents](https://code.claude.com/docs/en/sub-agents), [permission modes](https://code.claude.com/docs/en/permission-modes), [cloud environments](https://code.claude.com/docs/en/cloud-environments), [customising Code Review](https://code.claude.com/docs/en/code-review-customize) and the [changelog](https://code.claude.com/docs/en/changelog)
+- Claude Code: [memory](https://code.claude.com/docs/en/memory), [what fills the context window](https://code.claude.com/docs/en/context-window), [plugin components](https://code.claude.com/docs/en/plugins/components), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [plugins in an organisation](https://code.claude.com/docs/en/plugins/org), [hooks](https://code.claude.com/docs/en/hooks), [subagents](https://code.claude.com/docs/en/sub-agents), [permission modes](https://code.claude.com/docs/en/permission-modes), [cloud environments](https://code.claude.com/docs/en/cloud-environments), [customising Code Review](https://code.claude.com/docs/en/code-review-customize), [`/code-review`](https://code.claude.com/docs/en/code-review-local) and the [changelog](https://code.claude.com/docs/en/changelog)
