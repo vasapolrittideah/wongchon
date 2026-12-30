@@ -1,13 +1,8 @@
 # Spec: where an adopter finds Wongchon's rules
 
+`spec.md` and `plan.md` were approved together by @vasapolrittideah on 2026-12-31.
+
 This is the spec for [issue #248](https://github.com/vasapolrittideah/wongchon/issues/248). [plan.md](plan.md) has the order of the work and what proves it.
-
-## To confirm
-
-1. **When are the rule files changed so that projects can get them?** The choices below say where each rule goes. Hardly any file can go to a project as it is: 33 of the 34 files hold links to documents that only this repository has, 210 in all.
-   - **Options:** in Steps 4.6 and 4.8 of the roadmap, file by file (proposed). In the pull request of this issue. In an issue of its own before Step 4.6.
-   - **Evidence:** Steps 4.6 and 4.8 go through every rule of these files anyway. Issues #249, #250 and #252 are still open, and they decide on many of the parts that would have to be rewritten. A pull request that changes 33 files is hard to review.
-   - **If the choice is wrong:** the files stay mixed for longer. No project uses the rules yet, and `docs/project-contents.md` shows what is left to do.
 
 ## What a person decided
 
@@ -20,6 +15,7 @@ This is the spec for [issue #248](https://github.com/vasapolrittideah/wongchon/i
 | Which folder of a project holds the rule files that are read when needed? | `.wongchon/` at the root, so that a search of the code does not find the rules. The instructions in `.claude/rules/wongchon.md` point to the files | `wongchon/` at the root. `.claude/wongchon/`. `docs/wongchon/` | @vasapolrittideah on 2026-12-31 |
 | Which documents does a project get, and who changes them? | Wongchon has files of its own, and the project's documents belong to the project. The [table under Design](#the-documents-of-a-project) names them. The review criteria are in `.wongchon/REVIEW.md` | Wongchon owns the documents at the root too. `REVIEW-WONGCHON.md` at the root, which `/code-review` would use | @vasapolrittideah on 2026-12-31 |
 | Where is the list of everything that a project gets? | In a document of its own in this repository, `docs/project-contents.md`. The issues for Step 4.5 add to it, and Step 5.4 uses it for the setup | A section of `README.md`. The decision record of this issue. A data file that a script reads | @vasapolrittideah on 2026-12-31 |
+| When are the rule files changed so that projects can get them? 33 of the 34 files hold links to documents that only this repository has, 210 in all | In Steps 4.6 and 4.8 of the roadmap, file by file, because these go through every rule anyway, and because issues #249, #250 and #252 decide on many of the parts first | In the pull request of this issue. In an issue of its own before Step 4.6 | @vasapolrittideah on 2026-12-31 |
 
 The evidence is in [agents/where-claude-code-finds-rules.md](../../research/agents/where-claude-code-finds-rules.md) and [tooling/delivering-rules-to-projects.md](../../research/tooling/delivering-rules-to-projects.md).
 
@@ -159,7 +155,7 @@ On 2026-12-31, the 34 files had 59 reasons with about 24,500 tokens, counted as 
 
 In [one study](../../research/agents/rules-and-strong-models.md#what-the-sources-say), a reason next to a rule made the weaker model follow it less often and the stronger one about as often. Anthropic advises giving a reason with an absolute rule.
 
-A short reason says in one or two sentences what the rule prevents, so that an agent can apply the rule to a case that it does not name. It holds no result of our own tests and no history of the rule. The rest moves to the research file or the decision record that the rule links to. When this happens is under [To confirm](#to-confirm).
+A short reason says in one or two sentences what the rule prevents, so that an agent can apply the rule to a case that it does not name. It holds no result of our own tests and no history of the rule. The rest moves to the research file or the decision record that the rule links to. This happens in Steps 4.6 and 4.8.
 
 ## Risks
 

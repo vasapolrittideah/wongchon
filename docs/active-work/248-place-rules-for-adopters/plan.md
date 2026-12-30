@@ -4,8 +4,6 @@ This is the plan for [issue #248](https://github.com/vasapolrittideah/wongchon/i
 
 ## Order
 
-The steps assume that a person accepts what [To confirm](spec.md#to-confirm) proposes. If not, the spec and this plan are corrected first, and the person is asked again.
-
 1. **Create `docs/project-contents.md`** (requirements 1 to 5). It has these sections: the list of everything that a project gets, what the project's `AGENTS.md` and `CLAUDE.md` hold, how an agent finds the rules, where the rules of each file go, and what is still decided in issues #249 to #254. The content comes from the Design of the spec. Add a row for the document to the table in `README.md`.
 2. **Write `docs/decisions/0009-keep-the-rules-in-the-project.md`** (requirement 6) with the sections of the other records. The number is free as long as no other pull request takes it first.
 3. **Add the new rule to `AGENTS.md`**, under Documents (requirement 7).
