@@ -199,7 +199,7 @@ For a feature, every criterion about behaviour has [a test](../../conventions/te
 |---|---|---|
 | A release manager authorises production | Change | The agent prepares the release, and a person allows each one. This stays when low-risk work can merge by itself |
 | An agent deploys freely in development | Take | |
-| Rolling back is one command that is practised often | Change | The command must exist and have worked once before the first release to production. The [rules for rollbacks](../../conventions/rollbacks.md#practising) say when it is practised again |
+| Rolling back is one command that is practised often | Change | The command must exist and have worked once before the first release to production, unless the product [cannot be rolled back at all](../../conventions/rollbacks.md#the-section-in-commandsmd). The [rules for rollbacks](../../conventions/rollbacks.md#practising) say when it is practised again |
 | Write each approval that must stay as a hook that says how to get it | Take | Step 5.3 |
 | Hooks that nobody can switch off, in managed settings | Leave out | Needs an organisation |
 | Agent jobs run in a sandbox, with short-lived access and no production credentials | Take | For jobs that run without a person |
