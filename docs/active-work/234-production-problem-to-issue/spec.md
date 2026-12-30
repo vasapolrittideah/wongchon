@@ -6,15 +6,13 @@ This file is not finished. The requirements, the design and the risks follow onc
 
 ## To confirm
 
-One topic at a time, in this order:
+**Does each alert need a runbook?** agent-skills asks for three lines for each alert: what it means, what to check first, and whom to tell. The options:
 
-1. **What happens when a problem is urgent, and how does the person hear of it?** In every option, a problem is urgent if users cannot do the main task of the product, if data is being lost, or if data was exposed. The script can see only the first of these, when the check from outside fails. An agent changes nothing in production. The person stops the harm first, such as with a [rollback](../../../conventions/rollbacks.md), and nobody waits for an issue. The options for the message:
-   - **A. A message straight to the person's phone or email, only for urgent problems.** It comes from the tool that watches and not from GitHub, and is sent before the issue is opened. The same way tells the person that the script itself has stopped. Everything else is only an issue.
-   - **B. Only GitHub's notifications.** Nothing has to be set up, but an issue that a script opens with the account of the person may tell nobody.
-   - **C. A message for every new issue.** Nothing is missed, but a person who is told too often stops looking.
+- **A. Only an alert that sends an urgent message.** Three lines in the project's `COMMANDS.md`, beside `Rolling back production`: what the message means, what to look at first, and how to stop the harm. The third line replaces "whom to tell", because a person who works alone has nobody else to call.
+- **B. Every alert,** in a file of its own in `docs/runbooks/`, as agent-skills asks.
+- **C. None.** The person looks at the code and at the section on rollbacks.
 
-   If the choice is wrong: with B, the product can be down for hours without anyone knowing. With C, the urgent message is lost among the others. With A, one more tool has to be set up and tested. Proposed: A.
-2. **Does each alert need a runbook?**
+If the choice is wrong: with A, a failed job has no written first step. With B, there are more files, and they go out of date as fast as production changes. With C, the person has to work out the first step while the product is down. The evidence that runbooks help is weak in every case. Proposed: A.
 
 ## What a person decided
 
@@ -47,3 +45,12 @@ An error that the code expects, such as a wrong entry in a form, does not count.
 - **A flood:** at most five new issues a day, which is a guess. What goes beyond that is collected in one issue, and starts no agent.
 
 Not chosen: opening the old issue again, because one issue would then lead to several pull requests, and a new issue also after "not planned". Decided by @vasapolrittideah on 2026-12-30.
+
+**What happens when a problem is urgent, and how does the person hear of it?** A problem is urgent if users cannot do the main task of the product, if data is being lost, or if data was exposed. The script sees only the first of these, when the check from outside fails. A person judges the other two.
+
+- **The message goes straight to the person's phone or email,** only for an urgent problem, and before the issue is opened. It does not depend on GitHub's notifications.
+- **The same way tells the person that the script itself has stopped.** Something outside the script has to notice that.
+- **The person stops the harm first,** such as with a [rollback](../../../conventions/rollbacks.md). Nobody waits for an issue, and an agent changes nothing in production by itself.
+- Every other problem is only an issue.
+
+Not chosen: only GitHub's notifications, because an issue that a script opens with the account of the person may tell nobody, and a message for every new issue. Decided by @vasapolrittideah on 2026-12-30.
