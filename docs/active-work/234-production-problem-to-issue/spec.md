@@ -8,16 +8,13 @@ This file is not finished. The requirements, the design and the risks follow onc
 
 One topic at a time, in this order:
 
-1. **How are a second issue for the same problem and a flood of issues avoided, and what happens when a solved problem comes back?** In every option, the script recognises a problem by a key, and an open issue with the same key means that no other is opened. The options for a problem whose issue is closed:
-   - **A. A new issue that links to the old one,** if the problem happens in a version that has the fix. If a person closed the old one as not planned, nothing is opened. This is what [handoffs.md](../../../conventions/handoffs.md#going-back-to-an-earlier-stage) and the [security scans](../../../conventions/security-scans.md#what-to-do-with-the-findings) already do.
-   - **B. The old issue is opened again,** as Sentry, GlitchTip and Rollbar do with their own entries. This goes against the rule that an issue is not reopened after the merge.
-   - **C. A new issue in every case,** also after "not planned".
+1. **What happens when a problem is urgent, and how does the person hear of it?** In every option, a problem is urgent if users cannot do the main task of the product, if data is being lost, or if data was exposed. The script can see only the first of these, when the check from outside fails. An agent changes nothing in production. The person stops the harm first, such as with a [rollback](../../../conventions/rollbacks.md), and nobody waits for an issue. The options for the message:
+   - **A. A message straight to the person's phone or email, only for urgent problems.** It comes from the tool that watches and not from GitHub, and is sent before the issue is opened. The same way tells the person that the script itself has stopped. Everything else is only an issue.
+   - **B. Only GitHub's notifications.** Nothing has to be set up, but an issue that a script opens with the account of the person may tell nobody.
+   - **C. A message for every new issue.** Nothing is missed, but a person who is told too often stops looking.
 
-   Against a flood: at most five new issues a day, which is a guess. What goes beyond that is collected in one issue, and starts no agent.
-
-   If the choice is wrong: with A, a problem that a person dismissed can grow without a sign. With B, one issue leads to several pull requests. With C, the person dismisses the same thing again and again. Proposed: A.
-2. **What happens when a problem is urgent, and how does the person hear of it?**
-3. **Does each alert need a runbook?**
+   If the choice is wrong: with B, the product can be down for hours without anyone knowing. With C, the urgent message is lost among the others. With A, one more tool has to be set up and tested. Proposed: A.
+2. **Does each alert need a runbook?**
 
 ## What a person decided
 
@@ -40,3 +37,13 @@ Not chosen: whole errors and logs after masking, because masking misses data abo
 | A report from a user | Each time that it is a real problem | A person, or an agent that the person asks |
 
 An error that the code expects, such as a wrong entry in a form, does not count. Neither does a slow answer, because a product with few users has no stable normal value. Not chosen: starting an agent for a failed check or job too, and starting one for reports from users, because their text comes from outsiders. Decided by @vasapolrittideah on 2026-12-30.
+
+**What happens when a problem is already known, or comes back?**
+
+- The script recognises a problem by a key: the kind of error and its place in the project's own code, or the name of the check or the job.
+- **An issue with this key is open:** no other is opened.
+- **The issue is closed as completed:** a new issue that links to the old one, if the problem happens in a version that has the fix.
+- **A person closed the issue as not planned:** no new issue.
+- **A flood:** at most five new issues a day, which is a guess. What goes beyond that is collected in one issue, and starts no agent.
+
+Not chosen: opening the old issue again, because one issue would then lead to several pull requests, and a new issue also after "not planned". Decided by @vasapolrittideah on 2026-12-30.
