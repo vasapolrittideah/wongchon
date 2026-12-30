@@ -100,4 +100,4 @@ Read on 2026-12-30 by two research subagents. We then compared every statement a
 
 - The rules for version numbers in [conventions/version-numbers.md](../../../conventions/version-numbers.md)
 - [ADR-0006](../../decisions/0006-use-semantic-versioning-and-v-tags.md)
-- The note for Step 4.4 on release tools and the one for Step 6.2 on version numbers in [ROADMAP.md](../../../ROADMAP.md)
+- The note for Step 6.2 on version numbers in [ROADMAP.md](../../../ROADMAP.md)

@@ -86,6 +86,7 @@ On 2026-12-30, we ran release-please 17.13.1 from the command line on a new priv
 | Only a commit without a type, such as `Merge commit from fork` | No pull request, not even with `--release-as` and every type listed |
 | A fix to an older version, with `--target-branch` | It worked, but GitHub then showed the older version as the latest. `gh release edit --latest=false` on it did not change that, and `--latest` on the newer one did. With `make-latest: false` in the settings on the release branch, the newer one stayed the latest |
 | A release made by hand between two runs | The tool went on from it once `.release-please-manifest.json` had the new number. Before that, it listed older commits again |
+| A release that was merged but got no tag, and then the same number released by hand, with the label `autorelease: pending` taken off | The next run proposed the next number, and listed only the change after that release |
 
 - The labels, a comment on the pull request and the branch `release-please--branches--main` came from the tool. It made no tag and no release before `github-release`.
 - The command line has no variable for the token. `--token` also takes the path of a file, which keeps the token out of the list of processes. It also read the token from `<(gh auth token)` in Bash, which needs no file.
@@ -115,4 +116,7 @@ Read on 2026-12-30 by two research subagents. We then compared these with the te
 
 ## Used by
 
-- The note for Step 4.4 on release tools in [ROADMAP.md](../../../ROADMAP.md)
+- The rules for the release tool in [conventions/releases.md](../../../conventions/releases.md)
+- Why the agent closes the milestone in [conventions/milestones.md](../../../conventions/milestones.md)
+- The labels of the tool in [conventions/labels.md](../../../conventions/labels.md)
+- [ADR-0008](../../decisions/0008-use-release-please-from-the-command-line.md)

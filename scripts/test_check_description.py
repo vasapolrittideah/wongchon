@@ -363,7 +363,9 @@ class ScriptTest(unittest.TestCase):
                 self.assert_result(result, 1, "Add the section")
 
     def test_release_tool(self):
-        body = "## [0.3.0](https://example.com) (2026-12-30)\n\n### Features\n\n* show pages by name"
+        body = (
+            "## [0.3.0](https://example.com) (2026-12-30)\n\n### Features\n\n* show pages by name"
+        )
         for branch in ("main", "release/v1.4.3"):
             with self.subTest(branch=branch):
                 result = self.run_event(body, branch=f"release-please--branches--{branch}")

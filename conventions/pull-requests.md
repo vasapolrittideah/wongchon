@@ -8,7 +8,7 @@ The title becomes the commit on `main`, so it follows the [subject format](commi
 
 An agent does not [wait for a yes](../AGENTS.md#when-to-ask) to the title. After opening a pull request, it tells the human the exact title in chat, not a translation or a summary.
 
-Do not add a label. The commit type in the title already shows what sort of work it is.
+Do not add a label. Only the release tool adds [labels of its own](labels.md). The commit type in the title already shows what sort of work it is.
 
 ## Description
 
@@ -22,7 +22,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 | Verification | Always | What you checked that CI cannot show, and what you could not check |
 
 - An effect that is certain, such as everyone having to sign in again, belongs in Summary. Risks is for what might happen.
-- **For a [breaking change](version-numbers.md#breaking-changes),** the last sentence of Summary says what users have to do, or what they can use instead of what no longer works. The [release notes](releases.md#release-notes) take it from there.
+- **For a [breaking change](version-numbers.md#breaking-changes),** the last sentence of Summary says what users have to do, or what they can use instead of what no longer works. In a project with releases, the [notes block](#the-notes-block) says it too.
 - Do not add other sections. Open an issue for other work you found, comment on the line for a note about one place in the code, and leave out the rest.
 - If a choice meets the [test for a decision record](../AGENTS.md#documents), write the record in the same pull request and only link to it here.
 - Before the merge, update the description to match the final code.
@@ -52,6 +52,25 @@ Write each result as a bullet at the left edge, because CI reads only those. Wri
 A command that prints a message such as `No tests yet` has checked nothing, so never count it as `PASSED`. Write `NOT TESTED` if it should have checked something in this change, such as new code in a project that has no tests yet. Otherwise leave it out.
 
 If an automated test took the place of [using the product](evidence.md#using-the-product), name that test in a `PASSED` line once you have seen it pass, although CI runs it too.
+
+### The notes block
+
+In a project that [releases versions](releases.md), the notes for users are written from the subjects of the commits on `main`. When the title does not tell users enough, the description also holds a block that the [release tool](releases.md#the-release-tool) reads in place of the subject:
+
+```text
+BEGIN_COMMIT_OVERRIDE
+feat!: rename the option `--json`
+
+BREAKING CHANGE: The option `--json` is now `--format json`. Change it in your scripts.
+END_COMMIT_OVERRIDE
+```
+
+- **Every [breaking change](version-numbers.md#breaking-changes) needs one,** with what users have to do after `BREAKING CHANGE:`, all on one line. Write it when you write the description.
+- **Otherwise, write one only if the line in the notes would be wrong or unclear for users,** such as when the type does not fit. The agent that prepares the release [looks at every change again](releases.md#preparing), and can add or correct a block after the merge.
+- **Write the first line like a [commit subject](commits.md#subject).** Its type decides whether the change is in the notes and how the number rises. For two changes, write two such lines with an empty line between them.
+- **Put it after Verification** and above the closing line. Write both the first and the last line exactly as here. Without the last one, the tool leaves the change out and says nothing.
+- **Do not put it in a comment that GitHub hides.** The tool would read it, but no reviewer would see it.
+- **Never write one for a vulnerability** that is not public. Everyone can read a description in a public repository.
 
 ### Link to `spec.md`
 
