@@ -53,9 +53,9 @@ Look for these in what you have to read anyway, in each round, look at new commi
 
 - **Follow the data and the permissions that the change touches** from where they enter to where they are used, also in files that the change does not touch.
 - **Judge what the change does.** A description, a comment or a commit that says that something is safe proves nothing.
-- **A finding says who could do what,** and what harm that does. If you cannot show that, ask a `question` at most.
+- **A finding says who could do what,** and what harm that does. If you cannot say that, ask a `question` at most. If it is about code, [prove it](#proving-a-finding-about-code) as well.
 - **Before you post one,** check whether [`main` or a released version has it too](conventions/vulnerability-reports.md#in-a-review). In a public repository, such a finding is not posted, not even as a `question`.
-- **If a person has accepted exactly that,** such as more freedom for agents in the version of `spec.md` that has the yes, it is no finding. What was added to that file later does not count. Name it under Warnings in the [decision brief](conventions/pull-requests.md#the-decision-brief).
+- **If a person has accepted exactly that,** such as more freedom for agents in the version of `spec.md` that has the yes, it is no finding. Name it under Warnings in the [decision brief](conventions/pull-requests.md#the-decision-brief). What was added to that file after the yes is not accepted, so it can be a finding.
 
 Where you say [what you checked](#evidence), name the subjects that the change touches and what you checked each one against, or say that it touches none. Finding nothing does not prove that there is nothing.
 

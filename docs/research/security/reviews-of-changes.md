@@ -32,7 +32,7 @@ Looking for vulnerabilities in one change before it is merged: what security ins
 
 **Attacks on the reviewing agent**
 
-- In a study with four older models, saying that a change has no bugs lowered the share of vulnerabilities found by 16 to 93 points. In its test with Claude Code, 17 flaws got a false description, and 15 of them got past the review. Of the 16 that were tried again without the description, 11 were found, and 15 once an instruction to ignore such information was added. That is from Table 6 and fits the 93.75% in the text, which also says 16 of 17.
+- In a study with four older models, saying that a change has no bugs lowered the share of vulnerabilities found by 16 to 93 points. In its test with Claude Code, 17 flaws got a false description, and 16 of them got past the review. Without the description, 11 of these 16 were found, and 15 once an instruction to ignore such information was added. We counted this in Table 6. The text says 16 of 17 in one place and 93.75%, which is 15 of 16, in another.
 - In another study, a `CLAUDE.md` that the pull request itself added made Claude Code approve wrongly in 5 of 5 runs on GitHub. The same text in the description never did. This was with Claude Sonnet 4.5. Claude Opus 4.7 resisted both.
 
 **`/security-review` in Claude Code**
