@@ -2,6 +2,8 @@
 
 Issue: [#216](https://github.com/vasapolrittideah/wongchon/issues/216). Plan: [plan.md](plan.md).
 
+`spec.md` and `plan.md` approved by @vasapolrittideah on 2026-12-30.
+
 ## What the agent filled in
 
 - **Remove `concurrency` from the workflow [`pull-request-checks.yml`](../../../.github/workflows/pull-request-checks.yml),** so that no run cancels another. These options were not chosen:
