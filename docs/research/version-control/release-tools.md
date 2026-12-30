@@ -81,6 +81,7 @@ On 2026-12-30, we ran release-please 17.13.1 from the command line on a new priv
 | The same block, added or changed after the merge | It could change the type, such as from `feat` to `chore`, which hid the change and lowered the number. It could also hold two entries |
 | A `chore` with a block that calls it `fix` | It proposed the next third number, with the text of the block |
 | A whole version without a correction by hand | The release on GitHub had the same text as `CHANGELOG.md`. A second run before the merge changed nothing. An entry from a block linked to the commit, and not to the pull request |
+| A commit by hand on the branch of the tool, with notes of an older version | It stayed when the tool ran again without a new change for users, and was gone after a run with one |
 | `release-pr` after the merge but before the release | It stopped. With `--dry-run` it did not stop, and showed a number that was too high |
 | Only a `chore` since the last version | No pull request, not even with `--release-as`. With every type listed in `changelog-sections`, it proposed the next third number |
 | Only a commit without a type, such as `Merge commit from fork` | No pull request, not even with `--release-as` and every type listed |

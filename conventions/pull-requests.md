@@ -68,7 +68,7 @@ END_COMMIT_OVERRIDE
 - **Every [breaking change](version-numbers.md#breaking-changes) needs one,** with what users have to do after `BREAKING CHANGE:`, all on one line. Write it when you write the description.
 - **Otherwise, write one only if the line in the notes would be wrong or unclear for users,** such as when the type does not fit. The agent that prepares the release [looks at every change again](releases.md#preparing), and can add or correct a block after the merge.
 - **Write the first line like a [commit subject](commits.md#subject).** Its type decides whether the change is in the notes and how the number rises. For two changes, write two such lines with an empty line between them.
-- **Put it after Verification** and above the closing line. Write both the first and the last line exactly as here. Without the last one, the tool leaves the change out and says nothing.
+- **Put it after Verification** and above the closing line, or at the end of a description in another format, such as one by Renovate. Write both the first and the last line exactly as here. Without the last one, the tool leaves the change out and says nothing.
 - **Do not put it in a comment that GitHub hides.** The tool would read it, but no reviewer would see it.
 - **Never write one for a vulnerability** that is not public. Everyone can read a description in a public repository.
 
