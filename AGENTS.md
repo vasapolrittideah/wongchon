@@ -20,6 +20,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before committing, or proposing a commit subject or pull request title: [conventions/commits.md](conventions/commits.md).
 - Before adding, changing or deleting a test, and when a test fails: [conventions/tests.md](conventions/tests.md).
 - Before adding or changing a check, its settings, a limit, a recorded value or an exception, before silencing a finding, and when you cannot make a check pass: [conventions/quality-bar.md](conventions/quality-bar.md).
+- Before you start on work whose goal is a number, such as a faster page or a smaller build: [conventions/measured-goals.md](conventions/measured-goals.md).
 - When a change is finished and you check that it works, and before you build or change a screen: [conventions/evidence.md](conventions/evidence.md).
 - Before opening or updating a pull request, or answering a review: [conventions/pull-requests.md](conventions/pull-requests.md).
 - Before reviewing, running a review command such as `/code-review`, or posting a comment on a pull request: [REVIEW.md](REVIEW.md) and the [review rules](conventions/pull-requests.md#review).

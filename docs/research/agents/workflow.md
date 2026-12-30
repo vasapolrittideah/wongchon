@@ -1,6 +1,6 @@
 # Agent workflow
 
-How others take an agent through one task, and what is known about sessions and improvement loops. See the [glossary](../../../GLOSSARY.md) for what "agent workflow" means here. Notes for the next session, failed attempts and lasting lessons are in [agents/progress-notes-and-lasting-lessons.md](progress-notes-and-lasting-lessons.md). When to use several agents or an advisor is in [agents/subagents-and-advice.md](subagents-and-advice.md). Memory that an agent keeps between sessions is in [agents/memory.md](memory.md). What counts as evidence that a change works, and Claude Code's `/verify`, are in [agents/evidence-that-a-change-works.md](evidence-that-a-change-works.md).
+How others take an agent through one task, and what is known about checking, stopping and sessions. See the [glossary](../../../GLOSSARY.md) for what "agent workflow" means here. Notes for the next session, failed attempts and lasting lessons are in [agents/progress-notes-and-lasting-lessons.md](progress-notes-and-lasting-lessons.md). When to use several agents or an advisor is in [agents/subagents-and-advice.md](subagents-and-advice.md). Memory that an agent keeps between sessions is in [agents/memory.md](memory.md). What counts as evidence that a change works, and Claude Code's `/verify`, are in [agents/evidence-that-a-change-works.md](evidence-that-a-change-works.md). Work with a number as its goal is in [agents/work-towards-a-measured-number.md](work-towards-a-measured-number.md).
 
 ## What the sources say
 
@@ -31,11 +31,6 @@ How others take an agent through one task, and what is known about sessions and 
 - A new session does not see the earlier conversation. Claude Code loads `CLAUDE.md` and its own saved memory again when a session starts and after `/clear`.
 - Two other sources size a task by what fits in one session or context window. See [work-tracking/issue-content.md](../work-tracking/issue-content.md).
 
-**Improvement loops with a number as the goal**
-
-- pstack's Hillclimb playbook uses one metric and a fixed way of measuring it. It makes one change at a time, keeps or reverts it, and stops on a set condition after a minimum number of attempts. Every attempt is logged, and the log is read before the next one.
-- agent-skills reverts a performance change that makes no difference.
-
 ## Limits of the evidence
 
 - The first ideas came from the notes of [@vasapolrittideah](https://github.com/vasapolrittideah) on a talk. We did not find the original, so nothing here relies on it.
@@ -52,12 +47,12 @@ Read on 2026-12-25 and 2026-12-26 by research subagents. Another subagent checke
 
 - Anthropic: [building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) and [context engineering for agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - Claude Code: [best practices](https://code.claude.com/docs/en/best-practices), [`/goal`](https://code.claude.com/docs/en/goal), [memory](https://code.claude.com/docs/en/memory), [context window](https://code.claude.com/docs/en/context-window), [costs](https://code.claude.com/docs/en/costs) and [prompt caching](https://code.claude.com/docs/en/prompt-caching)
-- agent-skills: [the build command](https://github.com/addyosmani/agent-skills/blob/main/.claude/commands/build.md) and [performance optimization](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/SKILL.md)
-- pstack: [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md) and [Hillclimb](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md)
+- agent-skills: [the build command](https://github.com/addyosmani/agent-skills/blob/main/.claude/commands/build.md)
+- pstack: [feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md)
 - Research on checking: [ways to make an agent check its work](https://arxiv.org/html/2610.34577), [MergeReady-Bench](https://arxiv.org/html/2612.02506) and [FeatureArc](https://arxiv.org/html/2610.37434)
 
 ## Used by
 
 - The rule for [one issue in each session](../../../conventions/issues.md#one-issue-in-each-session)
 - [A failure that was there before](../../../conventions/agent-workflow.md#a-failure-that-was-there-before) in `conventions/agent-workflow.md`
-- Step 3.3 and a note for step 4.3 in [ROADMAP.md](../../../ROADMAP.md)
+- Step 3.3 in [ROADMAP.md](../../../ROADMAP.md)

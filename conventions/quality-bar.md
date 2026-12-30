@@ -19,6 +19,7 @@ These do not belong in it:
 - **How a feature behaves.** That is [a test](tests.md#tests-for-the-criteria).
 - **What a person has to judge,** such as whether a text is friendly.
 - **What no command checks.** It can join the bar once a command does.
+- **A value that one piece of work tries to reach.** That is [its goal](measured-goals.md). It can join the bar once it is reached and a person agrees.
 - **How the work is done,** such as the format of a commit subject. That is a rule in `AGENTS.md` or `conventions/`, also if a check enforces it.
 
 **Wongchon sets no number.** Each number comes from the project, which writes down its source: a `spec.md` that a person accepted, a published standard, or a measurement. If a number has no source, call it a guess.

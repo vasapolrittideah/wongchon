@@ -9,6 +9,7 @@ These criteria apply to every review of a pull request, by a human or an agent. 
 - Is it correct and safe? [Security](#security) says when to look for vulnerabilities, and for which.
 - Do the [tests](#tests) fit the criteria, and was none weakened without saying so?
 - Was no [check](#checks) weakened without saying so?
+- If the goal is a number, was the gain [measured as the rules ask](conventions/measured-goals.md#the-finished-work), and in the way that the issue names?
 - Does it follow the rules in `AGENTS.md`, `CONTRIBUTING.md` and `conventions/`?
 - Do the [type](conventions/commits.md#type) and [scope](conventions/commits.md#scope) of the title fit the change? CI checks only that they are allowed, not that they fit or that a scope is missing.
 - Does the description match the final code, including the results under Verification?
@@ -19,7 +20,7 @@ Do not judge by taste. Do not comment on what CI or a formatter already checks.
 
 This applies when the change adds or changes behaviour of a product, or touches a test. The rules are in [conventions/tests.md](conventions/tests.md). The author gives no list of criteria and tests, so find the test for each criterion yourself, and check by reading that:
 
-1. Every criterion about the behaviour of a feature has a test, or a line under Verification that names one of the [three reasons](conventions/tests.md#when-no-automated-test-can-check-it) for having none, or the yes of a person.
+1. Every criterion about the behaviour of a feature has a test, or a line under Verification that names one of the [three reasons](conventions/tests.md#when-no-automated-test-can-check-it) for having none, or the yes of a person. In work with a number as its goal, the [last measurement](conventions/measured-goals.md#the-finished-work) takes the place of a test for the numbers.
 2. The expected result fits the words of the criterion, and not only what the code does.
 3. The test would fail if that behaviour broke. An `issue (blocking)` that says it would not [needs a run](#proving-a-finding-about-code).
 4. Every existing test that was weakened or corrected, or that was changed or deleted because the wanted behaviour changed, is [named under Tradeoffs](conventions/tests.md#what-the-pull-request-says) with a reason that the rules accept. A weakened test needs the yes of a person. So does code that only fits a test.

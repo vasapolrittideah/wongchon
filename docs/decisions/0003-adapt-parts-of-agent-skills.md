@@ -21,9 +21,9 @@ The option in bold was chosen.
 
 Wongchon does not depend on agent-skills. It writes its own skills for what it decides itself, and reuses ideas and passages from agent-skills where they fit.
 
-- **Not unchanged,** because 12 of the 26 skills conflict with our rules. According to the documentation, Wongchon could block them with a hook, and probably hide them with a [mod](../research/agents/claude-code-plugin-dependencies-and-updates.md#what-the-sources-say). We tested neither. Wongchon would then have to maintain code that filters the skills of another plugin, and check with each new version which skills to filter. By default, such a mod does not work for everyone, such as people who sign in with a Team or Enterprise plan.
+- **Not unchanged,** because 13 of the 26 skills conflict with our rules. When this was decided, it was 12. According to the documentation, Wongchon could block them with a hook, and probably hide them with a [mod](../research/agents/claude-code-plugin-dependencies-and-updates.md#what-the-sources-say). We tested neither. Wongchon would then have to maintain code that filters the skills of another plugin, and check with each new version which skills to filter. By default, such a mod does not work for everyone, such as people who sign in with a Team or Enterprise plan.
 - **Not unchanged, also because of the context.** The names and descriptions of its skills and agents take about 3,000 tokens, which is an estimate. The list of skills may use only 1% of the context window. In a window of 200,000 tokens, Claude Code would drop some descriptions instead, and Wongchon's own skills share that limit.
-- **Not our own copy,** because each new version would have to be merged by hand. All 5 skills on Wongchon's own topics would have to be cut or rewritten, and 10 others are about topics that our [scope](../principles.md#scope) leaves to others.
+- **Not our own copy,** because each new version would have to be merged by hand. All 5 skills on Wongchon's own topics would have to be cut or rewritten, and 9 others are about topics that our [scope](../principles.md#scope) leaves to others.
 - **Not everything ourselves,** because the content has worked well for @vasapolrittideah, and its [MIT licence](../research/documents/licences.md) allows reuse. Text that we adapt has to keep the copyright notice and the text of the licence. [ADR-0004](0004-use-mit-0-as-the-licence.md) says where they go.
 
 ### How the skills compare with our rules
@@ -33,8 +33,8 @@ This is about version 0.6.21, read on 2026-12-28. What each skill covers is in t
 | Relation to our [scope](../principles.md#scope) | Skills with a conflict | Skills without one |
 |---|---|---|
 | Wongchon decides this itself | `git-workflow-and-versioning`, `interview-me`, `planning-and-task-breakdown`, `spec-driven-development`, `using-agent-skills` | None |
-| Mixed | `ci-cd-and-automation`, `code-review-and-quality`, `debugging-and-error-recovery`, `doubt-driven-development`, `security-and-hardening`, `shipping-and-launch` | `constraint-driven-development`, `context-engineering`, `documentation-and-adrs`, `incremental-implementation`, `test-driven-development` |
-| Knowledge that Wongchon leaves to others | `idea-refine` | `accessibility-engineering`, `api-and-interface-design`, `browser-testing-with-devtools`, `code-simplification`, `deprecation-and-migration`, `frontend-ui-engineering`, `observability-and-instrumentation`, `performance-optimization`, `source-driven-development` |
+| Mixed | `ci-cd-and-automation`, `code-review-and-quality`, `debugging-and-error-recovery`, `doubt-driven-development`, `performance-optimization`, `security-and-hardening`, `shipping-and-launch` | `constraint-driven-development`, `context-engineering`, `documentation-and-adrs`, `incremental-implementation`, `test-driven-development` |
+| Knowledge that Wongchon leaves to others | `idea-refine` | `accessibility-engineering`, `api-and-interface-design`, `browser-testing-with-devtools`, `code-simplification`, `deprecation-and-migration`, `frontend-ui-engineering`, `observability-and-instrumentation`, `source-driven-development` |
 
 These are the conflicts that we found, with the most harmful first. The order is our own judgement.
 
@@ -55,6 +55,7 @@ These are the conflicts that we found, with the most harmful first. The order is
 | `git-workflow-and-versioning` uses other branch names and puts worktrees next to the repository. `code-review-and-quality` allows a branch that starts from another one | [Our names](../../conventions/branches.md#names) and [our place for worktrees](../../conventions/branches.md#starting), and every branch starts from `main` |
 | `git-workflow-and-versioning` allows a release branch to stabilise a release | A release branch is [only for a fix to an older version](../../CONTRIBUTING.md#releases-and-fixes-to-old-versions) |
 | `code-review-and-quality` has labels such as `Nit:`, and lets the reviewer change code for an experiment | [Our labels](../../REVIEW.md#comments), and a reviewer changes code only [in a copy outside the repository](../../REVIEW.md#proving-a-finding-about-code) |
+| `performance-optimization` writes every attempt in the pull request or in `PERF.md`, also those that were undone | A change that was taken out is in the pull request [only in some cases](../../conventions/agent-workflow.md#failed-attempts) |
 | `using-agent-skills` says that skills are "workflows, not suggestions" | [Free in the way of working](../principles.md#2-strict-about-results-free-in-the-way-of-working) |
 
 `git-workflow-and-versioning` also argues against squashing. That is not a conflict in practice, because clean commits that are [squashed at the merge](../../conventions/merging.md) satisfy both.
@@ -89,6 +90,17 @@ Wongchon does not take this skill, but reuses its ideas. The skill settles where
 | Skill | Idea | Choice | What Wongchon does, and why |
 |---|---|---|---|
 | `code-review-and-quality` | Check a finding against the callers, guards and tests before reporting it | Change | It applies to findings that say that code does something wrong. A test that passes does not rule a finding out by itself, and a `(blocking)` finding also needs a run |
+
+### Ideas for work with a number as its goal
+
+@vasapolrittideah decided on these on 2026-12-30, in [issue #193](https://github.com/vasapolrittideah/wongchon/issues/193). [conventions/measured-goals.md](../../conventions/measured-goals.md) holds the rules.
+
+| Skill | Idea | Choice | What Wongchon does, and why |
+|---|---|---|---|
+| `performance-optimization` | Measure again in the same way as at the start | Take | The way of measuring stands in the issue before the first change |
+| `performance-optimization` | Keep a change only if it is better by more than the noise | Change | The skill names no limit. Wongchon has [one rule](../../conventions/measured-goals.md#what-counts-as-a-real-gain) that two agents apply in the same way |
+| `performance-optimization` | Change one thing at a time, then keep or revert it | Change | Only the result is fixed: no change without a real gain stays. When it is undone is [up to the agent](../principles.md#2-strict-about-results-free-in-the-way-of-working) |
+| `performance-optimization` | Log every attempt in the pull request or in `PERF.md` | Leave out | The rules on [failed attempts](../../conventions/agent-workflow.md#failed-attempts) already keep what later work would repeat. A file would go out of date, and studies [do not agree](../research/agents/work-towards-a-measured-number.md) on whether a full history helps |
 
 ### Adopters who also install agent-skills
 
