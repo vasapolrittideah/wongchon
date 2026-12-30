@@ -1,5 +1,7 @@
 # Places in sources for the results in `docs/research/`
 
+`spec.md` and `plan.md` approved by @vasapolrittideah on 2026-12-30, in the version of commit a77feba262f763415768478b03f32af38b856ffa.
+
 The problem, the acceptance criteria and what is out of scope are in [issue #207](https://github.com/vasapolrittideah/wongchon/issues/207).
 
 ## What a person decided
