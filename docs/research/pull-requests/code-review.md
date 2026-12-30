@@ -221,7 +221,7 @@ We also counted how much text an agent would read in the Markdown files that a c
 
 The counts include the changed lines themselves, but not the results of a search.
 
-The author agent of [pull request #213](https://github.com/vasapolrittideah/wongchon/pull/213), which added this check, also used it on that pull request before the first review. It corrected one place, but [missed two](https://github.com/vasapolrittideah/wongchon/pull/213#discussion_r5094599452) in the same paragraph, which the first review found.
+The author agent of [pull request #213](https://github.com/vasapolrittideah/wongchon/pull/213), which added this check, also used it on that pull request before the first review. Two places in one paragraph of `conventions/pull-requests.md` were unclear. The author agent noticed one of them, but its correction, from "Both checks" to "These two checks", was still unclear. It missed the other, "the search". The first review [found both](https://github.com/vasapolrittideah/wongchon/pull/213#discussion_r5094599452).
 
 ## Limits of the evidence
 
