@@ -96,7 +96,7 @@ Wongchon covers Git and GitHub in full. In the other parts of the [six stages](.
 | Work that needs design has a `spec.md` that a person accepts | Which architecture is best |
 | Every criterion about the behaviour of a feature has a [test](../conventions/tests.md) | The test framework, or how to design a test |
 | What a [quality bar](../conventions/quality-bar.md) contains, and who allows an exception to it | The numbers in it |
-| A person allows every release, and the command that rolls it back has worked once before the first one | Where the product is deployed |
+| A person allows every release. The command that rolls a release back has worked once before the first one, unless the product [cannot be rolled back at all](../conventions/rollbacks.md#the-section-in-commandsmd) | Where the product is deployed |
 | Where Wongchon's own files go | The [tech stack](../conventions/tech-stack.md) and the [structure of the code](../conventions/code-structure.md). The agent recommends them and a person chooses |
 
 A rule may also reach inside another stage if it meets one of the [three tests in principle 2](#2-strict-about-results-free-in-the-way-of-working), such as running unattended agents in a sandbox. The choices in [ADR-0001](decisions/0001-adapt-the-two-ai-native-sdlc-articles.md) stay.
