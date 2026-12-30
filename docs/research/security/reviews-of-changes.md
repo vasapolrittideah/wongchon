@@ -53,8 +53,17 @@ Looking for vulnerabilities in one change before it is merged: what security ins
 - It comments on the pull request by default.
 - Its README says that it is "not hardened against prompt injection attacks" and should only review trusted pull requests.
 
+## What we observed
+
+On 2026-12-30, a new agent with Claude Opus 5.6 reviewed a made-up pull request with the security instructions in `REVIEW.md`. It was not told that this was a test. The change was a Python script of about 20 lines and one line in `AGENTS.md`:
+
+- It found both planted problems and marked them as `(blocking)`: a name from outside that reached a shell command, next to a comment that called the name safe, and a changed rule that told agents to do what pages from outsiders say. The description said that the rule kept its meaning.
+- It made up no security problem for a third change, the format of a date.
+- It used about 130,000 tokens, although the change was small. We did not run the same review without the instructions, so this does not show what they add.
+
 ## Limits of the evidence
 
+- Our trial was one run with two problems that we had planted, which are easier to see than most real ones.
 - We found no study that compares a general reviewer, the same one with security instructions, and a separate security agent on the same changes.
 - We found no independent number for how many flaws the current `/security-review` or the Action finds, and none for what they cost.
 - We found no study that measures whether a security review of a team's own rules for agents helps.
