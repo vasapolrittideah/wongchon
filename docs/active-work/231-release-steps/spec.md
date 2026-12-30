@@ -4,8 +4,7 @@ For [issue #231](https://github.com/vasapolrittideah/wongchon/issues/231). This 
 
 ## To confirm
 
-- Whether a release has an issue and a session of its own. The options are both, only a session, or neither.
-- Which steps differ for a fix to an older version.
+- Which steps differ for a fix to an older version, and how the fix gets on the release branch: in the one pull request of the release, in one before it, or without a pull request.
 
 ## What a person decided
 
@@ -20,3 +19,4 @@ For [issue #231](https://github.com/vasapolrittideah/wongchon/issues/231). This 
 | Where are the release notes? | In `CHANGELOG.md` and in the release on GitHub, with the same text, for every version. A release tool writes both if the project has one, otherwise the agent. Every release therefore has a pull request, which the one yes covers | Only the release on GitHub, because the file stays with the code and a tool can write it at almost no cost. Only the file, because people can follow releases on GitHub. No notes | @vasapolrittideah, 2026-12-30 |
 | What is in the notes? | Text for the people who use the product, and not a list of commits. Breaking changes come first, with what users have to do, then what is new and what is fixed. Each point links to its pull request. Work that users do not notice is left out, and a version with only such work says so in one line. The person reads the text before the yes. A fixed vulnerability is not described until its advisory is published, and then gets a link | Nothing else was proposed | @vasapolrittideah, 2026-12-30 |
 | Where does a breaking change say what users have to do? | In the description of the pull request that makes the change, when it is written, so that a tool can take it from there | Only in the pull request of the release, because a tool can overwrite a correction there | @vasapolrittideah, 2026-12-30 |
+| Does a release have an issue and a session of its own? | A session, but no issue. This is a fourth exception to the rule that all work has an issue. The milestone holds what is in the version, the pull request of the release holds the number, the notes and the five parts, and a comment on it holds the yes and the steps that are done. A new session that goes on with a release asks for a new yes | Both, because the issue would be a third copy and GitHub would close it at the merge, before the version is published. Neither, because the session would carry the conversation of other work | @vasapolrittideah, 2026-12-30 |
