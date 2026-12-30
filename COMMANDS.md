@@ -132,7 +132,7 @@ This is about the scripts of this repository. The language of the Claude Code pl
 
 ## In GitHub Actions
 
-The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, checks the [description](#the-description-of-a-pull-request), and checks the title and looks for secrets with the same scripts as the Git hook. The scan for secrets reads every commit of the pull request, not only the result. The workflow runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/repository-settings.md#the-ruleset-on-main) stops a merge until this check passes.
+The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, checks the [description](#the-description-of-a-pull-request), looks for a [`plan.md`](#a-planmd-in-a-pull-request), and checks the title and looks for secrets with the same scripts as the Git hook. The scan for secrets reads every commit of the pull request, not only the result. The workflow runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/repository-settings.md#the-ruleset-on-main) stops a merge until this check passes.
 
 Several runs for the same commit do not cancel each other. Each one runs to its end, and the newest one decides. If a person cancels the newest run by hand, the pull request stays blocked until that run is started again with `gh run rerun <run-id>`. `gh pr checks` may show only an older run that passed. This prints the newest run for a commit:
 
@@ -161,6 +161,16 @@ It usually counts too few sentences rather than too many. For example, it misses
 It skips a pull request that `renovate[bot]` opened, also after someone else pushed to that branch. It checks every other bot, until a person adds one to the script.
 
 **Why:** the length of Summary was the part of the format that descriptions broke most often. Of 15 pull requests whose summary was too long in some version, 7 were merged that way. The number in the branch shows whether an issue is needed, so nobody has to write that down. A false alarm blocks a merge, which is why the count of sentences usually errs in the other direction. The script reads the file with the event, because a long description may not fit in an environment variable. See [pull-requests/descriptions.md](docs/research/pull-requests/descriptions.md#what-we-observed) and [tooling/github-actions-and-required-checks.md](docs/research/tooling/github-actions-and-required-checks.md).
+
+### A `plan.md` in a pull request
+
+[scripts/check_plan.py](scripts/check_plan.py) fails if the merge would bring a `plan.md` in `docs/active-work/` to `main`, at any depth and in capital or small letters. The file belongs [only on the work branch](conventions/work-documents.md#where-they-live). The message names the file and says what to do.
+
+- **A draft fails too** as long as it holds the file. The other steps still run and report.
+- **It is not part of `mise run check`,** because the [hook before a push](#git-hooks) runs that command, and a work branch with a `plan.md` has to be pushed.
+- **It does not find** a plan with another name or in another folder, a `spec.md` of medium work, or a folder that should have been deleted. The author [looks for the last two](conventions/pull-requests.md#before-asking-for-review).
+
+**Why:** the rule has no exception, so a script can check it. No `plan.md` had reached `main` by 2026-12-30, so this is a cheap guard and not the repair of a mistake that keeps coming back. A check that skipped drafts would leave a gap, because marking a draft as ready does not start the workflow. That is our reading of GitHub's documentation, and we have not tested it. See [pull-requests/size-and-drafts.md](docs/research/pull-requests/size-and-drafts.md).
 
 ## The version of mise
 

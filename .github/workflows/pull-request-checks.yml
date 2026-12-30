@@ -37,3 +37,8 @@ jobs:
       - name: Check the description of the pull request
         if: ${{ !cancelled() }}
         run: mise exec -- python scripts/check_description.py event
+      # Not in `mise run check`, because the hook before a push runs that. Not skipped for a draft,
+      # because marking it as ready starts no new run
+      - name: Look for a plan.md that the merge would bring to main
+        if: ${{ !cancelled() }}
+        run: mise exec -- python scripts/check_plan.py

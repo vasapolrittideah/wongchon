@@ -2,7 +2,7 @@
 
 This is a living plan. When work on one step shows that something is missing or in the wrong place, propose the change, say why, and update this file once it is agreed.
 
-**Current step:** 4.7
+**Current step:** 4.4
 
 Phase, step, stage and other terms are defined in the [glossary](GLOSSARY.md).
 
@@ -52,7 +52,7 @@ These rules come first because all later work depends on them.
 | 4.1 | Define and Design | [Formats for `intent.md` and `spec.md`](conventions/work-documents.md#what-they-contain). A new project proposes its [tech stack](conventions/tech-stack.md) and [code structure](conventions/code-structure.md) before Build | Done |
 | 4.2 | Build | The [format of `plan.md` and when it is ready](conventions/work-documents.md#planmd), the commands that an agent [asks about first](conventions/risky-commands.md), [prototypes](conventions/prototypes.md), [ignored files in a worktree](conventions/branches.md#files-that-git-ignores), and how an agent [finds a problem that comes back](REVIEW.md#finding-out-whether-a-problem-has-come-back). The [table of steps](conventions/agent-workflow.md#the-steps) names every step that the rules fix for Build | Done |
 | 4.3 | Verify | What counts as evidence besides the [common commands](COMMANDS.md), [when a pull request is ready to merge and when work is done](conventions/merging.md#ready-to-merge), and a measurable quality bar. This covers [what counts as evidence](conventions/evidence.md), when an agent uses the product, the rules for [adding and changing tests](conventions/tests.md), the [quality bar with its exceptions](conventions/quality-bar.md), the rules for work with [a number as its goal](conventions/measured-goals.md), when a reviewer [proves a finding about code](REVIEW.md#proving-a-finding-about-code), and which changes get a [security review](REVIEW.md#security) or a [review command](conventions/pull-requests.md#review-commands) | Done |
-| 4.7 | First checks from Step 5.2 | A check in CI for each of three rules that were followed by hand before: "Used by" in `docs/research/`, the description of a pull request, and `plan.md` | Not started |
+| 4.7 | First checks from Step 5.2 | A check in CI for each of three rules that were followed by hand before: ["Used by" in `docs/research/`](COMMANDS.md#tools-for-each-kind-of-file), the [description of a pull request](COMMANDS.md#the-description-of-a-pull-request), and a [`plan.md`](COMMANDS.md#a-planmd-in-a-pull-request) that would reach `main` | Done |
 | 4.4 | Deploy and Maintain | Versioning, releases, and how production signals become new work | Not started |
 | 4.5 | What each project needs | Which documents, settings and tools Wongchon sets up in a project, and where its own files go | Not started |
 | 4.6 | Review of phase 1 | Git and GitHub rules updated to match the later decisions | Not started |
@@ -102,7 +102,6 @@ Create each document when its condition is met, not before. Then remove its row.
 ## Notes for later steps
 
 - **All steps:** [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md) says what Wongchon takes from the two articles that it is founded on. Start from it. The notes below name what it leaves to each step. Judge every option by the [principles](docs/principles.md).
-- **4.7:** build the last of the three checks, in an issue of its own: `plan.md` [never reaches `main`](conventions/work-documents.md). That this is easy to check is a guess, and nobody has counted how often it goes wrong. It can be a new Python script that runs in the workflow this repository already has, so it does not wait for the tech stack that Step 5.3 chooses. It comes before Steps 4.4 and 4.5, because those steps will probably add more rules that exist only as text, and [a check works every time](docs/principles.md#4-enforce-with-a-tool-before-writing-a-rule) while an agent can miss such a rule. The cost is that Step 4.4 starts later, and that a check may have to change if Step 4.6 changes its rule.
 - **4.4:** decide how often to practise the rollback, which must have worked once before the first release to production.
 - **4.4:** choose what watches production and starts an agent, and the tool and frequency for security scans. See [ADR-0001](docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#maintain). The agent only reads, and opens an issue with the cause.
 - **4.4:** when choosing a release tool, check that it reads `!` in the subject, because commits on `main` have no body. By default, semantic-release does not. See [version-control/commit-messages.md](docs/research/version-control/commit-messages.md).
