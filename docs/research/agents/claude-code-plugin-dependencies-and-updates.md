@@ -60,6 +60,7 @@ How a Claude Code plugin can depend on another plugin and fix its version, what 
 - An entry can name a branch or a tag in `ref`, or a commit in `sha`. People then get a new version only when the entry, or the branch that it names, moves to a commit with another `version`. The documentation describes this for channels such as `stable` and `latest`, and shows a tag as an example.
 - An earlier release for people with an older Claude Code is found only if the entry has neither `ref` nor `sha`.
 - There is no way to mark a plugin as deprecated. The documentation offers only to remove the whole plugin.
+- Anthropic's directory follows a branch or a tag that the author sets in the developer portal, called the tracked branch or tag. If the field is empty, it follows the default branch of the repository. After a merge to that branch, it takes the new commit and checks it. After the first version, a version that passes goes live by itself, unless the author turns this off or the plugin waits for a reviewer.
 - In Anthropic's directory on claude.ai, each new version goes through an automatic check. Some also wait for a person, for a time that is not fixed. Until then, people get the version before.
 
 ## What we observed
@@ -84,13 +85,14 @@ On the same day, we tried four more cases with the same version, also once each.
 | `stable` moved to a commit of a release branch that is not on `main`, and then to a newer version on `main` | Git refused a plain push for the second move. With `--force-with-lease` and the old commit it worked, and people got each version by an update |
 | Another plugin asks for `~1.0.0`, while `stable` is at 2.0.0 | It got 1.0.0 through the tag `demo--v1.0.0`, although the entry has a `ref` |
 
-Later that day, we tried three more cases, also with an entry that names `ref: stable`, once each.
+Later that day, we tried four more cases, also with an entry that names `ref: stable`, once each. The agent that reviewed the pull request tried the last one.
 
 | Case | Result |
 |---|---|
 | 1.0.1 tagged on a release branch while `stable` is at 2.0.0. A plugin in another marketplace asks for `~1.0.1`, and its marketplace names the first one in `allowCrossMarketplaceDependenciesOn` | It got 1.0.1. `list --json` showed the version as `1.0.1-c4d8f35c6c21` |
 | The same, but a new person adds the marketplace at the tag `v1.0.1`, with `#v1.0.1` after its address | The person got 2.0.0, because the entry at that tag names `stable` too |
 | `stable` moved back from 1.1.0 to 1.0.0 | A person who had 1.1.0 got 1.0.0 with the next update, and so did a new person |
+| `stable` at 2.0.0, and both tags of 2.1.0 pushed. A plugin asks for `^2.0.0` | It got 2.1.0 before `stable` moved. A normal installation gave 2.0.0 |
 
 The commands `claude plugin marketplace add`, `install` and `list --json` ran in an empty settings folder, set with `CLAUDE_CONFIG_DIR`, without a sign-in. They can therefore show what a new person gets.
 
@@ -105,7 +107,7 @@ The commands `claude plugin marketplace add`, `install` and `list --json` ran in
 Read on 2026-12-27 and 2026-12-28 by two research subagents, and the pages on tagging and publishing a release on 2026-12-30. We then checked these claims against the text of the pages.
 
 - Claude Code: [plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies), [publishing a plugin](https://code.claude.com/docs/en/plugins/publish), [the commands for plugins](https://code.claude.com/docs/en/plugins/cli-reference), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [the plugin manifest](https://code.claude.com/docs/en/plugins/manifest-reference), [marketplaces](https://code.claude.com/docs/en/plugins/marketplace-reference), [hosting a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace), [installing plugins](https://code.claude.com/docs/en/plugins/install), [measuring a plugin](https://code.claude.com/docs/en/plugins/measure), [skills](https://code.claude.com/docs/en/skills), [features](https://code.claude.com/docs/en/features-overview), [hooks](https://code.claude.com/docs/en/hooks), [events for mods](https://code.claude.com/docs/en/plugins/mods/events), [managing mods](https://code.claude.com/docs/en/plugins/mods/admin), the [type declarations for mods](https://github.com/anthropics/claude-code/blob/main/mods/types/claude-code.d.ts) and the [changelog](https://code.claude.com/docs/en/changelog)
-- Anthropic's directory: [updating a plugin](https://claude.com/docs/plugins/submit#update-a-published-plugin) and [its review](https://claude.com/docs/directory/publish#prepare-for-review)
+- Anthropic's directory: [submitting a plugin](https://claude.com/docs/plugins/submit#submit-a-plugin), [updating it](https://claude.com/docs/plugins/submit#update-a-published-plugin) and [its review](https://claude.com/docs/directory/publish#prepare-for-review)
 - Claude Code issues: [98220](https://github.com/anthropics/claude-code/issues/98220) on hiding single skills of a plugin, and [108920](https://github.com/anthropics/claude-code/issues/108920) on deny rules
 
 ## Used by
