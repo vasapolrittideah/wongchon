@@ -9,7 +9,7 @@ This file is for work that is done when a number has reached a value, such as a 
 | Work | What applies |
 |---|---|
 | A number is the goal, and nobody knows at the start which change will reach it | This whole file |
-| A number is the goal, and the change is already known, such as adding a missing index | Everything except the limit on changes. If the change does not reach the target, the row above applies from then on |
+| A number is the goal, and the change is already known, such as adding a missing index | Everything except the limit on changes. If the change does not reach the target, the row above applies from then on, and this change does not count towards the limit |
 | A limit or a value that all later work has to keep | The [quality bar](quality-bar.md). Reaching a goal adds no part to it. If the value should be kept, propose that to the person. If the bar already records this number, [record the better value](quality-bar.md#a-value-that-must-not-get-worse) as usual |
 | A new feature that also has to meet a number | An acceptance criterion with [a test](tests.md#tests-for-the-criteria), as for any feature |
 
@@ -67,7 +67,7 @@ These are never a real gain:
 
 ## The finished work
 
-1. **Every change to improve the number that stays has shown a real gain** over the version without it. Changes that help only together count as one. Take out every other such change, also one that does no harm. If it is good for another reason, such as simpler code, it is [other work](issues.md#one-issue-in-each-session).
+1. **Every change to improve the number that stays has shown a real gain** over the version without it. Changes that help only together need one comparison. If each could help by itself, compare each one, also if you measured them together before. Take out every other such change, also one that does no harm. If it is good for another reason, such as simpler code, it is [other work](issues.md#one-issue-in-each-session).
 2. **Measure the result anew** once the work is finished: the code without your work against the finished code. The code without your work is the commit of `main` that your branch contains, which this prints:
 
    ```bash
@@ -81,7 +81,7 @@ These are never a real gain:
 
 ## When to stop
 
-A change counts towards the limit once you have measured it, whether it helped or not. Several changes that you measure together count as one.
+A change counts towards the limit once you have measured it, whether it helped or not. Several changes that you measure together count as one, and comparing them one by one afterwards does not count again.
 
 | Situation | What to do |
 |---|---|
