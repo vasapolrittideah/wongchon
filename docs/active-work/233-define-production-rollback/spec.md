@@ -4,10 +4,9 @@ For [issue #233](https://github.com/vasapolrittideah/wongchon/issues/233). This 
 
 ## To confirm
 
-A person settles these one at a time, in this order:
+One topic is left:
 
-1. Whether some work needs a plan for its rollback, and what happens to the template in agent-skills.
-2. What happens to `main`, the milestone, the bad version and the issues after a rollback.
+1. What happens to `main`, the milestone, the bad version and the issues after a rollback.
 
 ## What a person decided
 
@@ -73,3 +72,14 @@ Not chosen: always rolling back first, and letting a person choose anew each tim
 - **The command:** that of the host, which goes back to an earlier build. If the host has none, a pull request that reverts the change is the rollback. It is slower, because it waits for CI and for a person's yes to the merge.
 
 Not chosen: no practice, and a practice without the limit of three months. Decided by @vasapolrittideah on 2026-12-30.
+
+**Which work needs a plan for its rollback?** Only work that the rollback command alone cannot put back in full. The plan answers four questions:
+
+1. Which sign says that it should be rolled back?
+2. What has to be done, in which order, and from which point on is there no way back?
+3. What happens to the data that users make after the deployment?
+4. Can the work be split into versions that can each be rolled back, such as adding a new column first and deleting the old one in a later version? If it is not split, the plan says why.
+
+It stands under Risks in `spec.md`, or in the line with the plan in the issue if the work is small. When `spec.md` is deleted, it moves to Risks in the pull request, and to the release brief if there is a release.
+
+The template for a rollback plan in agent-skills is changed. We keep its ideas of the sign, the steps and the data. We leave out its commands that push to `main`, which our rules do not allow, and its numbers for limits and times, which have no source. Not chosen: no plan at all, and a plan for every deployment. Decided by @vasapolrittideah on 2026-12-30.
