@@ -43,7 +43,7 @@ Use this when no limit has a source yet. Record the value that you measure today
 - **After a merge conflict in the record,** measure again on the merged code and record that, without asking. No entry may be worse than on `main`.
 - **When a goal is reached, keep the recorded value.** Without it, the value can get worse again.
 - **Prefer a count to a percentage.** The share of covered lines can fall when code is only removed. The number of lines that are not covered does not.
-- **If the value changes by itself,** such as a score for speed, measure it several times. Record the middle one of these values, and as the allowed difference, how far the farthest of them is from it. The check measures several times too, and passes if its middle value stays within this difference of the recorded one, in either direction. A new allowed difference needs a yes, also a smaller one.
+- **If the value changes by itself,** such as a score for speed, measure it several times. Record the middle one of these values, and as the allowed difference, how far the farthest of them is from it. The check measures several times too, and passes if its middle value stays within this difference of the recorded one, in either direction. When you record a better value later, the allowed difference stays as it is. To change it, also to a smaller one, needs a yes.
 
 ## Exceptions
 
