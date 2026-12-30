@@ -10,6 +10,7 @@ All counts are from 2026-12-30. A temporary script read all 113 merged pull requ
 |---|---|---|---|
 | What does the check cover? | Every part in the table below: the `Closes` line, the sections, the results under Verification and the length of Summary | Only the link and the sections, as the roadmap says. Or these and the results, but not the length of Summary | @vasapolrittideah in chat, 2026-12-30 |
 | How long may Summary be? | One to five sentences. The rule and the template change too | One to three, as the rule says now | @vasapolrittideah in chat, 2026-12-30 |
+| How does a pull request without an issue pass? | From the name of the branch. If it has the number of an issue, such as `chore/225-check-descriptions`, the first line must be `Closes` with the same number. If it has none, the line may be missing. No rule is added | A line in the description, such as `No issue: corrects a typo`, which would be a new rule. Or a missing line always passes, which would not find a forgotten one | @vasapolrittideah in chat, 2026-12-30 |
 
 What the choice of the parts rests on, with the old limit of three sentences:
 
@@ -29,19 +30,13 @@ What the choice of the limit rests on. The limit of three is from the first pull
 - A limit of five would have found only #48, which was corrected before the merge, and #69. A limit of four would have found the same two.
 - The cost is that summaries can get longer, because a limit tends to be used up.
 
+What the choice for a pull request without an issue rests on. It follows from the [rule for names](../../../conventions/branches.md#names) that exists. In all 113 merged pull requests, the number in the branch fitted the `Closes` line, or both were missing. The cost is that the check does not find a forgotten line when the branch has no number either, such as `claude/<name>` in a cloud session.
+
 ## To confirm
 
 A person settles these one at a time, in this order.
 
-### 1. How does a pull request without an issue pass?
-
-- **From the name of the branch.** A branch such as `chore/225-check-descriptions` needs exactly `Closes #225`. A branch without a number needs no such line. This follows from the [rule for names](../../../conventions/branches.md#names) that exists, and the number in the branch fitted the `Closes` line, or both were missing, in all 113 merged pull requests. It does not find a line that is missing when the branch has no number either, such as `claude/<name>` in a cloud session.
-- **A line in the description,** such as `No issue: corrects a typo`. This finds every missing line, but adds a rule.
-- **A missing line always passes.** This finds only a line in the wrong place or without a number.
-
-Proposed: the name of the branch.
-
-### 2. How does a pull request from Renovate pass?
+### 1. How does a pull request from Renovate pass?
 
 - **The check skips the description if Renovate opened the pull request.**
 - **It skips it for every bot.**
@@ -50,7 +45,7 @@ Correcting the description by hand does not work, because Renovate [usually writ
 
 Proposed: only Renovate, so that another bot is a choice that someone makes. The check would look for the author `renovate[bot]` in `pull_request.user.login`. zizmor [recommends this field](https://docs.zizmor.sh/audits/#bot-conditions) over `github.actor`, which can be faked. We conclude that nobody else can open a pull request under this name, because a user name cannot hold brackets and the name of an app is unique, but no page says so directly.
 
-### 3. Does a draft have to pass?
+### 2. Does a draft have to pass?
 
 - **Yes, like any other.** The check needs no further rule, and the author can write `NOT TESTED` for what is not done.
 - **No, only once it is ready for review.** The workflow then also has to start on `ready_for_review`, or the pass of the draft would stay until the next push or edit.
