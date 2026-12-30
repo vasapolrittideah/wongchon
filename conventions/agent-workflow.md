@@ -50,6 +50,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Verify | Look once for a [lasting lesson](#lasting-lessons) | All | Agreement |
 | Verify | [Check your own work](pull-requests.md#before-asking-for-review) | All | Evidence |
 | Verify | Open the [pull request](pull-requests.md#description), and check the [status](issues.md#status) of the issue | All | Agreement |
+| Verify | Say in the pull request [what users have to do](pull-requests.md#description) | Breaking changes | Agreement |
 | Verify | Have [a new agent review it](pull-requests.md#the-agents-review) | All, unless meaning and behaviour stay the same | Evidence |
 | Verify | [Let a review command only report](pull-requests.md#review-commands), and keep a vulnerability that `main` has too out of the public | Only when a person asks for `/code-review` or a similar command | Harm |
 | Verify | [Search the earlier reviews](../REVIEW.md#finding-out-whether-a-problem-has-come-back) for each kind of problem that the review found | Reviews that found a real problem | Agreement |
@@ -59,6 +60,16 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Deploy | [Clean up](merging.md#cleaning-up) after the merge | All | Harm |
 | Deploy | Check the criterion in the clean-up, or open an [issue for the check](issues.md#an-issue-that-is-only-a-check) | Work with a criterion that can only be checked after the merge | Evidence |
 | Deploy | Check that the work is [done](merging.md#done), then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Agreement |
+| Deploy | Fix the problem on `main` first, then make a [release branch](releases.md#a-fix-to-an-older-version) from the last tag of that line. Delete it once the version is published, and add its notes to `main` with the next release | Releases that fix an older version | Agreement |
+| Deploy | [Prepare the release](releases.md#preparing) in a session of its own: compare the milestone, move its open issues, raise the number and write the [notes](releases.md#release-notes) | Releases | Agreement |
+| Deploy | Show the [release brief](releases.md#the-release-brief), and wait for [one yes](releases.md#what-the-yes-covers) before anything is merged, tagged or published | Releases | Harm |
+| Deploy | Write the yes, and each step that is done, in the [comment with the brief](releases.md#what-the-yes-covers) | Releases | Evidence |
+| Deploy | Check [five conditions](releases.md#setting-the-tag) before you set the tag | Releases | Harm |
+| Deploy | Set the [second tag](version-numbers.md#the-tag) on the same commit | Releases of a Claude Code plugin | Agreement |
+| Deploy | [Publish the version](releases.md#publishing-and-checking). For a Claude Code plugin, that is [moving `stable`](releases.md#a-claude-code-plugin), unless a higher version is already released | Releases | Agreement |
+| Deploy | [See that people can get the version](releases.md#publishing-and-checking) before you call it published | Releases | Evidence |
+| Deploy | Make the [release on GitHub](releases.md#the-release-on-github) with the same notes, and say whether it is the latest | Releases | Agreement |
+| Deploy | [Close the milestone](milestones.md#at-a-release) once the version is published, and clean up | Releases | Agreement |
 | Any | [Ask before a risky command](risky-commands.md), after finding out what it reaches | All | Harm |
 | Any | Wait for a [yes before you cancel work](cancelled-work.md#the-question), and then clear up what is left of it | Work that ends for good before it is finished | Harm |
 | Any | [Write a progress note and push it](#stopping-with-unfinished-work) each time you stop | Unfinished | Harm |
@@ -67,6 +78,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 - What proves that a stage is done is in [handoffs.md](handoffs.md).
 - In work with sub-issues, each sub-issue goes through the table by itself. The [parent issue](issues.md#parent-issues-and-sub-issues) does not. The size of the parent decides which documents there are, and [work-documents.md](work-documents.md) says which sub-issue writes and deletes each.
 - A vulnerability that is fixed in private follows [its own steps](vulnerability-reports.md#fixing-it-in-private) where they differ.
+- A release has no issue and does not go through the table. [releases.md](releases.md#the-steps) has all of its steps in order. The table names those that no other work has. The rows for any stage still apply.
 - An [issue that is only a check](issues.md#an-issue-that-is-only-a-check) does not go through the table. That section names its steps, but the rows for any stage still apply.
 
 ## Working with subagents

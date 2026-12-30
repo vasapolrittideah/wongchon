@@ -2,8 +2,8 @@
 
 We use trunk-based development with short-lived branches.
 
-- `main` is the only permanent branch. All work reaches it through a pull request.
-- Start every work branch from `main`, never from another work branch. Only a [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from a tag.
+- `main` is the one permanent branch that work goes into, always through a pull request. The repository of a Claude Code plugin can also have [`stable`](releases.md#a-claude-code-plugin), which holds only commits that have the tag of a release.
+- Start every work branch from `main`, never from another work branch. Only a [release branch](releases.md#a-fix-to-an-older-version) starts from a tag, and the work for it starts from that branch.
 - Use one branch for one task, worked on by one agent at a time.
 - Merge a work branch within **two days** of creating it, including review time. If the work will not fit, split it into smaller tasks.
 - Keep at most **three work branches** open in the repository at once. A project where several people work [may adjust this limit](../docs/principles.md#what-adopters-may-adjust). A branch that [fixes the check on `main`](merging.md#when-mise-run-check-fails-on-main) may go over it, because the others wait for that fix.
@@ -42,7 +42,7 @@ A person may work in the main checkout. Subagents that help with the same issue 
    git worktree add .claude/worktrees/42-reset-password-link feat/42-reset-password-link
    ```
 
-   A [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) starts from its tag instead of `origin/main`.
+   Work on a fix to an older version starts from its [release branch](releases.md#a-fix-to-an-older-version) instead of `origin/main`.
 3. Enter it. In Claude Code, call the `EnterWorktree` tool with the folder as `path`. Without such a tool, run every command in that folder and edit only files in it. If its `AGENTS.md` differs from the one in the main checkout, read it, because your session may have started with the older one.
 4. If the branch is already on GitHub, get its newest commits before you change anything, because the local branch can be older:
 
@@ -117,6 +117,7 @@ The prefix comes from the [issue type](issues.md#type):
 
 - Use only these three prefixes, in this short form.
 - Use only lowercase letters, digits and single hyphens after the prefix. A dot is allowed inside a version number.
+- The branch of a [release](releases.md#preparing) is `chore/release-v1.2.0`. A [release branch](releases.md#a-fix-to-an-older-version), such as `release/v1.4.3`, is not a work branch and is the only one with that prefix.
 - If the work [does not need an issue](issues.md#when-an-issue-is-required), use `chore/` and leave the number out: `chore/correct-readme-typos`.
 
 ### Names made by tools

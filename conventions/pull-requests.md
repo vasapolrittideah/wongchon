@@ -1,6 +1,6 @@
 # Pull requests
 
-A pull request carries the change for one [issue](issues.md). After the merge it is the full record of what changed and why, because the commit on `main` has only a subject.
+A pull request carries the change for one [issue](issues.md), or prepares one [release](releases.md#preparing). After the merge it is the full record of what changed and why, because the commit on `main` has only a subject.
 
 ## Title
 
@@ -22,6 +22,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 | Verification | Always | What you checked that CI cannot show, and what you could not check |
 
 - An effect that is certain, such as everyone having to sign in again, belongs in Summary. Risks is for what might happen.
+- **For a [breaking change](version-numbers.md#breaking-changes),** the last sentence of Summary says what users have to do, or what they can use instead of what no longer works. The [release notes](releases.md#release-notes) take it from there.
 - Do not add other sections. Open an issue for other work you found, comment on the line for a note about one place in the code, and leave out the rest.
 - If a choice meets the [test for a decision record](../AGENTS.md#documents), write the record in the same pull request and only link to it here.
 - Before the merge, update the description to match the final code.
@@ -181,7 +182,7 @@ An agent works on GitHub with the account of the person it works for. This is th
 - Post every finding on the pull request, as the reviewer wrote it. The author agent must not leave one out or reword it. The one exception is a [vulnerability that is also on `main`](vulnerability-reports.md#in-a-review) or in a released version, which is not posted on a public pull request.
 - The author agent checks that each finding is real before fixing it. If it is not, the author agent replies with the reason.
 - If there are no findings, post one comment on the main page: `No problems found in this change. Reviewed at <commit>.` It means that this review found none, not that there are none.
-- Skip this review only when the change leaves meaning and behaviour the same.
+- Skip this review only when the change leaves meaning and behaviour the same, or when the pull request of a [release](releases.md#preparing) changes only the number and the notes. A [fix to an older version](releases.md#a-fix-to-an-older-version) also skips it, if it was cherry-picked from `main` without a conflict.
 
 #### Rounds
 
