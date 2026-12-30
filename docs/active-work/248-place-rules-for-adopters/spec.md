@@ -6,7 +6,10 @@ This is the spec for [issue #248](https://github.com/vasapolrittideah/wongchon/i
 
 These choices of the issue are still open. Each one gets its evidence and a proposal when its turn comes:
 
-1. Where Wongchon's files go in the project's repository, and which documents every project gets.
+1. Where Wongchon's files go in the project's repository, and which documents every project gets. The folder comes first, then the documents.
+   - **Options for the folder:** `wongchon/` at the root (proposed), `.claude/wongchon/` or `docs/wongchon/`. It cannot be `.claude/rules/`, because every session would load all the files there.
+   - **Evidence:** [our test of the three folders](../../research/agents/where-claude-code-finds-rules.md#what-we-observed), and [what other tools chose](../../research/tooling/delivering-rules-to-projects.md#what-the-sources-say).
+   - **If the choice is wrong:** the files can move in a later version, but links to them from issues and pull requests of a project break.
 2. Where the list of everything that a project gets is kept.
 
 ## What a person decided

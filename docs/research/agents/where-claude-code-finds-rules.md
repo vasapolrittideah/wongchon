@@ -12,6 +12,8 @@ From which places Claude Code and tools that review code take a project's writte
 - The documentation advises fewer than 200 lines for a `CLAUDE.md`. An imported file saves no context.
 - When a long conversation is compacted, the `CLAUDE.md` at the root and the rules without `paths` are read from the disk again. From version 2.1.345, Claude gets only the paths of up to five files that were changed last, not the text of files that it had read.
 
+- `.claude/` is one of the protected paths. In the modes `default` and `acceptEdits`, a person is asked before Claude changes a file there, and an `allow` rule does not change that. In the mode `auto`, the second model decides. The prompt can offer a yes for the whole session.
+
 **From a plugin**
 
 - A plugin has no field for rules that always load, and a `CLAUDE.md` in it is not loaded. A user's [request for a `rules/` folder](https://github.com/anthropics/claude-code/issues/14200) is open.
@@ -69,6 +71,15 @@ In the mode `default`, a person would be asked at that point. `allowed-tools: Re
 | A `general-purpose` subagent | Had the new file in its context |
 | An `Explore` subagent | Did not |
 
+**Three folders.** In an empty project, we put the same small file in `.claude/wongchon/`, `wongchon/` and `docs/wongchon/`:
+
+| Case | `.claude/wongchon/` | `wongchon/` and `docs/wongchon/` |
+|---|---|---|
+| A search without options for hidden files | Not found | Found |
+| An edit in the mode `acceptEdits` | Refused, where a person would be asked | Done |
+
+When we only asked which files mention a word, the agent also found the file in `.claude/wongchon/`. We did not try to change a file there with a shell command.
+
 **Links between the rules.** On the same day, the 34 files with rules had 1,040 links to each other. The median file linked to 11 others.
 
 ## Limits of the evidence
@@ -85,4 +96,4 @@ In the mode `default`, a person would be asked at that point. `allowed-tools: Re
 
 Read on 2026-12-31 by a research subagent. We then checked these claims against the text of the pages.
 
-- Claude Code: [memory](https://code.claude.com/docs/en/memory), [what fills the context window](https://code.claude.com/docs/en/context-window), [plugin components](https://code.claude.com/docs/en/plugins/components), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [plugins in an organisation](https://code.claude.com/docs/en/plugins/org), [hooks](https://code.claude.com/docs/en/hooks), [subagents](https://code.claude.com/docs/en/sub-agents), [cloud environments](https://code.claude.com/docs/en/cloud-environments), [customising Code Review](https://code.claude.com/docs/en/code-review-customize) and the [changelog](https://code.claude.com/docs/en/changelog)
+- Claude Code: [memory](https://code.claude.com/docs/en/memory), [what fills the context window](https://code.claude.com/docs/en/context-window), [plugin components](https://code.claude.com/docs/en/plugins/components), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [plugins in an organisation](https://code.claude.com/docs/en/plugins/org), [hooks](https://code.claude.com/docs/en/hooks), [subagents](https://code.claude.com/docs/en/sub-agents), [permission modes](https://code.claude.com/docs/en/permission-modes), [cloud environments](https://code.claude.com/docs/en/cloud-environments), [customising Code Review](https://code.claude.com/docs/en/code-review-customize) and the [changelog](https://code.claude.com/docs/en/changelog)
