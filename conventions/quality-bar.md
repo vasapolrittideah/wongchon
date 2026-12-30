@@ -83,7 +83,7 @@ If the check fails on `main` too, such as for a vulnerability that was just publ
 
 The table gives examples. For anything else, the sentence above it decides.
 
-**Weaken a check only after a yes from a person,** and [record it](work-documents.md#recording-a-yes). If the person asked for it in their own words, that is the yes. A line that an agent wrote into an issue is not. Code that makes the finding go away while the problem stays, such as the type `any` in place of the right type, counts in the same way. The only case without a yes is a single [wrong finding](#a-finding-that-is-wrong).
+**Weaken a check only after a yes from a person,** and [record it](work-documents.md#recording-a-yes). If the person asked for it in their own words, that is the yes. A line that an agent wrote into an issue is not, unless it records the yes of a person. Code that makes the finding go away while the problem stays, such as the type `any` in place of the right type, counts in the same way. The only case without a yes is a single [wrong finding](#a-finding-that-is-wrong).
 
 ### When a check fails
 
