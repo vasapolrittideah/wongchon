@@ -79,14 +79,15 @@ Before each push, and before posting an issue, a pull request or a comment, read
 Ask first, and wait for the answer, before you:
 
 - go on after writing `intent.md` or `spec.md`
-- build work with the [risk level](conventions/issues.md#risk-level) High. Show the plan in `plan.md`, or sum up your approach in chat if the work is small. If the work size is medium, [send `spec.md` and `plan.md` together](conventions/work-documents.md#writing-them). A yes to what a rule will say is also the yes to the plan for changing it. So is a yes to weaken a [check](conventions/quality-bar.md), to an exception, or to a part or number of the quality bar, for that change. [Record the yes](conventions/work-documents.md#recording-a-yes) before you build
+- build work with the [risk level](conventions/issues.md#risk-level) High. Show the plan in `plan.md`, or sum up your approach in chat if the work is small. If the work size is medium, [send `spec.md` and `plan.md` together](conventions/work-documents.md#writing-them). A yes to what a rule will say is also the yes to the plan for changing it. So is a yes to weaken a [check](conventions/quality-bar.md), to silence a finding, to an exception, or to a part or number of the quality bar, for that change. [Record the yes](conventions/work-documents.md#recording-a-yes) before you build
 - depart from a `spec.md` that a person accepted, or from a plan for High work that a person approved, if that changes a requirement, something that users notice, a choice that a person settled, or how a risk is controlled
 - build a prototype that goes [beyond the limits](conventions/prototypes.md#the-limits)
 - run a command that affects [production, real data or the work of others](conventions/risky-commands.md), or that reads real data or secrets from production. Find out first what it reaches, and ask if you cannot tell. Work on your own branch, such as pushing it, does not count
 - merge a pull request or release a version
 - start work that nobody has asked for, or change what the work covers or what an acceptance criterion means
 - [weaken a test](conventions/tests.md#weakening-a-test), correct one without a source that says it is wrong, or leave out one that is only hard to write
-- [weaken a check](conventions/quality-bar.md#weakening-a-check), allow an exception to one, silence a finding without a source that says it is wrong, or add a part to the quality bar or change a number in it, unless an issue or `spec.md` that the person accepted names it
+- [weaken a check](conventions/quality-bar.md#weakening-a-check), need an exception to one, or silence a finding without a source that says it is wrong
+- add to the quality bar a part or a number that [no accepted issue or `spec.md` names](conventions/quality-bar.md#what-it-contains), or change one
 - settle an open choice that users will notice, that later work will follow as an example, or that is hard to undo
 - add a rule, or change what one means
 - resolve a person's comment, unless that person has [already confirmed it](conventions/pull-requests.md#comments), or close an issue without doing the work. One question covers all of a [cancelled piece of work](conventions/cancelled-work.md#the-question)

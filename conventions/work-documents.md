@@ -129,7 +129,7 @@ A new session [counts a yes](agent-workflow.md#continuing-unfinished-work) only 
 | The rest of the work, because the risk became High during the build | The top of `plan.md`, or the issue if there is no file. This covers the Risks added to `spec.md` too |
 | [Weakening a test](tests.md#weakening-a-test), correcting one without a source, or leaving out one that is only hard to write | `spec.md`, or the line after the [risk](issues.md#risk-level) in the issue if there is no such file, before you change or leave out the test. The pull request then [names it too](tests.md#what-the-pull-request-says) |
 | [Weakening a check](quality-bar.md#weakening-a-check), silencing a finding without a source, or a new part or number of the quality bar | The same place as for a test, before the change. In a pull request by a bot, a comment on it. The pull request then [names it too](quality-bar.md#what-the-pull-request-says) |
-| An [exception](quality-bar.md#exceptions) to a check, or a new date for one | The entry of the exception |
+| An [exception](quality-bar.md#exceptions) to a check, or a new date for one | The entry of the exception. If someone writes it later, such as in another session, the issue for that work first |
 | [Cancelling work](cancelled-work.md#after-the-yes) | A comment on the parent issue, or on the issue if it has no parent. For [one dropped part](cancelled-work.md#one-dropped-part), on its sub-issue |
 | A [difference](#departing-from-them) from a merged `spec.md`, found in a sub-issue | The top of the `plan.md` of that sub-issue |
 

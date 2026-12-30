@@ -23,7 +23,7 @@ These do not belong in it:
 
 **Wongchon sets no number.** Each number comes from the project, which writes down its source: a `spec.md` that a person accepted, a published standard, or a measurement. If a number has no source, call it a guess.
 
-**Ask a person before you add a part, or set or change a number,** also to a stricter one, because all later work has to meet it. You need not ask if an issue or a `spec.md` that the person accepted already names it, or to record a [better value](#a-value-that-must-not-get-worse).
+**Ask a person before you add a part, or set or change a number,** also to a stricter one, because all later work has to meet it. You need not ask if an issue or a `spec.md` that the person accepted already names it, or to record a [better value](#a-value-that-must-not-get-worse). A part or number that you wrote there yourself counts only if you pointed it out to the person. Work with the [risk level](issues.md#risk-level) High still needs its yes to the plan.
 
 Where you can choose, prefer a check that your own code cannot easily satisfy, such as one that asks a database of vulnerabilities. This is only advice.
 
@@ -37,13 +37,13 @@ Use this when no limit has a source yet. Record the value that you measure today
 | Gets better | Fails until the better value is recorded | Record it in the same pull request, without asking |
 | Gets worse | Fails | Repair the cause, or ask a person |
 
-- **A worse value needs a yes,** also when only an update of a tool finds more in the same code. If it is worse only for a time, it is an [exception](#exceptions). If it is to stay, the bar changes.
-- **Record more than one total where the tool can,** such as one entry for each file and rule. A total hides a new problem behind an old one that was solved.
+- **A worse value needs a yes,** also when only an update of a tool finds more in the same code. If it is worse only for a time, it is an [exception](#exceptions): the recorded value stays, and the entry covers what is worse. If it is to stay, the bar changes.
+- **Record more than one total where the tool can,** such as one entry for each file and rule. A total hides a new problem behind an old one that was solved. If you know that your change added a problem that the record hides, solve it too.
 - **Change only the entries that got better,** by hand or with a command that can only remove entries. Making the whole record again would accept every new problem with it, so it needs a yes.
 - **After a merge conflict in the record,** measure again on the merged code and record that, without asking. No entry may be worse than on `main`.
 - **When a goal is reached, keep the recorded value.** Without it, the value can get worse again.
 - **Prefer a count to a percentage.** The share of covered lines can fall when code is only removed. The number of lines that are not covered does not.
-- **If the value changes by itself,** such as a score for speed, measure it several times. Record the middle one of these values, and as the allowed difference, how far the worst of them is from it. A change that stays within this difference passes, in either direction. Always compare with the recorded value, not with the last run.
+- **If the value changes by itself,** such as a score for speed, measure it several times. Record the middle one of these values, and as the allowed difference, how far the worst of them is from it. A change that stays within this difference passes, in either direction. Always compare with the recorded value, not with the last run. Before you record a better value, measure several times again. A larger allowed difference needs a yes.
 
 ## Exceptions
 
@@ -58,11 +58,11 @@ After the yes, write an entry with:
 - the date on which it ends. Propose one from the work that will remove it. If nobody can know that yet, propose the day on which to look again
 - the issue that will remove it. It stays open until then, so it is never the one that your pull request closes
 
-If the check fails on `main` too, such as for a vulnerability that was just published, follow [the rule for that](merging.md#when-mise-run-check-fails-on-main) first. The exception is then the fix, and goes in the issue for it.
+If the check fails on `main` too, such as for a vulnerability that was just published, follow [the rule for that](merging.md#when-mise-run-check-fails-on-main) first. The exception is then the fix. It goes in the issue for that failure, which is not the one that will remove the exception.
 
 **After its date, the check fails again.** If the tool knows no date, add a check that reads it. An entry whose date is missing or cannot be read must fail too.
 
-- **To move the date,** ask again, and replace the old yes in the entry with the new one. A date that has passed usually fails on `main` too, so the new date goes in the issue for that failure. Ask for it as soon as you find the failure, whatever you are working on.
+- **To move the date,** ask again, and replace the old yes in the entry with the new one. A date that has passed usually fails on `main` too, so the new date goes in an issue for that failure, and the one that will remove the exception stays open. Ask for it as soon as you find the failure, whatever you are working on.
 - **When the finding is gone,** remove the entry in the same pull request.
 - **What should stay for good** is no exception. It is a change of the bar or of the check, and it needs a yes too.
 - **A secret** follows [secrets.md](secrets.md), and a vulnerability that is not public follows [vulnerability-reports.md](vulnerability-reports.md). Never write an entry for either under this section.
@@ -73,13 +73,13 @@ If the check fails on `main` too, such as for a vulnerability that was just publ
 
 | Weakens the check | Does not weaken it |
 |---|---|
-| A limit that is easier to meet | A stricter limit |
+| A limit that is easier to meet, or a larger allowed difference | A stricter limit |
 | Turning a rule off, or letting it only warn | Another tool that finds at least the same |
 | Leaving out files | Removing the check of something that the project no longer has |
 | A comment that silences a finding | Removing such a comment, or an exception, that is no longer needed |
 | Making a record again with new findings in it | Recording a better value |
 | A job whose failure no longer counts, such as with `continue-on-error` | |
-| An exception that no person allowed | |
+| An exception that no person allowed | A new name or place of a file, with its entries moved and nothing added |
 
 The table gives examples. For anything else, the sentence above it decides.
 
@@ -106,7 +106,7 @@ Silence only this finding, in the narrowest place that the tool allows, and writ
 
 ## Testing a check
 
-**See a check fail before you rely on it.** Test it when you add it, and when its command, its settings or the way CI runs it changes. An update of the tool alone does not count, and neither does recording a better value.
+**See a check fail before you rely on it.** Test it when you add it, and when its command, its settings or the way CI runs it changes. A changed limit counts as a setting. These do not count: an update of the tool alone, a better recorded value, one silenced finding, and an entry for an exception.
 
 Run the same command as CI, and look at whether it reports success or failure:
 
@@ -131,7 +131,7 @@ Name under [Tradeoffs](pull-requests.md#description):
 - each exception that you added or whose date you moved
 - each part that you added to the bar, and each number that you set or changed
 
-Give the reason with the source, or with who said yes and when. One line can cover several with the same reason. A better recorded value needs no line, and neither does an entry that you removed because it is no longer needed.
+Give the reason with the source, or with who said yes and when. In a pull request by a bot, the [comment with the yes](work-documents.md#recording-a-yes) takes the place of this line. One line can cover several with the same reason. A better recorded value needs no line, and neither does an entry that you removed because it is no longer needed.
 
 What the reviewing agent compares is in [REVIEW.md](../REVIEW.md#checks).
 
