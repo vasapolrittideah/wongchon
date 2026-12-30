@@ -27,6 +27,7 @@ The folder can also hold [`prototype/`](prototypes.md), with code that was built
 | The people and systems that it affects, and the constraints | Issue | `intent.md` |
 | What will not be done | Issue | `intent.md` |
 | The acceptance criteria | Issue | Parent issue |
+| The [target, the way of measuring and the limit](measured-goals.md#before-the-first-change) of work with a number as its goal | Issue | The sub-issue that does this work |
 | The behaviour in detail, and the design | `spec.md` | `spec.md` |
 
 An acceptance criterion says what must be true when the work is done, such as "customers can set a new password from a link". A requirement in `spec.md` says exactly how it behaves, such as "a link works once and expires after one hour".
@@ -126,6 +127,7 @@ A new session [counts a yes](agent-workflow.md#continuing-unfinished-work) only 
 | The `plan.md` of a sub-issue of large work | The top of `plan.md` |
 | A prototype beyond the [limits](prototypes.md#the-limits) | `spec.md`, under the question of that prototype, before its code is written |
 | The approach for small work | The issue, on the line after the [risk](issues.md#risk-level). The line also sums up the approach: `Plan: add the new role to the check in one place and test every role. Approved by @account-name on 2026-12-29.` |
+| A [target](measured-goals.md#before-the-first-change) that the agent proposed for work with a number as its goal, or a lower one | The issue, on the line after the risk |
 | The rest of the work, because the risk became High during the build | The top of `plan.md`, or the issue if there is no file. This covers the Risks added to `spec.md` too |
 | [Weakening a test](tests.md#weakening-a-test), correcting one without a source, or leaving out one that is only hard to write | `spec.md`, or the line after the [risk](issues.md#risk-level) in the issue if there is no such file, before you change or leave out the test. The pull request then [names it too](tests.md#what-the-pull-request-says) |
 | [Weakening a check](quality-bar.md#weakening-a-check), silencing a finding without a source, or a new part or number of the quality bar | The same place as for a test, before the change. In a pull request by a bot, a comment on it. The pull request then [names it too](quality-bar.md#what-the-pull-request-says) |

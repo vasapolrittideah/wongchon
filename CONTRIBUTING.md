@@ -24,6 +24,7 @@ Read the file for the work you are about to do.
 | Writing a commit | [conventions/commits.md](conventions/commits.md) |
 | Adding, changing or deleting a test | [conventions/tests.md](conventions/tests.md) |
 | Setting a minimum for quality, changing a check, or allowing an exception to one | [conventions/quality-bar.md](conventions/quality-bar.md) |
+| Making a number better, such as the speed of a page | [conventions/measured-goals.md](conventions/measured-goals.md) |
 | Showing that a finished change works | [conventions/evidence.md](conventions/evidence.md) |
 | Adding or changing a result of a study in `docs/research/` | [conventions/study-results.md](conventions/study-results.md) |
 | Opening a pull request, or having it reviewed | [conventions/pull-requests.md](conventions/pull-requests.md) |

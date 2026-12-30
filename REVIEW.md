@@ -9,6 +9,7 @@ These criteria apply to every review of a pull request, by a human or an agent. 
 - Is it correct and safe? [Security](#security) says when to look for vulnerabilities, and for which.
 - Do the [tests](#tests) fit the criteria, and was none weakened without saying so?
 - Was no [check](#checks) weakened without saying so?
+- If the goal is a number, was the gain [measured as the rules ask](conventions/measured-goals.md#the-finished-work), and in the way that the issue names?
 - Does it follow the rules in `AGENTS.md`, `CONTRIBUTING.md` and `conventions/`?
 - Do the [type](conventions/commits.md#type) and [scope](conventions/commits.md#scope) of the title fit the change? CI checks only that they are allowed, not that they fit or that a scope is missing.
 - Does the description match the final code, including the results under Verification?
