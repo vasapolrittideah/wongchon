@@ -9,18 +9,18 @@ A pull request is **ready to merge** when the agent has done its part and only t
 1. **The change is finished.** Everything under [Before asking for review](pull-requests.md#before-asking-for-review) was checked, and repeated after each fix as that section says. This covers the tests, the evidence and each yes that the work needed.
 2. **The [agent's review](pull-requests.md#the-agents-review) has ended,** with its look at [security](../REVIEW.md#security), unless the change skips that review. [Late fixes](pull-requests.md#late-fixes) were checked where the rules ask for it. If a person asked for a [review command](pull-requests.md#review-commands), its findings are posted.
 3. **Every comment has been [answered and resolved](pull-requests.md#comments),** including the `(non-blocking)` ones. The only ones that may stay open are those that the rules [leave to the person](#what-the-person-decides).
-4. **No reviewer's "Request changes" is open.** That reviewer has approved since, or a person with write access has decided to dismiss the review. An agent never dismisses one without [asking first](../AGENTS.md#when-to-ask).
+4. **No reviewer's "Request changes" is open.** That reviewer has approved since, or the review was dismissed because a person with write access decided so. An agent never dismisses one without [asking first](../AGENTS.md#when-to-ask).
 5. **The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes** on its last commit. For a [vulnerability fixed in private](#a-vulnerability-that-is-fixed-in-private), where it cannot run, that section says what to do instead.
 6. **The title follows the [subject format](commits.md#subject),** and the description matches the final code.
 7. **Every acceptance criterion in the issue is [ticked](issues.md#ticking-the-acceptance-criteria),** or stays open for one of the reasons given there.
 8. **No line under Verification says `FAILED`.** The one exception is a check that is not part of the check named `check`, such as one done by hand, if it also fails on `main` and this change does not make it worse. The line must say so, and the failure must have its own issue. For a failure in `mise run check`, [fix `main` first](#when-mise-run-check-fails-on-main), unless the change is a [vulnerability fixed in private](#a-vulnerability-that-is-fixed-in-private).
-9. **The [decision brief](pull-requests.md#the-decision-brief) fits the last commit.** It names every open comment, every criterion that stays open, and every `NOT TESTED` and `FAILED` line.
+9. **The [decision brief](pull-requests.md#the-decision-brief) fits the last commit.** It names every `(blocking)` comment that is open, and every `NOT TESTED` and `FAILED` line. This includes every criterion that stays open, because each one has such a line.
 
 GitHub enforces only a part of this list, with the [ruleset on `main`](repository-settings.md#the-ruleset-on-main).
 
 ### What the person decides
 
-- **Every open comment first.** A `(blocking)` one is open if the two agents disagree about it, if it is left after the last [round](pull-requests.md#rounds) or the check of [late fixes](pull-requests.md#late-fixes), or if it is a wrong finding of a [review command](pull-requests.md#review-commands). The person settles it from the brief. The agent writes the answer under it, with `Requested by` in the [closing lines](../REVIEW.md#closing-lines), and resolves it. If the person asks for a fix, that is a late fix. A comment that a person wrote is open until [that person confirms the answer](pull-requests.md#comments). Nothing is merged while a comment is open.
+- **Every open comment first.** A `(blocking)` one is open if the two agents disagree about it, if it is left after the last [round](pull-requests.md#rounds) or the check of [late fixes](pull-requests.md#late-fixes), or if it is a wrong finding of a [review command](pull-requests.md#review-commands). The person settles it from the brief. The agent writes the answer under it, with `Requested by` in the [closing lines](../REVIEW.md#closing-lines), and resolves it. If the person asks for a fix, that is a late fix. A comment by a person on a line or a file stays open until [that person confirms the answer](pull-requests.md#comments). Ask for it when you say that the pull request is ready. A yes to the merge does not take its place. Nothing is merged while a comment is open.
 - **Then the merge.** With the yes, the person also accepts every `NOT TESTED` line, every criterion that stays open and a `FAILED` line from point 8, as the brief names them.
 - **In a team,** another person [reviews](pull-requests.md#the-humans-review) before that.
 
@@ -36,15 +36,15 @@ Some work ends in another way:
 
 | Work | Ready to merge | Done |
 |---|---|---|
-| A [parent issue](issues.md#parent-issues-and-sub-issues) | Never, because it has no pull request. Each sub-issue follows the two lists above | Every sub-issue is closed, the documents are deleted, and a person has confirmed the criteria and closed the issue |
-| An [issue that is only a check](issues.md#an-issue-that-is-only-a-check) | Never, because it has no pull request | The result is in a comment, the box in the first issue is ticked or an issue for the fix is open, and the issue for the check is closed |
+| A [parent issue](issues.md#parent-issues-and-sub-issues) | Never, because it has no pull request. Each sub-issue follows the two lists above | Every sub-issue is closed, the documents are deleted, every criterion is ticked or [accepted by the person as open](issues.md#ticking-the-acceptance-criteria), and the person has closed the issue |
+| An [issue that is only a check](issues.md#an-issue-that-is-only-a-check) | Never, because it has no pull request | The result is in a comment, the issue for the check is closed, and one of these is true: the box in the first issue is ticked, an issue for the fix is open, or a person has decided about a criterion that nobody can check |
 | A change [without an issue](issues.md#when-an-issue-is-required) | The points on an issue and its criteria do not apply | It is merged, and the clean-up is finished. A bot removes its own branch |
-| A [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private) | The advisory takes the place of the issue | It is merged, the clone is deleted, and the advisory is published |
+| A [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private) | The advisory takes the place of the issue, so the points on an issue and its criteria do not apply | It is merged, the clone is deleted, and the advisory is published |
 | [Cancelled work](cancelled-work.md) | Never | Never. It ends when its issue is closed and its branch and worktree are removed |
 
-**A release is not part of either point.** One release can cover several issues, and [handoffs.md](handoffs.md#the-handoffs) says how to see whether a closed issue has reached users.
+**A release is not part of either point.** Only the advisory of a fix in private can have to wait for one, because it is published [when people can get the fix](vulnerability-reports.md#fixing-it-in-private). One release can cover several issues, and [handoffs.md](handoffs.md#the-handoffs) says how to see whether a closed issue has reached users.
 
-**Why:** the rules used "finished" for four different moments, from before the review to after the clean-up. An agent could then stop too early, or say that work was over while a check was still ahead. There are two points because the second needs the decision of a person, and the first does not. "Ready to merge" therefore holds nothing that waits for the person who decides the merge. Another person who reviews can still hold it up. Both lists stand here, and not in a file of their own, because an agent reads this file for every issue anyway. In several benchmarks, agents stopped too early, but we found no study that tests a definition of done, and checking the own work against a list did not help in the closest one. The lists therefore do not replace the review by another agent and the decision of a person. That they help at all is a guess that the trial project will test. The cost is about 4,700 characters more in this file. See [work-tracking/definitions-of-done.md](../docs/research/work-tracking/definitions-of-done.md).
+**Why:** the rules used "finished" for four different moments, from before the review to after the clean-up. An agent could then stop too early, or say that work was over while a check was still ahead. There are two points because the second needs the decision of a person, and the first does not. "Ready to merge" therefore holds nothing that waits for the person who decides the merge. Another person who reviews can still hold it up. Both lists stand here, and not in a file of their own, because an agent reads this file for every issue anyway. In several benchmarks, agents stopped too early, but we found no study that tests a definition of done, and checking the own work against a list did not help in the closest one. The lists therefore do not replace the review by another agent and the decision of a person. That they help at all is a guess that the trial project will test. The cost is about 5,300 characters more in this file. See [work-tracking/definitions-of-done.md](../docs/research/work-tracking/definitions-of-done.md).
 
 ## When `mise run check` fails on `main`
 
@@ -92,7 +92,7 @@ A human decides every merge. There are two ways to do it, and both must give the
 
 ### A human merges on GitHub
 
-When the pull request is ready, the agent [updates the branch](branches.md#updating-from-main) if `main` has moved, waits for the check, and gives the human the link and a [decision brief](pull-requests.md#the-decision-brief) that fits the last commit.
+When everything else for [Ready to merge](#ready-to-merge) is true, the agent [updates the branch](branches.md#updating-from-main) if `main` has moved, waits for the check, and gives the human the link and a [decision brief](pull-requests.md#the-decision-brief) that fits the last commit.
 
 The agent keeps watching the pull request while its session is open. When a session reopens, it checks the state first. After the merge, the agent [cleans up](#cleaning-up).
 
@@ -152,7 +152,7 @@ If the pull request was closed without merging, delete nothing and ask. After a 
 
 ### Archiving the sessions
 
-A session [works on one issue only](issues.md#one-issue-in-each-session), so nobody needs it once the work on that issue is [done](#done), or once [cancelled work](cancelled-work.md) has ended as that section says. Until then, do not offer to archive anything.
+A session [works on one issue only](issues.md#one-issue-in-each-session), so nobody needs it once the work on that issue is [done](#done), or once cancelled work has ended, as the table there says. Until then, do not offer to archive anything.
 
 1. Find every session that worked on the issue, by its pull request, branch and title. A session can be linked to the pull request of another issue, so do not go by that alone. Claude Code's desktop app lists only the 20 most recent sessions unless you ask for more. It leaves out the current session, and those in the cloud, the terminal or VS Code.
 2. Find the side sessions that could be archived too. In the desktop app, these are nested under another session, because that session started them or because a person placed them there. They are archived with it if they share its worktree, or are idle and have no open pull request. The app does not know whether their work is done. We have not tested this for one that a person placed there.
