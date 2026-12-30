@@ -39,6 +39,7 @@ Wongchon will be tested on a trial project before any real project depends on it
 | [ROADMAP.md](ROADMAP.md) | Phases, steps and current status |
 | [GLOSSARY.md](GLOSSARY.md) | Words with a fixed meaning in this project |
 | [docs/principles.md](docs/principles.md) | The principles behind the rules, what adopters may adjust, and what Wongchon does not cover |
+| [docs/project-contents.md](docs/project-contents.md) | What a project gets when it adopts Wongchon, and where each rule goes |
 | [docs/decisions/](docs/decisions/) | What we chose and why, one file per decision |
 | [docs/research/](docs/research/) | What outside sources say, with one folder per subject |
 
