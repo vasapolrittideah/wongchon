@@ -64,7 +64,7 @@ What we tried is in [agents/where-claude-code-finds-rules.md](research/agents/wh
 A file from `conventions/` goes to `.wongchon/conventions/`, and one from the root to `.wongchon/`, under the same name, unless its row says otherwise. No text of a rule stays in the plugin. Hardly any file is ready: Steps 4.6 and 4.8 of the roadmap change them one by one. For every file that goes to a project, they also:
 
 - point links to rules in `COMMANDS.md` or `CONTRIBUTING.md` at the new files that these rules move to
-- leave links to `AGENTS.md` and to files in `docs/` as they are, because they have to work here too. The setup points the first at `.claude/rules/wongchon.md`, and turns the others into full addresses
+- leave links to `AGENTS.md` and to files in `docs/` as they are, because they have to work here too. The setup points the first at `.claude/rules/wongchon.md`, and turns the others into full addresses. A link to a folder that a project has itself, such as `docs/decisions/`, stays relative
 - shorten each reason to a [short reason](../GLOSSARY.md), and move the rest to the research file or the decision record that the rule links to
 - replace `main` where the default branch is meant
 
@@ -76,7 +76,7 @@ The last column names a problem of this one file. "Nothing else" means that only
 | [REVIEW.md](../REVIEW.md) | The examples on research and the roadmap. Study results under Evidence | What CI checks ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Where a reviewer finds the rules of the project and those of Wongchon |
 | [COMMANDS.md](../COMMANDS.md), a project writes its own | Scripts, and the checks of `docs/research/` | Tools, updates, Git hooks, GitHub Actions, the version of mise ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | The six commands and When there is nothing to run yet move to `conventions/commands.md` |
 | [CONTRIBUTING.md](../CONTRIBUTING.md), a project writes its own | The introduction, and the line on `study-results.md` | The settings file of Claude Code ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Text written by an agent moves to `conventions/closing-lines.md`. The list of files moves to `.wongchon/README.md` |
-| [GLOSSARY.md](../GLOSSARY.md) | Adopter, Eval, Phase and Step. Some examples | - | It asks for its words in code too. It has to say that they count in text about the work, and not for names in a product |
+| [GLOSSARY.md](../GLOSSARY.md) | Adopter, Eval, Phase and Step, and mentions of them. What other terms say about the roadmap and the research files | Names of checks and of the release tool's branch ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | It asks for its words in code too. It has to say that they count in text about the work, and not for names in a product. It also has to send a project's new terms to the project's own `GLOSSARY.md` |
 | [agent-workflow.md](../conventions/agent-workflow.md) | The link to principle 2 | Commands ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | Lasting lessons: a rule of the project goes in its `AGENTS.md` |
 | [branches.md](../conventions/branches.md) | - | The limit of three branches ([#249](https://github.com/vasapolrittideah/wongchon/issues/249)). Bots, setup and ruleset ([#252](https://github.com/vasapolrittideah/wongchon/issues/252)) | An agent compares the rules of Wongchon with the main checkout too, not only `AGENTS.md` |
 | [cancelled-work.md](../conventions/cancelled-work.md) | - | - | Nothing else |
