@@ -146,7 +146,7 @@ Compare the answer with the values above. The order does not matter. GitHub adds
 GitHub [has no rulesets in a private repository on its Free plan](../docs/research/repository-settings/github-free-private-repositories.md), and answers the commands above with status 403. Leave them out there, and follow the same rules by hand:
 
 - Change `main` only through a pull request. Never push to it, force push to it or delete it.
-- Before each merge, go through the whole list under [Before merging](merging.md#before-merging). GitHub does not stop a merge when the branch is behind, the check has failed, a comment is unresolved or a reviewer's "Request changes" is open.
+- Before each merge, go through the whole list under [Ready to merge](merging.md#ready-to-merge). GitHub does not stop a merge when the branch is behind, the check has failed, a comment is unresolved or a reviewer's "Request changes" is open.
 
 Squash merge needs no such care, because the [general settings](#in-a-free-private-repository) work there too.
 

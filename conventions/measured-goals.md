@@ -1,6 +1,6 @@
 # Work with a number as its goal
 
-This file is for work that is done when a number has reached a value, such as a page that loads within 2 seconds or a build of at most 200 KB. It says what is fixed before the first change, what counts as a real gain, when the work stops and what the pull request shows.
+This file is for work whose goal is that a number reaches a value, such as a page that loads within 2 seconds or a build of at most 200 KB. It says what is fixed before the first change, what counts as a real gain, when the work stops and what the pull request shows.
 
 **There is no fixed loop.** In which order you look for a cause, how many changes you try at a time and when you undo one is up to you. Changing one thing at a time is only advice: it shows most easily which change helped.
 

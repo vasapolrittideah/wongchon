@@ -37,9 +37,9 @@ The product is what a user or another system uses: a page, a command, an API or 
 
 If you cannot start the product, or cannot use the whole path:
 
-1. If a person can give you what is missing, such as a permission or a test key, [ask](agent-workflow.md#when-a-problem-does-not-give-way) before you write `NOT TESTED` for it. If nobody can, such as when an outside service was shut down, tell the person in chat, but do not wait for an answer.
+1. If a person can give you what is missing, such as a permission or a test key, [ask](agent-workflow.md#when-a-problem-does-not-give-way) before you write `NOT TESTED` for it. If nobody can, such as when an outside service was shut down, tell the person in chat. If an acceptance criterion depends on it, ask at once [what happens to that criterion](issues.md#ticking-the-acceptance-criteria).
 2. Check what you can, also while you wait. You may use a stand-in for an outside service, such as a local mailbox. Name it in the line.
-3. Write `NOT TESTED` for the rest, with where you stopped and what was missing. If you asked a person for it, do this only once that person says no, or says to go on without it. What needs the real service stays `NOT TESTED`, even if the stand-in worked. The person then decides at the [merge](merging.md#before-merging).
+3. Write `NOT TESTED` for the rest, with where you stopped and what was missing. If you asked a person for it, do this only once that person says no, or says to go on without it. What needs the real service stays `NOT TESTED`, even if the stand-in worked. The person then decides at the [merge](merging.md#what-the-person-decides).
 
 ### Notes on starting the product
 

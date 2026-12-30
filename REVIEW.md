@@ -4,7 +4,7 @@ These criteria apply to every review of a pull request, by a human or an agent. 
 
 ## What to judge
 
-- Does the change meet the acceptance criteria in the issue?
+- Does the change meet the acceptance criteria in the issue? One that nobody can check before the merge needs one of the [reasons for an open box](conventions/issues.md#ticking-the-acceptance-criteria).
 - If the pull request links to a `spec.md`, does the change match it?
 - Is it correct and safe? [Security](#security) says when to look for vulnerabilities, and for which.
 - Do the [tests](#tests) fit the criteria, and was none weakened without saying so?

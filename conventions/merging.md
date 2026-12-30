@@ -2,17 +2,49 @@
 
 Squash merge is the only way to merge a pull request, so each one becomes a single commit on `main`. The [repository settings](repository-settings.md#general-settings) turn off the other ways.
 
-## Before merging
+## Ready to merge
 
-- The pull request has been [reviewed](pull-requests.md#review). Every comment has been [answered and resolved](pull-requests.md#comments), including the `(non-blocking)` ones.
-- No reviewer's "Request changes" is still open. That reviewer has approved since, or a person with write access has decided to dismiss the review. An agent never dismisses one without [asking first](../AGENTS.md#when-to-ask).
-- The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes on its last commit.
-- The title follows the [subject format](commits.md#subject), and the description matches the final code.
-- The [acceptance criteria in the issue are ticked](issues.md#ticking-the-acceptance-criteria), except any that an agent cannot check before the merge, for one of the reasons given there.
-- No line under Verification says `FAILED`. The one exception is a check that is not part of the check named `check`, such as one done by hand, if it also fails on `main` and this change does not make it worse. The line must say so, the failure must have its own issue, and the human must accept it. For a failure in `mise run check`, [fix `main` first](#when-mise-run-check-fails-on-main), unless the change is a [vulnerability fixed in private](#a-vulnerability-that-is-fixed-in-private).
-- The human knows about every `NOT TESTED` line and accepts it.
+A pull request is **ready to merge** when the agent has done its part and only the decision of a person is left. Check every point on the last commit before you say so. A point with a condition applies only to such work.
+
+1. **The change is finished.** Everything under [Before asking for review](pull-requests.md#before-asking-for-review) was checked, and repeated after each fix as that section says. This covers the tests, the evidence and each yes that the work needed.
+2. **The [agent's review](pull-requests.md#the-agents-review) has ended,** with its look at [security](../REVIEW.md#security), unless the change skips that review. [Late fixes](pull-requests.md#late-fixes) were checked where the rules ask for it. If a person asked for a [review command](pull-requests.md#review-commands), its findings are posted.
+3. **Every comment has been [answered and resolved](pull-requests.md#comments),** including the `(non-blocking)` ones. The only ones that may stay open are those that the rules [leave to the person](#what-the-person-decides).
+4. **No reviewer's "Request changes" is open.** That reviewer has approved since, or a person with write access has decided to dismiss the review. An agent never dismisses one without [asking first](../AGENTS.md#when-to-ask).
+5. **The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes** on its last commit. For a [vulnerability fixed in private](#a-vulnerability-that-is-fixed-in-private), where it cannot run, that section says what to do instead.
+6. **The title follows the [subject format](commits.md#subject),** and the description matches the final code.
+7. **Every acceptance criterion in the issue is [ticked](issues.md#ticking-the-acceptance-criteria),** or stays open for one of the reasons given there.
+8. **No line under Verification says `FAILED`.** The one exception is a check that is not part of the check named `check`, such as one done by hand, if it also fails on `main` and this change does not make it worse. The line must say so, and the failure must have its own issue. For a failure in `mise run check`, [fix `main` first](#when-mise-run-check-fails-on-main), unless the change is a [vulnerability fixed in private](#a-vulnerability-that-is-fixed-in-private).
+9. **The [decision brief](pull-requests.md#the-decision-brief) fits the last commit.** It names every open comment, every criterion that stays open, and every `NOT TESTED` and `FAILED` line.
 
 GitHub enforces only a part of this list, with the [ruleset on `main`](repository-settings.md#the-ruleset-on-main).
+
+### What the person decides
+
+- **Every open comment first.** A `(blocking)` one is open if the two agents disagree about it, if it is left after the last [round](pull-requests.md#rounds) or the check of [late fixes](pull-requests.md#late-fixes), or if it is a wrong finding of a [review command](pull-requests.md#review-commands). The person settles it from the brief. The agent writes the answer under it, with `Requested by` in the [closing lines](../REVIEW.md#closing-lines), and resolves it. If the person asks for a fix, that is a late fix. A comment that a person wrote is open until [that person confirms the answer](pull-requests.md#comments). Nothing is merged while a comment is open.
+- **Then the merge.** With the yes, the person also accepts every `NOT TESTED` line, every criterion that stays open and a `FAILED` line from point 8, as the brief names them.
+- **In a team,** another person [reviews](pull-requests.md#the-humans-review) before that.
+
+## Done
+
+The work on an issue is **done** when nothing is left to do for it:
+
+1. **The pull request is merged, and the issue is closed.**
+2. **Every acceptance criterion is settled.** It is ticked, or it stays open for one of the [reasons in the issue rules](issues.md#ticking-the-acceptance-criteria) and what they ask for has been done, such as an issue for a check that is only possible later.
+3. **The [clean-up](#cleaning-up) is finished.**
+
+Some work ends in another way:
+
+| Work | Ready to merge | Done |
+|---|---|---|
+| A [parent issue](issues.md#parent-issues-and-sub-issues) | Never, because it has no pull request. Each sub-issue follows the two lists above | Every sub-issue is closed, the documents are deleted, and a person has confirmed the criteria and closed the issue |
+| An [issue that is only a check](issues.md#an-issue-that-is-only-a-check) | Never, because it has no pull request | The result is in a comment, the box in the first issue is ticked or an issue for the fix is open, and the issue for the check is closed |
+| A change [without an issue](issues.md#when-an-issue-is-required) | The points on an issue and its criteria do not apply | It is merged, and the clean-up is finished. A bot removes its own branch |
+| A [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private) | The advisory takes the place of the issue | It is merged, the clone is deleted, and the advisory is published |
+| [Cancelled work](cancelled-work.md) | Never | Never. It ends when its issue is closed and its branch and worktree are removed |
+
+**A release is not part of either point.** One release can cover several issues, and [handoffs.md](handoffs.md#the-handoffs) says how to see whether a closed issue has reached users.
+
+**Why:** the rules used "finished" for four different moments, from before the review to after the clean-up. An agent could then stop too early, or say that work was over while a check was still ahead. There are two points because the second needs the decision of a person, and the first does not. "Ready to merge" therefore holds nothing that waits for the person who decides the merge. Another person who reviews can still hold it up. Both lists stand here, and not in a file of their own, because an agent reads this file for every issue anyway. In several benchmarks, agents stopped too early, but we found no study that tests a definition of done, and checking the own work against a list did not help in the closest one. The lists therefore do not replace the review by another agent and the decision of a person. That they help at all is a guess that the trial project will test. The cost is about 4,700 characters more in this file. See [work-tracking/definitions-of-done.md](../docs/research/work-tracking/definitions-of-done.md).
 
 ## When `mise run check` fails on `main`
 
@@ -112,7 +144,7 @@ For a vulnerability that is fixed in private, the agent [deletes the clone](vuln
 
    Git refuses to remove a worktree that has changed or new files. Ask then, and never use `--force`. `git branch -d` refuses because Git does not recognise a squashed branch as merged.
 5. Delete the remote branch if it is still there.
-6. Check any acceptance criterion that was [left for after the merge](issues.md#ticking-the-acceptance-criteria).
+6. Check any acceptance criterion that was [left for after the merge](issues.md#ticking-the-acceptance-criteria). If the check is not possible yet, open an [issue for it](issues.md#an-issue-that-is-only-a-check).
 
 Do not update `main` in the main checkout, because a person or another session may be using that folder. Tell the person in chat to run `git pull --ff-only` there when it is on `main`. A new session that starts in that folder reads `AGENTS.md` from it, so it follows the old rules until then.
 
@@ -120,20 +152,20 @@ If the pull request was closed without merging, delete nothing and ask. After a 
 
 ### Archiving the sessions
 
-A session [works on one issue only](issues.md#one-issue-in-each-session), so nobody needs it once that issue is finished. An issue is finished when its pull request is merged, the issue is closed, every acceptance criterion is ticked or [stays open for a reason that the person accepted at the merge](issues.md#ticking-the-acceptance-criteria), and the [clean-up](#cleaning-up) is done. A [cancelled](cancelled-work.md) issue is finished when it is closed and its branch and worktree are removed. Until then, do not offer to archive anything.
+A session [works on one issue only](issues.md#one-issue-in-each-session), so nobody needs it once the work on that issue is [done](#done), or once [cancelled work](cancelled-work.md) has ended as that section says. Until then, do not offer to archive anything.
 
 1. Find every session that worked on the issue, by its pull request, branch and title. A session can be linked to the pull request of another issue, so do not go by that alone. Claude Code's desktop app lists only the 20 most recent sessions unless you ask for more. It leaves out the current session, and those in the cloud, the terminal or VS Code.
 2. Find the side sessions that could be archived too. In the desktop app, these are nested under another session, because that session started them or because a person placed them there. They are archived with it if they share its worktree, or are idle and have no open pull request. The app does not know whether their work is done. We have not tested this for one that a person placed there.
-3. If a side session belongs to other work that is not finished, move it to the top level and leave it out. If you cannot move it, tell the human in step 5 that its work is not finished and that it may be archived too.
+3. If a side session belongs to other work that is not done, move it to the top level and leave it out. If you cannot move it, tell the human in step 5 that its work is not done and that it may be archived too.
 4. If any of these sessions has a worktree that the clean-up did not cover, check what is left in it first. Archiving can delete the worktree, including ignored files such as `.env`.
 5. Ask the human once, in chat, whether to archive these sessions. Name each one, including the current session and the side sessions, and every file that would be lost. List separately any session that you cannot place, and say which kinds you could not see.
 6. **Archive nothing without a clear yes from the human in chat.** In some permission modes, Claude Code archives without asking. Check first that none of them still waits for an answer. The desktop app refuses to archive a session whose question from a tool is open, but one that asked in plain text has ended its turn and probably looks idle to the app. Archive the current session last, because that ends it.
 
 If you have no tool for archiving, tell the human which sessions to archive by hand. If the answer is no, do not ask again.
 
-The desktop app can also archive a session by itself when its pull request merges or closes. Do not rely on that setting for this, because it does not wait for the clean-up or for a criterion that is checked after the merge.
+The desktop app can also archive a session by itself when its pull request merges or closes. Do not rely on that setting for this, because it does not wait for the clean-up, which includes the criteria that are checked after the merge.
 
-**Why:** finished sessions hide the ones that still need attention. The agent asks first because someone may still want to continue the conversation. See [agents/claude-code-session-archiving.md](../docs/research/agents/claude-code-session-archiving.md).
+**Why:** sessions whose work is done hide the ones that still need attention. The agent asks first because someone may still want to continue the conversation. See [agents/claude-code-session-archiving.md](../docs/research/agents/claude-code-session-archiving.md).
 
 ## The commit on `main`
 

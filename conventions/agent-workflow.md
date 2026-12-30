@@ -1,6 +1,6 @@
 # Agent workflow
 
-This is the way of one issue from the start to the merge, for the agent that works on it. The table names the steps on that way and links to the rule for each. The sections below it hold the rules that are written only here. The rules in [AGENTS.md](../AGENTS.md) that apply all the time, such as those on research and on when to ask, are not repeated.
+This is the way of one issue from the start until the work on it is [done](merging.md#done), for the agent that works on it. The table names the steps on that way and links to the rule for each. The sections below it hold the rules that are written only here. The rules in [AGENTS.md](../AGENTS.md) that apply all the time, such as those on research and on when to ask, are not repeated.
 
 What no rule fixes is up to you, such as in which order you read the code, how you [split the build](#working-with-subagents), and when you run the tests on the way.
 
@@ -33,6 +33,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | [See a check fail](quality-bar.md#testing-a-check) before you rely on it | Work that adds a check, or changes its command, its settings or how CI runs it | Evidence |
 | Build | Write the [target, what must not get worse, the way of measuring with the first values, and the limit](measured-goals.md#before-the-first-change) in the issue before the first change | Work with a number as its goal | Agreement, and evidence for the first values |
 | Build | Build, with a [commit](commits.md#checkpoint-commits) after each finished piece | All | Agreement |
+| Build | Ask as soon as you know that [nobody can ever check a criterion](issues.md#ticking-the-acceptance-criteria) | All | Agreement |
 | Build | [Correct `spec.md` or `plan.md`](work-documents.md#departing-from-them) in the same commit as work that departs from it | Medium and large | Agreement |
 | Build | Let [only one agent at a time](#working-with-subagents) change files | All | Harm |
 | Build | [Ask before you copy an ignored file](branches.md#files-that-git-ignores) that gives access to production, or if you cannot tell | Work that needs a file that Git ignores | Harm |
@@ -53,8 +54,11 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Verify | [Let a review command only report](pull-requests.md#review-commands), and keep a vulnerability that `main` has too out of the public | Only when a person asks for `/code-review` or a similar command | Harm |
 | Verify | [Search the earlier reviews](../REVIEW.md#finding-out-whether-a-problem-has-come-back) for each kind of problem that the review found | Reviews that found a real problem | Agreement |
 | Verify | [Tick the acceptance criteria](issues.md#ticking-the-acceptance-criteria) | All | Evidence |
+| Verify | Check that the pull request is [ready to merge](merging.md#ready-to-merge) | All | Evidence |
 | Deploy | [Update the branch and pass on the decision brief](merging.md#who-merges). A person decides the merge | All | Harm |
-| Deploy | [Clean up](merging.md#cleaning-up) after the merge, then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Harm |
+| Deploy | [Clean up](merging.md#cleaning-up) after the merge | All | Harm |
+| Deploy | Check the criterion in the clean-up, or open an [issue for the check](issues.md#an-issue-that-is-only-a-check) | Work with a criterion that can only be checked after the merge | Evidence |
+| Deploy | Check that the work is [done](merging.md#done), then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Agreement |
 | Any | [Ask before a risky command](risky-commands.md), after finding out what it reaches | All | Harm |
 | Any | Wait for a [yes before you cancel work](cancelled-work.md#the-question), and then clear up what is left of it | Work that ends for good before it is finished | Harm |
 | Any | [Write a progress note and push it](#stopping-with-unfinished-work) each time you stop | Unfinished | Harm |
@@ -130,7 +134,7 @@ If you cannot write such a test, such as because the behaviour depends on a syst
 
 Say that a failing test or check has nothing to do with your change only after you have run the same one on the code without your change and seen the same failure. Until then, treat it as caused by your change.
 
-Whether a pull request with an old failure may be merged is in [merging.md](merging.md#before-merging).
+Whether a pull request with an old failure may be merged is in [merging.md](merging.md#ready-to-merge).
 
 ## When a problem does not give way
 
@@ -176,7 +180,7 @@ Write a message in chat from which the person can decide without reading the ses
 
 ## Stopping with unfinished work
 
-Each time you stop while the work on the issue is not finished, do this before you end your turn. Waiting for a person's answer counts as stopping, because you cannot know whether that person comes back to the same session. Waiting for a subagent or a command that starts you again by itself does not. This is for the agent that is responsible for the issue. A subagent reports to that agent instead, and commits or pushes only if it was told to.
+Each time you stop before the pull request is [ready to merge](merging.md#ready-to-merge), do this before you end your turn. Waiting for a person's answer counts as stopping, because you cannot know whether that person comes back to the same session. Waiting for a subagent or a command that starts you again by itself does not. This is for the agent that is responsible for the issue. A subagent reports to that agent instead, and commits or pushes only if it was told to.
 
 Work that ends for good instead of waiting is [cancelled work](cancelled-work.md) and follows its own rules.
 
@@ -186,7 +190,7 @@ Work that ends for good instead of waiting is [cancelled work](cancelled-work.md
 
 - **If nothing is new** since the last note, do nothing.
 - **If a person said not to push yet,** follow that, and say in chat that the work is only on this computer.
-- **With an open pull request,** do the same, but do not repeat what the pull request or its comments show. When only the decision to merge is left, the work is finished and needs no note.
+- **With an open pull request,** do the same, but do not repeat what the pull request or its comments show. Once it is ready to merge, no note is needed.
 - **For a vulnerability that is fixed in private,** the note is a [comment on the advisory](vulnerability-reports.md#work-size-risk-and-documents), and so is what a person has decided.
 
 ### Failed attempts
@@ -194,7 +198,7 @@ Work that ends for good instead of waiting is [cancelled work](cancelled-work.md
 - **While a problem is open,** the note names every failed attempt at it. It also says [how far the count is](#when-a-problem-does-not-give-way) and whether the new agent has already tried. Once it is solved, name only an attempt that the next agent would probably repeat.
 - Say what you tried and what you saw. Call a cause that you did not prove a guess.
 - Repeat what still matters from the note before, because the next session starts from the last one.
-- **When the work is done,** put an attempt under [Tradeoffs](pull-requests.md#description) only if a person needs it for the decision or later work would probably repeat it. The others stay in the old commits.
+- **When the work is finished,** put an attempt under [Tradeoffs](pull-requests.md#description) only if a person needs it for the decision or later work would probably repeat it. The others stay in the old commits.
 
 ## Continuing unfinished work
 
@@ -227,7 +231,7 @@ Before you ask for review, ask yourself once: did this work show something that 
 
 If you cannot tell a fact from a rule, treat it as a rule.
 
-**Why:** Wongchon deletes the spec of a feature when its work is done, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves gained nothing in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. An agent stops after three attempts because more of them bring less and less in studies of small tasks, and only without progress because a long run is not a sign of failure by itself. A model cannot guess when a person wants to be asked. A new agent gets the code and a short list of the attempts, but not the conversation. The studies point both ways: with the same model, keeping the code was better than starting from nothing, but a stronger model did best without it, and in another study the full log helped more than notes. We keep the code and the same model, because the first of these results is the closest to this case and the new agent may still undo the changes. The three attempts, the second try for a temporary obstacle and the one attempt by a new agent are guesses, and the trial project will test them. The cost is that an agent can ask too early about a bug with a single test, which shows no progress until it passes. Before asking for review you read the whole diff once, and [check for five gaps](pull-requests.md#before-asking-for-review) that reviews kept finding. There is no general step for checking your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue.
+**Why:** Wongchon deletes the spec of a feature when its work is finished, so the tests and the old issues are what is left to explain it. A model cannot guess that. The lookup is narrow because history that fits the change helped in studies, while agents that chose it by themselves gained nothing in one. One search is a guess, and the trial project will test it. A test that passes before the change shows afterwards that nothing else broke, but it can also protect a fault, which is why one that nobody has confirmed says so. In one study, agents called 321 failures old or unrelated and had checked 23 of them. An agent stops after three attempts because more of them bring less and less in studies of small tasks, and only without progress because a long run is not a sign of failure by itself. A model cannot guess when a person wants to be asked. A new agent gets the code and a short list of the attempts, but not the conversation. The studies point both ways: with the same model, keeping the code was better than starting from nothing, but a stronger model did best without it, and in another study the full log helped more than notes. We keep the code and the same model, because the first of these results is the closest to this case and the new agent may still undo the changes. The three attempts, the second try for a temporary obstacle and the one attempt by a new agent are guesses, and the trial project will test them. The cost is that an agent can ask too early about a bug with a single test, which shows no progress until it passes. Before asking for review you read the whole diff once, and [check for five gaps](pull-requests.md#before-asking-for-review) that reviews kept finding. There is no general step for checking your own work again, because a separate reviewer helped more in the studies that we found. The cost is one more file to read for each issue.
 
 A progress note goes in a commit because that works with and without a `plan.md` or a pull request, stays next to the code and needs no cleaning up. Every stop counts, because an agent does not know which one is the last, and work on only one computer can be lost. In one study, notes saved the next agent 20% to 46% of its steps, but some agents trusted a note too much, so you check it first. Failed attempts have no file of their own, because it would go out of date. A person decides on new rules, because files with instructions tend to grow. No study that we found tests a commit as the place for notes, so the trial project will. The cost is a commit for each stop, and that unfinished work in a public repository can be read by everyone.
 

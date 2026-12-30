@@ -7,7 +7,7 @@ Work is cancelled when a person decides that it ends before it is finished, such
 These are not cancelled work:
 
 - **A pause.** Somebody will go on later, so everything stays. Follow the rules for [stopping with unfinished work](agent-workflow.md#stopping-with-unfinished-work) and for the [status](issues.md#status). If you cannot tell whether a person means a pause or a cancellation, ask, and close and delete nothing until then.
-- **Large work of which every part is merged,** with only the documents left to delete. It is finished. If the person says to stop there, tell them that the documents are still on `main`, and ask whether to do that last sub-issue.
+- **Large work of which every part is merged,** with only the documents left to delete. Everything is built. If the person says to stop there, tell them that the documents are still on `main`, and ask whether to do that last sub-issue.
 
 If only one part of large work is dropped and the others go on, see [One dropped part](#one-dropped-part).
 

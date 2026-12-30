@@ -33,7 +33,7 @@ gh issue edit 42 --milestone "v1.2.0"
 
 ## At a release
 
-1. **Before the release,** move every issue that is still open to the milestone of the next version. Create that milestone if it does not exist. The agent lists these issues when it asks a human to approve the release. If one of them must be finished first, the release waits.
+1. **Before the release,** move every issue that is still open to the milestone of the next version. Create that milestone if it does not exist. The agent lists these issues when it asks a human to approve the release. If one of them must be [done](merging.md#done) first, the release waits.
 2. **After the version is published,** the agent closes the milestone straight away. The approval of the release covers this, so it does not ask again.
 
 ## Commands
