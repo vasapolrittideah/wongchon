@@ -1,6 +1,6 @@
 # Spec: how a problem in production becomes an issue
 
-`spec.md` and `plan.md` approved together by @vasapolrittideah on 2026-12-30.
+`spec.md` and `plan.md` approved together by @vasapolrittideah on 2026-12-30. Two later differences, each marked below, approved by @vasapolrittideah on 2026-12-30.
 
 For [issue #234](https://github.com/vasapolrittideah/wongchon/issues/234). The facts behind it are in [agents-that-read-production-data.md](../../research/agents/agents-that-read-production-data.md) and [production-signals-and-alerts.md](../../research/tooling/production-signals-and-alerts.md).
 
@@ -30,7 +30,7 @@ An error that the code expects, such as a wrong entry in a form, does not count.
 
 - The script recognises a problem by a key: the kind of error and its place in the project's own code, or the name of the check or the job.
 - **An issue with this key is open:** no other is opened.
-- **The issue is closed as completed:** a new issue that links to the old one, if the problem happens in a version that has the fix.
+- **The issue is closed as completed:** a new issue that links to the old one, if the problem happens in a version that has the fix. A check or a job needs no new version: two failures in a row after the closing are enough, because it can be repaired without a deployment, such as with a new key. This second part was added after the first yes.
 - **A person closed the issue as not planned:** no new issue.
 - **A flood:** at most five new issues a day, which is a guess. What goes beyond that is collected in one issue, and starts no agent.
 
@@ -47,7 +47,7 @@ Not chosen: only GitHub's notifications, because an issue that a script opens wi
 
 **Does each alert need a runbook?** Only the urgent message for a failed check from outside. The runbook has three lines in the project's `COMMANDS.md`, beside `Rolling back production`: what the message means, what to look at first, and how to stop the harm. No other alert has one. Not chosen: a file for every alert, as agent-skills asks, because the files go out of date as fast as production changes, and no runbook at all. "Whom to tell" is replaced, because a person who works alone has nobody else to call. Decided by @vasapolrittideah on 2026-12-30.
 
-**May a possible vulnerability also send a message straight to the person?** Yes, one message for each new draft advisory, although it is not always urgent. It says only that a new draft is waiting. We found no page of GitHub that promises a notification for a draft, and a script has no chat in which it could tell the person. Not chosen: no message, because nobody may then see the draft. Decided by @vasapolrittideah on 2026-12-30.
+**May a possible vulnerability also send a message straight to the person?** Yes, one message for each new draft advisory, although it is not always urgent. It says only that a new draft is waiting. We found no page of GitHub that promises a notification for a draft, and a script has no chat in which it could tell the person. Not chosen: no message, because nobody may then see the draft. Decided by @vasapolrittideah on 2026-12-30. Added after the first yes: in a private repository, which gets an issue instead of a draft, an issue about an error that may be a vulnerability sends such a message too.
 
 ## What the agent filled in
 

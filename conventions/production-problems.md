@@ -77,12 +77,12 @@ A second script, also without a model, checks the form and takes out links and m
 
 | Answer on the vulnerability | Private repository | Public repository |
 |---|---|---|
-| No | An issue | An issue |
-| Yes or unsure | An issue | A [draft advisory](vulnerability-reports.md#recording-it-in-a-draft-advisory), and a [message](#two-other-messages) to the person. Nothing in public |
-| No answer, or one in another form | An issue that says that the cause is unknown | The same as unsure |
+| No | An issue | An issue, unless the problem is an [advisory that came back](#a-problem-that-is-already-known) |
+| Yes or unsure | An issue, and a [message](#two-other-messages) to the person | A [draft advisory](vulnerability-reports.md#recording-it-in-a-draft-advisory), and a message to the person. Nothing in public |
+| No answer, or one in another form | The same as unsure. The issue says that the cause is unknown | The same as unsure |
 
 - The script starts the agent only once for each record, also if it gave no answer. When a problem comes back and gets a [new record](#a-problem-that-is-already-known), the agent looks again.
-- If the draft advisory cannot be created, the script still sends the message and opens no issue instead. The message then says that the draft could not be created. The script remembers the problem as an open record, which counts towards the [five a day](#no-more-than-five-a-day), until the person has dealt with it.
+- If the draft advisory cannot be created, the script still sends the message and opens no issue instead. The message then says that the draft could not be created. The script remembers the problem as an open record, which counts towards the [five a day](#no-more-than-five-a-day), until the person gives it the advisory that they have created by hand, or says that there is no vulnerability. In the second case, the script opens an issue.
 
 ## What the issue holds
 
@@ -120,7 +120,10 @@ The script recognises a problem by its key: the kind of error, the file and the 
 | Was closed as not planned, or is an advisory that was closed without a fix | Nothing |
 | Was closed as a duplicate | What the row for the other issue says |
 
-**An issue that a person or an agent has opened has no key,** so the script can open a second one for the same problem. Keep the one from the script, because the script follows it. Copy into it what only the other one says, and close the other one as a [duplicate](labels.md#instead-of-githubs-default-labels).
+**An issue that a person or an agent has opened has no key,** so the script can open a second one for the same problem. If both are open:
+
+- **Nobody has started on the other one:** keep the one from the script, because the script follows it. Copy into it what only the other one says, and close the other one as a [duplicate](labels.md#instead-of-githubs-default-labels).
+- **Work on the other one has started:** keep that one, and close the one from the script as its duplicate. The script then follows the other one.
 
 ### When a problem is back
 
@@ -129,11 +132,11 @@ The script recognises a problem by its key: the kind of error, the file and the 
 
 ### No more than five a day
 
-The script opens at most five new records in 24 hours, issues and draft advisories together. Every other problem goes into one collecting issue, which does not count towards the five, and starts no agent. Errors without a place in the project's own code always go there.
+The script opens at most five new records in 24 hours, issues and draft advisories together. Every other problem goes into one collecting issue, which does not count towards the five, and starts no agent for now. Errors without a place in the project's own code always go there.
 
 - **There is only one open collecting issue,** a `Bug` with the title `Problems in production without an issue of their own`. The script adds to it, and opens a new one only after a person has closed it.
 - **What it lists:** the names of failed checks and jobs, and each different error with its key and count. In a public repository, it says only how many different errors there are, because no agent has judged whether one is a vulnerability.
-- **Closing it dismisses none of the problems in it,** whatever the reason is. If a check or a job still fails, or an error with a place in the code happens again, once there is room within the five, it is treated like a new one.
+- **A problem in it can still get a record of its own.** If a check or a job still fails, or an error with a place in the code happens again, once there is room within the five, it is treated like a new one. This applies while the collecting issue is open and after it was closed, whatever the reason was.
 - **The person looks at the errors in the tool** that collects them, and closes the issue afterwards. Among them can be a vulnerability that no agent has seen. An error that has no place in the code and that nobody wants to see again is silenced in the tool.
 
 ## Urgent problems
@@ -157,7 +160,7 @@ This message names the check, the time and the [runbook](#the-runbook). It holds
 The person also gets a message, in the same way, in two cases that need not be urgent. Nothing else sends one:
 
 - **The script itself has stopped.** Otherwise, silence would look as if all is well.
-- **There is a new draft advisory.** The message says only that a draft is waiting, and nothing about the problem. Read the draft soon, because it can be about data that was exposed.
+- **An error may be a vulnerability.** There is then a new draft advisory or, in a private repository, a new issue. The message says only which of the two is waiting, and nothing about the problem. Read it soon, because it can be about data that was exposed.
 
 ### The runbook
 
@@ -177,4 +180,4 @@ Never write a secret or a private host there. Whoever finds a mistake in it corr
 
 A problem that comes back gets a new issue, because one issue leads to one pull request here. Tools differ: Sentry opens its old entry again, and AWS makes a new one. A problem that was dismissed can therefore grow without a sign, unless the check from outside sees it. A message goes only to where it is needed, because a person who is told too often stops looking. The runbook comes from [agent-skills](https://github.com/addyosmani/agent-skills/blob/main/skills/observability-and-instrumentation/SKILL.md), which asks for three lines for every alert. We keep the three lines, but only for the urgent alert, because Google says that such details go out of date as fast as production changes. We replaced "whom to tell" with "stop the harm", because a person who works alone has nobody else to call.
 
-These are guesses: two failures in a row, five minutes, five records a day, the list of fields, and that an agent judges well enough whether an error is a vulnerability. If it judges wrongly, a weakness can become public. In a private repository, a possible vulnerability is an issue like any other and sends no message, so the person may see it late. Nothing enforces these rules yet, and the trial project will test them. See [agents/agents-that-read-production-data.md](../docs/research/agents/agents-that-read-production-data.md) and [tooling/production-signals-and-alerts.md](../docs/research/tooling/production-signals-and-alerts.md).
+These are guesses: two failures in a row, five minutes, five records a day, the list of fields, and that an agent judges well enough whether an error is a vulnerability. If it judges wrongly, a weakness can become public. A draft advisory and an issue about a possible vulnerability both send a message, because we found no page of GitHub that promises a notification for a draft, and an issue that a script opens may tell nobody. Nothing enforces these rules yet, and the trial project will test them. See [agents/agents-that-read-production-data.md](../docs/research/agents/agents-that-read-production-data.md) and [tooling/production-signals-and-alerts.md](../docs/research/tooling/production-signals-and-alerts.md).
