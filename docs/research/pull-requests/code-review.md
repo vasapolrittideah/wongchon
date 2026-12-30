@@ -192,7 +192,7 @@ On 2026-12-29 and 2026-12-30, we looked at kinds of problem that reviews in this
 | 205, [three rules](https://github.com/vasapolrittideah/wongchon/pull/205#issuecomment-8207607870) | Before the first review, after new agents had tried the rules | Yes |
 | 205, [who may change the decision brief](https://github.com/vasapolrittideah/wongchon/pull/205#discussion_r5093671397) | In a fix after the first review | Only if repeated after the fix |
 
-- In 171, 172 and 200, only the review found that a yes was missing. In 205, the description said so for the three rules before the first review, but the agent asked for review without waiting for the yes.
+- In 172 and 200, and for the control of a risk in 171, only the review found that a yes was missing. The addition in 171 came to light only when the author agent answered another finding. In 205, the description said so for the three rules before the first review, but the agent asked for review without waiting for the yes.
 - When 200 and 205 were written, the rules already had the author agent compare the finished change with the accepted `spec.md` and name every difference under Tradeoffs.
 - This shows only that the check would have come at the right time, not that the agent would have noticed that the change needed a yes.
 
