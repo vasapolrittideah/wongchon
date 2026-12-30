@@ -71,7 +71,7 @@ On 2026-12-30 we ran the old commands of the first, second and fourth again in t
 - The first version counted every value in the file. For the third text, the two agents listed 12 and 8 points, and only some were the same.
 - The second version counts only the two places that the rule names now. For the same text, the agents listed 4 and 3 points, and the only difference was one that the first agent was unsure about. For the second text, both listed the same 8 cases.
 - The two agents used 194,061 tokens together for the first version and 186,398 for the second.
-- We counted the points from lists that we wrote from the reports of the agents. After the second trial, we added two kinds of things that are not cases and a sentence on runs that cover several cases, because the agents had asked about them. Nobody has tried the text again since.
+- We counted the points from lists that we wrote from the reports of the agents. After the second trial, we added two kinds of things that are not cases and a sentence on runs that cover several cases, because the agents had asked about them. After the review of the pull request, we added a sentence on which commands the rule covers. Nobody has tried the text again since.
 
 ## Limits of the evidence
 
