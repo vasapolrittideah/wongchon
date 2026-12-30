@@ -11,7 +11,7 @@ Open an issue before starting any change. There are only four exceptions:
 - Fixing a vulnerability [in private](vulnerability-reports.md#fixing-it-in-private), because an issue would make it public.
 - A [release](releases.md#preparing). Its milestone and its pull request already hold everything that an issue would.
 
-When unsure, open an issue.
+When unsure, open an issue. If the problem may be a vulnerability in a public repository, [record it in private](vulnerability-reports.md#when-we-find-one-ourselves) instead.
 
 ## Where work is tracked
 
