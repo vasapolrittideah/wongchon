@@ -4,8 +4,7 @@ For [issue #194](https://github.com/vasapolrittideah/wongchon/issues/194). This 
 
 ## To confirm
 
-1. **What happens to an acceptance criterion that nobody can ever check,** and to one that the agent could check, but a person said to go on without what it needs?
-2. **Which points apply only to some kinds of work?**
+1. **How does the definition say which points apply only to some kinds of work?**
 
 ## What a person decided
 
@@ -14,6 +13,7 @@ For [issue #194](https://github.com/vasapolrittideah/wongchon/issues/194). This 
 | What does "done" refer to? | Two points with names of their own. "Ready to merge": the agent's part is complete, and the person decides. "Done": merged, the issue closed, every acceptance criterion settled, and cleaned up | Only the pull request that is ready to merge. Only the merge. The release | @vasapolrittideah, 2026-12-30 |
 | Where does the definition stand? | In `conventions/merging.md`. "Before merging" becomes the definition of "ready to merge", and "done" gets a section of its own there. The other files link to it, and `AGENTS.md` says when to read it | A new file. `conventions/handoffs.md`. `conventions/agent-workflow.md` | @vasapolrittideah, 2026-12-30 |
 | When is work done if a criterion can only be checked after the merge? | The agent checks it in the clean-up if it can. Otherwise it opens an issue of its own for the check, and the first work counts as done. The box of the criterion stays unticked, with a link to that issue. If the check fails, the fix gets a new issue, as `conventions/handoffs.md` says | Not done until the check. Done as soon as the person accepts the open criterion at the merge | @vasapolrittideah, 2026-12-30 |
+| What happens to an acceptance criterion that nobody can ever check? | The agent asks as soon as it knows, goes on with work that does not depend on the answer, and has the answer before it asks for review. The person changes the criterion, drops it, accepts that it stays unproven, or cancels the work. If the person accepts it, the box stays unticked, and the issue records the reason and the yes. A person who said to go on without a permission or a key has already accepted it, so the agent does not ask again | The agent goes on, and the person decides at the merge. The agent drops the criterion by itself | @vasapolrittideah, 2026-12-30 |
 
 ## What the comparison showed
 
