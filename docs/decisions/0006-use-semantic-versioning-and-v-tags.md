@@ -23,7 +23,7 @@ The rules are in [conventions/version-numbers.md](../../conventions/version-numb
 - **Not a choice for each project,** because [one rule applies to every project](../principles.md#1-one-rule-for-every-project).
 - **With `v`,** because Go modules need it, and npm, semantic-release and release-please write it by default.
 - **A second tag for a plugin,** because Claude Code [finds a version only by a tag of that form](../research/agents/claude-code-plugin-dependencies-and-updates.md#what-the-sources-say). The first tag stays, so that tags and milestones look the same in every project.
-- **The second tag at every release,** because the author may not know who depends on the plugin or which version of Claude Code they have. Without it, installing a plugin that asks for a range of versions can fail. The tags also let people with an older Claude Code get [an earlier release that supports it](../research/agents/claude-code-plugin-dependencies-and-updates.md#what-the-sources-say).
+- **The second tag at every release,** because the author may not know who depends on the plugin. Without it, installing a plugin that asks for a range of versions can fail. A second reason, for people with an older Claude Code, no longer applies because of [ADR-0007](0007-one-yes-for-a-release-and-a-branch-stable.md#consequences).
 
 ### Consequences
 

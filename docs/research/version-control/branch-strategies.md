@@ -41,4 +41,4 @@ Read on 2026-12-24 by a research subagent.
 ## Used by
 
 - The branch rules in [conventions/branches.md](../../../conventions/branches.md)
-- The release rules in [CONTRIBUTING.md](../../../CONTRIBUTING.md)
+- The rules for releases in [conventions/releases.md](../../../conventions/releases.md)

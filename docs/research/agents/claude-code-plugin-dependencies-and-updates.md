@@ -104,5 +104,7 @@ Read on 2026-12-27 and 2026-12-28 by two research subagents, and the pages on ta
 
 - [ADR-0003](../../decisions/0003-adapt-parts-of-agent-skills.md)
 - [ADR-0006](../../decisions/0006-use-semantic-versioning-and-v-tags.md)
+- [ADR-0007](../../decisions/0007-one-yes-for-a-release-and-a-branch-stable.md)
+- The rules for publishing a plugin in [conventions/releases.md](../../../conventions/releases.md)
 - The rule for the tag of a plugin in [conventions/version-numbers.md](../../../conventions/version-numbers.md)
 - The note for step 5.4 in [ROADMAP.md](../../../ROADMAP.md)

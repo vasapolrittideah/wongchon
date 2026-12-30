@@ -102,3 +102,6 @@ Read on 2026-12-30 by two research subagents. We then compared the statements th
 - Research: [DORA 2019](https://dora.dev/publications/pdf/state-of-devops-2019.pdf), [release note issues on GitHub](https://arxiv.org/pdf/2203.15592) (Wu et al.) and [SmartNote](https://arxiv.org/pdf/2505.17977)
 
 ## Used by
+
+- The rules for releases in [conventions/releases.md](../../../conventions/releases.md)
+- [ADR-0007](../../decisions/0007-one-yes-for-a-release-and-a-branch-stable.md)

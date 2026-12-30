@@ -1,0 +1,187 @@
+# Releases
+
+This takes a version from the request for it until people can get it. It applies to every project that releases versions. A project [without releases](handoffs.md#the-handoffs), where each merge goes to its users at once, needs none of it.
+
+A version is **published** when people can get it in the usual way, and an agent [has seen that they can](#publishing-and-checking). A tag alone does not show that. A version that is offered in several ways is published when all of them have it.
+
+## The steps
+
+| | Step | Who |
+|---|---|---|
+| 1 | Ask for a release, or agree when the agent proposes one | A person |
+| 2 | [Prepare it](#preparing): the milestone, the number, the notes and one pull request | Agent |
+| 3 | Show the [release brief](#the-release-brief) in chat and as a comment on the pull request, and ask | Agent |
+| 4 | Say [yes](#what-the-yes-covers) | A person |
+| 5 | [Merge](merging.md#an-agent-merges-after-a-clear-yes) the pull request | Agent, or the person on GitHub |
+| 6 | [Check five conditions, then set the tag](#setting-the-tag) | Agent |
+| 7 | [Publish, and check that people can get the version](#publishing-and-checking) | Agent |
+| 8 | Make the [release on GitHub](#the-release-on-github) | Agent |
+| 9 | [Close the milestone](milestones.md#at-a-release), [clean up](merging.md#cleaning-up), and tell the person what is published and what is not | Agent |
+
+Some steps also depend on something outside:
+
+- **A step that needs a second factor or a password,** such as approving a package on npm, is done by the person. The agent never types either.
+- **A [cloud session](cloud-sessions.md#what-a-cloud-session-cannot-do) stops after step 2,** because it cannot create a tag and a yes [does not carry over](#stopping-and-going-on) to another session. An agent on a computer goes on from step 3.
+
+## Preparing
+
+A release has a session of its own but [no issue](issues.md#when-an-issue-is-required). If the current session has worked on an issue, offer to [start a new one](issues.md#one-issue-in-each-session).
+
+1. Follow the [milestone steps](milestones.md#at-a-release) that come before a release. They also settle [the number](version-numbers.md#choosing-the-number). If nothing was merged since the last version, say so and stop.
+2. Create a [worktree](branches.md#one-worktree-for-each-branch) with a branch such as `chore/release-v1.3.0`.
+3. Raise the number in every file that holds it, such as `package.json` or `plugin.json`, and add the [notes](#release-notes) to `CHANGELOG.md`. If the project has a release tool, it does this.
+4. Open the pull request with the title `chore: release 1.3.0`. Leave out the `Closes` line. If it changes only the number and the notes, it gets no [agent's review](pull-requests.md#the-agents-review). The release brief takes the place of the [decision brief](pull-requests.md#the-decision-brief). Every other point of [ready to merge](merging.md#ready-to-merge) that is not about an issue applies.
+
+## The release brief
+
+The person decides from this text. It has five parts, in this order:
+
+1. **The version:** the new number and the one before it, the full ID of the last commit of the pull request, and why the number is right.
+2. **What users will notice:** the [notes](#release-notes), word for word.
+3. **The risks:** changes with the [risk level](issues.md#risk-level) High, data that is moved or deleted, known bugs, and what was not checked. If there are none, say so.
+4. **What is not in it:** the issues that moved to the next version.
+5. **What happens after the yes:** every command with its real target, in order, and [how you checked the target](risky-commands.md#finding-out-the-target). Say which steps cannot be undone, and give the command that rolls the version back.
+
+**Anyone can read a comment in a public repository.** Leave out known vulnerabilities, private hosts and private names there, and tell the person about them only in chat. Do not say in the comment that something is missing.
+
+## What the yes covers
+
+One yes covers steps 5 to 9. It holds only for the version, the content and the commands in the brief.
+
+- **The merge must not change the content.** Every file in the commit of the merge is the same as in the commit that the brief names.
+- **If `main` moves before the merge,** [update the branch](branches.md#updating-from-main), then the number, the notes and the brief. If the content has changed, ask again.
+- **If `main` moves after the merge,** nothing changes. The tag still goes on the commit of the merge, and the newer work goes into the next version.
+- **These do not count as a yes to the release:** a merge on GitHub without an answer in chat, a yes to another pull request, and [what never counts](risky-commands.md#what-a-yes-covers) for a risky command.
+- **Two things keep a question of their own:** a [reply to a report of a vulnerability](vulnerability-reports.md#what-to-do-with-a-report), and publishing an advisory.
+
+After the yes, add to the comment with the brief who gave it and when. After each step, add that it is done, so that a later session can see how far the release has come.
+
+## Setting the tag
+
+All five must be true. The commands are for a release from `main`:
+
+1. **The commit is on `main` on GitHub,** or on the release branch for a [fix to an older version](#a-fix-to-an-older-version).
+2. **It is the commit of the merge that the person said yes to,** with the same content as the commit in the brief.
+3. **`mise run check` passes on that commit.** CI checks only pull requests, and a [vulnerability fixed in private](vulnerability-reports.md#fixing-it-in-private) reaches `main` without CI.
+4. **The number is [right](version-numbers.md#choosing-the-number),** and the same in every file that holds it.
+5. **You can finish the other steps now.** For example, you are signed in to the registry, or the person is there to approve the package.
+
+```bash
+git fetch origin main
+git merge-base --is-ancestor <merge-commit> origin/main
+git diff --exit-code <commit-in-the-brief> <merge-commit>
+git switch --detach <merge-commit>
+mise run check
+```
+
+Then set and push the [tag](version-numbers.md#the-tag). Name the commit, because the default is whatever is checked out:
+
+```bash
+git tag v1.3.0 <merge-commit>
+git push origin v1.3.0
+```
+
+A Claude Code plugin gets its [second tag](version-numbers.md#the-tag) now too. `claude plugin tag --push` pushes only that one, and does not check that the commit is on `main`.
+
+## Publishing and checking
+
+Each project writes its commands for publishing and for the check in its `COMMANDS.md`. If the tag or the release on GitHub starts the publishing by itself, wait for it to end.
+
+| Product | How to publish | Published when |
+|---|---|---|
+| Deployed, such as a website | The project's own command | Production shows the version, or its host shows the commit of the tag |
+| Package | The command of the registry | A new installation in an empty folder, with the command that users have, gives the version |
+| Claude Code plugin with a marketplace of its own | [Move `stable`](#a-claude-code-plugin) | An installation with empty settings gives the version |
+
+- **A registry can need some minutes.** Try again before you call it a failure.
+- **If the version waits for someone outside,** such as for a review of a plugin by Anthropic, say that it is not published yet. The milestone and any advisory stay open until it is.
+
+### A Claude Code plugin
+
+The entry of the plugin in `marketplace.json` names the branch `stable` in `ref`, and not a relative path. People then get what `stable` holds, and not the newest commit on `main`. If the plugin is also in Anthropic's directory, that one follows `stable` too.
+
+`stable` holds the commit of the highest version that is published. Nobody works on it. Moving it is the step that publishes:
+
+```bash
+git fetch origin
+git push --force-with-lease=stable:"$(git rev-parse origin/stable)" origin 'v1.3.0^{commit}:refs/heads/stable'
+```
+
+For the first version, there is no `stable` yet, so leave out the option. It is needed later because, after a [fix to an older version](#a-fix-to-an-older-version), `stable` can be on a commit that is not on `main`. This is the only branch that is ever pushed with force.
+
+Then install the plugin as a new person would, and look for the version in the output of the last command:
+
+```bash
+export CLAUDE_CONFIG_DIR="$(mktemp -d)"
+claude plugin marketplace add https://github.com/OWNER/REPO.git
+claude plugin install my-plugin@my-marketplace
+claude plugin list --json
+unset CLAUDE_CONFIG_DIR
+```
+
+## The release on GitHub
+
+Make it after the check, so that the notes never announce something that nobody can get. The exception is a project where this release starts the publishing. Then make it first, and check afterwards.
+
+```bash
+gh release create v1.3.0 --verify-tag --title v1.3.0 --notes-file notes.md --latest
+gh api 'repos/{owner}/{repo}/releases/latest' --jq .tag_name
+```
+
+- `--verify-tag` stops the command if the tag is missing. Without it, GitHub would set a tag on the newest commit of `main`.
+- Always say whether the version is the latest, with `--latest` or `--latest=false`, and look at the result with the second command.
+
+## Release notes
+
+Every version has notes, with the same text in `CHANGELOG.md` and in the release on GitHub. They are for the people who use the product, and not a list of commits:
+
+1. **Breaking changes** first, with what users have to do. The [pull request that made the change](pull-requests.md#description) says it.
+2. **What is new.**
+3. **What is fixed.**
+
+- Leave out a part without content. Link each point to its pull request, and check that every link opens.
+- Leave out work that users do not notice, such as refactoring. If a version has nothing else, write one line that says so.
+- **If a version fixes a vulnerability that is not public yet,** the notes do not mention it, and you tell the person in chat. After its [advisory is published](vulnerability-reports.md#fixing-it-in-private), add a link to it in the release on GitHub, and in `CHANGELOG.md` with the next release.
+- A mistake in the notes can be corrected later. Correct both places.
+
+```markdown
+## 1.3.0
+
+### Breaking changes
+
+- The option `--json` is now `--format json`. Change it in your scripts. ([#57](https://github.com/OWNER/REPO/pull/57))
+```
+
+## A fix to an older version
+
+A **release branch** exists only for this. Its name is the version that it is made for, such as `release/v1.4.3`. The older version can also be the newest one that is released, if `main` is not ready for a release.
+
+A person decides each time which older version gets the fix. The agent may propose it. Say what the fix will reach before the person decides: most people who have a **plugin** will not get a fix to an older version, because `stable` stays on the newest one. Only plugins that ask for that range of versions get it, and people who add the marketplace at that tag.
+
+1. Fix the problem on `main` first, as [usual work](issues.md). With several older versions, go from the newest to the oldest, so that nobody loses the fix by updating.
+2. Make the release branch from the last tag of that line, and a work branch from it:
+
+   ```bash
+   git push origin 'v1.4.2^{commit}:refs/heads/release/v1.4.3'
+   git fetch origin
+   git worktree add --no-track -b chore/release-v1.4.3 .claude/worktrees/release-v1.4.3 origin/release/v1.4.3
+   ```
+
+3. Cherry-pick the fix there, [scan it for secrets](secrets.md), and add the number and the notes. Open one pull request to the release branch, which holds all of it. If the cherry-pick had a conflict, it gets an [agent's review](pull-requests.md#the-agents-review).
+4. Go on with step 3 of [the steps](#the-steps). Read "the release branch" wherever they say `main`.
+5. **Only the highest version that is published is the latest one,** on whichever branch it is. A lower one gets `--latest=false` on GitHub and another tag than `latest` on npm, and `stable` does not move. If you release 1.4.3 while 1.4.2 is the highest, 1.4.3 is the latest one.
+6. After the version is published, delete the release branch. The tag keeps the commit. Add its notes to `CHANGELOG.md` on `main` with the next release from there.
+
+## When something fails
+
+- **Stop at the first step that fails or differs from the brief.** The yes has ended. Say what is done, what state things are in and what users have now, and ask how to go on.
+- **Before the tag:** nothing is published. Fix the problem on `main` in an issue of its own, then prepare the release again.
+- **After the tag:** the [number is used](version-numbers.md#choosing-the-number). Never move or delete the tag. After a new yes, you may run a step again that failed for a reason outside the code, such as a lost connection. If the code has to change, release the next number, and say in its notes if the one before was never published.
+
+### Stopping and going on
+
+Each step that is done is in the comment with the brief, so a release needs no [progress note](agent-workflow.md#stopping-with-unfinished-work) after the merge.
+
+A later session reads that comment and checks what is really there. It asks for a new yes before any command that still has to run and that reaches production or the work of others, such as pushing a tag or publishing. It needs none to check whether people can get the version, to make the release on GitHub for a version that is published, or to close the milestone.
+
+**Why:** the milestone is closed and an advisory is published because people can get a version, and a tag does not show that. On npm, a version can wait for a person's approval, and a plugin without a `ref` reached people before it had a tag. We chose one yes and the branch `stable` in [ADR-0007](../docs/decisions/0007-one-yes-for-a-release-and-a-branch-stable.md). There is no issue, because it would be a third copy beside the milestone and the pull request, and GitHub would close it at the merge. The cost is that a release does not show in the list of issues. The check runs again before the tag because nothing else checks the exact commit that people get, and Google advises the same after a cherry-pick. The notes are in two places because the file stays with the code and people can follow releases on GitHub. The cost is a pull request for every release, which a tool can write. Breaking changes come first because, in a study of issues about release notes, they were the information that was missing most often. The five parts of the brief are our own selection. We found no study on what a person should see before a release, or on how often notes that an agent writes are wrong. We tried the commands for a plugin with local repositories, but no whole release. The trial project will test these rules. What others do is in [version-control/releases-and-release-notes.md](../docs/research/version-control/releases-and-release-notes.md), [version-control/branch-strategies.md](../docs/research/version-control/branch-strategies.md) and [agents/claude-code-plugin-dependencies-and-updates.md](../docs/research/agents/claude-code-plugin-dependencies-and-updates.md).
