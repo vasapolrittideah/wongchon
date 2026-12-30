@@ -117,10 +117,10 @@ If the branch has already been updated, such as with the button on GitHub, put t
 
 1. **If the second command prints nothing,** `main` has no new commits, and there is nothing to check.
 2. **Otherwise choose the words to search for.** The third command prints only the words that the new commits removed or changed, below the name of each file. Take the names, numbers, commands, labels and headings from them that your work could mention. A commit that only adds something removes no words, so take the main words of a subject too if it is about the same thing as your work.
-3. **Search for them in your own work:** the change, your issue and the description of the pull request. A number [can be inside a range](pull-requests.md#searching-for-outdated-statements). Put your own numbers in place of `42` and `57`:
+3. **Search for them in your own work:** the change, your issue and the description of the pull request. A number [can be inside a range or a list](pull-requests.md#searching-for-outdated-statements). Put your own numbers in place of `42` and `57`:
 
    ```bash
-   export words='expiry_hours|step 5\.3'
+   export words='expiry_hours|#reset-links'
    git diff origin/main...HEAD | grep '^+' | grep -i -E "$words"
    for number in 42 57; do
      gh api "repos/{owner}/{repo}/issues/$number" --jq '.number as $n | (.title, (.body // "" | splits("\r?\n"))) | select(test(env.words; "i")) | "#\($n) \(.)"'
