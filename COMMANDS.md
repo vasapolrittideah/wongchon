@@ -129,6 +129,14 @@ This is about the scripts of this repository. The language of the Claude Code pl
 
 The workflow [pull-request-checks.yml](.github/workflows/pull-request-checks.yml) runs `mise run check` on every pull request, and checks the title and looks for secrets with the same scripts as the Git hook. The scan for secrets reads every commit of the pull request, not only the result. The workflow runs again after each push and each time the title or description is edited. GitHub tests the branch together with `main`, and does not start the workflow while there is a merge conflict. The [ruleset on `main`](conventions/repository-settings.md#the-ruleset-on-main) stops a merge until this check passes.
 
+Several runs for the same commit do not cancel each other. Each one runs to its end, and the newest one decides. If a person cancels the newest run by hand, the pull request stays blocked until that run is started again with `gh run rerun <run-id>`. `gh pr checks` may show only an older run that passed. This prints the newest run for a commit:
+
+```bash
+gh run list --workflow pull-request-checks.yml --commit <full-commit-id> --json databaseId,conclusion,status --jq 'max_by(.databaseId)'
+```
+
+**Why:** a push and an edit of the description at the same moment start two runs, and GitHub does not guarantee their order. When runs still cancelled each other, the older one once cancelled the newest one and blocked the merge. The cost is that runs for outdated commits also run to the end, about half a minute each. See [tooling/github-actions-and-required-checks.md](docs/research/tooling/github-actions-and-required-checks.md#what-we-observed).
+
 ## The version of mise
 
 `min_version` in `mise.toml` stops an older mise with an error. Raise it only for a security fix or for something the project needs, and in the same pull request:
