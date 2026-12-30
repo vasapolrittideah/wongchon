@@ -164,12 +164,9 @@ def read_markdown(text: str) -> tuple[list[str], dict[int, Heading]]:
             end, hidden = re.compile(r"^\s*$"), False
         elif heading:
             headings[number] = Heading(heading[2] or "", "" if containers else heading[1])
-        elif not (
-            RULE.fullmatch(rest)
-            or LINK_TARGET.fullmatch(rest)
-            or rest.startswith("    ")
-            or not rest.strip()
-        ):
+        elif rest.startswith("    "):
+            lines[-1] = line[: len(line) - len(rest)] + "CODE"
+        elif rest.strip() and not (RULE.fullmatch(rest) or LINK_TARGET.fullmatch(rest)):
             paragraph, above = number, rest
     for number, line in enumerate(lines):
         if HTML_HEADING.search(line):

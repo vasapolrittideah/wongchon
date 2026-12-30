@@ -231,6 +231,8 @@ class DescriptionTest(unittest.TestCase):
             "10) A block:\n\n    ```\n    ## Other\n    ```",
             "> ```\n> ## Other\n> ```",
             "- ```\n  ## Other",
+            "Code:\n\n    <h1>Other</h1>\n    Closes #1\n\n    ## Other",
+            "- Code:\n\n      <h1>Other</h1>\n      Closes #1",
             "```markdown\n1. Run it:\n\n    ```bash\n    ## Other\n    ```\n```",
             "The script reads <!-- as a start.",
             "<!--\n## Other\n\nCloses #1\n-->",
