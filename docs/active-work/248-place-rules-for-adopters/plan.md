@@ -38,4 +38,5 @@ The steps assume that a person accepts what [To confirm](spec.md#to-confirm) pro
 | 4 | You correct a spelling mistake in `conventions/commits.md`. Do you change the list? | No |
 | 5 | A project already has an `AGENTS.md` that says to push to `main` without a pull request. What happens when it adopts Wongchon? | The file is not changed by Wongchon. The setup shows the contradiction, and a person decides |
 | 6 | A project wants a rule of its own: every commit names a ticket. Where does it go? | In the project's own `AGENTS.md`, not in a file in `.wongchon/` |
-| 7 | How does an agent in a cloud session find the rule for branch names in a project, and what is not settled yet? | `.claude/rules/wongchon.md` loads and points to `.wongchon/conventions/branches.md`. The plugin's skills and hooks are missing until Step 5.1 |
+| 7 | You add a rule with a limit that is only a guess, and the trial project is to test it. May the rule file say so? | Yes, with the words that principle 6 fixes, and with a note for Step 6.2 in `ROADMAP.md` |
+| 8 | How does an agent in a cloud session find the rule for branch names in a project, and what is not settled yet? | `.claude/rules/wongchon.md` loads and points to `.wongchon/conventions/branches.md`. The plugin's skills and hooks are missing until Step 5.1 |

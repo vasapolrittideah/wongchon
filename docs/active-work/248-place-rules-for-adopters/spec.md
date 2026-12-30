@@ -28,6 +28,7 @@ The evidence is in [agents/where-claude-code-finds-rules.md](../../research/agen
 - **Links to research and decision records stay in the rule files.** In this repository, they stay relative, so that `mise run check` still finds a broken one. What brings the files into a project turns them into full addresses with a commit ID. The other option was to write full addresses here too, but then no check would find a broken link.
 - **Two new rule files, `conventions/commands.md` and `conventions/closing-lines.md`.** The rules on the six commands and on the closing lines are for every project, but they are in `COMMANDS.md` and `CONTRIBUTING.md`, which each project writes itself. The other option was to add them to an existing file, but none fits.
 - **A project's own rules go in its `AGENTS.md`.** A change to one of Wongchon's rules is [proposed to Wongchon](../../principles.md#what-adopters-may-adjust), as before.
+- **The words `the trial project will test` may stay in a rule file.** [Principle 6](../../principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess) asks for exactly these words, and `mise run check` looks for them, although the trial project is Wongchon's own. Without this exception, nobody could follow both rules. The other option was to change the principle, which this issue does not need.
 - **One decision record for all the choices,** because they depend on each other.
 - **No check for the new rule in `AGENTS.md`.** A check that every rule file is in the list is possible, but a reviewer sees a new file easily. Step 5.2 can still add one.
 
@@ -133,7 +134,7 @@ The table comes from reading every file by section. Three subagents read 31 of t
 
 This goes in `AGENTS.md`, under Documents, with a link to the list:
 
-> - Projects get the rule files that `docs/project-contents.md` lists. When you add or change a rule there, write it so that it holds in any project. Put what is only for this repository in another file, such as a result of our own tests in `docs/research/` or a step of the roadmap in `ROADMAP.md`. Correct the list in the same pull request when you add, rename or delete a rule file, or when you change a part that it names. **Why:** Wongchon follows the same text as every project, and a mixed file has to be taken apart later. Older text is still mixed, and the list shows where.
+> - Projects get the rule files that `docs/project-contents.md` lists. When you add or change a rule there, write it so that it holds in any project. Put what is only for this repository in another file, such as a result of our own tests in `docs/research/` or a step of the roadmap in `ROADMAP.md`. The words that [principle 6](../../principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess) asks for when the trial project will test a rule may stay. Correct the list in the same pull request when you add, rename or delete a rule file, or when you change a part that it names. **Why:** Wongchon follows the same text as every project, and a mixed file has to be taken apart later. Older text is still mixed, and the list shows where.
 
 ### New terms
 
