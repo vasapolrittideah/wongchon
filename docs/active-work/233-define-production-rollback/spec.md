@@ -6,11 +6,10 @@ For [issue #233](https://github.com/vasapolrittideah/wongchon/issues/233). This 
 
 A person settles these one at a time, in this order:
 
-1. Where a rollback is practised, and what shows that it worked.
-2. What to do when a rollback cannot undo the change.
-3. What applies to a project that has no releases but deploys each merge.
-4. Whether some work needs a plan for its rollback, and what happens to the template in agent-skills.
-5. What happens to `main`, the milestone, the bad version and the issues after a rollback.
+1. What to do when a rollback cannot undo the change.
+2. What applies to a project that has no releases but deploys each merge.
+3. Whether some work needs a plan for its rollback, and what happens to the template in agent-skills.
+4. What happens to `main`, the milestone, the bad version and the issues after a rollback.
 
 ## What a person decided
 
@@ -31,3 +30,20 @@ It never holds a secret or a private host. Not chosen: a file of its own, such a
 - when a rollback last worked more than three months ago
 
 A real rollback that worked counts too. The agent checks this only while it prepares a release, so there is no calendar, and a project practises nothing while it releases nothing. The release brief says when a rollback last worked, and the next release reads it there. The three months are a guess, because we found no study that measures how often is enough. Not chosen: only once before the first release, only once and after a change in the way of deploying, and at every release. Decided by @vasapolrittideah on 2026-12-30.
+
+**Where is a rollback practised?** In a test environment first, and in production only under conditions:
+
+- **Before the first release:** on the system that will become production, because nobody uses it yet and this also proves the real permissions.
+- **After that:** in a test environment that is deployed and rolled back with the same commands.
+- **Without such an environment:** in production, if the present version is healthy, the version before it can work with the present data, and a person has said yes to the command that goes back and to the one that goes forward again.
+- **A package or a plugin:** always with a package or a marketplace made for the test, because people who install it during the practice would really get the older version.
+
+Not chosen: only in a test environment, and only in production. Decided by @vasapolrittideah on 2026-12-30.
+
+**What shows that it worked?** All three of these, which the agent writes in the release brief:
+
+1. After going back, the system shows the older version, and the main task of the product works.
+2. After going forward again, it shows the newer version, and the main task works.
+3. Automatic deployments are as they were before, because some hosts, such as Vercel and Render, turn them off after a rollback.
+
+Decided by @vasapolrittideah on 2026-12-30.
