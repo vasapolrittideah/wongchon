@@ -181,7 +181,7 @@ Step 6.2 sets the numbers, and Phase 8 decides. Until then a person decides ever
 | A limit on small remarks | Leave out | They are marked `(non-blocking)`, and the reviewer is told not to look for something to say |
 | Adjust the review once a month | Change | When the same kind of problem comes back |
 | A faster set when tests take more than two minutes | Change | The idea without the number, because the article gives no reason for it |
-| Run `/code-review` before the pull request | Leave out | Only [when a person asks for it](../../conventions/pull-requests.md#review-commands), because we [found no measurement](../research/pull-requests/code-review.md#limits-of-the-evidence) of what it finds or costs. Step 6.2 tests it |
+| Run `/code-review` before the pull request | Leave out | Only [when a person asks for it](../../conventions/pull-requests.md#review-commands), because we [found no measurement](../research/pull-requests/code-review.md#limits-of-the-evidence) of what it finds or costs. The trial project will test it |
 | Run `/verify` before the pull request | Leave out | The agent [uses the product](../../conventions/evidence.md#using-the-product) itself, because only a person can start `/verify`. See [the research](../research/agents/evidence-that-a-change-works.md) |
 | Test the reviewer on a small set of past problems | Take | Collected from the start of the trial, with some changes that have no problem. Runs when the review rules or the model change |
 | Make evals from past pull requests with `/eval-builder` | Later | Step 6.2 |
