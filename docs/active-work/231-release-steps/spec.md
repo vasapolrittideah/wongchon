@@ -2,6 +2,8 @@
 
 For [issue #231](https://github.com/vasapolrittideah/wongchon/issues/231).
 
+This file and `plan.md` were approved together by @vasapolrittideah on 2026-12-30, as they were in commit 8a3cc0f59122aae1f6403797e9ab4b266f133f4c.
+
 ## What a person decided
 
 | Question | Chosen | Not chosen | Who and when |
