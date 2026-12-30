@@ -103,7 +103,7 @@ Each project writes its commands for publishing and for the check in its `COMMAN
 
 ### A Claude Code plugin
 
-The entry of the plugin in `marketplace.json` names the branch `stable` in `ref`, and not a relative path. People then get what `stable` holds, and not the newest commit on `main`. If the plugin is also in Anthropic's directory, set the tracked branch to `stable` in the developer portal when you submit it. The directory does not read `ref`: without this setting, it [follows the default branch](../docs/research/agents/claude-code-plugin-dependencies-and-updates.md#what-the-sources-say) and can publish a new version before its tag.
+The entry of the plugin in `marketplace.json` names the branch `stable` in `ref`, and not a relative path. People then get what `stable` holds, and not the newest commit on `main`. If the plugin is also in Anthropic's directory, set the tracked branch to `stable` in the developer portal when you submit it. Without this setting, the directory [follows the default branch](../docs/research/agents/claude-code-plugin-dependencies-and-updates.md#what-the-sources-say) and can publish a new version before its tag.
 
 `stable` holds the commit of the highest version that has been released, except after a rollback. Nobody works on it. Moving it is the step that publishes. The second tag already reaches some people before that: those who have another plugin that asks for a range of versions. If the release stops between the two, say so. The command:
 

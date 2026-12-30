@@ -85,7 +85,7 @@ On the same day, we tried four more cases with the same version, also once each.
 | `stable` moved to a commit of a release branch that is not on `main`, and then to a newer version on `main` | Git refused a plain push for the second move. With `--force-with-lease` and the old commit it worked, and people got each version by an update |
 | Another plugin asks for `~1.0.0`, while `stable` is at 2.0.0 | It got 1.0.0 through the tag `demo--v1.0.0`, although the entry has a `ref` |
 
-Later that day, we tried four more cases, also with an entry that names `ref: stable`, once each. The agent that reviewed the pull request tried the last one.
+Later that day, we tried four more cases, also with an entry that names `ref: stable`, once each. The last one was tried in the [review of pull request #237](https://github.com/vasapolrittideah/wongchon/pull/237#discussion_r5098289778).
 
 | Case | Result |
 |---|---|

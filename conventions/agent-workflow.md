@@ -61,9 +61,12 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Deploy | Check the criterion in the clean-up, or open an [issue for the check](issues.md#an-issue-that-is-only-a-check) | Work with a criterion that can only be checked after the merge | Evidence |
 | Deploy | Check that the work is [done](merging.md#done), then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Agreement |
 | Deploy | [Prepare the release](releases.md#preparing) in a session of its own: compare the milestone, move its open issues, raise the number and write the [notes](releases.md#release-notes) | Releases | Agreement |
+| Deploy | Fix the problem on `main` first, then make a [release branch](releases.md#a-fix-to-an-older-version) from the last tag of that line. Delete it once the version is published, and add its notes to `main` with the next release | Releases that fix an older version | Agreement |
 | Deploy | Show the [release brief](releases.md#the-release-brief), and wait for [one yes](releases.md#what-the-yes-covers) before anything is merged, tagged or published | Releases | Harm |
+| Deploy | Write the yes, and each step that is done, in the [comment with the brief](releases.md#what-the-yes-covers) | Releases | Evidence |
 | Deploy | Check [five conditions](releases.md#setting-the-tag) before you set the tag | Releases | Harm |
 | Deploy | Set the [second tag](version-numbers.md#the-tag) on the same commit | Releases of a Claude Code plugin | Agreement |
+| Deploy | [Publish the version](releases.md#publishing-and-checking). For a Claude Code plugin, that is [moving `stable`](releases.md#a-claude-code-plugin) | Releases | Agreement |
 | Deploy | [See that people can get the version](releases.md#publishing-and-checking) before you call it published | Releases | Evidence |
 | Deploy | Make the [release on GitHub](releases.md#the-release-on-github) with the same notes, and say whether it is the latest | Releases | Agreement |
 | Deploy | [Close the milestone](milestones.md#at-a-release) once the version is published, and clean up | Releases | Agreement |
