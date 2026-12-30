@@ -75,6 +75,14 @@ On 2026-12-30, a subagent tried this with Claude Code 2.1.358 on macOS. It used 
 | `claude plugin install demo@market@1.0.0` when 2.0.0 was the newest | Installed 2.0.0 without a warning |
 | `version` set back from 1.1.0 to 1.0.0, with new content | The person got the old copy of 1.0.0, without the new content |
 
+On the same day, we tried three more cases with the same version, also once each. The plugin was in a subfolder of the repository that holds the marketplace, and its entry was of the type `git-subdir`.
+
+| Case | Result |
+|---|---|
+| `ref: stable` in the entry, a branch that stays on the commit of the last release | New commits on `main`, a raised `version` and pushed tags changed nothing for people. After the branch moved to the commit of `v1.1.0`, an update and a new installation both gave 1.1.0 |
+| `ref: v1.1.0` merged to `main` before that tag exists | A new installation failed, and so did an update, which left the old version in place. After the tag was pushed, the update worked. We did not repeat the installation |
+| Another plugin asks for `~1.0.0`, while `stable` is at 2.0.0 | It got 1.0.0 through the tag `demo--v1.0.0`, although the entry has a `ref` |
+
 The commands `claude plugin marketplace add`, `install` and `list --json` ran in an empty settings folder, set with `CLAUDE_CONFIG_DIR`, without a sign-in. They can therefore show what a new person gets.
 
 ## Limits of the evidence
