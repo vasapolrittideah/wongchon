@@ -235,13 +235,13 @@ This is a correction of a mistake, the link to an [advisory that is now publishe
 Commit it to the branch of the tool, in the worktree of the release:
 
 ```bash
-branch="$(gh pr view <number> --json headRefName --jq .headRefName)" &&
-git fetch origin && git switch --detach "origin/$branch"
+gh pr view <number> --json headRefName --jq .headRefName
+git fetch origin && git switch --detach origin/<branch>
 # Change CHANGELOG.md and commit it
-git push origin "HEAD:$branch"
+git push origin HEAD:<branch>
 ```
 
-The number is that of the release pull request. In some kinds of projects, such as `node`, the tool adds the name of the package to the name of its branch.
+The number is that of the release pull request, and the first command prints the name of the branch. In some kinds of projects, such as `node`, the tool adds the name of the package to the name of its branch.
 
 Another run of the tool removes this commit if the notes of the new version change. Look for it before you write the brief.
 
