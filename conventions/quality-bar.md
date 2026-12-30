@@ -102,7 +102,7 @@ The table gives examples. For anything else, the sentence above it decides.
 
 A finding is wrong if the check reports a problem that is not there. **Silence it without asking only if a source other than the code and the result of the check shows this,** such as `spec.md`, the official documentation of a library, or a false alarm that the documentation of the tool describes. That you are sure is no source. Without a source, ask a person first. After a yes, write who gave it and when in place of the source.
 
-Silence only this finding, in the narrowest place that the tool allows, and write the reason and the source next to it. To turn off the whole rule always needs a yes. For a secret, the [stricter rule](secrets.md#false-alarms) applies.
+Silence only this finding, in the narrowest place that the tool allows, and write the reason and the source next to it. To turn off the whole rule always needs a yes. For a secret, the [stricter rule](secrets.md#false-alarms) applies. A finding that was silenced before this rule existed needs nothing until someone changes it.
 
 ## Testing a check
 
