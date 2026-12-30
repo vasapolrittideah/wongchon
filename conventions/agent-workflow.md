@@ -63,7 +63,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Deploy | Check that the work is [done](merging.md#done), then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Agreement |
 | Deploy | Fix the problem on `main` first, then make a [release branch](releases.md#a-fix-to-an-older-version) from the last tag of that line. Delete it once the version is published, and add its notes to `main` with the next release | Releases that fix an older version | Agreement |
 | Deploy | [Prepare the release](releases.md#preparing) in a session of its own: compare the milestone, move its open issues, correct the [notes blocks](pull-requests.md#the-notes-block), and let the [release tool](releases.md#the-release-tool) raise the number and write the [notes](releases.md#release-notes) | Releases | Agreement |
-| Deploy | [Practise the rollback](rollbacks.md#practising) if it is due | Releases, and work in a project that deploys each merge | Evidence |
+| Deploy | [Practise the rollback](rollbacks.md#practising) if it is due. In a project that deploys each merge, only [propose it](rollbacks.md#a-project-without-releases) in the decision brief | Releases, and work that is deployed with its merge | Evidence |
 | Deploy | Show the [release brief](releases.md#the-release-brief), and wait for [one yes](releases.md#what-the-yes-covers) before anything is merged, tagged or published | Releases | Harm |
 | Deploy | Write the yes, and each step that is done, in the [comment with the brief](releases.md#what-the-yes-covers) | Releases | Evidence |
 | Deploy | Check [five conditions](releases.md#setting-the-tag) before you set the tag | Releases | Harm |

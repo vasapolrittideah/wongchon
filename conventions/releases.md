@@ -29,7 +29,7 @@ A release has a session of its own but [no issue](issues.md#when-an-issue-is-req
 
 Before the first release that people really use, propose a [security scan](security-scans.md#the-monthly-scan), and start the steps below only when the person has decided what happens to the findings.
 
-1. See whether a [practice of the rollback](rollbacks.md#practising) is due, from the brief of the last release and from what has changed in the way of deploying. If so, it has to work before you ask for the yes. If the last version was [rolled back](rollbacks.md#after-a-rollback), do not go on until the revert or the fix is on `main`.
+1. See whether a [practice of the rollback](rollbacks.md#practising) is due, from the brief of the last release and from what has changed in the way of deploying. If so, it has to work before you ask for the yes. If the last version was [rolled back](rollbacks.md#after-a-rollback), do not go on until the revert or the fix is on `main`. You see that it was when the latest release on GitHub is not the highest version. An open issue in the milestone, or a draft advisory, then says what is missing.
 2. Follow the [milestone steps](milestones.md#at-a-release) that come before a release. They also settle [the number](version-numbers.md#choosing-the-number). If nothing was merged since the last version, say so and stop.
 3. Read every change since the last version, and see what users need to know about it. The [notes](#release-notes) say what belongs in them.
 4. See whether the release has to be made [by hand](#releasing-by-hand). If so, go on there.
@@ -231,7 +231,7 @@ Every version has notes, with the same text in `CHANGELOG.md` and in the release
 
 ### Text about an older version
 
-This is a correction of a mistake, the link to an [advisory that is now published](vulnerability-reports.md#fixing-it-in-private), or the notes of a [fix to an older version](#a-fix-to-an-older-version). It goes into the release on GitHub at once, and into `CHANGELOG.md` with the next release from `main`. To find what is missing there, compare the file with the releases on GitHub, from `gh release list` and `gh release view`. Put new notes in the order of the version numbers, and a link or a correction in the entry of its version.
+This is a correction of a mistake, the line that says that a version was [rolled back](rollbacks.md#after-a-rollback), the link to an [advisory that is now published](vulnerability-reports.md#fixing-it-in-private), or the notes of a [fix to an older version](#a-fix-to-an-older-version). It goes into the release on GitHub at once, and into `CHANGELOG.md` with the next release from `main`. To find what is missing there, compare the file with the releases on GitHub, from `gh release list` and `gh release view`. Put new notes in the order of the version numbers, and a link or a correction in the entry of its version.
 
 Commit it to the branch of the tool, in the worktree of the release:
 

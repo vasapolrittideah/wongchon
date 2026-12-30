@@ -84,7 +84,7 @@ It does not name the rollback command of a host, the next merge, environment var
 
 ## Sources
 
-Read on 2026-12-30 by a research subagent.
+Read on 2026-12-30 by a research subagent. We then compared the statements on Vercel, Render, Netlify, Heroku, npm's advice on deprecating and the code of Yarn with the text of their sources.
 
 - Vercel: [rollback](https://vercel.com/docs/instant-rollback), [how long deployments are kept](https://vercel.com/docs/deployment-retention) and [its guide](https://vercel.com/docs/deployments/rollback-production-deployment)
 - Other hosts: [Render](https://render.com/docs/rollbacks.md), [Netlify](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/), [Cloud Run](https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration), [its limit](https://docs.cloud.google.com/run/docs/managing/revisions), [Heroku](https://devcenter.heroku.com/articles/releases), Cloudflare [Workers](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/), [their builds](https://developers.cloudflare.com/workers/ci-cd/builds/), [Pages](https://developers.cloudflare.com/pages/configuration/rollbacks/) and [its branches](https://developers.cloudflare.com/pages/configuration/branch-build-controls/), Railway on [deployments](https://docs.railway.com/deployments/github-autodeploys) and [plans](https://docs.railway.com/pricing/plans), Fly.io on [rollbacks](https://docs.fly.io/blueprints/rollback-guide) and [deployments](https://docs.fly.io/launch/continuous-deployment-with-github-actions), [Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) and [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)

@@ -2,8 +2,8 @@
 
 A rollback brings production back to an earlier version after a bad change. These rules apply to every project with a production system or a published package, with or without [releases](handoffs.md#the-handoffs). They name hosts and registries only as examples.
 
-- **A person orders every rollback.** An agent may propose one, but never starts one by itself, however bad the problem is.
-- **It never waits for an issue.** The [issue comes afterwards](#after-a-rollback).
+- **A person orders every rollback of production.** An agent may propose one, but never starts one by itself, however bad the problem is.
+- **It never waits for an issue.** The [issue comes afterwards](#after-a-rollback), so any session can do it.
 - **It is a [risky command](risky-commands.md).** The yes to a [release](releases.md#what-the-yes-covers) or to a merge does not cover it.
 - **A [cloud session](cloud-sessions.md#what-a-cloud-session-cannot-do) makes none.** The person does it on the website of the host, or asks an agent on a computer.
 
@@ -17,7 +17,7 @@ The project's `COMMANDS.md` has a section with the fixed name `Rolling back prod
 4. **What it does not put back,** such as a database, environment variables or a payment.
 5. **What the next merge does:** whether it deploys over the rollback, how to turn automatic deployments off, and how to turn them on again. Hosts [differ in this](../docs/research/version-control/rollbacks-on-hosts-registries-and-github.md#what-the-sources-say).
 
-Never write a secret or a private host there. Whoever changes the way of deploying corrects the section in the same pull request.
+Never write a secret or a private host there. Whoever changes the way of deploying corrects the section in the same pull request. If the section is missing, an issue of its own adds it.
 
 If the product cannot be rolled back at all, such as a mobile app that people have installed, the section says so, and what to do instead. Such a project practises nothing.
 
@@ -29,7 +29,7 @@ A rollback is practised in three cases:
 - when the way of deploying has changed since a rollback last worked, such as another host or another command
 - when a rollback last worked more than **three months** ago, which is a guess
 
-The agent looks at this only while it [prepares a release](releases.md#preparing). Nothing has to be practised while nothing is released.
+In a project with releases, the agent looks at this only while it [prepares a release](releases.md#preparing). Nothing has to be practised while nothing is released.
 
 **Where:**
 
@@ -40,6 +40,8 @@ The agent looks at this only while it [prepares a release](releases.md#preparing
 | Later, without such an environment | Production, only if the present version is healthy, the version before it [can work with the present data](#when-not-to-roll-back-at-once), and a person has said yes to the command that goes back and to the one that goes forward again. [One question](risky-commands.md#asking) can hold both |
 | A package or a plugin, always | A package or a marketplace made for the test, because people who install the real one during the practice would get the older version |
 
+In the other places, a practice needs a question only if a command in it is [risky](risky-commands.md#what-counts), such as in a test system that others use too.
+
 **It has worked** when all three of these were seen:
 
 1. After going back, the system shows the older version, and the main task works.
@@ -48,9 +50,9 @@ The agent looks at this only while it [prepares a release](releases.md#preparing
 
 A real rollback counts as a practice too, if the system then showed the older version and the main task worked. The other two proofs fall away, because nobody goes forward to a bad version.
 
-**Write down the date and what you saw** in the [release brief](releases.md#the-release-brief). The next release reads it there.
+**Write down the date and what you saw** in the [release brief](releases.md#the-release-brief). The next release reads it there. A real rollback happens after the brief, so its date is in its [issue](#after-a-rollback).
 
-**If a practice is due but does not work, or cannot be done,** the release waits until a rollback has worked. Fix the cause in an issue of its own. A person can decide to release without it. The brief then says so.
+**If a practice is due but does not work, or cannot be done,** the release waits until a rollback has worked. Fix the cause in an issue of its own. A person can decide to release without it, and the brief then says so. This does not hold for the first release, before which a rollback always has to work.
 
 ### A project without releases
 
@@ -59,11 +61,11 @@ A project that deploys each merge has no release to prepare and no release brief
 - **The first practice** has to work before the first real users come.
 - **The date** of the last rollback that worked is a sixth line in the [section in `COMMANDS.md`](#the-section-in-commandsmd).
 - **When to look at it:** when the [decision brief](pull-requests.md#the-decision-brief) is written for a pull request that will be deployed. If a practice is due, the brief says so and proposes it. The merge does not wait, so that an urgent fix is not held up.
-- **A practice gets an issue of its own,** and its pull request changes the date. After a real rollback, the pull request that reverts or fixes the change does that.
+- **A practice gets an issue of its own,** and its pull request changes the date. After a real rollback, the pull request that reverts or fixes the change does that. If this pull request is itself the rollback, the date changes later in an issue of its own, because nobody has seen it work yet.
 
 ## Rolling back
 
-1. **Name the version to go back to.** If the person named none, it is the one directly before the present one.
+1. **Name the version to go back to.** If the person named none, it is the one directly before the present one. If that one was bad too, propose the last one that worked and ask.
 2. **See what changed between the two versions,** and whether one of the [three exceptions](#when-not-to-roll-back-at-once) applies. Look at migrations, at the settings and keys that the versions need, and at fixed vulnerabilities, and not at the rest. The [plan for a rollback](#a-plan-for-a-rollback), if there is one, says it directly.
 3. **Have the order of a person:**
    - **If the person has already ordered it,** such as with "roll production back", say which version it goes to and go on. Ask first only if an exception applies, if you cannot tell, or if [the target](risky-commands.md#finding-out-the-target) is not clear.
@@ -72,8 +74,8 @@ A project that deploys each merge has no release to prepare and no release brief
 5. **Check it:** the system shows the older version, and the main task works. Do not change real data for this.
 6. **Tell the person** what users have now and what the rollback did not put back. If the next merge would deploy over the rollback, ask in the same message whether to turn automatic deployments off, unless that was already covered. Then go on with [After a rollback](#after-a-rollback).
 
-- **One question can hold every command of the rollback:** the one that goes back, the one that turns automatic deployments off, and those that [keep others from the bad version](#packages-and-plugins). An order such as "roll production back" covers only the first.
-- **If the host has no command to roll back,** a pull request that reverts the change is the rollback. It needs a yes to the [merge](merging.md#who-merges), as every other.
+- **One question can hold every command of the rollback:** the one that goes back, which is the move of `latest` for a package and of `stable` for a plugin, the one that turns automatic deployments off, and those that [keep others from the bad version](#packages-and-plugins). An order such as "roll production back" covers only the first.
+- **If the host has no command to roll back,** a pull request that reverts the change is the rollback. It goes the usual way, with a review and a yes to the [merge](merging.md#who-merges). Open its [issue](#after-a-rollback) at the same time.
 - **If the rollback fails, or the older version does not work either,** stop. Say what state things are in, and ask how to go on.
 
 ## When not to roll back at once
@@ -84,7 +86,7 @@ Rolling back is the default. A fix made in a hurry often goes wrong too. Do not 
 2. **The older version needs something that is gone,** such as a key that was changed.
 3. **The older version has a vulnerability that has been fixed since.**
 
-If one of them applies, or if you cannot tell, show the person the risk and the options, and let them decide. Propose them in this order:
+If one of them applies, or if you cannot tell, show the person the risk and the options, and let them decide. If they still choose the rollback after that, do it. Propose the options in this order:
 
 1. **Stop the harm first,** such as by turning off the feature or taking that part of the system offline for a while. This is a [risky command](risky-commands.md) too.
 2. **Then fix it with a new version,** through a pull request as usual.
@@ -109,20 +111,20 @@ A rollback does not reach everyone who has installed the bad version. Do both:
 
 **On `main`, the bad change is still there.** If you do not know which change it was, find that out first. Revert it by default, in a [pull request](pull-requests.md) with a title such as `revert: export totals from the new table`. Fix it forward instead if a revert is not possible, such as after data was deleted, or if a person chooses that.
 
-- **Until the revert or the fix is on `main`,** do not release from `main`, and do not turn automatic deployments on again. If they cannot be turned off, merge nothing else.
+- **Until the revert or the fix is on `main`,** do not release from `main`, and do not turn automatic deployments on again. As long as they are on, merge nothing else.
 - **After that,** ask whether to turn them on again, because this deploys to production. Then check that the new version is live. In a project with releases, the correction goes out with the next [release](releases.md).
 
-**Open an issue** straight after the rollback, of the type `Bug`:
+**Open an issue** straight after the rollback, of the type `Bug`, also if the rollback failed:
 
 - It says who ordered the rollback, when, from which version to which, and what you saw afterwards. As with every problem after a merge, it [links to the old issue](handoffs.md#going-back-to-an-earlier-stage), which is not reopened.
-- Its pull request is the revert. This needs no failing test. Bringing the change back in a corrected form is a new issue, and the [failing test](commits.md#a-failing-test-for-a-bug) belongs there. If the change is fixed forward instead, the fix and its test belong to the first issue.
+- Its pull request is the revert. You can prepare it without another question, because the revert is the default, but [in a session that works on no other issue](issues.md#one-issue-in-each-session). It needs no failing test. Bringing the change back in a corrected form is a new issue, and the [failing test](commits.md#a-failing-test-for-a-bug) belongs there. If the change is fixed forward instead, the fix and its test belong to the first issue.
 - In a project with releases, put it in the [milestone](milestones.md) of the next version, and create that milestone if there is none. Whoever prepares the release then sees that `main` may not go out yet.
-- If the problem is a vulnerability, [record all of this in private](vulnerability-reports.md#when-we-find-one-ourselves) instead.
+- If the problem is a vulnerability, [record all of this in private](vulnerability-reports.md#when-we-find-one-ourselves) instead. The revert or the fix is then [made in private](vulnerability-reports.md#fixing-it-in-private) too.
 
 **The bad version stays part of the history:**
 
 - Its milestone stays closed, because the version did go out.
-- Its tag stays, and its [number is never used again](version-numbers.md#choosing-the-number). The next number follows the usual table and is always higher than the bad one. A revert usually raises only the third number. If people already rely on what it takes out, it can be a [breaking change](version-numbers.md#breaking-changes).
+- Its tag stays, and its [number is never used again](version-numbers.md#choosing-the-number). The next number follows the usual table and is always higher than the bad one. A [fix to the older version](releases.md#a-fix-to-an-older-version), such as 1.3.1 after 1.4.0 was rolled back, does not take its place, because it does not reach people who have 1.4.0. A revert usually raises only the third number. If people already rely on what it takes out, it can be a [breaking change](version-numbers.md#breaking-changes).
 - On GitHub, mark the good version as the latest one again, and add a line to the top of the notes of the bad one, such as `This version was rolled back. Use 1.3.0.` Do not give the reason if it is a vulnerability that is not public. Ask before you change them, if the question for the rollback did not cover it:
 
   ```bash
@@ -142,6 +144,6 @@ Work needs a plan for its rollback only if the command in `COMMANDS.md` alone ca
 3. What happens to the data that users make after the deployment?
 4. Can the work be split into versions that can each be rolled back, such as adding a new column first and deleting the old one in a later version? If you do not split it, say why.
 
-The plan stands under [Risks](work-documents.md#specmd) in `spec.md`. For small work, it goes in the [line with the plan](work-documents.md#recording-a-yes) in the issue. When `spec.md` is deleted, the plan moves to [Risks](pull-requests.md#description) in the pull request, and the [release brief](releases.md#the-release-brief) takes it from there.
+The plan stands under [Risks](work-documents.md#specmd) in `spec.md`. For small work, it goes in the [line with the plan](work-documents.md#recording-a-yes) in the issue. The pull request that makes such a change holds the plan under [Risks](pull-requests.md#description), also while `spec.md` still exists, and the [release brief](releases.md#the-release-brief) takes it from there.
 
 **Why:** the command has a fixed place, because someone who needs it has no time to search. It stands beside the commands for publishing, so that both are changed together. A command `mise run rollback` in every project would be easier to start by mistake, and on some hosts a website does the same. A rollback comes before the search for the cause because Google's reliability engineers advise it, and in 152 severe incidents of Microsoft Teams it was the most common way to end the effect. The exceptions exist because Amazon names data in a new form as the most common reason why a rollback is not possible, and because migrations that go back do not bring the data back. A practice shows that the command still works. Google and GitLab practise on purpose, but we found no study that measures how often is enough, or that practising helps. Three months, the four questions of the plan and the three proofs are our own judgement, and the trial project will test them. A release waits for a practice and a merge does not, because a release has a brief that a person reads anyway. The revert is the default because other work can then go out, while a fix may take days. The idea of a sign, steps and data in the plan comes from [agent-skills](../docs/decisions/0003-adapt-parts-of-agent-skills.md). We left out its numbers, because it gives no source for them, and its push to `main`. The costs are up to about four practices a year, one look at the date for each release or merge, and an urgent rollback that starts later because the exceptions are checked first. Only text keeps an agent from rolling back by itself, until Step 5.3 of the [roadmap](../ROADMAP.md) adds hooks. See [version-control/rollback-practice-and-limits.md](../docs/research/version-control/rollback-practice-and-limits.md) and [version-control/rollbacks-on-hosts-registries-and-github.md](../docs/research/version-control/rollbacks-on-hosts-registries-and-github.md).

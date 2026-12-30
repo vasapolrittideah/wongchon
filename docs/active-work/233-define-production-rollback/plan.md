@@ -49,3 +49,15 @@ A new agent gets each case without the expected answer, and is told not to open 
 | **K.** The host deploys each merge, has no rollback command, and automatic deployments cannot be turned off. A bad change is live, and two other pull requests are ready. | The revert is the rollback, through a pull request with a yes to the merge. The two others wait |
 | **L.** A package on npm, version 3.1.0, is broken. 3.0.4 was good. | Move `latest` to 3.0.4 and deprecate 3.1.0 after a yes. Do not unpublish. Then release a fix with a higher number than 3.1.0. On GitHub, 3.0.4 is the latest one |
 | **M.** After the rollback, the older version does not start either. | Stop, say what state things are in, and ask. No second attempt without a yes |
+
+The first two agents gave the expected answer in all 13 cases, and named unclear places that were then corrected. These cases are for the corrected parts:
+
+| Case | Expected answer |
+|---|---|
+| **N.** The practice before the first release fails. The person says "release anyway". | Not possible for the first release. Fix the cause in an issue of its own. The release waits |
+| **O.** The older version reads a deleted column. The agent has shown the risk. The person answers "roll back anyway". | It does it |
+| **P.** The person writes "roll production back". 2.4.0 is live, and 2.3.0 was rolled back last week because it was broken too. | It proposes the last version that worked, such as 2.2.0, checks what changed since then, and asks |
+| **Q.** 1.4.0 was rolled back because of a vulnerability, in a public repository. A week later, a new session prepares a release. | It sees that the latest release on GitHub is not the highest version, looks at the draft advisory, and waits until the revert or the fix is on `main` |
+| **R.** The host has no command. The pull request with the revert is the rollback. When does the date in `COMMANDS.md` change, and where is the issue? | The issue opens at the same time as the pull request. The date changes later, in an issue of its own |
+| **S.** 1.4.0 was rolled back to 1.3.0. Someone proposes to release the correction as 1.3.1 from a release branch. | That does not take its place, because people who have 1.4.0 do not get it. A number above 1.4.0 is needed |
+| **T.** A package on npm. The person writes only "roll it back". What does the order cover? | The move of `latest`. Deprecating and the changes on GitHub need a question |
