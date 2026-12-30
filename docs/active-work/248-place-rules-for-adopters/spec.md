@@ -8,13 +8,13 @@ These choices of the issue are still open. Each one gets its evidence and a prop
 
 1. Which documents every project gets, and which of them Wongchon keeps up to date.
    - **Options:** Wongchon has files of its own, and the documents at the root belong to the project (proposed, see the table below). Wongchon owns the documents at the root too. Wongchon puts nothing at the root.
-   - **Evidence:** [our test of `REVIEW.md`](../../research/agents/where-claude-code-finds-rules.md#what-we-observed). A review does not follow a link to `.wongchon/`.
+   - **Evidence:** [our test of `REVIEW.md`](../../research/agents/where-claude-code-finds-rules.md#what-we-observed). `/code-review` did not use criteria in `.wongchon/` in any of the four ways that we tried.
    - **If the choice is wrong:** a file that belongs to the project is hard to take back, because the project may have changed it.
 
    | Group | Files | Who changes them |
    |---|---|---|
-   | Wongchon's own | `.claude/rules/wongchon.md`, the rule files in `.wongchon/` with a `README.md` that lists them, Wongchon's terms in `.wongchon/glossary.md`, and `review-wongchon.md` at the root | Only an update of Wongchon |
-   | The project's, from the setup | `REVIEW.md` with the line `@review-wongchon.md`, a short `CONTRIBUTING.md` that links to `.wongchon/README.md`, and `COMMANDS.md` with the project's commands. If one exists, the agent proposes the lines that are missing, and a person decides | The project |
+   | Wongchon's own | `.claude/rules/wongchon.md`, the rule files in `.wongchon/conventions/`, a list of them in `.wongchon/README.md`, Wongchon's terms in `.wongchon/GLOSSARY.md`, and the review criteria in `REVIEW-WONGCHON.md` at the root | Only an update of Wongchon |
+   | The project's, from the setup | `REVIEW.md` with the line `@REVIEW-WONGCHON.md`, a short `CONTRIBUTING.md` that links to `.wongchon/README.md`, and `COMMANDS.md` with the project's commands. If one exists, the agent proposes the lines that are missing, and a person decides | The project |
    | The project's, only when needed | `AGENTS.md`, `GLOSSARY.md` for its own terms, `ARCHITECTURE.md`, `docs/decisions/` and `docs/active-work/` | The project |
    | Not in a project | `ROADMAP.md`, `docs/research/`, `docs/principles.md`, Wongchon's own decision records and `study-results.md` | |
 

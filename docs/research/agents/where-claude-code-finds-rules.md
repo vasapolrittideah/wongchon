@@ -17,6 +17,7 @@ From which places Claude Code and tools that review code take a project's writte
 
 - `/code-review` on a computer follows the `REVIEW.md` at the root, as it is on the default branch of `origin`. It needs version 2.1.333 or later.
 - Anthropic's Code Review reads the same file. A line that holds only `@` and a file name includes another file, which must be at the root too. The exception is the `SKILL.md` of a skill in the repository. A Markdown link is not followed.
+- A `REVIEW.md` in a subfolder applies only to changes in that subfolder.
 - Code Review includes files only from a protected branch, and at most eight. It ignores the whole `REVIEW.md` if that file and the included ones have more than 64 links to other files.
 
 **From a plugin**
@@ -102,6 +103,10 @@ A folder `.wongchon/` at the root behaved like this, also once each unless the t
 | In `.wongchon/review.md`, with a Markdown link in `REVIEW.md` | In 0 of 2 runs. One of them said that a linked file does not count |
 | In `.wongchon/review.md`, with an `@` line in `REVIEW.md` | In 0 of 2 runs |
 | In `review-wongchon.md` at the root, with an `@` line in `REVIEW.md` | In 2 of 2 runs |
+| In `REVIEW-WONGCHON.md` at the root, with an `@` line in `REVIEW.md` | In 2 of 2 runs |
+| In `.wongchon/REVIEW.md`, with no `REVIEW.md` at the root | In 0 of 2 runs |
+| In `.wongchon/REVIEW.md`, with a symbolic link to it as `REVIEW.md` at the root | In 0 of 2 runs |
+| In the `SKILL.md` of a skill in `.claude/skills/`, with an `@` line in `REVIEW.md` | In 0 of 2 runs, and both said that they had not read the skill |
 
 The `REVIEW.md` of this repository had 46 links to other files on that day.
 
