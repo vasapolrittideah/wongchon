@@ -6,19 +6,10 @@ This is the spec for [issue #248](https://github.com/vasapolrittideah/wongchon/i
 
 These choices of the issue are still open. Each one gets its evidence and a proposal when its turn comes:
 
-1. Which documents every project gets, and which of them Wongchon keeps up to date.
-   - **Options:** Wongchon has files of its own, and the documents at the root belong to the project (proposed, see the table below). Wongchon owns the documents at the root too. Wongchon puts nothing at the root.
-   - **Evidence:** [our test of `REVIEW.md`](../../research/agents/where-claude-code-finds-rules.md#what-we-observed). `/code-review` did not use criteria in `.wongchon/` in any of the four ways that we tried.
-   - **If the choice is wrong:** a file that belongs to the project is hard to take back, because the project may have changed it.
-
-   | Group | Files | Who changes them |
-   |---|---|---|
-   | Wongchon's own | `.claude/rules/wongchon.md`, the rule files in `.wongchon/conventions/`, a list of them in `.wongchon/README.md`, Wongchon's terms in `.wongchon/GLOSSARY.md`, and the review criteria in `REVIEW-WONGCHON.md` at the root | Only an update of Wongchon |
-   | The project's, from the setup | `REVIEW.md` with the line `@REVIEW-WONGCHON.md`, a short `CONTRIBUTING.md` that links to `.wongchon/README.md`, and `COMMANDS.md` with the project's commands. If one exists, the agent proposes the lines that are missing, and a person decides | The project |
-   | The project's, only when needed | `AGENTS.md`, `GLOSSARY.md` for its own terms, `ARCHITECTURE.md`, `docs/decisions/` and `docs/active-work/` | The project |
-   | Not in a project | `ROADMAP.md`, `docs/research/`, `docs/principles.md`, Wongchon's own decision records and `study-results.md` | |
-
-2. Where the list of everything that a project gets is kept.
+1. Where the list of everything that a project gets is kept.
+   - **Options:** a document of its own, `docs/project-contents.md` (proposed). A section of `README.md`. The decision record of this issue. A data file that a script reads.
+   - **Evidence:** none from outside, because this is about our own documents. Issues #249 to #254 each add to the list, and Step 5.4 of the roadmap uses it for the setup.
+   - **If the choice is wrong:** the list moves in one pull request, because no project has it.
 
 ## What a person decided
 
@@ -29,10 +20,23 @@ These choices of the issue are still open. Each one gets its evidence and a prop
 | How much of the reasons under "Why" do projects get? | A short reason in the rule file, which helps to apply the rule in cases that it does not name. The rest stays in this repository, and the rule file links to it | All of each reason. No reasons, only a link | @vasapolrittideah on 2026-12-31 |
 | Which file of a project holds the instructions that every session needs? | A file of Wongchon's own, `.claude/rules/wongchon.md`. Wongchon neither creates nor changes the project's `AGENTS.md` and `CLAUDE.md`, which hold only what is about the project. If they contradict the rules, the setup shows where, and a person decides | A block between two markers in one of these files. A line in `CLAUDE.md` that imports a file of Wongchon | @vasapolrittideah on 2026-12-31 |
 | Which folder of a project holds the rule files that are read when needed? | `.wongchon/` at the root, so that a search of the code does not find the rules. The instructions in `.claude/rules/wongchon.md` point to the files | `wongchon/` at the root. `.claude/wongchon/`. `docs/wongchon/` | @vasapolrittideah on 2026-12-31 |
+| Which documents does a project get, and who changes them? | Wongchon has files of its own, and the project's documents belong to the project. The [table under Design](#the-documents-of-a-project) names them. The review criteria are in `.wongchon/REVIEW.md` | Wongchon owns the documents at the root too. `REVIEW-WONGCHON.md` at the root, which `/code-review` would use | @vasapolrittideah on 2026-12-31 |
 
 The evidence is in [agents/where-claude-code-finds-rules.md](../../research/agents/where-claude-code-finds-rules.md) and [tooling/delivering-rules-to-projects.md](../../research/tooling/delivering-rules-to-projects.md).
 
 ## Design
+
+### The documents of a project
+
+| Group | Files | Who changes them |
+|---|---|---|
+| Wongchon's own | `.claude/rules/wongchon.md`, and in `.wongchon/`: `README.md` with a list of the files for people, `GLOSSARY.md` with Wongchon's terms, `REVIEW.md` with the review criteria, and the rule files in `conventions/` | Only an update of Wongchon |
+| The project's, from the setup | A short `CONTRIBUTING.md` that links to `.wongchon/README.md`, and `COMMANDS.md` with the project's commands. If one exists, the agent proposes the lines that are missing, and a person decides | The project |
+| The project's, only when needed | `AGENTS.md`, `GLOSSARY.md` for its own terms, `ARCHITECTURE.md`, `docs/decisions/` and `docs/active-work/` | The project |
+| Not in a project | `ROADMAP.md`, `docs/research/`, `docs/principles.md`, Wongchon's own decision records and `study-results.md` | |
+
+- **Two glossaries.** An agent reads both before it names something. A project does not define a term of Wongchon again. If it means something else, it uses another word.
+- **Reviews.** The agent's review opens `.wongchon/REVIEW.md` because the rules say so. `/code-review` and Anthropic's Code Review on GitHub do not know these criteria. No rule asks for either, and [our test](../../research/agents/where-claude-code-finds-rules.md#what-we-observed) found that only a file at the root changes that. A later version can add one.
 
 ### What is only for this repository
 
