@@ -219,6 +219,7 @@ Read on 2026-12-25 by research subagents. The sources on several reviews of the 
 
 - The [review rules](../../../conventions/pull-requests.md#review) and [Before asking for review](../../../conventions/pull-requests.md#before-asking-for-review) in `conventions/pull-requests.md`
 - [REVIEW.md](../../../REVIEW.md)
+- The row on `/code-review` in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#verify-and-evals)
 - The notes for steps 4.3 and 6.2 in [ROADMAP.md](../../../ROADMAP.md)
 - [Who merges](../../../conventions/merging.md#who-merges) in `conventions/merging.md`
 - [conventions/vulnerability-reports.md](../../../conventions/vulnerability-reports.md#when-we-find-one-ourselves)

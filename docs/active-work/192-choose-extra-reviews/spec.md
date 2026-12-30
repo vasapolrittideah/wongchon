@@ -41,7 +41,8 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 7. **An agent gives `/code-review` the level that the person named, or `medium` if they named none.** Without a level, the command [repeats the last one that was typed](https://code.claude.com/docs/en/code-review-local#tune-effort-and-arguments), which can be `max`, and `ultra` [can cost money](https://code.claude.com/docs/en/ultrareview) on top of the plan. `medium` is a guess. The other option was `high`.
 8. **Seven subjects** say what the reviewer looks for. They are chosen from [the list in GitLab's handbook](https://handbook.gitlab.com/handbook/security/product-security/security-platforms-architecture/application-security/appsec-reviews/), the prompt of `/security-review` and our own rules. The other option was a longer list like GitLab's, but Wongchon leaves [knowledge about engineering](../../principles.md#scope) to other tools.
 9. **More freedom for agents that a person has accepted is no finding.** The brief names it instead. The other option was a finding each time, but many changes here give agents a new rule that a person has just accepted.
-10. **The person hears in chat what a command found,** and which findings the author agent holds to be wrong. The other option was only the pull request, but no other agent checks what the author agent says about them.
+10. **The person hears in chat what a command found,** and which findings the author agent holds to be wrong. The other option was only the pull request, but no other agent checks what the author agent says about them. For the same reason, the author agent resolves a wrong finding itself, also a `(blocking)` one. The other option was to leave it open for the decision brief.
+11. **A vulnerability on `main` that the author agent holds to be wrong is told only in chat.** The other option was to post it with the other wrong findings, but the author agent can be mistaken.
 
 ## Requirements
 

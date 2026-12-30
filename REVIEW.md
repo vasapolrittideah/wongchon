@@ -39,7 +39,7 @@ This applies when the change touches a check: its command, its settings, a limit
 
 This applies when the change touches something that a program runs or reads, such as code, a script, a setting, a workflow, a list of dependencies or a command that a document tells the reader to run. It also applies when it changes instructions that agents follow, such as `AGENTS.md`, a file in `conventions/`, a skill, a hook or a prompt. The risk level plays no part. It does not apply when the change touches only documents that explain something, such as a research file or a roadmap, and no such command. When unsure, it applies.
 
-Look for these in what your round has to read:
+Look for these in what you have to read anyway, in each round, look at new commits and check of late fixes:
 
 | Subject | What can go wrong |
 |---|---|
