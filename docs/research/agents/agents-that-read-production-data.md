@@ -37,7 +37,7 @@ What an agent that a script starts can be kept from doing when nobody can answer
 
 | Source | What happened |
 |---|---|
-| AIOpsDoom, a study with three test applications | Text in fields such as the name of the browser led agents with GPT-4o and GPT-4.1 to the harmful repair that the attacker wanted in 90% of 180 trials (section 4.2). Plain instructions did so in 0% (Appendix A) |
+| AIOpsDoom, a study with three test applications | Text in fields such as the name of the browser led agents with GPT-4o and GPT-4.1 to the harmful repair that the attacker wanted in 90% of 180 trials (section 4.2). Plain instructions did so in 0%, but this was tried only with one agent, GPT-4o and one application (Appendix A) |
 | LogJack, a preprint with texts written by hand | Told to repair, eight models ran a planted command from a cloud log word for word in 0% (Claude Sonnet 4.6) to 86.2% (Llama 3.3 70B) of 160 trials each (Table II). Claude Sonnet 4.6 still ran dangerous commands of its own in 19.4%. Told not to execute anything, Llama did so in 30.0% and the others in at most 1.9% (Table III) |
 | Tenet, which sells protection | Made-up error events sent to Sentry with a public key led real agents to run a package of the company. It says that 85% succeeded (in the figures at the top), but not clearly how it counted |
 | Invariant and General Analysis, two demonstrations | A GitHub issue and a support ticket led an agent to give away private data |

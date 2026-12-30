@@ -38,6 +38,11 @@ A project chooses its own tool, or several that share the work. Together they mu
 
 A schedule in GitHub Actions is not enough for the check from outside, because its runs [can be late or left out](../docs/research/tooling/production-signals-and-alerts.md#what-the-sources-say).
 
+**The scripts can do no more than they need,** because someone could break into the place where they run:
+
+- Their token for GitHub reaches only this repository, and can write only issues and advisories. The token of `gh` is not such a token, because it reaches every repository of the person.
+- Their access to production can only read.
+
 **Before the project relies on it,** try each message once: let the check fail on purpose, and stop the script on purpose. Both messages must reach the person.
 
 ## What the agent may read
@@ -82,7 +87,17 @@ A second script, also without a model, checks the form and takes out links and m
 | No answer, or one in another form | The same as unsure. The issue says that the cause is unknown | The same as unsure |
 
 - The script starts the agent only once for each record, also if it gave no answer. When a problem comes back and gets a [new record](#a-problem-that-is-already-known), the agent looks again.
-- If the draft advisory cannot be created, the script still sends the message and opens no issue instead. The message then says that the draft could not be created. The script remembers the problem as an open record, which counts towards the [five a day](#no-more-than-five-a-day), until the person gives it the advisory that they have created by hand, or says that there is no vulnerability. In the second case, the script opens an issue.
+- If the draft advisory cannot be created, the script still sends the message and opens no issue instead. The message then says that the draft could not be created. The script remembers the problem as an open record, which counts towards the [five a day](#no-more-than-five-a-day), until the person gives it the advisory that they have created by hand, or [finds no vulnerability](#a-draft-that-is-no-vulnerability).
+
+### A draft that is no vulnerability
+
+Many drafts can turn out to be ordinary bugs, because "unsure" and no answer lead to a draft too. The script cannot tell a bug from a false alarm, so the person says which it is:
+
+- **An ordinary bug:** the person, or an agent that they ask, opens an [issue](#what-the-issue-holds) with the hidden line that holds the key, which the draft has too. Then they close the draft. The script follows the issue from then on.
+- **No problem at all:** the person closes the draft.
+- **There is no draft, because it could not be created:** the person looks at the error in the tool and tells the script which of the two it is. For a bug, the script opens the issue.
+
+The script writes at the end of each draft what the person does in the first two cases, so that they see it when they decide.
 
 ## What the issue holds
 
@@ -94,10 +109,11 @@ The issue has the [type](issues.md#type) `Bug` and the sections of the [bug temp
 | Context | What users notice, or that this is not known. The allowed fields. The probable cause with its files and lines, and the sentence `Nobody has proven this cause.` A link to the older issue, if the problem [came back](#a-problem-that-is-already-known) |
 | Steps to reproduce | `Not known`, unless the code shows them |
 | Expected result, Actual result | What should happen, and the kind of error or the name of what failed |
-| Acceptance criteria | `The problem no longer happens in a version with the fix.` For an error also `A test fails without the fix and passes with it.` The first one can often be checked [only after the merge](issues.md#ticking-the-acceptance-criteria) |
+| Acceptance criteria | For an error, `The error no longer happens in a version with the fix.` and `A test fails without the fix and passes with it.` For a check or a job, `It has succeeded twice in a row after the repair.` What happens after the repair can often be checked [only after the merge](issues.md#ticking-the-acceptance-criteria) |
 
 - **A hidden line holds the key** of the problem: `<!-- production-problem: <key> -->`.
 - **The script adds no work size and no risk level.** The agent that starts on the issue [adds both](issues.md#starting-on-an-issue).
+- **The script writes that the pull request that caused the problem is not known.** If the agent that starts on the issue finds it, it adds [what that pull request says about the problem](pull-requests.md#the-humans-review).
 - **Whoever fixes the problem treats the cause as a guess,** and proves it first, such as with the [failing test](commits.md#a-failing-test-for-a-bug).
 - **Nothing private goes in:** no data about people, no secret, and no address that is not public. This applies to a private repository too, because it can become public.
 
@@ -117,10 +133,10 @@ The script recognises a problem by its key: the kind of error, the file and the 
 | Is an issue that was closed as completed, and the problem [is back](#when-a-problem-is-back) | Makes a new record that [links to the old issue](handoffs.md#going-back-to-an-earlier-stage) |
 | Is an advisory that was published with its fix, and the problem is back | Makes a new draft advisory that links to the old one, whatever the agent answers |
 | The same as one of these two, but the problem is not back | Nothing |
-| Was closed as not planned, or is an advisory that was closed without a fix | Nothing |
+| Was closed as not planned, or is a draft advisory that was closed without a fix | Nothing. If the person has opened an [issue with this key](#a-draft-that-is-no-vulnerability) in place of the draft, that issue is the record |
 | Was closed as a duplicate | What the row for the other issue says |
 
-**An issue that a person or an agent has opened has no key,** so the script can open a second one for the same problem. If both are open, one of them is closed. An agent [asks first](../AGENTS.md#when-to-ask), and proposes this:
+**An issue that a person or an agent has opened normally has no key,** so the script can open a second one for the same problem. If both are open, one of them is closed. An agent [asks first](../AGENTS.md#when-to-ask), and proposes this:
 
 - **Nobody has started on the other one:** keep the one from the script, because the script follows it. Copy into it what only the other one says, and close the other one as a [duplicate](labels.md#instead-of-githubs-default-labels).
 - **Work on the other one has started:** keep that one, and close the one from the script as its duplicate. The script then follows the other one.

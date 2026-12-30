@@ -14,8 +14,8 @@ Which signals from production others act on at once, later or not at all, who no
 
 **Who notices first**
 
-- In 152 severe incidents of Microsoft Teams, monitoring noticed about 55%, users outside 29%, and other teams the rest (section 4.2.1).
-- In 306 services of Microsoft in 2022, monitoring noticed 96.7% of all incidents (Introduction, on Figure 1c). The two numbers cover different incidents and cannot be compared.
+- In 152 severe incidents of Microsoft Teams, monitoring noticed about 55%, users outside 29%, partner teams 10%, and the team itself 6% (section 4.2.1).
+- In 306 services of Microsoft in 2022, monitoring noticed 96.7% of all incidents (section 2, on Figure 1c). The two numbers cover different incidents and cannot be compared.
 
 **Runbooks**
 
