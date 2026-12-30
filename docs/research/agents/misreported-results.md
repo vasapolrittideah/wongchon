@@ -7,14 +7,14 @@ How often people and models report something that a source does not say, whether
 **How often it happens**
 
 - A meta-analysis of medical papers looked at statements that cite another paper. Of these, 16.9% did not fit the cited paper, over 46 studies, and 8.0% were major errors, over 36 studies (section "Percentages and time trends", Table 1). The rate did not improve over the years (Figure 2).
-- In a test of ten models, summaries of scientific texts were about twice as likely as the abstracts of the same papers to state a conclusion too generally, for all models together (section 2.1, Table 1). Claude 2, Claude 3.5 Sonnet and Claude 3.7 Sonnet did not differ significantly from the abstracts (Table 1).
-- In the same test, a prompt that asked for accuracy made such conclusions about twice as likely as a simple prompt, for all models together. Claude 3.5 Sonnet, the only Claude model that got this prompt, went the other way: 24% of its summaries had such a conclusion, against 31% with the simple prompt (section 2.2, Table 2).
+- In a test of ten models, summaries of scientific texts were about twice as likely as the abstracts of the same papers to contain a generalised conclusion, which is one without the limits of the study, for all models together (section 2.1, Table 1). Claude 2, Claude 3.5 Sonnet and Claude 3.7 Sonnet did not differ significantly from the abstracts (Table 1).
+- In the same test, a prompt that asked for accuracy made such conclusions about twice as likely as a simple prompt, for all models together. Claude 3.5 Sonnet, the only Claude model that got this prompt, went the other way: 24% of its summaries had such a conclusion, against 31% with the simple prompt and 20% of the abstracts themselves (section 2.2, Table 2).
 
 **Whether a place or a quote prevents it**
 
 - A trial with 26 pairs of people who copied data from papers for medical reviews found no gain. With a tool that links each item to its place in the paper, 17% of the items were wrong. With the same method without the tool, it was 16%, a difference that could be chance. The tool took 20 minutes longer for each paper (abstract).
-- When models without extra training wrote an answer and its citations in one step, the answers were mostly less correct than without citations. In one model that added the citations afterwards, they stayed the same. Two models that the authors trained to cite became more correct, with 107% and 109% of the score of the same models trained without citations (LongCite, section 2.4, Tables 3 and 4).
-- In a test with 222 medical questions, 98.0% of the claims of Claude Opus 5 had an exact quote from the source, but the quotes fully supported only 37.1% of the claims, and 97.7% at least in part. Over the 14 models, full support went from 13.2% to 78.3% (Table 1). A prompt that asked for a quote that supports every point of the claim raised full support to 54.0% for Claude Opus 5, and raised it for 13 of the 14 models (appendix A.17, Table 15).
+- When models without extra training wrote an answer and its citations in one step, the answers were mostly less correct than without citations. In one model that added the citations afterwards, they stayed the same. Two models that the authors trained to cite were more correct than the same models trained without citations, on all five datasets (LongCite, sections 2.4 and 4.2.1, Tables 3 and 4).
+- In a test with 222 medical questions, 98.0% of the claims of Claude Opus 5 had an exact quote from the source, but the quotes fully supported only 37.1% of the claims, and 97.7% at least in part. Over the 14 models, full support went from 13.2% to 78.3% (Table 1). A prompt that asked for a quote that supports every point of the claim raised full support for 13 of the 14 models, Claude Opus 5 among them (appendix A.17, Table 15).
 - The Cochrane Handbook, a guide to medical reviews, asks authors to record where in a report they found something, and to quote the source where a judgement is needed (section 5.4.3). It names no study that shows an effect.
 
 **Whether it makes checking faster**
@@ -40,9 +40,9 @@ How often people and models report something that a source does not say, whether
 
 **Looking up places afterwards.** Another agent looked up the place of each result in [weakened-and-wrong-tests.md](weakened-and-wrong-tests.md), a file that had passed a review. It also compared what each number counts. It used 139,308 tokens for 14 rows from 7 sources. Every number was right, but five statements were broader than the source, which are now in [issue #209](https://github.com/vasapolrittideah/wongchon/issues/209).
 
-**A file written with the rules.** The first version of this file named a place for every result, and the author had compared each one with the source. The first review of [pull request #210](https://github.com/vasapolrittideah/wongchon/pull/210) still found three results that were wrong in this way: one gave the change of another measure, and two left out results from the same table or section that change the meaning.
+**A file written with the rules.** The first version of this file named a place for every result, and the author had compared each one with the source. The first review of [pull request #210](https://github.com/vasapolrittideah/wongchon/pull/210) still found three results that were wrong in this way: one gave the change of another measure, and two left out results from the same table or section that change the meaning. The second review found two more in the sentences that corrected them: one said wrongly what a percentage counts, and one left out a second value that the study gives.
 
-**Length.** Places beside 11 statements in that file added 131 characters, or 1.6%. Places in the Sources section would have added 265, because each number is repeated there.
+**Length.** Places beside 11 statements in `weakened-and-wrong-tests.md` added 131 characters, or 1.6%. Places in the Sources section would have added 265, because each number is repeated there.
 
 ## Limits of the evidence
 
