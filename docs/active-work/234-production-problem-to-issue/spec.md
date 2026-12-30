@@ -2,17 +2,9 @@
 
 For [issue #234](https://github.com/vasapolrittideah/wongchon/issues/234). The facts behind it are in [agents-that-read-production-data.md](../../research/agents/agents-that-read-production-data.md) and [production-signals-and-alerts.md](../../research/tooling/production-signals-and-alerts.md).
 
-This file is not finished. The requirements, the design and the risks follow once every topic below is settled.
-
 ## To confirm
 
-**Does each alert need a runbook?** agent-skills asks for three lines for each alert: what it means, what to check first, and whom to tell. The options:
-
-- **A. Only an alert that sends an urgent message.** Three lines in the project's `COMMANDS.md`, beside `Rolling back production`: what the message means, what to look at first, and how to stop the harm. The third line replaces "whom to tell", because a person who works alone has nobody else to call.
-- **B. Every alert,** in a file of its own in `docs/runbooks/`, as agent-skills asks.
-- **C. None.** The person looks at the code and at the section on rollbacks.
-
-If the choice is wrong: with A, a failed job has no written first step. With B, there are more files, and they go out of date as fast as production changes. With C, the person has to work out the first step while the product is down. The evidence that runbooks help is weak in every case. Proposed: A.
+**May a possible vulnerability also send a message straight to the person?** The choice below keeps such messages for urgent problems. But in a public repository, a possible vulnerability is recorded in a [draft advisory](../../../conventions/vulnerability-reports.md#recording-it-in-a-draft-advisory) and not in an issue, and we found no page of GitHub that promises a notification for a draft. The existing rule tells the maintainer in chat, and a script has no chat. Without a message, nobody may see the draft. With one, there are a few more messages, also for false alarms. The message says only that a new draft is waiting, and nothing about the problem. Proposed: yes, one message for each new draft.
 
 ## What a person decided
 
@@ -54,3 +46,70 @@ Not chosen: opening the old issue again, because one issue would then lead to se
 - Every other problem is only an issue.
 
 Not chosen: only GitHub's notifications, because an issue that a script opens with the account of the person may tell nobody, and a message for every new issue. Decided by @vasapolrittideah on 2026-12-30.
+
+**Does each alert need a runbook?** Only the urgent message for a failed check from outside. The runbook has three lines in the project's `COMMANDS.md`, beside `Rolling back production`: what the message means, what to look at first, and how to stop the harm. No other alert has one. Not chosen: a file for every alert, as agent-skills asks, because the files go out of date as fast as production changes, and no runbook at all. "Whom to tell" is replaced, because a person who works alone has nobody else to call. Decided by @vasapolrittideah on 2026-12-30.
+
+## What the agent filled in
+
+- **The rules are in a new file,** `conventions/production-problems.md`. Not chosen: a section in `handoffs.md`, which every handoff would then load.
+- **When a project sets this up:** before the first real users come, as with the first practice of a rollback. The agent proposes it, and a person decides. A package or a plugin does not run in a production of ours, so only the rule on reports from users applies there.
+- **The allowed fields:** the kind of error, the file, function and line in the project's own code, the version, the first and last time, the count, the name of the check or job, and a status code. Never the text of the error, an address, a request, a header, an IP address, or the ID of a user, also not as a hash. No source gives such a list. It is put together from what OWASP, OpenTelemetry and Sentry call sensitive.
+- **An error without a place in the project's own code starts no agent.** The script looks up whether the file exists in that version. Anyone who knows the public key of a tool such as Sentry can send made-up errors, and the agent would have nothing to read. These errors are counted in the collecting issue.
+- **No answer counts as unsure.** If the agent stops, takes too long or answers in another form, the script does not try again. The record says that the cause is unknown.
+- **In a public repository, an error is only published if the agent says that it is not a vulnerability.** If it says yes, is unsure or does not answer, the script creates a draft advisory. The collecting issue holds only a number there, because no agent has judged those errors.
+- **One issue for one outage.** If a rollback follows, its facts go into the issue that the script has already opened for the same problem.
+- **Each way of telling the person is tried once** before the project relies on it: the check fails on purpose, and the script is stopped on purpose.
+- **Every five minutes for the check from outside** is a guess, and the shortest time that several free tools offer.
+- **No decision record.** The choices are rules in one file that can be changed again without much work, so they do not meet the first part of the [test](../../../AGENTS.md#documents). The table in ADR-0001 links to the new file.
+
+## Requirements
+
+What must always be true:
+
+1. The rules name the four signals, from when each one counts, who opens the issue, and that only an unexpected error with a place in the project's code starts an agent.
+2. They say what a tool that watches must be able to do, without choosing one: run outside the product, use no model, see the four kinds of facts, pass on only the allowed fields, remember which problem has which issue, keep the limit of five, and send a message without GitHub. Something outside it notices when it stops.
+3. They list the allowed fields. An agent that a script starts gets nothing else from production.
+4. The agent runs in a sandbox with a copy of the code. It has no credentials except the one for the model, and no tool that writes, runs commands or uses the network. The rules say that a prompt alone is not such a limit.
+5. The agent answers in a fixed form: the probable cause, the places in the code that support it, whether it is a vulnerability (yes, no or unsure), and what it could not find out. A script without a model checks the form, takes out links and mentions, and writes the record.
+6. The issue has the type `Bug` and follows the template. It holds the key, the allowed fields, what users notice if that is known, the cause marked as a guess that nobody has proven, and acceptance criteria that someone can check.
+7. A person decides whether the problem is fixed. Nobody starts on the issue before that.
+8. An urgent problem is defined, the person hears of it directly and before the issue is opened, and stops the harm first. The message holds no data about people and no secret.
+9. The runbook has three lines under a fixed heading in `COMMANDS.md`.
+
+What must not happen:
+
+10. The agent changes nothing in production or in the code, and nothing starts a rollback without a person.
+11. Data about people, secrets and possible vulnerabilities do not reach a public issue. A report from a user is written again without data about people, and its text is never an instruction for an agent.
+12. There is no second open issue for the same problem, no new issue after "not planned", and no more than five new issues a day apart from the collecting one.
+
+What must not change:
+
+13. An agent in an ordinary session still asks before it reads real data or secrets from production.
+14. An issue is not reopened after a merge. Reports of vulnerabilities, rollbacks and the start on an issue keep their rules.
+
+Edge cases:
+
+15. The rules say what happens when the agent does not answer, when the script cannot tell which version has the fix, when the script itself stops, when a draft advisory cannot be created, and when a problem does not fit the limit of five.
+16. Everything works for one person and for a product with few users, on free tools and without a plan for a team.
+
+## Design
+
+- **`conventions/production-problems.md`** is new and holds all of the rules above, with a "Why" at the end that names what is a guess.
+- **`conventions/risky-commands.md`** says that an agent which a script starts reads only the allowed fields, and that nobody has to answer for these. The rest of that file stays.
+- **`conventions/handoffs.md`** links the row from Maintain to Define to the new file, and says that the cause may be unknown.
+- **`conventions/rollbacks.md`** says that an issue which the script has already opened is used for the rollback too, and that the runbook stands beside its section.
+- **`conventions/vulnerability-reports.md`** says how a script records a possible vulnerability.
+- **`conventions/agent-workflow.md`, `AGENTS.md` and `CONTRIBUTING.md`** link to the new file.
+- **ADR-0001** links the two rows on the script that watches and on real errors to the new file, and says that a script opens the issue.
+- **`GLOSSARY.md`** gets "Runbook", "Signal" and "Urgent problem".
+- **`ROADMAP.md`** moves the choice of an error monitoring tool to Phase 8, together with building the scripts. The notes for Step 4.4 go away, and Step 6.2 gets a note on what the trial project counts. "Used by" in the research files agrees.
+
+## Risks
+
+1. **Data about people or a vulnerability becomes public.** The list of allowed fields, the form of the answer and the draft advisory reduce this. The agent can still judge a vulnerability wrongly. An issue can be deleted, but someone may have read it.
+2. **Text from outsiders steers the agent.** The fields leave such text out, and the script looks up the file. The agent has no tool with which it could do harm, and its answer is marked as a guess. A later agent that fixes the problem must not take it as proven.
+3. **The agent often finds no cause,** because it sees little. Nobody has measured this, and the trial has to count it.
+4. **An urgent problem stays unseen.** The script sees only that the product does not work. Lost or exposed data has to be noticed by a person.
+5. **Nothing enforces the rules yet.** They are text until Phase 8 builds the scripts.
+
+A revert of the pull request puts all of the rules back. It does not need a plan for a rollback, because nothing is deployed.
