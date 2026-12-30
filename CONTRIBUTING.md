@@ -58,6 +58,8 @@ Some comments also say [who asked for them](REVIEW.md#closing-lines).
 - Create a release branch only when an older version needs a fix, and start it from that version's tag.
 - Fix the problem on `main` first, then cherry-pick the fix to the release branch.
 
+How other strategies handle releases is in [version-control/branch-strategies.md](docs/research/version-control/branch-strategies.md).
+
 ## Not decided yet
 
 These rules are still open. Ask before settling one yourself.

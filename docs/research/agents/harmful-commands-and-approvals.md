@@ -77,3 +77,4 @@ Read on 2026-12-29. Research subagents found the pages, and the agent that wrote
 ## Used by
 
 - [Risky commands](../../../conventions/risky-commands.md)
+- The note on risky commands for Step 6.2 in [ROADMAP.md](../../../ROADMAP.md)

@@ -55,4 +55,3 @@ Read on 2026-12-25 and 2026-12-26 by research subagents. Another subagent checke
 
 - The rule for [one issue in each session](../../../conventions/issues.md#one-issue-in-each-session)
 - [A failure that was there before](../../../conventions/agent-workflow.md#a-failure-that-was-there-before) in `conventions/agent-workflow.md`
-- Step 3.3 in [ROADMAP.md](../../../ROADMAP.md)

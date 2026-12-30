@@ -60,4 +60,4 @@ To rename one, send `-f title="v2.0.0"` instead of the state.
 
 When you list the issues of a milestone, type its whole title. `gh issue list --milestone` shows an empty list for a title that does not exist, which looks as if no work is left.
 
-**Why:** one meaning for every milestone lets anyone see what a version still needs, without repeating the status in a roadmap. Small teams release when the work is ready, so a due date would mostly be wrong. The goal is the one thing that the issues themselves do not say, and it helps to decide whether a new issue belongs in the version.
+**Why:** one meaning for every milestone lets anyone see what a version still needs, without repeating the status in a roadmap. Small teams release when the work is ready, so a due date would mostly be wrong. The goal is the one thing that the issues themselves do not say, and it helps to decide whether a new issue belongs in the version. See [work-tracking/milestones.md](../docs/research/work-tracking/milestones.md).

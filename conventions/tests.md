@@ -11,7 +11,7 @@ Two cases have their rules elsewhere: a bug gets [a failing test first](commits.
 - One test can cover several criteria, and one criterion can need several tests.
 - **Take the expected result from the criterion,** from `spec.md`, or from another source that says what is right, such as official documentation. Never take it from the output of the new code. If none of them gives the result, ask.
 - **The target of work with a number as its goal** needs no test, and neither does a number that must not get worse in that work. The [last measurement](measured-goals.md#the-finished-work) takes its place.
-- Writing the tests before the code is only advice, for work where the right result is clear and has many cases.
+- Writing the tests before the code is only advice, for work where the right result is clear and has many cases. See [agents/tests-and-regressions.md](../docs/research/agents/tests-and-regressions.md).
 
 ### When no automated test can check it
 

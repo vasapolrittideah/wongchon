@@ -24,4 +24,4 @@ We do not use the labels that GitHub adds to a new repository. Do this instead:
 | `question` | Ask in a comment |
 | `accessibility`, `good first issue`, `help wanted` | Nothing for now |
 
-**Why:** GitHub's issue types already hold the three values we need. A label with the same meaning would be a second copy that can disagree with the first.
+**Why:** GitHub's issue types already hold the three values we need. A label with the same meaning would be a second copy that can disagree with the first. See [work-tracking/labels.md](../docs/research/work-tracking/labels.md).

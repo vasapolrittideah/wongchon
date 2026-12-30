@@ -73,3 +73,4 @@ How processes settle a stack is in [documents/tech-stack-and-structure-proposals
 ## Used by
 
 - [conventions/tech-stack.md](../../../conventions/tech-stack.md): how a project proposes its tech stack and code structure
+- The note on the tech stack for Step 6.2 in [ROADMAP.md](../../../ROADMAP.md)

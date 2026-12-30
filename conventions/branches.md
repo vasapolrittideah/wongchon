@@ -9,7 +9,7 @@ We use trunk-based development with short-lived branches.
 - Keep at most **three work branches** open in the repository at once. A project where several people work [may adjust this limit](../docs/principles.md#what-adopters-may-adjust). A branch that [fixes the check on `main`](merging.md#when-mise-run-check-fails-on-main) may go over it, because the others wait for that fix.
 - Branches made by a bot, such as Renovate, do not count towards these two limits. Give each bot a limit of its own in its settings. For Renovate, it is [two open pull requests](../COMMANDS.md#updates-from-renovate), not counting security updates.
 
-**Why:** small changes are easier to review and tend to conflict less. The two limits are starting values that the trial project will test. Bots are left out so that a waiting update never stops someone from starting work, and their own limit keeps updates from piling up.
+**Why:** small changes are easier to review and tend to conflict less. The two limits are starting values that the trial project will test. Bots are left out so that a waiting update never stops someone from starting work, and their own limit keeps updates from piling up. See [version-control/branch-strategies.md](../docs/research/version-control/branch-strategies.md) and [tooling/dependency-updaters.md](../docs/research/tooling/dependency-updaters.md).
 
 ## One worktree for each branch
 
@@ -71,7 +71,7 @@ A new worktree has none of the files that Git ignores, such as `.env` or install
 - **Never commit the copy.** If the original needs a change too, such as a new variable, tell the person.
 - **Worktrees share everything outside their folders,** such as a database, a port or a Docker volume, and a copied `.env` points to the same ones. Before a command that changes or deletes something there, [find out what it reaches](risky-commands.md#finding-out-the-target). If you did not make it yourself for this issue, make one that you can change freely, such as a database with a name of its own, or ask. Remove it in the [clean-up](merging.md#cleaning-up).
 
-**Why:** two sessions in one folder share its files and its current branch, so one can overwrite the changes of the other or commit them to the wrong issue. Git does not prevent this. The commands start from the latest `main` and give the branch its final name, which Claude Code's own way of creating a worktree does not. See [agents/claude-code-worktrees.md](../docs/research/agents/claude-code-worktrees.md).
+**Why:** two sessions in one folder share its files and its current branch, so one can overwrite the changes of the other or commit them to the wrong issue. Git does not prevent this. The commands start from the latest `main` and give the branch its final name, which Claude Code's own way of creating a worktree does not. See [agents/claude-code-worktrees.md](../docs/research/agents/claude-code-worktrees.md) and, on several agents in one folder, [agents/subagents-and-advice.md](../docs/research/agents/subagents-and-advice.md).
 
 An agent copies an ignored file without asking, because a question each time would stop work that is safe, and Cursor, Codex and Conductor copy such files too. We do not use `.worktreeinclude`, because the documentation of Claude Code describes it only for worktrees that Claude Code creates itself. The cost is one more copy of each secret on the computer. We found no study that compares copying with other ways, so this is a guess that the trial project will test. See [version-control/ignored-files-in-worktrees.md](../docs/research/version-control/ignored-files-in-worktrees.md).
 
@@ -101,6 +101,8 @@ Do not update it at other times, because each update starts the check again. Eve
 - Renovate rebases its own branches. The rule against rebasing is for people and agents.
 - Keep the merge message that Git writes. It never reaches `main`, so it does not follow our commit format.
 
+What GitHub checks before a merge is in [tooling/github-actions-and-required-checks.md](../docs/research/tooling/github-actions-and-required-checks.md), and how each way of updating a branch behaved is in [pull-requests/merge-methods.md](../docs/research/pull-requests/merge-methods.md).
+
 ## Names
 
 Name a work branch `prefix/issue-number-short-description`, such as `feat/42-reset-password-link`. This follows the Conventional Branch format.
@@ -127,4 +129,4 @@ git branch -m feat/42-reset-password-link
 
 Bots such as Renovate, and cloud agents that push by themselves, may keep their own names.
 
-**Why:** the prefix and number show what a branch is for and which issue explains it. One prefix for each issue type leaves nothing to decide.
+**Why:** the prefix and number show what a branch is for and which issue explains it. One prefix for each issue type leaves nothing to decide. See [version-control/branch-names.md](../docs/research/version-control/branch-names.md).

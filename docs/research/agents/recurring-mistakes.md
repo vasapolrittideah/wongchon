@@ -38,7 +38,7 @@ How tools and teams notice that the same kind of mistake comes back in several s
 
 On 2026-12-29 we looked for repeated findings in this repository, which then had 348 comments on lines that started a thread, in 69 pull requests:
 
-- **One kind had come back five times without a proposal for a check.** In pull requests #24, #104, #131, #140, #165 and #175, a review found that "Used by" in a research file was incomplete or wrong. No issue proposes a check for it.
+- **One kind had come back five times without a proposal for a check.** In pull requests #24, #104, #131, #140, #165 and #175, a review found that "Used by" in a research file was incomplete or wrong. No issue proposed a check for it at that time.
 - **Reading everything is expensive.** The first lines alone are about 59,000 characters, which we guess is 15,000 tokens.
 - **A list filtered by a word was exact.** One command found those six and nothing else, in about six seconds and with little text.
 - **GitHub's search was less exact.** It does find comments on lines, but `"used by"` returned 11 pull requests with `gh search prs`, because it also matches replies and ordinary sentences.
@@ -65,4 +65,4 @@ Read on 2026-12-29 by a research subagent. The author agent then compared the cl
 ## Used by
 
 - [Finding out whether a problem has come back](../../../REVIEW.md#finding-out-whether-a-problem-has-come-back) in `REVIEW.md`
-- The notes on "Used by" for Step 4.7 and on the search for Step 6.2 in [ROADMAP.md](../../../ROADMAP.md)
+- The note on the search for Step 6.2 in [ROADMAP.md](../../../ROADMAP.md)

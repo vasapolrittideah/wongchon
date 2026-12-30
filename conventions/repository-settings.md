@@ -62,7 +62,7 @@ Use the same commands in a private repository on GitHub's Free plan:
 - **The wiki** [does not exist there](../docs/research/repository-settings/defaults-and-wiki.md), so nothing is lost if `has_wiki` does not change.
 - **Projects** we have not tested there. If `has_projects` stays `true`, leave the tab unused.
 
-**Why:** GitHub allows all three merge methods in a new repository, so one wrong click could break the rule of one commit for each pull request. Settings stop that for everyone, while a written rule only asks. A page in the wiki goes live without a pull request, so nobody reviews it, and an agent that clones the repository does not see it. Turning the wiki off hides its pages without erasing them. GitHub turns on both the wiki and Projects by default. One list means that a new project can be set up, and later checked, from one place.
+**Why:** GitHub allows all three merge methods in a new repository, so one wrong click could break the rule of one commit for each pull request. Settings stop that for everyone, while a written rule only asks. A page in the wiki goes live without a pull request, so nobody reviews it, and an agent that clones the repository does not see it. Turning the wiki off hides its pages without erasing them. GitHub turns on both the wiki and Projects by default. One list means that a new project can be set up, and later checked, from one place. See [pull-requests/merge-methods.md](../docs/research/pull-requests/merge-methods.md).
 
 ## The ruleset on `main`
 
