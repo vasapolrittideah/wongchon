@@ -11,6 +11,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 SECTIONS = ["Summary", "Tradeoffs", "Risks", "Verification"]
 REQUIRED = ["Summary", "Verification"]
@@ -22,46 +23,124 @@ EXEMPT = "renovate[bot]"
 
 # From conventions/branches.md. A name from a tool, such as `claude/2-fixes`, holds no issue number
 BRANCH = re.compile(r"(?:feat|fix|chore)/([0-9]+)(?:-.*)?")
-FENCE = re.compile(r"\s*(?:[-*+]\s+)?(`{3,}|~{3,})")
+FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
+FENCE_END = re.compile(r"[\s>]*(`{3,}|~{3,})\s*")
 CODE = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)")
-COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
+COMMENT = re.compile(r"<!--.*?-->")
+QUOTE = re.compile(r"(?: {0,3}> ?)+")
+ITEM = re.compile(r" {0,3}(?:[-*+]|\d{1,9}[.)])(?: {1,4}(?=\S)| (?= )|$)")
 HEADING = re.compile(r" {0,3}(#{1,6})(?:\s+(.*?))?(?:\s+#+)?\s*")
+UNDERLINE = re.compile(r" {0,3}(?:=+|-+)\s*")
 RULE = re.compile(r"\s*([-*_])(?:\s*\1){2,}\s*")
+# Until the next empty line, GitHub reads no Markdown below such a tag
+HTML = re.compile(
+    r" {0,3}</?(?:blockquote|center|details|div|h[1-6]|hr|li|ol|p|pre|summary|table|td|th|tr|ul)\b",
+    re.IGNORECASE,
+)
+HTML_HEADING = re.compile(r"<h[1-6]\b", re.IGNORECASE)
 BULLET = re.compile(r"[-*+](?:\s+(.*))?")
 SENTENCE_END = re.compile(r"[.!?]+[)\]\"'*_”’]*(?:\s+|$)")
-ABBREVIATION = re.compile(r"\b(?:e\.g|i\.e|vs)$", re.IGNORECASE)
+# Also a single letter, as in "U.S." and "e.g."
+ABBREVIATION = re.compile(r"\b(?:[a-z]|approx|cf|dr|etc|fig|mr|mrs|ms|no|vs)$", re.IGNORECASE)
 
 
-def without_code(text: str) -> list[str]:
-    """Return the lines, with an X in place of code, and without comments.
+class Heading(NamedTuple):
+    name: str
+    marks: str  # Such as "##", or empty for a heading that is written in another way
 
-    The number of lines stays the same, so that a message can quote the original line.
+
+def read_markdown(text: str) -> tuple[list[str], dict[int, Heading]]:
+    """Return the lines without code and comments, and the headings by the number of their line.
+
+    The word CODE takes the place of code. The number of lines stays the same, so that a message
+    can quote the original line.
     """
-    lines = []
-    fence = ""
-    for line in text.split("\n"):
-        match = FENCE.match(line)
-        if fence:
-            if match and match[1].startswith(fence) and not line[match.end() :].strip():
+    lines: list[str] = []
+    headings: dict[int, Heading] = {}
+    items: list[int] = []  # The column where the text of each open list item starts
+    paragraph = None  # The number and the place of the first line of the open paragraph
+    fence, in_comment, in_html = "", False, False
+    for number, line in enumerate(text.expandtabs(4).split("\n")):
+        indent = len(line) - len(line.lstrip())
+        # A block of code also ends where the list item around it ends
+        if fence and not (line.strip() and items and indent < items[-1]):
+            end = FENCE_END.fullmatch(line)
+            if end and end[1].startswith(fence):
                 fence = ""
             lines.append("")
-        elif match and "`" not in line[match.end() :]:
-            fence = match[1]
-            lines.append("X")
-        else:
-            lines.append(CODE.sub("X", line))
-    text = COMMENT.sub(lambda comment: "\n" * comment[0].count("\n"), "\n".join(lines))
-    return text.split("\n")
+            continue
+        fence = ""
+        if in_comment:
+            _, end, line = line.partition("-->")
+            in_comment = not end
+        line = COMMENT.sub("", CODE.sub("CODE", line))
+        if not in_comment:
+            line, start, _ = line.partition("<!--")
+            in_comment = bool(start)
+        lines.append(line)
+        if not line.strip():
+            paragraph, in_html = None, False
+        if in_html or not line.strip():
+            continue
+
+        # Take off the quote and the list items around the text of this line
+        still_open = [column for column in items if column <= indent]
+        quoted = QUOTE.match(line)
+        columns = [] if quoted else still_open.copy()
+        start = quoted.end() if quoted else (columns or [0])[-1]
+        rest = line[start:]
+        if (
+            paragraph
+            and UNDERLINE.fullmatch(rest)
+            and paragraph[1:] == (bool(quoted), len(columns))
+        ):
+            headings[paragraph[0]] = Heading(lines[paragraph[0]].strip(), "")
+            paragraph = None
+            continue
+        in_item = False
+        while not RULE.fullmatch(rest) and (item := ITEM.match(rest)):
+            in_item = True
+            start += item.end()
+            columns.append(start if rest[: item.end()].endswith(" ") else start + 1)
+            rest = line[start:]
+
+        heading = HEADING.fullmatch(rest)
+        opening = FENCE.match(rest)
+        if opening and "`" in rest[opening.end() :]:
+            opening = None
+        starts_block = in_item or heading or opening or HTML.match(rest) or RULE.fullmatch(rest)
+        if paragraph and not starts_block:
+            continue  # The paragraph goes on, also with less indentation
+        paragraph = None
+        items = still_open if quoted else columns
+        if heading:
+            at_edge = not (quoted or columns)
+            headings[number] = Heading(heading[2] or "", heading[1] if at_edge else "")
+        elif opening:
+            fence = opening[1]
+            lines[-1] = line[:start] + "CODE"
+        elif HTML.match(rest):
+            in_html = True
+        elif rest and not RULE.fullmatch(rest) and not rest.startswith("    "):
+            paragraph = number, bool(quoted), len(columns)
+    for number, line in enumerate(lines):
+        if HTML_HEADING.search(line):
+            headings.setdefault(number, Heading(line.strip(), ""))
+    return lines, dict(sorted(headings.items()))
 
 
 def quote(line: str) -> str:
     """Return the start of a line for a message."""
     line = "".join(character for character in line.strip() if character.isprintable())
+    line = line.replace("##[", "## [")  # GitHub's runner reads `##[error]` as a command
     return f'"{line[:60]}…"' if len(line) > 60 else f'"{line}"'
 
 
 def count_sentences(text: str) -> int:
-    """Count the sentences. When unsure, count fewer, because a false alarm blocks a merge."""
+    """Count the sentences. When unsure, count fewer, because a false alarm blocks a merge.
+
+    An abbreviation that is not in ABBREVIATION can still count as an end.
+    """
     text = re.sub(r"\]\([^)]*\)", "]", text)
     text = re.sub(r"^\s*\d+[.)]\s+", "", text, flags=re.MULTILINE).strip()
     count = 0
@@ -98,29 +177,34 @@ def find_issue_problems(raw: list[str], lines: list[str], branch: str) -> list[s
     return problems
 
 
-def find_sections(raw: list[str], lines: list[str]) -> tuple[dict[str, list[int]], list[str]]:
+def find_sections(
+    raw: list[str], headings: dict[int, Heading]
+) -> tuple[dict[str, list[int]], list[str]]:
     """Return the numbers of the lines in each section, and the problems with the headings."""
     problems = []
     sections: dict[str, list[int]] = {}
     current: list[int] = []
-    for number, line in enumerate(lines):
-        heading = HEADING.fullmatch(line)
+    allowed = ", ".join(f"`## {name}`" for name in SECTIONS)
+    for number, line in enumerate(raw):
+        heading = headings.get(number)
         if not heading:
             current.append(number)
             continue
-        name = heading[2] or ""
-        if name not in SECTIONS:
+        if heading.name not in SECTIONS or not heading.marks:
             # The lines below it stay in the section above, so that they are still checked
-            problems.append(
-                f"{quote(raw[number])} is not one of our headings. Use only {', '.join(SECTIONS)}. "
-                "Move the text below it to one of them, or leave it out."
+            problem = (
+                f"{quote(line)} is a heading, but not one of ours. Use only {allowed}, at the left "
+                "edge. Move the text below it to one of them, or leave it out."
             )
+            if not heading.marks and re.match(r"\s*-+\s*$", "".join(raw[number + 1 : number + 2])):
+                problem += " If you want a line and not a heading, leave a line empty above it."
+            problems.append(problem)
             continue
-        if heading[1] != "##":
-            problems.append(f"Write `## {name}` in place of {quote(raw[number])}.")
-        if name in sections:
-            problems.append(f"Write `## {name}` only once.")
-        current = sections.setdefault(name, [])
+        if heading.marks != "##":
+            problems.append(f"Write `## {heading.name}` in place of {quote(line)}.")
+        if heading.name in sections:
+            problems.append(f"Write `## {heading.name}` only once.")
+        current = sections.setdefault(heading.name, [])
 
     if list(sections) != [name for name in SECTIONS if name in sections]:
         problems.append(f"Put the sections in this order: {', '.join(SECTIONS)}.")
@@ -159,9 +243,10 @@ def find_result_problems(raw: list[str], lines: list[str], section: list[int]) -
 def find_problems(description: str, branch: str) -> list[str]:
     """Return every problem, each with how to fix it."""
     text = description.replace("\r\n", "\n")  # GitHub's website sends these
-    raw, lines = text.split("\n"), without_code(text)
+    raw = text.split("\n")
+    lines, headings = read_markdown(text)
     problems = find_issue_problems(raw, lines, branch)
-    sections, heading_problems = find_sections(raw, lines)
+    sections, heading_problems = find_sections(raw, headings)
     problems += heading_problems
     for name, section in sections.items():
         content = "\n".join(lines[number] for number in section)

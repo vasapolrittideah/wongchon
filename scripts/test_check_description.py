@@ -120,11 +120,55 @@ class DescriptionTest(unittest.TestCase):
         for heading in ("## Testing", "### Details", "# Title", "## summary", "##"):
             with self.subTest(heading=heading):
                 self.assert_problems(
-                    self.change("- The mail", f"{heading}\n\n- The mail"), "not one of our headings"
+                    self.change("- The mail", f"{heading}\n\n- The mail"), "not one of ours"
                 )
         self.assert_problems(self.change("## Risks", "### Risks"), "Write `## Risks` in place")
         self.assert_problems(
             self.change("## Risks", "More.\n\n## Tradeoffs"), "`## Tradeoffs` only once"
+        )
+
+    def test_headings_written_in_another_way(self):
+        for heading in (
+            "Other work\n----------",
+            "Other work\n===",
+            "Two lines\nof text\n---",
+            "- An item\n\n  Other work\n  ---",
+            "- ## Other work",
+            "- An item\n\n  ### Other work",
+            "10. An item\n\n    ### Other work",
+            "> ## Other work",
+            "> Other work\n> ---",
+            "<h2>Other work</h2>",
+            "Summary\n---",
+        ):
+            with self.subTest(heading=heading):
+                self.assert_problems(
+                    self.change("- The mail", f"{heading}\n\n- The mail"), "not one of ours"
+                )
+        self.assert_problems(
+            self.change("- The mail", "Text\n---\n\n- The mail"), "leave a line empty above it"
+        )
+
+    def test_lines_that_are_no_headings(self):
+        for text in (
+            "- An item\n---",
+            "- An item\nthat goes on\n---",
+            "- An item\n  that goes on\n---",
+            "1. An item\n---",
+            "> A quote\n---",
+            "Text\n\n---",
+            "Text\n\n***\n---",
+            "| A | B |\n|---|---|\n| 1 | 2 |",
+            "```text\ncode\n```\n---",
+            "<!-- A comment -->\n---",
+            "<details>\n<summary>Log</summary>\n---\n</details>",
+            "Text\n\n    ## code",
+            "#42 is the issue",
+        ):
+            with self.subTest(text=text):
+                self.assert_ok(self.change("- The mail", f"{text}\n\n- The mail"))
+        self.assert_ok(
+            "Closes #42\n\n## Summary\n\nWhy.\n\n## Verification\n\n- PASSED: ran it.\n---\nBy me"
         )
 
     def test_empty_section(self):
@@ -174,11 +218,19 @@ class DescriptionTest(unittest.TestCase):
         for text in (
             "```markdown\n## Other\n\nCloses #1\n\n- no result\n```",
             "A block:\n\n  ~~~\n  ## Other\n  ~~~",
+            "1. ```bash\n   ## Other\n   ```",
+            "10) A block:\n\n    ```\n    ## Other\n    ```",
+            "> ```\n> ## Other\n> ```",
+            "- ```\n  ## Other",
             "<!--\n## Other\n\nCloses #1\n-->",
+            "<!--\n```\n-->",
         ):
             with self.subTest(text=text):
                 self.assert_ok(self.change("- The mail", f"{text}\n\n- The mail"))
-                self.assert_ok(self.change("- PASSED:", f"- PASSED: ran it\n\n{text}\n\n- PASSED:"))
+                if not text.startswith("- "):
+                    self.assert_ok(
+                        self.change("- PASSED:", f"- PASSED: ran it\n\n{text}\n\n- PASSED:")
+                    )
         # The start of a comment in code does not hide what follows
         self.assert_ok(self.change("The mail", "A line with `<!--` and the mail"))
         self.assert_ok(self.change("requested a link", "`mise run check`"))
@@ -187,7 +239,7 @@ class DescriptionTest(unittest.TestCase):
         self.assert_problems(
             "## Verification\n\n- PASSED:\n- works\n\n## Notes\n\n## Summary",
             "Write `Closes #42`",
-            "not one of our headings",
+            "not one of ours",
             "Put the sections in this order",
             "Say what you did",
             "Start each bullet",
@@ -223,6 +275,7 @@ class SentenceTest(unittest.TestCase):
             (2, "The rule was missing.\n[AGENTS.md](AGENTS.md) now has it."),
             (2, 'It says "stop." Nobody did.'),
             (1, "Wait... what."),
+            (2, "It runs `a`. Then `b`."),
         ):
             with self.subTest(text=text):
                 self.assertEqual(count_sentences(text), count)
@@ -233,6 +286,7 @@ class SentenceTest(unittest.TestCase):
             "Update mise to 2026.12.17 and Opus 5.6 in mise.toml.",
             "See [the page](https://example.com/a.%20B?c. D) for more.",
             "1. One thing.",
+            "It takes approx. 5 seconds, see No. 5, in U.S. English.",
             "The mail, etc. and so on.",
         ):
             with self.subTest(text=text):
@@ -298,12 +352,13 @@ class ScriptTest(unittest.TestCase):
     def test_text_from_outside(self):
         """Nothing in the text runs, and no line of the log starts with it."""
         attack = "$(touch hacked) `touch hacked`; touch hacked"
-        body = f"{attack}\n## ::error::{attack}\n::error::x\n- x\r::error::y"
+        body = f"{attack}\n## ::error::{attack}\n::error::x\n- x\r::error::y\n## a ##[error]b"
         result = self.run_event(body, attack, attack)
         self.assert_result(result, 1)
         self.assertEqual([path.name for path in self.folder.iterdir()], ["event.json"])
         for line in (result.stdout + result.stderr).splitlines():
             self.assertFalse(line.lstrip().startswith("::"), line)
+            self.assertNotIn("##[", line)
 
     def test_long_thai_description(self):
         body = GOOD.replace("- The mail", "- " + "ก" * 60_000 + "\n- The mail")

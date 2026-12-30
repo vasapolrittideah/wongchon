@@ -153,13 +153,14 @@ It does not find these, so the author and the [review](REVIEW.md) look for them:
 - a missing or wrong link to `spec.md`, or a missing line with a yes under it
 - a missing [closing line](CONTRIBUTING.md#text-written-by-an-agent) of an agent
 - a list of files in Summary
-- a heading that is written in another way than with `#`
+- text between the first line and Summary
+- anything under Verification that is not a bullet at the left edge, such as a numbered or indented item with a checkbox or an emoji
 
-It counts too few sentences rather than too many. For example, it misses one that starts with a lowercase letter. If a branch for work without an issue starts with a number, such as `chore/2026-report`, it takes that for the number of an issue.
+It usually counts too few sentences rather than too many. For example, it misses one that starts with a lowercase letter. The exception is an abbreviation that the script does not know, such as "dept.", which can count as an end. If a branch for work without an issue starts with a number, such as `chore/2026-report`, it takes that for the number of an issue.
 
 It skips a pull request that `renovate[bot]` opened, also after someone else pushed to that branch. It checks every other bot, until a person adds one to the script.
 
-**Why:** the length of Summary was the part of the format that descriptions broke most often. Of 15 pull requests with a summary that was too long at first, 7 were merged that way. The number in the branch shows whether an issue is needed, so nobody has to write that down. A false alarm blocks a merge, which is why the count of sentences errs in the other direction. The script reads the file with the event, because a long description may not fit in an environment variable. See [pull-requests/descriptions.md](docs/research/pull-requests/descriptions.md#what-we-observed) and [tooling/github-actions-and-required-checks.md](docs/research/tooling/github-actions-and-required-checks.md).
+**Why:** the length of Summary was the part of the format that descriptions broke most often. Of 15 pull requests whose summary was too long in some version, 7 were merged that way. The number in the branch shows whether an issue is needed, so nobody has to write that down. A false alarm blocks a merge, which is why the count of sentences usually errs in the other direction. The script reads the file with the event, because a long description may not fit in an environment variable. See [pull-requests/descriptions.md](docs/research/pull-requests/descriptions.md#what-we-observed) and [tooling/github-actions-and-required-checks.md](docs/research/tooling/github-actions-and-required-checks.md).
 
 ## The version of mise
 
