@@ -42,7 +42,7 @@ In short, the tools do not agree. Some copy their texts into the repository and 
 
 **Copies and pointers later**
 
-- In a study of skills in public repositories, 1,295 copies were never changed. For 40.2% of them the source had been updated, and the update never arrived. Of 689 copies where both sides had changed, 62.3% went their own way.
+- In a study of skills for software engineering in public repositories, 1,295 of the 2,462 copied skills were never changed after the copy. For 40.2% of these, the source had been updated, and the update never arrived. Of the 689 copies where both sides had changed, 62.3% went their own way (section VI-A).
 - The author of a spec-kit extension reports that agents working alone used its commands in none of 30 runs.
 - OpenSpec says that agents did not read its passive file with facts about a project reliably.
 
@@ -67,4 +67,4 @@ Read on 2026-12-31 by a research subagent. We then checked these claims against 
 - On the tools' own rules: [the copy for Codex](https://github.com/obra/superpowers/blob/main/scripts/sync-to-codex-plugin.sh) of superpowers, [pull request 374](https://github.com/addyosmani/agent-skills/pull/374) and [issue 515](https://github.com/addyosmani/agent-skills/issues/515) of agent-skills, [`AGENTS.md`](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/AGENTS.md) and [issue 1870](https://github.com/bmad-code-org/BMAD-METHOD/issues/1870) of BMAD-METHOD, and [`CONTRIBUTING.md`](https://github.com/github/spec-kit/blob/main/CONTRIBUTING.md) of spec-kit
 - On markers: [versions in GitHub Docs](https://github.com/github/docs/blob/main/content/contributing/writing-for-github-docs/versioning-documentation.md), [issue 9819](https://github.com/sphinx-doc/sphinx/issues/9819) of Sphinx and [comments in `CLAUDE.md`](https://code.claude.com/docs/en/memory)
 - GitHub: [default files for an account](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)
-- The study: [copied skills](https://arxiv.org/html/2607.00911)
+- The study: [copied skills](https://arxiv.org/html/2607.00911v2)

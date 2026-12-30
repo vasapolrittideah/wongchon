@@ -9,6 +9,7 @@ From which places Claude Code and tools that review code take a project's writte
 - At the start of a session, Claude Code loads `CLAUDE.md`, and `AGENTS.md` if there is no `CLAUDE.md`. It also loads each file in `.claude/rules/` that names no `paths`, with the same priority as `.claude/CLAUDE.md`. A file there that names `paths` loads only with matching files.
 - A `CLAUDE.md` in the working folder or above it stops Claude Code from reading `AGENTS.md` by itself. So does a `.claude/CLAUDE.md` or a `CLAUDE.local.md`. A file in `.claude/rules/` does not, and loads beside either.
 - A subagent also gets these files, except the built-in types Explore and Plan and one that is set to leave them out.
+- If two of these files contradict each other, Claude may follow either one. `/doctor prompt-audit` looks for such places when a person runs it.
 - The documentation advises fewer than 200 lines for a `CLAUDE.md`. An imported file saves no context.
 - When a long conversation is compacted, the `CLAUDE.md` at the root and the rules without `paths` are read from the disk again. From version 2.1.345, Claude gets only the paths of up to five files that were changed last, not the text of files that it had read.
 - `.claude/` is one of the protected paths. In the modes `default` and `acceptEdits`, a person is asked before Claude changes a file there, and an `allow` rule does not change that. In the mode `auto`, the second model decides. The prompt can offer a yes for the whole session.
@@ -50,7 +51,8 @@ On 2026-12-31, we tried this with Claude Code 2.1.358 on macOS and Claude Opus 5
 |---|---|
 | All of `AGENTS.md` of this repository, 21,540 characters | About 7,100 |
 | Only its section "Read before you start", which points to the files with rules, 6,121 characters | About 2,100 |
-| The same section from the `SessionStart` hook of a plugin | About 2,100 |
+| A draft of a rules file for projects: `AGENTS.md` without what is only for this repository, and with longer links, 18,489 characters | About 6,250, the same in 2 runs |
+| "Read before you start" from the `SessionStart` hook of a plugin | About 2,100 |
 | The list with one skill for all 33 rule files | About 50 |
 | The list with one skill for each of the 33 rule files | About 1,600 |
 | `conventions/pull-requests.md`, the longest rule file | About 14,800 |
@@ -74,6 +76,7 @@ In the mode `default`, a person would be asked at that point. `allowed-tools: Re
 |---|---|
 | A new session | Had both files in its context |
 | A question whose answer was only in another file, to which the new file linked with "Before naming a team colour" | The agent opened that file and answered correctly, in both of 2 runs |
+| A new session after we had removed `CLAUDE.md`, so that only `AGENTS.md` was left | Had `AGENTS.md` and the new file in its context, in both of 2 runs |
 | A `general-purpose` subagent | Had the new file in its context |
 | An `Explore` subagent | Did not |
 
@@ -117,7 +120,6 @@ The `REVIEW.md` of this repository had 46 links to other files on that day.
 - The table of readers is from the documentation. We tried neither a cloud session nor Code Review.
 - We loaded the plugins with `--plugin-dir`, and did not install them. An installed plugin could behave differently.
 - The page on Code Review names `REVIEW.md`, `CLAUDE.md` and `AGENTS.md` as what a review reads for a project. We found no word on `.claude/rules/` there.
-- We did not try a file in `.claude/rules/` in a project that has only an `AGENTS.md`, because our test folder has a `CLAUDE.md`.
 - `CLAUDE.md` did not load in folders that nobody had trusted, so we measured its text through `--append-system-prompt-file`.
 - We found nothing in the documentation on whether reading a plugin's files needs permission.
 - None of this shows whether an agent follows a rule better from one place than from another. What is known about that is in [documents/locations-names-and-agent-reading.md](../documents/locations-names-and-agent-reading.md).
