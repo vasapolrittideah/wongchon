@@ -44,7 +44,7 @@ Name the tag `v` and the number, such as `v1.2.0`. The [milestone](milestones.md
 claude plugin tag
 ```
 
-The other steps of a release, such as who changes `plugin.json` and pushes the tags, are [not decided yet](../CONTRIBUTING.md#not-decided-yet).
+This makes the tag only on your computer. The other steps of a release, such as who changes `plugin.json` and pushes the tags, are [not decided yet](../CONTRIBUTING.md#not-decided-yet).
 
 ## What is merged leads
 
