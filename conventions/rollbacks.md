@@ -17,6 +17,8 @@ The project's `COMMANDS.md` has a section with the fixed name `Rolling back prod
 4. **What it does not put back,** such as a database, environment variables or a payment.
 5. **What the next merge does:** whether it deploys over the rollback, how to turn automatic deployments off, and how to turn them on again. Hosts [differ in this](../docs/research/version-control/rollbacks-on-hosts-registries-and-github.md#what-the-sources-say).
 
+Beside it stands the short [runbook](production-problems.md#the-runbook) for a product that does not work.
+
 Never write a secret or a private host there. Whoever changes the way of deploying corrects the section in the same pull request. If the section is missing, an issue of its own adds it.
 
 If the product cannot be rolled back at all, such as a mobile app that people have installed, the section says so, and what to do instead. Such a project practises nothing.
@@ -114,7 +116,7 @@ A rollback does not reach everyone who has installed the bad version. Do both:
 - **Until the revert or the fix is on `main`,** do not release from `main`, and do not turn automatic deployments on again. As long as they are on, merge nothing else.
 - **After that,** ask whether to turn them on again, because this deploys to production. Then check that the new version is live. In a project with releases, the correction goes out with the next [release](releases.md).
 
-**Open an issue** straight after the rollback, of the type `Bug`, also if the rollback failed:
+**Open an issue** straight after the rollback, of the type `Bug`, also if the rollback failed. If a [script has already opened one](production-problems.md#urgent-problems) for the same problem, use that one and add what is missing:
 
 - It says who ordered the rollback, when, from which version to which, and what you saw afterwards. As with every problem after a merge, it [links to the old issue](handoffs.md#going-back-to-an-earlier-stage), which is not reopened.
 - Its pull request is the revert, made [in a session that works on no other issue](issues.md#one-issue-in-each-session). The order to roll back does not cover this work, so [ask first](../AGENTS.md#when-to-ask), unless the revert is itself the rollback. If the [risk level](issues.md#risk-level) of the revert is High, show the plan and wait for the yes in every case. It needs no failing test. Bringing the change back in a corrected form is a new issue, and the [failing test](commits.md#a-failing-test-for-a-bug) belongs there. If the change is fixed forward instead, the fix and its test belong to the first issue.

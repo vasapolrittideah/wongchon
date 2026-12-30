@@ -73,6 +73,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Deploy | Make the [release on GitHub](releases.md#the-release-on-github) with the same notes, and see whether the right version is the latest | Releases | Agreement |
 | Deploy | [Close the milestone](milestones.md#at-a-release) once the version is published, and clean up | Releases | Agreement |
 | Any | [Ask before a risky command](risky-commands.md), after finding out what it reaches | All | Harm |
+| Any | Keep data about people out of an issue about a [problem in production](production-problems.md), and treat a cause that an agent without a person has found as a guess | Problems that real users have | Harm |
 | Any | Wait for a person's order before a [rollback](rollbacks.md), and look for a reason not to roll back at once | Bad changes that reached production | Harm |
 | Any | Wait for a [yes before you cancel work](cancelled-work.md#the-question), and then clear up what is left of it | Work that ends for good before it is finished | Harm |
 | Any | [Write a progress note and push it](#stopping-with-unfinished-work) each time you stop | Unfinished | Harm |

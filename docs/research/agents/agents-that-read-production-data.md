@@ -42,7 +42,7 @@ What an agent that a script starts can be kept from doing when nobody can answer
 | Tenet, which sells protection | Made-up error events sent to Sentry with a public key led real agents to run a package of the company. It says 85%, but not clearly how it counted |
 | Invariant and General Analysis, two demonstrations | A GitHub issue and a support ticket led an agent to give away private data |
 
-- **Removing the text helps.** AIOpsShield puts placeholders in the fields that outsiders can fill in. It stopped the attacks of the study, and the agents found about as many causes as before, about half of 12 faults.
+- **Removing the text helps.** AIOpsShield puts placeholders in the fields that outsiders can fill in. It stopped the attacks of the study. One agent, with GPT-4.1, solved about as many of 12 faults as without it, about half (Appendix F).
 - **Filters that look for attacks do not.** Those of AWS, Google and Azure mostly missed the texts in LogJack.
 - Simon Willison and Meta advise the same thing in different words: private data, text from outsiders, and a way to send something out must not come together in one agent that nobody watches. This is reasoning, not a measurement.
 
@@ -74,4 +74,5 @@ Read on 2026-12-30 by a research subagent. We then compared the statements on `c
 
 ## Used by
 
-- The note for Step 4.4 on what watches production in [ROADMAP.md](../../../ROADMAP.md)
+- The rules on what the agent may read in [conventions/production-problems.md](../../../conventions/production-problems.md)
+- The notes for Step 6.2 and Phase 8 in [ROADMAP.md](../../../ROADMAP.md)

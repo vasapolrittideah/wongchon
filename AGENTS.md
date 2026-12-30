@@ -17,6 +17,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before creating or changing a milestone, or adding an issue to one: [conventions/milestones.md](conventions/milestones.md).
 - Before proposing or preparing a release, setting a tag or publishing a version, and when you go on with a release: [conventions/releases.md](conventions/releases.md).
 - When a bad change has reached production, before proposing, running or practising a rollback, and when work moves or deletes data in production: [conventions/rollbacks.md](conventions/rollbacks.md).
+- When a user or a script reports a problem in production, before starting on such an issue, and before setting up something that watches production or changing it: [conventions/production-problems.md](conventions/production-problems.md).
 - Before choosing a version number or naming a tag, and when a change could stop something from working for the people who use the product: [conventions/version-numbers.md](conventions/version-numbers.md).
 - Before adding or deleting a label, or closing an issue without doing the work: [conventions/labels.md](conventions/labels.md).
 - Before creating a branch, pushing one for the first time, or updating one from `main`: [conventions/branches.md](conventions/branches.md).

@@ -212,8 +212,8 @@ For a feature, every criterion about behaviour has [a test](../../conventions/te
 
 | Practice | Choice | What Wongchon does |
 |---|---|---|
-| A script without a model watches, and starts Claude with read-only access | Take | It costs no tokens while all is well. The agent finds the cause and opens an issue, and a person decides whether to fix it |
-| One, two or three standard deviations decide what happens | Change | Start from real errors. A small project may have too few users for a stable normal value |
+| A script without a model watches, and starts Claude with read-only access | Take | It costs no tokens while all is well. The agent looks for the cause of an unexpected error, a script opens the issue, and a person decides whether to fix it. See the [rules for problems in production](../../conventions/production-problems.md) |
+| One, two or three standard deviations decide what happens | Change | Start from real errors, and from three [other signals](../../conventions/production-problems.md#the-signals) that need no normal value. A small project may have too few users for a stable one |
 | Findings become an `intent.md` | Change | They become an issue, and its size decides the documents |
 | Claude opens a pull request with a fix, or starts a runbook that was approved in advance | Later | Phase 8. Until then a person orders a [rollback](../../conventions/rollbacks.md) |
 | Every fixed incident adds an eval | Change | Always a test. An eval only if the review should have caught it |

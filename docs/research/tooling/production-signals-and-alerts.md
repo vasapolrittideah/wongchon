@@ -84,4 +84,5 @@ Read on 2026-12-30 by two research subagents, who read the long pages by searchi
 
 ## Used by
 
-- The note for Step 4.4 on what watches production in [ROADMAP.md](../../../ROADMAP.md)
+- The rules on signals, known problems, urgent problems and the runbook in [conventions/production-problems.md](../../../conventions/production-problems.md)
+- The notes for Step 6.2 and Phase 8 in [ROADMAP.md](../../../ROADMAP.md)
