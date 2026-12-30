@@ -33,7 +33,7 @@ Add an issue only if it has a pull request of its own:
 gh issue edit 42 --milestone "v1.2.0"
 ```
 
-**What is merged goes out with the next version,** whether or not someone planned it. After a merge, the agent adds the issue to the milestone of the next version from `main`, if it has no milestone or one for a later version. It does this in the [clean-up](merging.md#cleaning-up), and tells the person if it moved the issue from a later version. If no version is planned, it leaves the issue as it is. An issue can be in only one milestone, so a fix that also goes into an older version stays in the milestone of the older one.
+**What is merged goes out with the next version,** whether or not someone planned it. After a merge, the agent adds the issue to the milestone of the next version from `main`, if it has no milestone or one for a later version. It does this in the [clean-up](merging.md#cleaning-up), and tells the person if it moved the issue from a later version. If the pull request of a [release](releases.md) is already merged, its milestone takes no more issues, and the next version is the one after it. If no version is planned, it leaves the issue as it is. An issue can be in only one milestone, so a fix that also goes into an older version stays in the milestone of the older one.
 
 ## At a release
 

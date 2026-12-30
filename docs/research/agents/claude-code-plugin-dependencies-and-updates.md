@@ -84,6 +84,14 @@ On the same day, we tried four more cases with the same version, also once each.
 | `stable` moved to a commit of a release branch that is not on `main`, and then to a newer version on `main` | Git refused a plain push for the second move. With `--force-with-lease` and the old commit it worked, and people got each version by an update |
 | Another plugin asks for `~1.0.0`, while `stable` is at 2.0.0 | It got 1.0.0 through the tag `demo--v1.0.0`, although the entry has a `ref` |
 
+Later that day, we tried three more cases, also with an entry that names `ref: stable`, once each.
+
+| Case | Result |
+|---|---|
+| 1.0.1 tagged on a release branch while `stable` is at 2.0.0. A plugin in another marketplace asks for `~1.0.1`, and its marketplace names the first one in `allowCrossMarketplaceDependenciesOn` | It got 1.0.1. `list --json` showed the version as `1.0.1-c4d8f35c6c21` |
+| The same, but a new person adds the marketplace at the tag `v1.0.1`, with `#v1.0.1` after its address | The person got 2.0.0, because the entry at that tag names `stable` too |
+| `stable` moved back from 1.1.0 to 1.0.0 | A person who had 1.1.0 got 1.0.0 with the next update, and so did a new person |
+
 The commands `claude plugin marketplace add`, `install` and `list --json` ran in an empty settings folder, set with `CLAUDE_CONFIG_DIR`, without a sign-in. They can therefore show what a new person gets.
 
 ## Limits of the evidence

@@ -29,7 +29,7 @@ The rules are in [conventions/releases.md](../../conventions/releases.md), with 
 ### Consequences
 
 - Good, because a person decides once, from one text.
-- Good, because nobody gets a plugin that is not released, and publishing it takes one command.
+- Good, because nobody gets a plugin that is not released. Publishing it takes one command, and so does rolling it back.
 - Bad, because one yes that was given too quickly publishes the version. In a survey, more formal approval [did not go with fewer failed changes](../research/version-control/releases-and-release-notes.md#what-the-sources-say), but it was about approval by people outside the team.
 - Bad, because only text stops an agent that reads the yes too widely, until Step 5.3 of the [roadmap](../../ROADMAP.md) adds hooks.
 - Bad, because there is a second permanent branch, and moving it sometimes needs a push with force.

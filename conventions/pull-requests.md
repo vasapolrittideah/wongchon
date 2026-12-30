@@ -182,7 +182,7 @@ An agent works on GitHub with the account of the person it works for. This is th
 - Post every finding on the pull request, as the reviewer wrote it. The author agent must not leave one out or reword it. The one exception is a [vulnerability that is also on `main`](vulnerability-reports.md#in-a-review) or in a released version, which is not posted on a public pull request.
 - The author agent checks that each finding is real before fixing it. If it is not, the author agent replies with the reason.
 - If there are no findings, post one comment on the main page: `No problems found in this change. Reviewed at <commit>.` It means that this review found none, not that there are none.
-- Skip this review only when the change leaves meaning and behaviour the same, or when the pull request of a [release](releases.md#preparing) changes only the number and the notes.
+- Skip this review only when the change leaves meaning and behaviour the same, or when the pull request of a [release](releases.md#preparing) changes only the number and the notes. A [fix to an older version](releases.md#a-fix-to-an-older-version) also skips it, if it was cherry-picked from `main` without a conflict.
 
 #### Rounds
 

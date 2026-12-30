@@ -2,7 +2,7 @@
 
 We use trunk-based development with short-lived branches.
 
-- `main` is the one permanent branch that work goes into, always through a pull request. The repository of a Claude Code plugin can also have [`stable`](releases.md#a-claude-code-plugin), which only points to a commit that is already released.
+- `main` is the one permanent branch that work goes into, always through a pull request. The repository of a Claude Code plugin can also have [`stable`](releases.md#a-claude-code-plugin), which holds only commits that have the tag of a release.
 - Start every work branch from `main`, never from another work branch. Only a [release branch](releases.md#a-fix-to-an-older-version) starts from a tag, and the work for it starts from that branch.
 - Use one branch for one task, worked on by one agent at a time.
 - Merge a work branch within **two days** of creating it, including review time. If the work will not fit, split it into smaller tasks.
