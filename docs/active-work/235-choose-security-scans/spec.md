@@ -4,13 +4,13 @@ For [issue #235](https://github.com/vasapolrittideah/wongchon/issues/235). This 
 
 ## To confirm
 
-1. How often does a scan run, and does a release or a change also start one?
-2. Who checks a finding, and where does it go?
+1. Who checks a finding, and where does it go?
 
 ## What a person decided
 
 - **What is scanned:** the project's own code, with its scripts and workflows, and the GitHub Actions that are pinned to a commit ID, which Dependabot alerts leave out. The rules say that the scan does not cover the tools in `mise.toml`, container images, or packages that Dependabot does not support. Not chosen: only the project's own code, or all of these together, which needs one more tool. Decided by @vasapolrittideah on 2026-12-30.
 - **The tool for the project's own code:** the Claude Security plugin for Claude Code, which the trial below confirmed. Not chosen: Semgrep Community Edition, alone or together with the plugin, and an ordinary agent with instructions of our own. That last one was the choice to go back to if the trial failed. Decided by @vasapolrittideah on 2026-12-30.
+- **How often the code is scanned:** once a month if the code has changed since the last scan, and before the first release that people really use. A person starts the first scan of a project and looks at what it cost, before scans start by themselves. If a scan costs too much, it covers one part of the code at a time, or uses the effort `low`, which uses fewer agents and may find less. Not chosen: every week, which costs about four times as much, and only before each release, which leaves out projects without releases. The month is a guess, because we found no study that compares frequencies. Decided by @vasapolrittideah on 2026-12-30.
 
 ## What a prototype showed
 
