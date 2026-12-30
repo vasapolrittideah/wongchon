@@ -15,13 +15,13 @@ Which signals from production others act on at once, later or not at all, who no
 **Who notices first**
 
 - In 152 severe incidents of Microsoft Teams, monitoring noticed about 55%, users outside 29%, and other teams the rest (section 4.2.1).
-- In 306 services of Microsoft, monitoring noticed 96.7% of all incidents. The two numbers cover different incidents and cannot be compared.
+- In 306 services of Microsoft in 2022, monitoring noticed 96.7% of all incidents (Introduction, on Figure 1c). The two numbers cover different incidents and cannot be compared.
 
 **Runbooks**
 
 - Google's book says that written instructions make repairs about three times as fast, without data or a method.
-- In a study of Microsoft, incidents with a linked guide took about 13 hours and those without 19. Known problems may simply have a guide more often.
-- Google says that details go out of date as fast as production changes. In 428 comments on guides at Microsoft, 32% were about something missing, 11% about a mistake and 6.5% about something out of date. These are shares of the comments, not of the guides.
+- In a study of Microsoft, incidents of the two most severe levels with a linked guide took about 13 hours on average until the harm was ended, and those without about 19 (section 2.1). For severity 1, the text gives the opposite, about 36 hours with a guide and 2 without, although its sentence says that a guide helped. Known problems may simply have a guide more often.
+- Google says that details go out of date as fast as production changes. In 428 comments on guides at Microsoft, 32% were about something missing, 13% about a broken link, 11% about a mistake and 6.5% about something out of date (section 2.2). These are shares of the comments, not of the guides.
 - The skill `observability-and-instrumentation` in agent-skills asks for at least three lines for each alert: what it means, what to check first, and whom to tell. They are kept in `docs/runbooks/`. It wants every alert to need an action, and to be tested once. It names no source.
 - AWS wants a defined process with an owner for each alert.
 
@@ -70,7 +70,7 @@ Prometheus advises watching the monitoring too, best with one test from outside.
 
 ## Sources
 
-Read on 2026-12-30 by two research subagents, who read the long pages by searching their text. We then compared these statements with the text of their pages: Google on few requests, on stopping the harm first and on runbooks, Prometheus on scheduled jobs, PagerDuty on failed jobs, the study of guides for incidents, the runbook of agent-skills, how Sentry groups errors, what Sentry, GlitchTip, Rollbar, AWS, GitLab and the GitHub receiver do with a problem that comes back, GitHub on email about a person's own activity and on schedules, and the free plans of Healthchecks.io and UptimeRobot. Only a subagent read the others, among them the two studies on who notices first.
+Read on 2026-12-30 by two research subagents, who read the long pages by searching their text. We then compared these statements with the text of their pages: Google on few requests, on stopping the harm first and on runbooks, Prometheus on scheduled jobs, PagerDuty on failed jobs, the study of guides for incidents, the runbook of agent-skills, how Sentry groups errors, what Sentry, GlitchTip, Rollbar, AWS, GitLab and the GitHub receiver do with a problem that comes back, GitHub on email about a person's own activity and on schedules, and the free plans of Healthchecks.io and UptimeRobot. We did the same with the two studies on who notices first. Only a subagent read the others.
 
 - Google: [introduction](https://sre.google/sre-book/introduction/), [monitoring](https://sre.google/sre-book/monitoring-distributed-systems/), [finding causes](https://sre.google/sre-book/effective-troubleshooting/), [alerts and few requests](https://sre.google/workbook/alerting-on-slos/), [on-call](https://sre.google/workbook/on-call/) and [responding to incidents](https://sre.google/workbook/incident-response/)
 - Prometheus: [alerting](https://prometheus.io/docs/practices/alerting/), [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) and its [GitHub receiver](https://github.com/m-lab/alertmanager-github-receiver)
