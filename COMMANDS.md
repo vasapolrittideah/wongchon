@@ -60,9 +60,11 @@ A new project still has all six commands. One with nothing to run prints a messa
 | Python | [Ruff](https://github.com/astral-sh/ruff) | [ruff.toml](ruff.toml) |
 | `lefthook.toml` | [lefthook](https://github.com/evilmartians/lefthook), besides tombi | None |
 | "Used by" in `docs/research/` | [scripts/check_used_by.py](scripts/check_used_by.py) | None |
+| Tests that the trial project is to do | [scripts/check_trial_promises.py](scripts/check_trial_promises.py) | None |
 
 - `lint` also finds links to a file or heading in this repository that does not exist. It always reads the whole repository, because a link can break when another file changes.
 - `lint` compares "Used by" in each research file with the links in the other files, by the [rule for that section](AGENTS.md#documents). Each message says what to add, but the script changes no file. It cannot find a file that relies on research without a link to it, an entry whose explanation is wrong, a missing entry for a file that is not Markdown, or an entry that is out of date for a file that is not Markdown or is in `.github/`. The [review](REVIEW.md#who-checks-what) looks for those.
+- `lint` finds each file that says `the trial project will test`, by the [rule for these words](docs/principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess), when no note for Step 6.2 in `ROADMAP.md` links to that file. The message names the file and the line, and says what to add. It cannot find a promise in other words, a file with two promises and a note for only one of them, or a note that says the wrong things to count. The [review](REVIEW.md#who-checks-what) looks for those.
 - `format` can change more than spacing. For example, it renumbers lists and repairs a link whose brackets are swapped, so read what it changed before you commit.
 - `format` leaves four mistakes for you to fix, because its own fix could hide a real problem: a skipped heading level, a second main heading, a code block without a language, and a table row with a missing or extra cell. `lint` reports them.
 - After `mise run setup`, `format`, `format:check` and `lint` need no network connection, so a failure of another service cannot stop them.

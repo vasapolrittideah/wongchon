@@ -53,7 +53,14 @@ Every rule must work for a person who works alone, on the plans that such a pers
 
 Before adding a rule, compare what it costs, in tokens and in attention, with what it brings. Say which numbers were measured and which are a guess or a starting value.
 
-**Why:** few rules for working with agents have been measured. Someone who knows that a number is a guess can test it and change it.
+If the trial project is to test a rule or a choice:
+
+- Say so with exactly the words `the trial project will test`, as plain text without a link or bold inside them.
+- In the same pull request, make sure that a note for Step 6.2 in [ROADMAP.md](../ROADMAP.md#notes-for-later-steps) links to the file and says what to count.
+
+This applies to every Markdown file except those in `docs/research/` and `docs/active-work/`, and `ROADMAP.md` itself. `mise run check` [finds a file without a note](../COMMANDS.md#tools-for-each-kind-of-file), but only by these words.
+
+**Why:** few rules for working with agents have been measured. Someone who knows that a number is a guess can test it and change it. Without a note, nobody is told to do the test, and the guess stays a rule for good. The words are fixed so that a sentence that only mentions the trial project does not stop a merge. The cost is that a promise in other words is missed.
 
 ## What adopters may adjust
 
