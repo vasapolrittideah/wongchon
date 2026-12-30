@@ -1,5 +1,7 @@
 # Spec: rolling production back
 
+`spec.md` and `plan.md` approved together by @vasapolrittideah on 2026-12-30.
+
 For [issue #233](https://github.com/vasapolrittideah/wongchon/issues/233). The facts behind it are in [rollback-practice-and-limits.md](../../research/version-control/rollback-practice-and-limits.md) and [rollbacks-on-hosts-registries-and-github.md](../../research/version-control/rollbacks-on-hosts-registries-and-github.md).
 
 ## What a person decided
