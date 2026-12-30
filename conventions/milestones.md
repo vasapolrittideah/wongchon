@@ -37,7 +37,7 @@ gh issue edit 42 --milestone "v1.2.0"
 
 ## At a release
 
-1. **Before the release, compare the milestone with what the version will hold:** everything merged since the last version, or the fixes on the [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) of an older one. Add each issue that has no milestone or one for a later version, and check that the title still has [the right number](version-numbers.md#choosing-the-number). If not, [rename the milestone](version-numbers.md#what-is-merged-leads) before the next step, because the next version may need the old title.
+1. **Before the release, compare the milestone with what the version will hold:** everything merged since the [last version](version-numbers.md#choosing-the-number), or the fixes on the [release branch](../CONTRIBUTING.md#releases-and-fixes-to-old-versions) of an older one. Add each issue that has no milestone or one for a later version. Take the milestone away from an issue whose change was taken out again. Then check that the title still has [the right number](version-numbers.md#choosing-the-number). If not, [rename the milestone](version-numbers.md#what-is-merged-leads) before the next step, because the next version may need the old title.
 2. **Then move every issue that is still open** to the milestone of the next version. Create that milestone if it does not exist. The agent lists these issues when it asks a human to approve the release. If one of them must be [done](merging.md#done) first, the release waits.
 3. **After the version is published,** the agent closes the milestone straight away. The approval of the release covers this, so it does not ask again.
 

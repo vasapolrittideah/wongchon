@@ -23,7 +23,7 @@ The rules are in [conventions/version-numbers.md](../../conventions/version-numb
 - **Not a choice for each project,** because [one rule applies to every project](../principles.md#1-one-rule-for-every-project).
 - **With `v`,** because Go modules need it, and npm, semantic-release and release-please write it by default.
 - **A second tag for a plugin,** because Claude Code [finds a version only by a tag of that form](../research/agents/claude-code-plugin-dependencies-and-updates.md#what-the-sources-say). The first tag stays, so that tags and milestones look the same in every project.
-- **The second tag at every release,** because the author may not know who depends on the plugin. Without it, installing a plugin that asks for a range of versions can fail.
+- **The second tag at every release,** because the author may not know who depends on the plugin or which version of Claude Code they have. Without it, installing a plugin that asks for a range of versions can fail. The tags also let people with an older Claude Code get [an earlier release that supports it](../research/agents/claude-code-plugin-dependencies-and-updates.md#what-the-sources-say).
 
 ### Consequences
 
@@ -31,5 +31,5 @@ The rules are in [conventions/version-numbers.md](../../conventions/version-numb
 - Good, because a plugin can be used by others from its first release.
 - Bad, because Semantic Versioning is made for software with an API. For other products, someone has to [judge what breaks](../../conventions/version-numbers.md#breaking-changes).
 - Bad, because the number is a promise and not a proof. In a study of Java libraries, [14.6% of the updates that promised only fixes](../research/version-control/version-numbers-and-tags.md#what-the-sources-say) had a breaking change.
-- Bad, because every release of a plugin needs one more command, which its users may never need.
+- Bad, because every release of a plugin needs one more command, also when nobody needs the second tag.
 - Bad, because several packages in one repository cannot have numbers of their own.

@@ -57,9 +57,9 @@ How a version number is chosen, what counts as a breaking change, what applies b
 
 **Research**
 
-- Of 119,879 updates of Java libraries, 83.4% kept the promise of Semantic Versioning. 14.6% of the updates that raised only the third number, and 37.9% of those that raised the second, had a breaking change in the API. Among updates that did not raise the first number, the share of breaking ones fell from 67.7% in 2005 to 16.0% in 2018. Most breaking changes were in code that no client used: 7.9% of the clients would break (Ochoa et al., "Our key findings", and the sentences that start with "The ratio of breaking upgrades" and "we find that non-major breaking upgrades").
+- Of 119,879 updates of Java libraries, 83.4% kept the promise of Semantic Versioning (Ochoa et al., section 5.1.2). 14.6% of the updates that raised only the third number, and 37.9% of those that raised the second, had a breaking change in the API (Table 3). Among updates that did not raise the first number, the share of breaking ones fell from 67.7% in 2005 to 16.0% in 2018 (section 5.2.2). In most cases, the clients did not use what had changed (section 5.3.3). In a sample, 7.9% of them would break with the next release (section 5.3.2).
 - In a random sample of 384 npm packages, 11.7% had a failing test because of a breaking change in a package that they used, in at least one release (Venturini et al., Finding 1). Of 64 such changes, 28 came in a release that raised only the third number, 28 in one that raised the second, 3 in one that raised the first and 5 in a version before a release (Table 4). The text gives 26 instead of 28 for the second number (Finding 4), but only 28 adds up to 64.
-- Agents with 12 models looked for breaking changes in commits of Python packages. The F1 score was 86.8% for breaks in the form of the code and 60% for breaks in its behaviour (Kennesaw thesis, abstract).
+- Agents with 12 models looked for breaking changes in commits of Python packages. The highest F1 scores were 86.8% for breaks in the form of the code and 60% for breaks in its behaviour (Kennesaw thesis, abstract).
 
 ## What we observed
 
