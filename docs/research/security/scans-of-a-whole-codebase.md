@@ -82,14 +82,27 @@ Looking for vulnerabilities in all the code of a project, not only in one change
 
 - GitHub turns off a schedule in a public repository after 60 days without activity, and can start a run late or drop it.
 
+## What we observed
+
+On 2026-12-30, version 0.13.1 of the Claude Security plugin scanned a made-up web application in Python with the effort `medium` and Claude Opus 5.6. The application had 11 files and 256 lines. We had planted six flaws in it: a SQL injection across two files, a missing check of the owner, a reset code that can be predicted, a path that leaves its folder, and text from outside in a shell command, once in the code and once in a GitHub Actions workflow. Three more places looked unsafe but were safe. We wrote down the expected answers before the scan.
+
+- **Found:** all six, as the six most serious of 20 findings.
+- **Safe places:** it reported none of them for the reason that makes them look unsafe. It reported one of them for another reason, a missing limit on the size of pictures.
+- **The other 14 findings** were mostly missing limits and weak settings of sessions and password resets. We read them and found none that is clearly wrong. We tested only one, on slow parsing of a long list of addresses. It was right that the time grows faster than the length.
+- **Cost:** 14 minutes and $12.69 at API prices, for about 9.2 million tokens, of which 7.9 million were read from the cache. The 5-hour limit of the subscription rose by about 10 percentage points and the weekly one by about one. Other work on the same account is part of that, and how much this would be on another plan is not known.
+- **A scan that never ran looked like a success.** With Dynamic workflows off, the command `claude -p` ended with `success` and exit code 0, and only its text said that nothing was scanned. That cost $1.43. A real scan leaves a folder with a report and a `CLAUDE-SECURITY-REVISION-<commit>.json` that says `verified`.
+- **Without a person:** the scan ran from start to end with `claude -p` in auto mode on a Mac, without a refused call. `--settings '{"enableWorkflows":true}'` turned the workflows on for that command only.
+- **The hooks of the plugin** that we read can refuse a command of its agents, but approve none.
+
 ## Limits of the evidence
 
+- Our trial was one scan of a very small project. The flaws were planted by a Claude model, are of well-known kinds and are easier to find than most real ones, so finding all six says little about a real project.
 - We found no independent measurement of the Claude Security plugin, and none of a whole codebase with Claude Opus 5.5 or 5.6.
 - The studies used other models, other instructions, and mostly C, C++ and Java. The models may have seen the known flaws in training.
 - In the project-scale study, Codex labelled most reports as real or false, and Codex was also one of the tools tested. People checked a sample of 621 labels and agreed with 94.36%.
 - Contrast, Snyk and Semgrep sell tools that compete with others here.
 - The numbers from Facebook and Google come from large companies and tools with fixed rules.
-- We do not know whether the plugin finishes a scan in a scheduled task, nor which share of a Pro or Max plan a scan uses.
+- We have not run the plugin in a scheduled task.
 
 ## Sources
 
