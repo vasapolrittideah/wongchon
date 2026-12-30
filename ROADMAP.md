@@ -58,7 +58,7 @@ These rules come first because all later work depends on them.
 | 4.4 | Deploy and Maintain | Releases, and how production signals become new work. The rules for [version numbers and tags](conventions/version-numbers.md), for [the steps of a release](conventions/releases.md) with its [release tool](conventions/releases.md#the-release-tool), for [rollbacks](conventions/rollbacks.md), for [security scans](conventions/security-scans.md), and for [problems in production](conventions/production-problems.md) | Done |
 | 4.5 | What each project needs | Which documents, settings and tools Wongchon sets up in a project, and where its own files go | Not started |
 | 4.6 | Review of the rules of Phase 1 | The rules in every file that the [table of Phase 1](#phase-1-git-and-github) links to, updated to match the later decisions | Not started |
-| 4.8 | Review of the other rules | The same for every other file that holds rules: the rest of `conventions/`, and `CONTRIBUTING.md` | Not started |
+| 4.8 | Review of the other rules | The same for every other file that holds rules, such as the rest of `conventions/`, `CONTRIBUTING.md`, `GLOSSARY.md` and `docs/principles.md` | Not started |
 
 Wongchon fixes only where its own files go. The [code structure](conventions/code-structure.md) is proposed by the agent.
 
