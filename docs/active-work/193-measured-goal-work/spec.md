@@ -1,12 +1,8 @@
 # Spec: work with a number as its goal
 
+@vasapolrittideah said yes to this file and to `plan.md` on 2026-12-30.
+
 For [issue #193](https://github.com/vasapolrittideah/wongchon/issues/193). What will be done, in which order, and what proves it is in [plan.md](plan.md).
-
-## To confirm
-
-| Question | Evidence | If the choice is wrong | Proposal |
-|---|---|---|---|
-| Does the agent also measure one realistic case that it did not use while it chose its changes? | In WorkloadPro, Claude Code with Opus 4.7 cut the running time by 58.0% on the cases that it saw and by 37.8% on hidden ones made from the same tasks. In 9 of 85 tasks, its change slowed at least one hidden case by 5% or more | Without it, a change that helps only the measured case, or slows another one, can reach the merge as a success. With it, each such piece of work takes one more measurement, which brings nothing if there is only one case, such as the size of a build | Yes, once, on the finished work. The case must not be clearly worse, and the pull request shows its result. Leave it out if there is only one case, and say so |
 
 ## What a person decided
 
@@ -19,6 +15,7 @@ For [issue #193](https://github.com/vasapolrittideah/wongchon/issues/193). What 
 | How is a real gain told from noise? | One simple rule: measure the old and the new version in turn, at least five times each. It is a gain if the medians differ by more than the farthest old value lies from the old median | Leaving the method to the agent. Always a statistical test with at least ten runs each |
 | Where is a change without a clear gain written down? | Where the existing rules on failed attempts say | A table of every change in the pull request. A file of its own, such as `PERF.md` |
 | When does the agent stop if it has not reached the target? | At a limit on the number of changes, which stands in the issue. The agent proposes it before the start, and the person can change it | The agent's own judgement. A fixed number in the rule |
+| Does the agent also measure one realistic case that it did not use while it chose its changes? | Yes, once, on the finished work. The case must not be clearly worse, and the pull request shows its result. It is left out if there is only one case, such as the size of a build | No such measurement |
 
 ## What the agent filled in
 
@@ -48,7 +45,7 @@ What must always be true:
 2. They say when they apply, and where they end and the quality bar begins.
 3. They name the four things that the issue holds before the first change, and who settles each.
 4. They define a real gain so that two agents with the same measurements reach the same answer.
-5. They say that the finished work holds only changes with a real gain, and how the final result is measured.
+5. They say that the finished work holds only changes with a real gain, how the final result is measured, and that one more case is measured that the agent did not use while it chose its changes.
 6. They say when the agent stops, and what it does if the target is not reached.
 7. They say what the pull request shows.
 

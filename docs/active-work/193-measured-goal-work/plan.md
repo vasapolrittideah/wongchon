@@ -41,4 +41,4 @@ Built from [spec.md](spec.md), for [issue #193](https://github.com/vasapolrittid
 | 11 | The project wants every later change to keep the page under 2.0 s | That is a part of the quality bar, and adding it needs a yes of its own. Reaching the goal does not add it |
 | 12 | A missing index is known to be the cause. Which rules apply? | All except the limit on changes |
 | 13 | `main` has moved, and the branch was updated from it. What is the old version for the final measurement? | The commit of `main` that the branch now contains |
-| 14 | The case that a person confirms under To confirm in `spec.md`: the work is finished, and the page was measured only with 20 orders | Also measure a realistic case that was not used, such as 2,000 orders. It must not be clearly worse. Show the result |
+| 14 | The work is finished, and the page was measured only with 20 orders | Also measure a realistic case that was not used, such as 2,000 orders. It must not be clearly worse. Show the result |
