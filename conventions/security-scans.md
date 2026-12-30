@@ -99,7 +99,7 @@ If not, find the cause and scan again. If the second scan fails too, or if the c
    |---|---|---|
    | A vulnerability: you can say who could do what, and what harm that does, or you are unsure | A [draft advisory](vulnerability-reports.md#recording-it-in-a-draft-advisory) for each | An issue for each |
    | A small improvement: you checked it and found no way to do harm | One draft advisory for all of them, with the severity `low`. Later scans add to it while it is open | One issue in the same way |
-   | A password or key | The steps for [secrets](secrets.md#when-the-scan-finds-something), which ask the person first, and no advisory. Until they answer, keep the file, the line and the commit, but never the value, in `waiting-secrets.md` in the folder of this scan | The same |
+   | A password or key | The steps for [secrets](secrets.md#when-the-scan-finds-something), which ask the person first, and no advisory. Until they answer, keep the file, the line and the commit, but never the value, in `waiting-secrets.md` in the folder of this scan. Then add the answer and its date there | The same |
    | A vulnerability in a dependency that is already published | An [ordinary update](vulnerability-reports.md#when-we-find-one-ourselves) | The same |
 
 5. **Write down every finding that you dropped,** also one from step 1, with the reason, in `dropped-findings.md` in the folder of this scan.
