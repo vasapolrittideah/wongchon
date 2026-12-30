@@ -160,6 +160,8 @@ It usually counts too few sentences rather than too many. For example, it misses
 
 It skips a pull request that `renovate[bot]` opened, also after someone else pushed to that branch. It checks every other bot, until a person adds one to the script.
 
+It also skips a branch whose name starts with `release-please--branches--`, because [release-please](conventions/releases.md#the-release-tool) keeps the release notes in the description. The name is all that it looks at, since the tool uses the account of a person. Someone who gives another branch such a name therefore gets around this check.
+
 **Why:** the length of Summary was the part of the format that descriptions broke most often. Of 15 pull requests whose summary was too long in some version, 7 were merged that way. The number in the branch shows whether an issue is needed, so nobody has to write that down. A false alarm blocks a merge, which is why the count of sentences usually errs in the other direction. The script reads the file with the event, because a long description may not fit in an environment variable. See [pull-requests/descriptions.md](docs/research/pull-requests/descriptions.md#what-we-observed) and [tooling/github-actions-and-required-checks.md](docs/research/tooling/github-actions-and-required-checks.md).
 
 ### A `plan.md` in a pull request
