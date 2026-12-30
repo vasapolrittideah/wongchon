@@ -1,6 +1,6 @@
 # Code review
 
-How humans and agents review a pull request: what an agent's review finds, what repeating it or splitting it by role adds and costs, what the human reads, how comments are written, who checks a fix and when the checking ends, what an author agent can find by itself before a review, and which tools read `REVIEW.md`. It also covers how one team matches human approval to risk, who merges, and what new commits do to an approval.
+How humans and agents review a pull request: what an agent's review finds, what repeating it or splitting it by role adds and costs, what the human reads, how comments are written, who checks a fix and when the checking ends, what an author agent can find by itself before a review, what `/code-review` in Claude Code does, and which tools read `REVIEW.md`. It also covers how one team matches human approval to risk, who merges, and what new commits do to an approval.
 
 ## What the sources say
 
