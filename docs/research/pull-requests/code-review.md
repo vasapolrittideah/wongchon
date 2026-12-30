@@ -160,7 +160,7 @@ On the same day, we read the comments and commits of the 16 pull requests from 1
 
 **What the author agent could have found before the review**
 
-On 2026-12-29, we looked at two kinds of problem that reviews in this repository had found several times.
+On 2026-12-29 and 2026-12-30, we looked at kinds of problem that reviews in this repository had found several times.
 
 *Another file still says what was true before the change.* We took seven such statements from the reviews of pull requests 101, 165, 184 and 185, and searched the commits from before they were found. For pull requests 101, 165 and 184, that was the commit on `main` that the work started from. For 185, it was [278514b](https://github.com/vasapolrittideah/wongchon/commit/278514b7bdd50972075133b64ea04f3c448cfbab), the last one before the first review. We searched for links to the section that had changed, or for the old wording, with `git grep -n -I -i -E`. The counts include the commit ID that starts each line of the results, shortened to 7 or 8 characters. With the full ID, they are higher:
 
@@ -180,6 +180,18 @@ On 2026-12-29, we looked at two kinds of problem that reviews in this repository
 - The last of these three searches was broad and gave 14,900 of the 19,200 characters.
 
 *Tradeoffs leaves out something that was added after a person accepted `spec.md`.* We compared the times of the commits and the findings in pull requests [140](https://github.com/vasapolrittideah/wongchon/pull/140), [147](https://github.com/vasapolrittideah/wongchon/pull/147), [173](https://github.com/vasapolrittideah/wongchon/pull/173) and [185](https://github.com/vasapolrittideah/wongchon/pull/185). In all four, at least one missing addition came from a fix after the first review. In 140 and 173, others were already missing at the first review.
+
+*Something that a person accepted in `spec.md` was changed without a new yes.* On 2026-12-30, we compared the times of the commits and the findings in the four pull requests in which a review had found this:
+
+| Pull request | When it was changed | Would a check for a yes have come in time |
+|---|---|---|
+| [171](https://github.com/vasapolrittideah/wongchon/pull/171#discussion_r5082572855) | In a fix after the first review | Only if repeated after the fix |
+| [172](https://github.com/vasapolrittideah/wongchon/pull/172#issuecomment-8178181215) | Before the first review, after new agents had tried the rules | Yes |
+| [200](https://github.com/vasapolrittideah/wongchon/pull/200#issuecomment-8192700853) | Before the first review, after new agents had tried the rules | Yes |
+| [205](https://github.com/vasapolrittideah/wongchon/pull/205#issuecomment-8207607870) | Before the first review, after new agents had tried the rules | Yes |
+
+- When 200 and 205 were written, the rules already asked for every difference from the accepted `spec.md` under Tradeoffs. In 205, Tradeoffs itself said that the yes was missing.
+- This shows only that the check would have come at the right time, not that the agent would have noticed that the change needed a yes.
 
 *A new finding contradicts an older statement in a research file.* On 2026-12-30, an agent compared ten of the 84 research files with each other and with the page on best practices for Claude Code, which all ten cite. It used about 174,000 tokens and found one contradiction: this file said that no source sets a number of review rounds, although a source that does had been added on 2026-12-28. The older statement was under "Limits of the evidence". The agent also noticed that a statement about `REVIEW.md` in this file did not match the documentation. We checked both against the sources and corrected them. Neither changed a rule.
 
