@@ -200,11 +200,11 @@ For each of these rules, read only this:
 
 1. **The section that holds the rule,** from its heading to the next heading of any level, and each section that the rule links to. Do not follow the links in those sections.
 2. **The other rules in the change.** Two new rules can contradict each other too.
-3. **The lines that a search for its subject prints.** The subject is what the rule is about, such as a document, a label or a kind of problem. Leave out research, documents of work that is still being done, and the roadmap, because they are not where the rules are:
+3. **The lines that a search for its subject prints.** The subject is what the rule is about, such as a document, a label or a kind of problem. Leave out research and the roadmap, because they are not where the rules are:
 
    ```bash
    export words='worktree'
-   git grep -n -I -i -E "$words" -- '*.md' ':!docs/research' ':!docs/active-work' ':!ROADMAP.md'
+   git grep -n -I -i -E "$words" -- '*.md' ':!docs/research' ':!ROADMAP.md'
    ```
 
    - Search for the short and general form of a word, because another rule may use a longer one. If it prints too much to read, search for the word together with a second one.

@@ -237,7 +237,7 @@ The author agent of [pull request #213](https://github.com/vasapolrittideah/wong
 
 We also ran the commands on three real updates, two in pull request 213 and one in pull request 244. The removed words had 550, 430 and 605 characters. We found nothing wrong in the two pull requests, but searched for only a few words.
 
-*Two rules contradict each other.* On 2026-12-31, we looked at five pull requests in which a review had found this. We found four of them by searching the first lines of all review comments for "contradict" and "while the rule". The fifth, 258, was found in its own review. We read each one at the commit that the review comment names, and first compared which text would have held the other rule:
+*Two rules contradict each other.* On 2026-12-31, we looked at five pull requests in which a review had found this. We found four of them by searching the first lines of all review comments for "contradict" and "while the rule", and sorted the results ourselves. The fifth, 258, was found in its own review. The search also prints two more cases, in [1](https://github.com/vasapolrittideah/wongchon/pull/1#discussion_r5052900559) and [148](https://github.com/vasapolrittideah/wongchon/pull/148#discussion_r5072711970), which we missed at first and did not try. We read each one at the commit that the review comment names, and first compared which text would have held the other rule:
 
 | What the agent reads for the changed rule | Would have reached the other rule in | Characters for 33, 104, 118, 223 and 258 |
 |---|---|---|
@@ -263,7 +263,7 @@ Then five new agents with Claude Opus 5.6 tried the check, one on each pull requ
 - We did not check whether each of the other 17 reported contradictions is real. We saw that four cases are still in the rules, and opened [issue #260](https://github.com/vasapolrittideah/wongchon/issues/260) for them.
 - The tokens include reading the change, which the agent that wrote it already knows. At least four of the five agents also read more than the check allows, such as whole files.
 - Three agents noticed that a pattern with `\b` finds nothing in `git grep -E` on macOS, and shows no error. We saw the same: in the Markdown files at 4105ee5, `\bworktree` was in no file, and `worktree` in 39.
-- After the trial, we changed the text of the check where the agents had to guess: where a section ends, that new rules are compared with each other, which subject to search for when the rule is an exception, and what to do when a search prints too much. Nobody has tried the new text on these pull requests.
+- After the trial, we changed the text of the check where the agents had to guess: where a section ends, that new rules are compared with each other, which subject to search for when the rule is an exception, and what to do when a search prints too much. The search also no longer leaves out `docs/active-work/`, because a `spec.md` that a person accepted can be there. Nobody has tried the new text on these pull requests.
 
 ## Limits of the evidence
 
