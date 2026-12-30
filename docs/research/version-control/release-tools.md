@@ -1,0 +1,91 @@
+# Release tools
+
+What release tools do that work out a version, write its notes, or make the tag and the release: how each one reads `!`, whether it needs labels, which number leads, what happens to notes that someone wrote, what it does with a milestone, which access it needs, and for which projects it works. It also covers what repositories of Claude Code plugins use, and what is left to do without a tool. How a release, its tag and its notes work on GitHub is in [another file](releases-and-release-notes.md).
+
+## What the sources say
+
+**Comparison**
+
+"Subject" means the subject of a commit without a body, such as `feat!: remove the old page (#57)`.
+
+| Tool | `!` in the subject | Labels | Which number leads | Milestone |
+|---|---|---|---|---|
+| release-please | Read | Makes and needs its own, such as `autorelease: pending` | The commits. A person can name another | Nothing. A request was closed in 2022 |
+| semantic-release | Not read by default. Read with the preset `conventionalcommits` | Not needed | The commits. Nobody can name another | Nothing |
+| changesets | Does not read commits | Not needed | A file that the author adds to each change | Nothing |
+| GoReleaser | Only to group the notes | Not needed | The tag that already exists | Closes the one with the title of the tag, if it is set to |
+| Release Drafter | Read since version 8, if it is set to | Not needed if it reads titles | The titles of the pull requests, or a person | Nothing |
+| GitHub's automatic notes | Not read | Needed for any grouping | A person | Nothing |
+| git-cliff | Read | Not needed | The commits. A person can name another | Nothing |
+| Knope | Read | Not needed | The commits and files that authors add. A person can name another | Nothing |
+| commit-and-tag-version | Read | Not needed | The commits. A person can name another | Nothing |
+
+| Tool | Notes that someone wrote | Can it only propose? | Access | Projects |
+|---|---|---|---|---|
+| release-please | Replaced by the next run | Yes, `--dry-run` | A token that can write. The command line needs no workflow | Many languages, and any JSON, TOML or YAML file |
+| semantic-release | It makes the notes itself | Yes, `--dry-run` | A token that can push | Any, with Node.js |
+| changesets | Kept, one text for each change | Yes, `status` | Git only. Its action needs a token | Needs a `package.json` |
+| GoReleaser | Taken from a file | Builds without publishing | A token that can write | Mostly compiled programs. Does not raise a number in a file |
+| Release Drafter | Its draft is replaced, unless a setting keeps them | Yes, `--dry-run` | A token that can write | Any. Does not raise a number in a file |
+| GitHub's automatic notes | A person can replace the text | Yes, the API can return notes without saving them | A token that can write | Any |
+| git-cliff | Kept. It only adds a draft to the file | Yes, it can only print | Git only | Any, as one program. Does not raise a number in a file |
+| Knope | Kept, one text for each change | Yes, `--dry-run` | Git. A token for the release | Any, as one program |
+| commit-and-tag-version | Kept, if they are corrected before the commit | Yes, `--dry-run` | Git only | Any, with Node.js |
+
+- That a tool does not raise a number in a file, or does nothing with a milestone, means that we found no such feature.
+- We found no limit of GitHub's Free plan on these tools in a private repository. A workflow there uses up the minutes that the plan includes.
+
+**Below version 1.0.0**
+
+- git-cliff lets a breaking change go to 1.0.0 by default. With `breaking_always_bump_major = false`, it raises the second number. A feature raises the second number by default. The first version is `0.1.0` by default.
+- release-please starts at 1.0.0 by default, and `initial-version` changes that. Its settings for a breaking change are in [version-numbers-and-tags.md](version-numbers-and-tags.md).
+- With Knope and commit-and-tag-version, a feature raises only the third number.
+- changesets has no special rule: a change that its author calls `major` leads to 1.0.0.
+
+**release-please in more detail**
+
+- The command line can make the pull request and the release from a person's computer, through GitHub's API and without a workflow.
+- When it runs again and the description of its open pull request differs from the text that it would write, it replaces the description. A request from 2021 to stop this is still open.
+- The release on GitHub takes its text from the description of the merged pull request, and not from `CHANGELOG.md`.
+- If a merged pull request of an earlier release still has the label `autorelease: pending`, the next run stops.
+- In June 2025, a maintainer wrote that Google was moving away from this code internally. It had frequent releases in 2026, up to 17.13.1 on 2026-12-18.
+
+**What repositories of Claude Code plugins use**
+
+| Repository | What it uses |
+|---|---|
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | No tags and no releases |
+| [obra/superpowers](https://github.com/obra/superpowers/blob/main/scripts/bump-version.sh) | A script of its own, which raises the number in a list of files, compares them, and searches for files that are missing from the list |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem/blob/main/plugin/skills/version-bump/SKILL.md) | A skill: the agent chooses the number and changes about 20 files |
+| [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code/blob/main/scripts/release.sh) | A script of its own that takes the number |
+| [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin/blob/main/docs/solutions/workflow/release-please-version-drift-recovery.md) | release-please, with a guide for numbers that no longer agree between files |
+
+**Closing a milestone from a workflow**
+
+- A workflow can start when a release is published, and close a milestone with `issues: write`.
+- It does not start for a release that another workflow made with `GITHUB_TOKEN`.
+
+## Limits of the evidence
+
+- We chose the plugin repositories by hand. They show what some projects do, not what works best.
+- We found no study or test of how reliably a language model chooses a version number, or of how its choice compares with that of a tool.
+- What the tools do comes from their documentation and code, except where the text says that we tried it.
+- A new version of a tool can change any of this. The versions that we read are release-please 17.13.1, semantic-release 26.0.3, changesets 3.2.0, GoReleaser 2.20.7, Release Drafter 8.1.0, git-cliff 2.14.2, Knope 0.24.0 and commit-and-tag-version 13.6.3.
+
+## Sources
+
+Read on 2026-12-30 by two research subagents. We then compared these with the text of their sources: how semantic-release reads `!`, the settings of git-cliff, the milestones of GoReleaser, the requests to release-please and how it treats an open pull request, the versions, and all the plugin repositories.
+
+- release-please: [its commands](https://github.com/googleapis/release-please/blob/709df69c70609f7125b44a868e6a0298f512f054/docs/cli.md), [its settings](https://github.com/googleapis/release-please/blob/709df69c70609f7125b44a868e6a0298f512f054/docs/manifest-releaser.md), [the files that it can change](https://github.com/googleapis/release-please/blob/709df69c70609f7125b44a868e6a0298f512f054/docs/customizing.md), [the code for pull requests and labels](https://github.com/googleapis/release-please/blob/709df69c70609f7125b44a868e6a0298f512f054/src/manifest.ts), [the request to keep corrections by hand](https://github.com/googleapis/release-please/issues/877), [the one on milestones](https://github.com/googleapis/release-please/issues/1077) and [the statement of a maintainer](https://github.com/googleapis/release-please/issues/2545)
+- semantic-release: [its default parser](https://github.com/conventional-changelog/conventional-changelog/blob/master/packages/conventional-changelog-angular/src/parser.js), [the parser of the other preset](https://github.com/conventional-changelog/conventional-changelog/blob/master/packages/conventional-changelog-conventionalcommits/src/parser.js), [its questions and answers](https://semantic-release.org/support/faq/), [its configuration](https://semantic-release.org/usage/configuration/) and [its plugin for GitHub](https://github.com/semantic-release/github)
+- changesets: [its commands](https://github.com/changesets/changesets/blob/main/docs/guide/cli.md), [projects outside npm](https://github.com/changesets/changesets/blob/main/docs/guide/beyond-npm.md), [the code that raises the number](https://github.com/changesets/changesets/blob/main/packages/assemble-release-plan/src/increment.ts) and [its action](https://github.com/changesets/action)
+- GoReleaser: [milestones](https://goreleaser.com/customization/publish/milestone/), [notes](https://github.com/goreleaser/goreleaser/blob/main/www/content/customization/publish/changelog.md) and [access](https://goreleaser.com/customization/publish/scm/)
+- [Release Drafter](https://github.com/release-drafter/release-drafter/blob/main/packages/release-drafter/README.md)
+- git-cliff: [raising the number](https://github.com/orhun/git-cliff/blob/main/website/docs/configuration/bump.md) and [its options](https://github.com/orhun/git-cliff/blob/main/website/docs/usage/args.md)
+- Knope: [version numbers](https://knope.tech/reference/concepts/semantic-versioning/) and [its documentation](https://github.com/knope-dev/knope/tree/main/docs/src/content/docs/reference)
+- [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version)
+- GitHub: [automatic notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes), [the API for releases](https://docs.github.com/en/rest/releases/releases), [the API for milestones](https://docs.github.com/en/rest/issues/milestones), [events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [`GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token) and [costs of workflows](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+
+## Used by
+
+- The note for Step 4.4 on release tools in [ROADMAP.md](../../../ROADMAP.md)
