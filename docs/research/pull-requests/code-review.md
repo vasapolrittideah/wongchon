@@ -181,16 +181,19 @@ On 2026-12-29 and 2026-12-30, we looked at kinds of problem that reviews in this
 
 *Tradeoffs leaves out something that was added after a person accepted `spec.md`.* We compared the times of the commits and the findings in pull requests [140](https://github.com/vasapolrittideah/wongchon/pull/140), [147](https://github.com/vasapolrittideah/wongchon/pull/147), [173](https://github.com/vasapolrittideah/wongchon/pull/173) and [185](https://github.com/vasapolrittideah/wongchon/pull/185). In all four, at least one missing addition came from a fix after the first review. In 140 and 173, others were already missing at the first review.
 
-*Something that a person accepted in `spec.md` was changed without a new yes.* On 2026-12-30, we compared the times of the commits and the findings in the four pull requests in which a review had found this:
+*Something that a person accepted in `spec.md` was changed without a new yes.* On 2026-12-30, we compared the times of the commits with the descriptions, the findings and the replies in the four pull requests in which a review had asked for a missing yes. In two of them, it happened twice:
 
 | Pull request | When it was changed | Would a check for a yes have come in time |
 |---|---|---|
-| [171](https://github.com/vasapolrittideah/wongchon/pull/171#discussion_r5082572855) | In a fix after the first review | Only if repeated after the fix |
-| [172](https://github.com/vasapolrittideah/wongchon/pull/172#issuecomment-8178181215) | Before the first review, after new agents had tried the rules | Yes |
-| [200](https://github.com/vasapolrittideah/wongchon/pull/200#issuecomment-8192700853) | Before the first review, after new agents had tried the rules | Yes |
-| [205](https://github.com/vasapolrittideah/wongchon/pull/205#issuecomment-8207607870) | Before the first review, after new agents had tried the rules | Yes |
+| 171, [an addition to a requirement](https://github.com/vasapolrittideah/wongchon/pull/171#discussion_r5082558868) | Before the first review, after a new agent had tried the rules | Yes |
+| 171, [the control of a risk](https://github.com/vasapolrittideah/wongchon/pull/171#discussion_r5082572855) | In a fix after the first review | Only if repeated after the fix |
+| 172, [six requirements](https://github.com/vasapolrittideah/wongchon/pull/172#issuecomment-8178181215) | Before the first review, after new agents had tried the rules | Yes |
+| 200, [several requirements](https://github.com/vasapolrittideah/wongchon/pull/200#issuecomment-8192700853) | Before the first review, after new agents had tried the rules | Yes |
+| 205, [three rules](https://github.com/vasapolrittideah/wongchon/pull/205#issuecomment-8207607870) | Before the first review, after new agents had tried the rules | Yes |
+| 205, [who may change the decision brief](https://github.com/vasapolrittideah/wongchon/pull/205#discussion_r5093671397) | In a fix after the first review | Only if repeated after the fix |
 
-- When 200 and 205 were written, the rules already asked for every difference from the accepted `spec.md` under Tradeoffs. In 205, Tradeoffs itself said that the yes was missing.
+- In 171, 172 and 200, only the review found that a yes was missing. In 205, the description said so for the three rules before the first review, but the agent asked for review without waiting for the yes.
+- When 200 and 205 were written, the rules already had the author agent compare the finished change with the accepted `spec.md` and name every difference under Tradeoffs.
 - This shows only that the check would have come at the right time, not that the agent would have noticed that the change needed a yes.
 
 *A new finding contradicts an older statement in a research file.* On 2026-12-30, an agent compared ten of the 84 research files with each other and with the page on best practices for Claude Code, which all ten cite. It used about 174,000 tokens and found one contradiction: this file said that no source sets a number of review rounds, although a source that does had been added on 2026-12-28. The older statement was under "Limits of the evidence". The agent also noticed that a statement about `REVIEW.md` in this file did not match the documentation. We checked both against the sources and corrected them. Neither changed a rule.
