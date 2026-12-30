@@ -4,10 +4,15 @@ For [issue #194](https://github.com/vasapolrittideah/wongchon/issues/194). This 
 
 ## To confirm
 
-1. **What does "done" refer to:** the pull request that is ready to merge, the merge, the clean-up after it, or the release?
-2. **Where does the definition stand:** in one of the existing files, or in a new short list that links to the rules?
-3. **What happens to an acceptance criterion that nobody can ever check,** and to one that can only be checked after the merge?
-4. **Which points apply only to some kinds of work?**
+1. **Where does the definition stand:** in one of the existing files, or in a new short list that links to the rules?
+2. **What happens to an acceptance criterion that nobody can ever check,** and to one that can only be checked after the merge?
+3. **Which points apply only to some kinds of work?**
+
+## What a person decided
+
+| Question | Chosen | Not chosen | Who and when |
+|---|---|---|---|
+| What does "done" refer to? | Two points with names of their own. "Ready to merge": the agent's part is complete, and the person decides. "Done": merged, the issue closed, every acceptance criterion settled, and cleaned up | Only the pull request that is ready to merge. Only the merge. The release | @vasapolrittideah, 2026-12-30 |
 
 ## What the comparison showed
 
