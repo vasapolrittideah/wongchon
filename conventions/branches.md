@@ -98,7 +98,7 @@ Do not update it at other times, because each update starts the check again. Eve
 
 - **With a conflict,** merge `main` in your local copy instead, then fix and check the result before pushing. For a conflict in a [recorded value](quality-bar.md#a-value-that-must-not-get-worse), measure it again.
 - **Before the first push,** you may rebase.
-- Renovate rebases its own branches. The rule against rebasing is for people and agents.
+- Renovate rebases its own branches, and the [release tool](releases.md#the-release-tool) replaces the commit on its branch. The rule against rebasing is for people and agents.
 - Keep the merge message that Git writes. It never reaches `main`, so it does not follow our commit format.
 
 What GitHub checks before a merge is in [tooling/github-actions-and-required-checks.md](../docs/research/tooling/github-actions-and-required-checks.md), and how each way of updating a branch behaved is in [pull-requests/merge-methods.md](../docs/research/pull-requests/merge-methods.md).
@@ -117,7 +117,7 @@ The prefix comes from the [issue type](issues.md#type):
 
 - Use only these three prefixes, in this short form.
 - Use only lowercase letters, digits and single hyphens after the prefix. A dot is allowed inside a version number.
-- The branch of a [release](releases.md#preparing) is `chore/release-v1.2.0`. A [release branch](releases.md#a-fix-to-an-older-version), such as `release/v1.4.3`, is not a work branch and is the only one with that prefix.
+- The branch of a [release](releases.md#preparing) is `release-please--branches--main`, sometimes with the name of the package behind it, which the release tool names, or `chore/release-v1.2.0` for a release [by hand](releases.md#releasing-by-hand). A [release branch](releases.md#a-fix-to-an-older-version), such as `release/v1.4.3`, is not a work branch and is the only one with that prefix.
 - If the work [does not need an issue](issues.md#when-an-issue-is-required), use `chore/` and leave the number out: `chore/correct-readme-typos`.
 
 ### Names made by tools

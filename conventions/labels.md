@@ -1,6 +1,6 @@
 # Labels
 
-We do not use labels for now.
+We do not use labels for now, apart from two that [release-please](releases.md#the-release-tool) sets on the pull request of a release: `autorelease: pending`, and `autorelease: tagged` once the version has a release on GitHub. The tool finds its pull request by them. Never set them yourself. Take one away only [after a release that stopped](releases.md#releasing-by-hand).
 
 - **Issue:** its [type](issues.md#type) shows what sort of work it is.
 - **Pull request:** the [commit type](commits.md#type) in its title shows the same, so it needs no label.
@@ -24,4 +24,4 @@ We do not use the labels that GitHub adds to a new repository. Do this instead:
 | `question` | Ask in a comment |
 | `accessibility`, `good first issue`, `help wanted` | Nothing for now |
 
-**Why:** GitHub's issue types already hold the three values we need. A label with the same meaning would be a second copy that can disagree with the first. See [work-tracking/labels.md](../docs/research/work-tracking/labels.md).
+**Why:** GitHub's issue types already hold the three values we need. A label with the same meaning would be a second copy that can disagree with the first. The labels of the release tool are the exception because it does not work without them. See [work-tracking/labels.md](../docs/research/work-tracking/labels.md) and [version-control/release-tools.md](../docs/research/version-control/release-tools.md).

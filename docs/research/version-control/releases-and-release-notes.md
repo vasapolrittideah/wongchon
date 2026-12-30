@@ -66,7 +66,7 @@ How a GitHub release, its tag and its draft belong together, what starts when a 
 **Notes written by release-please**
 
 - By default, it writes `CHANGELOG.md` in a pull request that also raises the number, and makes a release on GitHub after the merge. Both come from the same generated text. The release takes it from the description of the merged pull request. Either one can be turned off.
-- The text holds the subjects of the commits, grouped by type, and not their bodies. By default it shows `feat`, `fix`, `perf` and `revert`, and leaves out the other types. If only such other commits exist, it opens no pull request.
+- The text holds the subjects of the commits, grouped by type. Of a body, it shows only what follows `BREAKING CHANGE:`. By default it shows `feat`, `fix`, `perf` and `revert`, and leaves out the other types. If only such other commits exist, it opens no pull request.
 - A block between `BEGIN_COMMIT_OVERRIDE` and `END_COMMIT_OVERRIDE` in the description of a merged pull request takes the place of its commit message the next time the tool runs. It could say what users have to do. This is our conclusion.
 - If the description of the open release pull request differs from the newly generated text, the tool replaces it. A correction by hand can therefore be lost.
 - The action makes the tag and the release in the first run after the merge. `skip-github-release` turns that off, and the documentation names splitting the two steps as its use. The command-line version has a command for each step.
@@ -84,7 +84,7 @@ How a GitHub release, its tag and its draft belong together, what starts when a 
 - DORA's survey shows what occurs together, not what causes it. It is about approval from outside a team, not about owners who approve their own release.
 - We found no study on how one person or a small team approves a release, on agents that prepare one, or on how often notes written by a language model say something untrue.
 - GitHub's documentation does not say when the tag of a draft is made, or whether immutable releases depend on the plan.
-- We ran none of these commands ourselves. What release-please does comes from its documentation and its code.
+- We ran none of these commands for this file. What it says about release-please comes from the documentation and the code of the tool. A later trial is in [release-tools.md](release-tools.md#what-we-observed).
 
 ## Sources
 

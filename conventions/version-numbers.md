@@ -15,6 +15,7 @@ Compare what is released now with the last version. For a release from `main`, t
 | Anything else, such as a fix or an updated dependency | `1.4.2` → `1.4.3` | `0.4.2` → `0.4.3` |
 
 - **The change itself decides,** and not the commit on `main`. Its subject can have a wrong type or lack the `!`, and the merge of a [vulnerability fixed in private](vulnerability-reports.md#one-commit-before-the-merge) has no type. A change that was merged and taken out again since the last version does not count.
+- **The [release tool](releases.md#the-release-tool) only proposes a number.** If it differs from this table, the table decides, and you correct what the tool reads.
 - **A person decides when 1.0.0 comes.** Propose it once real users rely on the product. No change leads to 1.0.0 by itself, not even a breaking one.
 - **A fix to an older version,** from a [release branch](releases.md#a-fix-to-an-older-version), raises only the third number. If the fix is itself a breaking change, ask.
 - **A released number is final.** Never use it again or move its tag. If the table gives a number that a release branch has already used, take the next free third number. Correct a mistake with a new version.
@@ -31,7 +32,7 @@ A change is breaking if, after the update, someone who uses the product **has to
 | Claude Code plugin | A skill or a setting is removed or renamed, people have to change files in their own project | Better instructions in a skill that is used as before |
 
 - A fix that brings back the agreed behaviour is not breaking.
-- Mark a breaking change with `!` in the [title of the pull request](commits.md#subject).
+- Mark a breaking change with `!` in the [title of the pull request](commits.md#subject), and say what users have to do in its [notes block](pull-requests.md#the-notes-block).
 - **If you are not sure, ask before the merge.** Say who could rely on the old behaviour, and what would happen to them.
 
 ## The tag

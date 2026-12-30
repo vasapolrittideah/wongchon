@@ -80,7 +80,7 @@ Without `--dry-run`, it made the tag `demo--v1.2.0` on a commit that already had
 - The first study counts changes that a tool can see in the API. It does not see a change in behaviour.
 - We read only the abstract of the thesis on agents.
 - The policies show what projects promise, not whether they keep it. We chose projects that publish one, and most are larger than the work of one person.
-- We read what the release tools do in their documentation, and did not run them.
+- We read what the release tools do in their documentation. Of them, we have run only release-please, for [release-tools.md](release-tools.md#what-we-observed).
 - Our test of the tags was one run on one plugin.
 
 ## Sources
@@ -100,4 +100,4 @@ Read on 2026-12-30 by two research subagents. We then compared every statement a
 
 - The rules for version numbers in [conventions/version-numbers.md](../../../conventions/version-numbers.md)
 - [ADR-0006](../../decisions/0006-use-semantic-versioning-and-v-tags.md)
-- The note for Step 4.4 on release tools and the one for Step 6.2 on version numbers in [ROADMAP.md](../../../ROADMAP.md)
+- The note for Step 6.2 on version numbers in [ROADMAP.md](../../../ROADMAP.md)

@@ -20,6 +20,8 @@ MAX_SENTENCES = 5
 # Renovate writes its own description, and usually writes it again after someone corrects it.
 # Another bot is checked until a person decides otherwise
 EXEMPT = "renovate[bot]"
+# release-please writes the notes of a release there, and reads them from there after the merge
+RELEASE_TOOL = "release-please--branches--"
 
 # From conventions/branches.md. A name from a tool, such as `claude/2-fixes`, holds no issue number
 BRANCH = re.compile(r"(?:feat|fix|chore)/([0-9]+)(?:-.*)?")
@@ -341,6 +343,9 @@ def main() -> int:
 
     if author == EXEMPT:
         print(f"The description was not checked, because {EXEMPT} wrote it.")
+        return 0
+    if branch.startswith(RELEASE_TOOL):
+        print("The description was not checked, because release-please wrote it.")
         return 0
     problems = find_problems(description, branch)
     if not problems:

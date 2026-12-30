@@ -95,4 +95,3 @@ Read on 2026-12-25 by a research subagent. The pages of swift-metrics and react-
 ## Used by
 
 - The milestone rules in [conventions/milestones.md](../../../conventions/milestones.md)
-- The notes on milestones for step 4.4 in [ROADMAP.md](../../../ROADMAP.md)

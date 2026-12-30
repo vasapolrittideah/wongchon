@@ -362,6 +362,19 @@ class ScriptTest(unittest.TestCase):
                 result = self.run_event("This PR updates mise.", login, "renovate/all")
                 self.assert_result(result, 1, "Add the section")
 
+    def test_release_tool(self):
+        body = (
+            "## [0.3.0](https://example.com) (2026-12-30)\n\n### Features\n\n* show pages by name"
+        )
+        for branch in ("main", "release/v1.4.3"):
+            with self.subTest(branch=branch):
+                result = self.run_event(body, branch=f"release-please--branches--{branch}")
+                self.assert_result(result, 0)
+                self.assertIn("not checked", result.stdout)
+        for branch in ("chore/release-v0.3.0", "feat/42-release-please--branches--main"):
+            with self.subTest(branch=branch):
+                self.assert_result(self.run_event(body, branch=branch), 1, "Add the section")
+
     def test_text_from_outside(self):
         """Nothing in the text runs, and no line of the log starts with it."""
         attack = "$(touch hacked) `touch hacked`; touch hacked"
