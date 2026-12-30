@@ -37,7 +37,8 @@ At most 10 changes are tried.
 ## Acceptance criteria
 
 - [ ] The orders page loads within 2.0 s, as the median of these runs.
-- [ ] The server uses at most 300 MB of memory while the page loads.
+- [ ] The server uses at most 300 MB of memory while the page loads, also as the
+      median.
 ```
 
 - **Measure what the person means.** The case has to show the problem that the issue describes. If it does not, change the case and not the code.
@@ -108,7 +109,7 @@ Never lower the target yourself. Never open the pull request as finished before 
 - PASSED: `mise run bench:orders`, five runs of each version in turn on the
   same computer. The median went from 3.1 to 1.9 s. A real gain needed more than 0.3 s.
 - PASSED: the same with 2,000 orders, which was not used during the work: from 7.2 to 6.8 s.
-- PASSED: the server used 240 MB of memory at most while the page loaded. 300 MB are allowed.
+- PASSED: the server used 240 MB of memory while the page loaded, as the median. 300 MB are allowed.
 ```
 
 **Why:** each step that this file fixes meets an exception in [principle 2](../docs/principles.md#2-strict-about-results-free-in-the-way-of-working). A model cannot guess the target, the limit or when a person wants to be asked. The measurements before and after are themselves the evidence. A fixed loop meets none of them as a whole. It did help in the only direct test that we found: Claude Opus 4.7 went from 5 to 11 valid results in 12 runs, but its parts were not tested apart, and another model hardly gained. If the trial project shows that agents need more order, the loop is the next thing to try.
