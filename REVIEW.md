@@ -25,6 +25,8 @@ This applies when the change adds or changes behaviour of a product, or touches 
 3. The test would fail if that behaviour broke. An `issue (blocking)` that says it would not [needs a run](#proving-a-finding-about-code).
 4. Every existing test that was weakened or corrected, or that was changed or deleted because the wanted behaviour changed, is [named under Tradeoffs](conventions/tests.md#what-the-pull-request-says) with a reason that the rules accept. A weakened test needs the yes of a person. So does code that only fits a test.
 
+What others compare, and how well that works, is in [agents/tests-from-acceptance-criteria.md](docs/research/agents/tests-from-acceptance-criteria.md).
+
 At the end of the review, say which test you compared with which criterion.
 
 ### Checks
@@ -68,7 +70,7 @@ Where you say [what you checked](#evidence), name the subjects that the change t
 |---|---|---|
 | Something that CI or `mise run check` already checks | The tool. Do not check it again | A link to a file that does not exist |
 | Something a tool could check, but none does yet | An agent | Whether a branch name follows the format |
-| Something with one right answer that takes understanding | An agent, with evidence | Whether a summary matches the study |
+| Something with one right answer that takes understanding | An agent, with evidence | Whether a summary matches the study, or whether a rule links to the research that it relies on |
 | Something people could reasonably disagree about | A human. An agent only recommends | Whether a trade-off is worth it |
 
 When the same kind of problem comes back, the author agent proposes a check that would catch it, or a rule if no tool can check it. It does this in chat after the review, and opens an issue if the human agrees. This is the way for every new rule, and [other lasting lessons](conventions/agent-workflow.md#lasting-lessons) have theirs.
@@ -77,11 +79,11 @@ When the same kind of problem comes back, the author agent proposes a check that
 
 When the [agent's review](conventions/pull-requests.md#the-agents-review) has ended, after its last round, the author agent searches the earlier review comments, once for each kind of problem that the review found and that was real. Without such a problem, there is no search.
 
-1. **Search for a word that names the kind of problem,** not this one case. For a research file that does not list a rule under "Used by", that is `used by`, not the name of the file. The first command reads the comments on lines, the second those on the main page. For a fix in a private fork, put the name of the repository itself in place of `{owner}/{repo}`, because the fork has no earlier reviews:
+1. **Search for a word that names the kind of problem,** not this one case. For a rule that relies on research without a link to it, that is `no link`, not the name of the file. The first command reads the comments on lines, the second those on the main page. For a fix in a private fork, put the name of the repository itself in place of `{owner}/{repo}`, because the fork has no earlier reviews:
 
    ```bash
-   gh api --paginate 'repos/{owner}/{repo}/pulls/comments?per_page=100' --jq '.[] | select(.body | split("\n")[0] | test("^(issue|question|suggestion) .*used by"; "i")) | .html_url + " " + (.body | split("\n")[0])'
-   gh api --paginate 'repos/{owner}/{repo}/issues/comments?per_page=100' --jq '.[] | select(.body | split("\n")[0] | test("^(issue|question|suggestion) .*used by"; "i")) | .html_url + " " + (.body | split("\n")[0])'
+   gh api --paginate 'repos/{owner}/{repo}/pulls/comments?per_page=100' --jq '.[] | select(.body | split("\n")[0] | test("^(issue|question|suggestion) .*no link"; "i")) | .html_url + " " + (.body | split("\n")[0])'
+   gh api --paginate 'repos/{owner}/{repo}/issues/comments?per_page=100' --jq '.[] | select(.body | split("\n")[0] | test("^(issue|question|suggestion) .*no link"; "i")) | .html_url + " " + (.body | split("\n")[0])'
    ```
 
 2. **Look for a case in an earlier pull request.** Two problems are of the same kind if one check or one rule would have caught both. If there is none, stop here.
@@ -103,9 +105,9 @@ When the [agent's review](conventions/pull-requests.md#the-agents-review) has en
 - Try to prove yourself wrong before you report a problem. If you cannot tell, ask a `question`. For a problem in code, [the steps below](#proving-a-finding-about-code) say how.
 - Say that something is correct only if you checked it, and name what you checked it against.
 - Open an outside source only when a decision depends on it: to check a statement that the pull request adds or changes, or a fact that your own finding needs.
-- For each [result of a study](conventions/study-results.md) that the pull request adds or changes in `docs/research/`, open the source at the place that the text names. Compare the number, what the number counts, whether the source draws the conclusion, and whether something else in that table or section changes the meaning. A place alone proves nothing.
+- For each [result of a study](conventions/study-results.md) that the pull request adds or changes in `docs/research/`, open the source at the place that the text names. Compare the number, what the number counts, whether the source draws the conclusion, and whether something else in that table or section changes the meaning. A place alone proves nothing. See [agents/misreported-results.md](docs/research/agents/misreported-results.md).
 - An agent ends its review with what it checked, against what, and what it did not check. What matters for the decision goes in the [decision brief](#risk-and-the-decision-brief).
-- "No problems found" is a valid result. Do not look for something to say.
+- "No problems found" is a valid result. Do not look for something to say. See [agents/guessing-and-uncertainty.md](docs/research/agents/guessing-and-uncertainty.md).
 
 ### Proving a finding about code
 
@@ -182,7 +184,7 @@ Use `(blocking)` only when:
 
 Use `(non-blocking)` for everything else. Something that is right but incomplete, unclear or out of date elsewhere is `(non-blocking)`, unless it fits a case above. The author can decide not to make the change, but still has to [reply and resolve the comment](conventions/pull-requests.md#comments) before the merge. A `(blocking)` problem has to be settled first. A problem that was there before this pull request is also `(non-blocking)`, and gets its own issue. The exception is a vulnerability that is already on `main` or in a released version of a public repository. [Do not post it](conventions/vulnerability-reports.md#in-a-review) on a public pull request.
 
-**Why:** in [our test](docs/research/pull-requests/severity-of-findings.md#what-we-observed), agents found the same problem but disagreed on whether a small mistake or a broken rule without harm blocks. The wording settles both. We have not shown that it makes whole reviews agree more.
+**Why:** in [our test](docs/research/pull-requests/severity-of-findings.md#what-we-observed), agents found the same problem but disagreed on whether a small mistake or a broken rule without harm blocks. The wording settles both. We have not shown that it makes whole reviews agree more. How others review and label their comments is in [pull-requests/code-review.md](docs/research/pull-requests/code-review.md).
 
 Comment on the line itself. Use the main page of the pull request only for something that affects all of it.
 

@@ -59,8 +59,10 @@ A new project still has all six commands. One with nothing to run prints a messa
 | GitHub Actions workflows: is it safe? | [zizmor](https://github.com/zizmorcore/zizmor) | None |
 | Python | [Ruff](https://github.com/astral-sh/ruff) | [ruff.toml](ruff.toml) |
 | `lefthook.toml` | [lefthook](https://github.com/evilmartians/lefthook), besides tombi | None |
+| "Used by" in `docs/research/` | [scripts/check_used_by.py](scripts/check_used_by.py) | None |
 
 - `lint` also finds links to a file or heading in this repository that does not exist. It always reads the whole repository, because a link can break when another file changes.
+- `lint` compares "Used by" in each research file with the links in the other files, by the [rule for that section](AGENTS.md#documents). Each message says what to add, but the script changes no file. It cannot find a file that relies on research without a link to it, an entry whose explanation is wrong, or an entry that is out of date for a file that is not Markdown or is in `.github/`. The [review](REVIEW.md#who-checks-what) looks for those.
 - `format` can change more than spacing. For example, it renumbers lists and repairs a link whose brackets are swapped, so read what it changed before you commit.
 - `format` leaves four mistakes for you to fix, because its own fix could hide a real problem: a skipped heading level, a second main heading, a code block without a language, and a table row with a missing or extra cell. `lint` reports them.
 - After `mise run setup`, `format`, `format:check` and `lint` need no network connection, so a failure of another service cannot stop them.
@@ -77,6 +79,8 @@ A new project still has all six commands. One with nothing to run prints a messa
 - Biome does not read `.json5` files, so use `.json`, or `.jsonc` if the file needs comments.
 - `lint` does not check the shell commands in a workflow beyond their syntax. Keep them to a single command, such as `mise run check`. Before writing longer ones, pin shellcheck in `mise.toml` and change `--shellcheck=` in the `lint` command to `--shellcheck=shellcheck`. The empty value turns it off.
 - A Mac with an Intel chip is not supported, because ryl has no version for it.
+
+How these tools compare with others is in [tooling/formatters-and-linters-markdown.md](docs/research/tooling/formatters-and-linters-markdown.md), [tooling/formatters-and-linters-configuration.md](docs/research/tooling/formatters-and-linters-configuration.md) and [tooling/github-actions-workflow-checkers.md](docs/research/tooling/github-actions-workflow-checkers.md).
 
 `mise.toml` pins the exact version of each tool, and `mise.lock` records a checksum for each system. After changing a version, run `mise lock` and commit both files.
 
@@ -123,7 +127,7 @@ This is about the scripts of this repository. The language of the Claude Code pl
 - After a change to `lefthook.toml` that adds a hook or changes how lefthook starts, run `mise run setup` again.
 - A branch from before the hooks existed may not be able to commit, because its `mise.toml` does not have lefthook. [Update it from `main`](conventions/branches.md#updating-from-main).
 
-**Why:** a hook reports a mistake before anyone else sees it, but anyone can skip it, so GitHub checks the files and the title again. The full check runs before a push and not before each commit, because lefthook hides changes that are not staged while it checks a commit, and [can delete a stash of another worktree](https://github.com/evilmartians/lefthook/issues/1619). It does this only in the `pre-commit` hook, so both checks before a commit use `commit-msg`. Secrets cannot wait for the push, because removing one from a saved commit means changing that commit.
+**Why:** a hook reports a mistake before anyone else sees it, but anyone can skip it, so GitHub checks the files and the title again. The full check runs before a push and not before each commit, because lefthook hides changes that are not staged while it checks a commit, and [can delete a stash of another worktree](https://github.com/evilmartians/lefthook/issues/1619). It does this only in the `pre-commit` hook, so both checks before a commit use `commit-msg`. Secrets cannot wait for the push, because removing one from a saved commit means changing that commit. See [version-control/git-hook-managers.md](docs/research/version-control/git-hook-managers.md).
 
 ## In GitHub Actions
 
@@ -152,4 +156,4 @@ gh run list --workflow pull-request-checks.yml --commit <full-commit-id> --json 
 
 To update mise, run `mise self-update <version>`. Name the version here too, because mise skips releases that are less than 24 hours old. If you installed mise with a package manager, update it there. A package manager can be behind, so its newest version may not be accepted yet.
 
-**Why:** fixed names mean that nobody has to search for the right command, and a failing name such as `format:check` says what to do next. Security problems in mise are found often, and an agent can miss a warning, so an old version stops instead.
+**Why:** fixed names mean that nobody has to search for the right command, and a failing name such as `format:check` says what to do next. Security problems in mise are found often, and an agent can miss a warning, so an old version stops instead. See [tooling/command-names.md](docs/research/tooling/command-names.md) and [tooling/command-runners.md](docs/research/tooling/command-runners.md).
