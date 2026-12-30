@@ -21,7 +21,7 @@ The rules are in [conventions/version-numbers.md](../../conventions/version-numb
 
 - **Semantic Versioning,** because the number then says whether an update can break something. A version made from the date [deliberately does not](../research/version-control/version-numbers-and-tags.md#what-the-sources-say). Our commit types already separate features, fixes and breaking changes.
 - **Not a choice for each project,** because [one rule applies to every project](../principles.md#1-one-rule-for-every-project).
-- **With `v`,** because Go modules need it, and npm, semantic-release and release-please write it by default. We found nothing that breaks because of it.
+- **With `v`,** because Go modules need it, and npm, semantic-release and release-please write it by default.
 - **A second tag for a plugin,** because Claude Code [finds a version only by a tag of that form](../research/agents/claude-code-plugin-dependencies-and-updates.md#what-the-sources-say). The first tag stays, so that tags and milestones look the same in every project.
 - **The second tag at every release,** because the author may not know who depends on the plugin. Without it, installing a plugin that asks for a range of versions can fail.
 

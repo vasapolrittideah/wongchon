@@ -48,7 +48,7 @@ This makes the tag only on your computer. The other steps of a release, such as 
 
 ## What is merged leads
 
-The title of a milestone is a plan. If it does not fit [what is merged](#choosing-the-number), change the title, never the number. The one exception is 1.0.0, because a person decides it.
+The title of a milestone is a plan. If it does not fit [what is merged](#choosing-the-number), change the title, and the description if its goal no longer fits, but never the number. The one exception is 1.0.0, because a person decides it.
 
 1. **After a merge that makes the number higher than planned,** rename the milestone in the [clean-up](merging.md#cleaning-up). If a later milestone already has that title, rename the later one first, such as `v2.0.0` to `v3.0.0`.
 2. **Before a release,** [compare the two again](milestones.md#at-a-release). The number can now be lower too, such as when a planned feature is not finished.
