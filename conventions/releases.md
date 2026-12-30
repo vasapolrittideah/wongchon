@@ -112,7 +112,7 @@ One yes covers steps 5 to 9. It holds only for the version, the content and the 
 - **A command that [auto mode stops](risky-commands.md#what-a-yes-covers) has not failed,** so the yes still holds.
 - **Two things keep a question of their own:** a [reply to a report of a vulnerability](vulnerability-reports.md#what-to-do-with-a-report), and publishing an advisory.
 
-There is one comment with the brief, and you edit it when the brief changes. After the yes, add who gave it and when. After each step, add that it is done, so that a later session can see how far the release has come.
+There is one comment with the brief, and you edit it when the brief changes. If the release goes on in another pull request, write a new one there, and say so in the old one. After the yes, add who gave it and when. After each step, add that it is done, so that a later session can see how far the release has come.
 
 ## Setting the tag
 
@@ -230,7 +230,7 @@ Every version has notes, with the same text in `CHANGELOG.md` and in the release
 
 ### Text about an older version
 
-This is a correction of a mistake, the link to an [advisory that is now published](vulnerability-reports.md#fixing-it-in-private), or the notes of a [fix to an older version](#a-fix-to-an-older-version). It goes into the release on GitHub at once, and into `CHANGELOG.md` with the next release from `main`. To find what is missing there, compare the file with the releases on GitHub, from `gh release list` and `gh release view`.
+This is a correction of a mistake, the link to an [advisory that is now published](vulnerability-reports.md#fixing-it-in-private), or the notes of a [fix to an older version](#a-fix-to-an-older-version). It goes into the release on GitHub at once, and into `CHANGELOG.md` with the next release from `main`. To find what is missing there, compare the file with the releases on GitHub, from `gh release list` and `gh release view`. Put new notes in the order of the version numbers, and a link or a correction in the entry of its version.
 
 Commit it to the branch of the tool, in the worktree of the release:
 
@@ -274,9 +274,9 @@ Release without the tool in these cases:
 
 All the other rules stay the same. You do what the tool would do:
 
-1. Create the worktree with the branch `chore/release-v1.3.0`.
+1. Create the worktree with the branch `chore/release-v1.3.0`. If the worktree of this release exists already, run `git switch --no-track -c chore/release-v1.3.0 origin/main` in it after a fetch.
 2. Raise the number in every file that holds it, also in `.release-please-manifest.json` if the branch has that file. Without that, the tool lists old changes again the next time.
-3. Write the notes at the top of `CHANGELOG.md`, in the form that the tool uses. Correct the entry if the version already has one. Text such as `Small corrections.` stands directly below the number:
+3. Write the notes at the top of `CHANGELOG.md`, in the form that the tool uses. Correct the entry if the version already has one. Features stand under `### Features` and bug fixes under `### Bug Fixes`. Text such as `Small corrections.` stands directly below the number:
 
    ```markdown
    ## 1.3.0
@@ -286,7 +286,7 @@ All the other rules stay the same. You do what the tool would do:
    * The option `--json` is now `--format json`. Change it in your scripts. ([#57](https://github.com/OWNER/REPO/pull/57))
    ```
 
-4. Open the pull request `chore: release 1.3.0`, with a description in [our format](pull-requests.md#description) but without the `Closes` line. Its Summary says only that the version is ready to release, because the notes hold the rest. Add no label.
+4. Open the pull request `chore: release 1.3.0`, with a description in [our format](pull-requests.md#description) but without the `Closes` line. Its Summary says only that the version is ready to release, because the notes hold the rest. Verification says that you compared the number in every file that holds it. Add no label.
 5. If an earlier release stopped after its merge, take its label away now, before the brief: `gh pr edit <number> --remove-label 'autorelease: pending'`.
 6. After the yes, the merge, the tag and publishing, make the release on GitHub. Write the notes to a temporary file outside the repository:
 
@@ -297,7 +297,7 @@ All the other rules stay the same. You do what the tool would do:
 
    `--verify-tag` stops the command if the tag is missing. Always say whether the version is the latest, with `--latest` or `--latest=false`, and look at the result with the second command.
 
-**If the number and the notes on `main` are already right,** such as after a release that stopped, there is nothing to merge. Leave out steps 1 to 4, and create the worktree [without a branch](#preparing). Show the brief on the earlier pull request, with the newest commit on `main`, and leave out the merge.
+**If the number and the notes on `main` are already right,** such as after a release that stopped, there is nothing to merge. Leave out steps 1 to 4, and create the worktree [without a branch](#preparing). Run `mise run check` on the newest commit on `main`, because CI has not checked it. Then show the brief on the earlier pull request, with that commit, and leave out the merge. This commit gets the tag, also if `main` moves after the yes.
 
 ## When something fails
 
@@ -311,4 +311,4 @@ Each step that is done is in the comment with the brief, so a release needs no [
 
 A later session reads that comment and checks what is really there. It asks for a new yes before any command that still has to run and that reaches production or the work of others, such as pushing a tag, publishing, or making the release on GitHub. It needs none to check whether people can get the version, or to close the milestone after that.
 
-**Why:** the milestone is closed and an advisory is published because people can get a version, and a tag does not show that. On npm, a version can wait for a person's approval, and a plugin without a `ref` reached people before it had a tag. We chose one yes and the branch `stable` in [ADR-0007](../docs/decisions/0007-one-yes-for-a-release-and-a-branch-stable.md). There is no issue, because it would be a third copy beside the milestone and the pull request, and GitHub would close it at the merge. The cost is that a release does not show in the list of issues. The check runs again before the tag because nothing else checks the exact commit that people get, and Google advises the same after a cherry-pick. The notes are in two places because the file stays with the code and people can follow releases on GitHub. The cost is a pull request for every release, which the tool writes. We chose release-please, and who writes the notes, in [ADR-0008](../docs/decisions/0008-use-release-please-from-the-command-line.md). Breaking changes come first because, in a study of issues about release notes, they were the information that was missing most often. The five parts of the brief are our own selection. We found no study on what a person should see before a release, or on how often notes that an agent writes are wrong. We tried the commands for a plugin with local repositories, and [whole releases](../docs/research/version-control/release-tools.md#what-we-observed) of a small test project with the release tool, but not the two together. Four times, a new agent tried parts of these rules on made-up cases, and we corrected what it got wrong or found unclear. The trial project will test them in real work. This file has about 28,300 characters, which we guess is 7,100 tokens. An agent reads it only for a release. What others do is in [version-control/releases-and-release-notes.md](../docs/research/version-control/releases-and-release-notes.md), [version-control/branch-strategies.md](../docs/research/version-control/branch-strategies.md) and [agents/claude-code-plugin-dependencies-and-updates.md](../docs/research/agents/claude-code-plugin-dependencies-and-updates.md).
+**Why:** the milestone is closed and an advisory is published because people can get a version, and a tag does not show that. On npm, a version can wait for a person's approval, and a plugin without a `ref` reached people before it had a tag. We chose one yes and the branch `stable` in [ADR-0007](../docs/decisions/0007-one-yes-for-a-release-and-a-branch-stable.md). There is no issue, because it would be a third copy beside the milestone and the pull request, and GitHub would close it at the merge. The cost is that a release does not show in the list of issues. The check runs again before the tag because nothing else checks the exact commit that people get, and Google advises the same after a cherry-pick. The notes are in two places because the file stays with the code and people can follow releases on GitHub. The cost is a pull request for every release, which the tool writes. We chose release-please, and who writes the notes, in [ADR-0008](../docs/decisions/0008-use-release-please-from-the-command-line.md). Breaking changes come first because, in a study of issues about release notes, they were the information that was missing most often. The five parts of the brief are our own selection. We found no study on what a person should see before a release, or on how often notes that an agent writes are wrong. We tried the commands for a plugin with local repositories, and [whole releases](../docs/research/version-control/release-tools.md#what-we-observed) of a small test project with the release tool, but not the two together. Five times, a new agent tried parts of these rules on made-up cases, and we corrected what it got wrong or found unclear. The trial project will test them in real work. This file has about 28,900 characters, which we guess is 7,200 tokens. An agent reads it only for a release. What others do is in [version-control/releases-and-release-notes.md](../docs/research/version-control/releases-and-release-notes.md), [version-control/branch-strategies.md](../docs/research/version-control/branch-strategies.md) and [agents/claude-code-plugin-dependencies-and-updates.md](../docs/research/agents/claude-code-plugin-dependencies-and-updates.md).
