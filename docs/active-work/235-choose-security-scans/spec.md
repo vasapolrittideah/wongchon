@@ -2,6 +2,8 @@
 
 For [issue #235](https://github.com/vasapolrittideah/wongchon/issues/235).
 
+This file and `plan.md` were accepted by @vasapolrittideah on 2026-12-30.
+
 ## What a person decided
 
 - **What is scanned:** the project's own code, with its scripts and workflows, and the GitHub Actions that are pinned to a commit ID, which Dependabot alerts leave out. The rules say that the scan does not cover the tools in `mise.toml`, container images, or packages that Dependabot does not support. Not chosen: only the project's own code, or all of these together, which needs one more tool. Decided by @vasapolrittideah on 2026-12-30.
