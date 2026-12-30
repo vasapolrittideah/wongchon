@@ -1,0 +1,75 @@
+# Where Claude Code finds rules
+
+From which places Claude Code and tools that review code take a project's written rules, how rules in a plugin differ from rules in the repository on a computer, in a cloud session and in a review, and what each place costs in tokens.
+
+## What the sources say
+
+**From the repository**
+
+- At the start of a session, Claude Code loads `CLAUDE.md`, and `AGENTS.md` if there is no `CLAUDE.md`. It also loads each file in `.claude/rules/` that names no `paths`, with the same priority as `.claude/CLAUDE.md`. A file there that names `paths` loads only with matching files.
+- The documentation advises fewer than 200 lines for a `CLAUDE.md`. An imported file saves no context.
+- When a long conversation is compacted, the `CLAUDE.md` at the root and the rules without `paths` are read from the disk again. From version 2.1.345, Claude gets only the paths of up to five files that were changed last, not the text of files that it had read.
+
+**From a plugin**
+
+- A plugin has no field for rules that always load, and a `CLAUDE.md` in it is not loaded. A user's [request for a `rules/` folder](https://github.com/anthropics/claude-code/issues/14200) is open.
+- A skill brings its name and description into every session, and its text when it is used. Its other files are read when needed.
+- A `SessionStart` hook can add text to every session. Each text is limited to 10,000 characters. Above that, Claude gets a preview of up to 2,000 characters and the path of a file, and is not asked to read it.
+- Setting `enabledPlugins` in a repository does not install a plugin from a marketplace. Each person runs `claude plugin install` with `--scope project`.
+- Those settings hold no version. A user's [request for one](https://github.com/anthropics/claude-code/issues/63986) is open. Two people can therefore have different versions. That is our conclusion.
+- A plugin can also be committed to the repository, in `.claude/skills/<name>/` with a `.claude-plugin/plugin.json`. It then needs no marketplace. On a computer it loads only after a person has trusted that folder, and running with `-p` is not enough.
+
+**Who sees which place**
+
+| Reader | Rules in the repository | Rules in a plugin |
+|---|---|---|
+| Claude Code on a computer | Yes | Yes, after each person has installed it |
+| Cloud session hosted by Anthropic | Yes, `CLAUDE.md`, `.claude/rules/` and `.claude/skills/` | Not from a marketplace that the repository lists. Yes, if the plugin is turned on for the person's claude.ai account or their organisation, or is committed in `.claude/skills/` |
+| Anthropic's Code Review for pull requests | Yes, `REVIEW.md`, `CLAUDE.md` and `AGENTS.md` | No. The documentation says to copy the text of a plugin's skill to a file beside `REVIEW.md` |
+| A person who reads the project on GitHub | Yes | No |
+
+The last row is our conclusion.
+
+## What we observed
+
+On 2026-12-31, we tried this with Claude Code 2.1.358 on macOS and Claude Opus 5.6, mostly once each.
+
+**Cost in tokens.** We started a session with one short request, with and without the text, and compared the tokens that went in:
+
+| Text in the context | Tokens added |
+|---|---|
+| All of `AGENTS.md` of this repository, 21,540 characters | About 7,100 |
+| Only its section "Read before you start", which points to the files with rules, 6,121 characters | About 2,100 |
+| The same section from the `SessionStart` hook of a plugin | About 2,100 |
+| The list with one skill for all 33 rule files | About 50 |
+| The list with one skill for each of the 33 rule files | About 1,600 |
+| `conventions/pull-requests.md`, the longest rule file | About 14,800 |
+
+A token was about three characters. By that ratio, all 34 files with rules would take about 174,000 tokens, if an agent read every one.
+
+**Reading a rule file.** We let Claude Code read a file with rules, without a person who could answer a question about permission:
+
+| Place of the file | Mode `default` | Mode `auto` |
+|---|---|---|
+| In the repository | Read | Not tried |
+| Beside a skill, in the folder where Claude Code keeps installed plugins | Refused, also in a trusted folder and with the plugin loaded | Not tried |
+| Beside a skill, in a plugin in another folder | Refused | Read |
+| The text of the skill itself | Loaded | Not tried |
+
+In the mode `default`, a person would be asked at that point. `allowed-tools: Read` in the skill did not help in the one case that we tried, which was in a folder that nobody had trusted.
+
+**Links between the rules.** On the same day, the 34 files with rules had 1,040 links to each other. The median file linked to 11 others.
+
+## Limits of the evidence
+
+- The table of readers is from the documentation. We tried neither a cloud session nor Code Review.
+- We loaded the plugins with `--plugin-dir`, and did not install them. An installed plugin could behave differently.
+- `CLAUDE.md` did not load in folders that nobody had trusted, so we measured its text through `--append-system-prompt-file`.
+- We found nothing in the documentation on whether reading a plugin's files needs permission.
+- None of this shows whether an agent follows a rule better from one place than from another. What is known about that is in [documents/locations-names-and-agent-reading.md](../documents/locations-names-and-agent-reading.md).
+
+## Sources
+
+Read on 2026-12-31 by a research subagent. We then checked these claims against the text of the pages.
+
+- Claude Code: [memory](https://code.claude.com/docs/en/memory), [what fills the context window](https://code.claude.com/docs/en/context-window), [plugin components](https://code.claude.com/docs/en/plugins/components), [how plugins load](https://code.claude.com/docs/en/plugins/loading), [plugins in an organisation](https://code.claude.com/docs/en/plugins/org), [hooks](https://code.claude.com/docs/en/hooks), [cloud environments](https://code.claude.com/docs/en/cloud-environments), [customising Code Review](https://code.claude.com/docs/en/code-review-customize) and the [changelog](https://code.claude.com/docs/en/changelog)

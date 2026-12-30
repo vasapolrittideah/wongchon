@@ -25,7 +25,7 @@ Claude Code can run on a person's computer or in the cloud. This file covers the
 - It normally starts from a fresh clone of the repository on GitHub, so it does not see work that was not pushed.
 - There is an exception. `claude --cloud` can upload the local repository instead, such as when it has no remote or the Claude app is not installed on it. A full upload includes every branch, and uncommitted changes to tracked files.
 - It does not read the settings, skills or plugins that a person keeps on their computer.
-- From the repository's `.claude/settings.json`, a session with one repository reads hooks and the `deny` and `ask` rules. In an environment hosted by Anthropic, it ignores the `allow` rules, `additionalDirectories` and any plugin marketplaces listed there.
+- From the repository's `.claude/settings.json`, a session with one repository reads hooks and the `deny` and `ask` rules. In an environment hosted by Anthropic, it ignores the `allow` rules, `additionalDirectories` and any plugin marketplaces listed there. Which plugins it does load is in [agents/where-claude-code-finds-rules.md](where-claude-code-finds-rules.md#what-the-sources-say).
 
 **Scheduled tasks**
 

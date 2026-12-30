@@ -46,7 +46,7 @@ Where a project keeps documents such as `AGENTS.md`, the README, a glossary, an 
 **Effect on agents**
 
 - One study found that context files brought no general gain in success, although agents did follow them. Its numbers are in [agents/rules-and-strong-models.md](../agents/rules-and-strong-models.md#what-the-sources-say). The authors advise including only what the repository does not already say.
-- Claude loads a file at the start only if it is `CLAUDE.md`, or `AGENTS.md` when there is no `CLAUDE.md`, or is imported by one of them. Other files are read when needed, wherever they are.
+- Claude loads a file at the start only if it is `CLAUDE.md`, or `AGENTS.md` when there is no `CLAUDE.md`, or is imported by one of them, or if it is in `.claude/rules/` and [names no `paths`](../agents/where-claude-code-finds-rules.md#what-the-sources-say). Other files are read when needed, wherever they are.
 
 **Where to put instructions for one kind of work**
 
