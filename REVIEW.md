@@ -102,7 +102,7 @@ When the [agent's review](conventions/pull-requests.md#the-agents-review) has en
 ## Evidence
 
 - Show evidence for every problem: the line, and what goes wrong in which situation.
-- Try to prove yourself wrong before you report a problem. If you cannot tell, ask a `question`. For a problem in code, [the steps below](#proving-a-finding-about-code) say how.
+- Try to prove yourself wrong before you report a problem. If you cannot tell, ask a `question`. For a problem in code, [the steps below](#proving-a-finding-about-code) say how. The exception, here and in those steps, is something that may be a vulnerability and may be on `main` or in a released version of a public repository: [do not post it](conventions/vulnerability-reports.md#in-a-review).
 - Say that something is correct only if you checked it, and name what you checked it against.
 - Open an outside source only when a decision depends on it: to check a statement that the pull request adds or changes, or a fact that your own finding needs.
 - For each [result of a study](conventions/study-results.md) that the pull request adds or changes in `docs/research/`, open the source at the place that the text names. Compare the number, what the number counts, whether the source draws the conclusion, and whether something else in that table or section changes the meaning. A place alone proves nothing. See [agents/misreported-results.md](docs/research/agents/misreported-results.md).
