@@ -20,7 +20,7 @@ Published vulnerabilities in code that a project uses but did not write, such as
 | Container images | No | Yes | Yes | Yes |
 | Lock files | No | Yes | Yes | Yes |
 
-- `zizmor --offline` leaves out four checks, one of which looks for known vulnerabilities in actions.
+- `zizmor --offline` leaves out four checks, one of which looks for known vulnerabilities in actions. Without a GitHub token, zizmor is offline too.
 - In March 2026, attackers published harmful versions of Trivy and moved almost all version tags of its GitHub Action to code that stole passwords and keys. Images named by their digest were not affected, and neither were most actions pinned to a commit ID.
 
 **How often actions have a known vulnerability**
@@ -29,10 +29,11 @@ Published vulnerabilities in code that a project uses but did not write, such as
 
 ## What we observed
 
-On 2026-12-30, a research subagent ran zizmor 1.33.1:
+We ran zizmor 1.33.1 on 2026-12-30:
 
-- With a network, it reported three vulnerable actions that were pinned to a commit ID, one of them without a version in a comment. With `--offline`, it reported none of them.
-- On this repository with a network, it found nothing and took 1.7 seconds.
+- **With a token,** it reported `tj-actions/changed-files`, pinned to the commit ID of version 45.0.2, as an action with a known vulnerability, and ended with exit code 14. A research subagent saw the same for two more actions, one of them without a version in a comment.
+- **Without a token,** it printed a warning about the offline mode, then that there were no findings, and ended with exit code 0. With `--offline`, it found nothing either.
+- **On this repository** with a token, it found nothing.
 
 ## Limits of the evidence
 
@@ -42,7 +43,7 @@ On 2026-12-30, a research subagent ran zizmor 1.33.1:
 
 ## Sources
 
-Found and read on 2026-12-30 by a research subagent. We have not yet compared them with the original text ourselves.
+Found on 2026-12-30 by a research subagent. We compared the pages on Dependabot alerts, zizmor and the attack on Trivy with the original text ourselves. Only the subagent read the others and counted the advisories.
 
 - GitHub: [Dependabot alerts](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts), [supported ecosystems](https://docs.github.com/en/code-security/reference/supply-chain-security/dependency-graph-supported-package-ecosystems), [data of the dependency graph](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph-data), [the database of advisories](https://docs.github.com/en/rest/security-advisories/global-advisories)
 - Renovate: [options](https://docs.renovatebot.com/configuration-options/), [GitHub Actions](https://docs.renovatebot.com/modules/manager/github-actions/), [waiting time](https://docs.renovatebot.com/key-concepts/minimum-release-age/)
