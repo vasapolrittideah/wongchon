@@ -30,7 +30,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before a command that changes, deletes or sends something outside your own worktree, that deletes something there which Git cannot bring back, or that reads real data or secrets from production, and before any command whose target you do not know: [conventions/risky-commands.md](conventions/risky-commands.md). You do not need it for what [When to ask](#when-to-ask) lets you do without asking.
 - When a scan finds a secret, when GitHub blocks a push, or before recording a false alarm: [conventions/secrets.md](conventions/secrets.md).
 - When you find a vulnerability or someone reports one in private, or before fixing one: [conventions/vulnerability-reports.md](conventions/vulnerability-reports.md).
-- When someone asks for a security scan of the codebase, when a scheduled task starts one or it has findings, and before the first release that people really use: [conventions/security-scans.md](conventions/security-scans.md).
+- When someone asks for a security scan of the codebase, when a scheduled task starts one or it has findings, when the weekly check of actions fails, and before the first release that people really use: [conventions/security-scans.md](conventions/security-scans.md).
 - Before setting up a clone, writing a script, or adding or changing a command: [COMMANDS.md](COMMANDS.md).
 - At the start of a Claude Code cloud session, where `gh pr` and `gh issue` do not work: [conventions/cloud-sessions.md](conventions/cloud-sessions.md).
 - Before any other Git or GitHub work, such as a release: [CONTRIBUTING.md](CONTRIBUTING.md).
