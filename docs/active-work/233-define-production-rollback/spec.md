@@ -6,10 +6,9 @@ For [issue #233](https://github.com/vasapolrittideah/wongchon/issues/233). This 
 
 A person settles these one at a time, in this order:
 
-1. What to do when a rollback cannot undo the change.
-2. What applies to a project that has no releases but deploys each merge.
-3. Whether some work needs a plan for its rollback, and what happens to the template in agent-skills.
-4. What happens to `main`, the milestone, the bad version and the issues after a rollback.
+1. What applies to a project that has no releases but deploys each merge.
+2. Whether some work needs a plan for its rollback, and what happens to the template in agent-skills.
+3. What happens to `main`, the milestone, the bad version and the issues after a rollback.
 
 ## What a person decided
 
@@ -47,3 +46,22 @@ Not chosen: only in a test environment, and only in production. Decided by @vasa
 3. Automatic deployments are as they were before, because some hosts, such as Vercel and Render, turn them off after a rollback.
 
 Decided by @vasapolrittideah on 2026-12-30.
+
+**What happens when a rollback cannot undo the change?** Rolling back is the default. There are three exceptions, in which nobody rolls back at once:
+
+1. The older version cannot work with the present data, such as after a migration that deleted a column.
+2. The older version needs something that is gone, such as a key that was changed.
+3. The older version has a vulnerability that has been fixed since.
+
+In these cases, and when the agent cannot tell whether one of them applies, it shows the risk and the options, and a person decides. The agent proposes them in this order:
+
+- **Stop the harm first,** such as by turning off the feature or taking that part of the system offline for a while.
+- **Then fix it with a new version,** through a pull request as usual.
+- **A down migration or restoring a backup is not part of a rollback.** Each needs a yes of its own, because it can delete data that users have just made.
+
+**A package or a plugin that people have installed** needs both of these:
+
+- **Keep the bad version from others.** For a plugin, move `stable` back. On npm, move `latest` back and deprecate the bad version, but do not unpublish it, because that breaks the work of people who use it.
+- **Release a fix with a higher number,** because only that reaches people whose lockfile names the bad version.
+
+Not chosen: always rolling back first, and letting a person choose anew each time without a default. Decided by @vasapolrittideah on 2026-12-30.
