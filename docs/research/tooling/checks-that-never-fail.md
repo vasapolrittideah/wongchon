@@ -32,4 +32,4 @@ Read on 2026-12-30 by a research subagent. The author agent checked the statemen
 
 ## Used by
 
-- [Issue #190](https://github.com/vasapolrittideah/wongchon/issues/190)
+- The rules for [testing a check](../../../conventions/quality-bar.md#testing-a-check)

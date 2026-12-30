@@ -8,6 +8,7 @@ These criteria apply to every review of a pull request, by a human or an agent. 
 - If the pull request links to a `spec.md`, does the change match it?
 - Is it correct and safe?
 - Do the [tests](#tests) fit the criteria, and was none weakened without saying so?
+- Was no [check](#checks) weakened without saying so?
 - Does it follow the rules in `AGENTS.md`, `CONTRIBUTING.md` and `conventions/`?
 - Do the [type](conventions/commits.md#type) and [scope](conventions/commits.md#scope) of the title fit the change? CI checks only that they are allowed, not that they fit or that a scope is missing.
 - Does the description match the final code, including the results under Verification?
@@ -24,6 +25,15 @@ This applies when the change adds or changes behaviour of a product, or touches 
 4. Every existing test that was weakened or corrected, or that was changed or deleted because the wanted behaviour changed, is [named under Tradeoffs](conventions/tests.md#what-the-pull-request-says) with a reason that the rules accept. A weakened test needs the yes of a person. So does code that only fits a test.
 
 At the end of the review, say which test you compared with which criterion.
+
+### Checks
+
+This applies when the change touches a check: its command, its settings, a limit, a recorded value, an exception, a comment that silences a finding, or the workflow that runs it. The rules are in [conventions/quality-bar.md](conventions/quality-bar.md). Look for these in the diff yourself, and check by reading that:
+
+1. Everything that [weakens a check](conventions/quality-bar.md#weakening-a-check), and every silenced finding, exception and new part or number of the quality bar, is [named under Tradeoffs](conventions/quality-bar.md#what-the-pull-request-says).
+2. Each one has the yes of a person. A single [wrong finding](conventions/quality-bar.md#a-finding-that-is-wrong) can have a source instead, other than the code and the result of the check.
+3. Where the change made a finding go away, the problem is gone too, and not only the message.
+4. A new check, or one whose command, settings or run in CI changed, was [seen to fail](conventions/quality-bar.md#testing-a-check), with the results under Verification.
 
 ## Who checks what
 

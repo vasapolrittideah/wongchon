@@ -53,4 +53,5 @@ Read on 2026-12-30 by a research subagent. The author agent checked the statemen
 
 ## Used by
 
-- [Issue #190](https://github.com/vasapolrittideah/wongchon/issues/190)
+- The rules for [exceptions](../../../conventions/quality-bar.md#exceptions) and for [weakening a check](../../../conventions/quality-bar.md#weakening-a-check)
+- The note for Step 6.2 in [ROADMAP.md](../../../ROADMAP.md)

@@ -35,4 +35,5 @@ Read on 2026-12-24 by a research subagent. On 2026-12-28 we read the skill and t
 ## Used by
 
 - [ADR-0003](../../decisions/0003-adapt-parts-of-agent-skills.md)
-- The notes for steps 4.3, 4.5 and 5.3 in [ROADMAP.md](../../../ROADMAP.md)
+- The rules for the [quality bar](../../../conventions/quality-bar.md)
+- The notes for steps 4.5 and 5.3 in [ROADMAP.md](../../../ROADMAP.md)

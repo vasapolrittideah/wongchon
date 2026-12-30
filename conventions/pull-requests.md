@@ -17,7 +17,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 | Section | When | What it says |
 |---|---|---|
 | Summary | Always | Why the change is needed, then what is different as a result. One to three sentences, with no list of files |
-| Tradeoffs | Only when needed | Options you did not take, a [failed attempt](agent-workflow.md#failed-attempts) that still matters, each choice that you [made by yourself](../AGENTS.md#when-to-ask) and that a person may want to change, each existing test that you [weakened, corrected or changed with the wanted behaviour](tests.md#what-the-pull-request-says), or what was added to or changed from the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
+| Tradeoffs | Only when needed | Options you did not take, a [failed attempt](agent-workflow.md#failed-attempts) that still matters, each choice that you [made by yourself](../AGENTS.md#when-to-ask) and that a person may want to change, each existing test that you [weakened, corrected or changed with the wanted behaviour](tests.md#what-the-pull-request-says), each [weakened check, silenced finding, exception and new number of the quality bar](quality-bar.md#what-the-pull-request-says), or what was added to or changed from the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
 | Risks | Only when needed | What could go wrong after the merge, and when. Never only a rating such as "Low" |
 | Verification | Always | What you checked that CI cannot show, and what you could not check |
 

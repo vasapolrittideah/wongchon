@@ -58,4 +58,4 @@ Read on 2026-12-30 by a research subagent. The author agent checked the numbers 
 
 ## Used by
 
-- [Issue #190](https://github.com/vasapolrittideah/wongchon/issues/190)
+- The rules for [what the quality bar contains](../../../conventions/quality-bar.md#what-it-contains) and for [a value that must not get worse](../../../conventions/quality-bar.md#a-value-that-must-not-get-worse)

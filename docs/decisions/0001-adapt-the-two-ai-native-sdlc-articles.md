@@ -91,7 +91,7 @@ Two questions decide the size:
 | What the spec holds | Where it goes |
 |---|---|
 | Behaviour that must stay true | A test |
-| A number for quality that must be kept | The quality bar |
+| A number for quality that must be kept | The [quality bar](../../conventions/quality-bar.md) |
 | The reason for an important choice | A decision record, if it meets the [test](../../AGENTS.md#documents) |
 | The reason for a small choice, or something left out on purpose | A comment in the code, and a test if possible |
 | The structure of the system | `ARCHITECTURE.md` |
