@@ -1,6 +1,6 @@
 # Security scans
 
-A security scan looks for vulnerabilities in the whole project, also in code that nobody is changing. A [review](../REVIEW.md#security) looks only at one change, so a problem that is already on `main` can stay unnoticed. These rules are for every project, also for one with only one person.
+A security scan looks for vulnerabilities in the whole project, also in code that nobody is changing. A [review](../REVIEW.md#security) looks only at one change, so a problem that is already on `main` can stay unnoticed. These rules are for every project, also for one with only one person. This repository has set up neither of the two scans yet.
 
 ## What is scanned
 
@@ -87,7 +87,7 @@ If not, find the cause and scan again. If the second scan fails too, or if the c
 
 **Until a vulnerability is fixed, nothing about it reaches a public place:** no issue, branch, commit, pull request, comment or output of a workflow. Do not say either that a scan found something. The report stays in its folder. The plugin puts a `.gitignore` there, which keeps it out of Git, and you never add it by force. Only a vulnerability in an action or a package that is already published is no secret.
 
-1. **Read `dropped-findings.md` of every earlier scan.** If a dropped finding is back, and neither its code nor the code that the reason relies on has changed, drop it again for the same reason. It needs no new check.
+1. **Read `dropped-findings.md` of every earlier scan.** If a dropped finding is back, and neither its code nor the code that the reason relies on has changed, drop it again for the same reason. It needs no new check. Ask the person again about each secret in a `waiting-secrets.md` that has no answer yet.
 2. **Check every other finding yourself,** also a small one, because many reports of agents are wrong. Read the code that it names and the code around it, and [run something in a copy](../REVIEW.md#proving-a-finding-about-code) if that can prove it. When unsure, count it as real.
 3. **Look for a record that already covers it,** open or closed: in the [advisories](vulnerability-reports.md#recording-it-in-a-draft-advisory) of a public repository, or in the issues of a private one.
    - **It is still open:** open no other. Add only what is new, in a comment. If an outsider is on the advisory, [ask first](vulnerability-reports.md#work-size-risk-and-documents).
@@ -99,7 +99,7 @@ If not, find the cause and scan again. If the second scan fails too, or if the c
    |---|---|---|
    | A vulnerability: you can say who could do what, and what harm that does, or you are unsure | A [draft advisory](vulnerability-reports.md#recording-it-in-a-draft-advisory) for each | An issue for each |
    | A small improvement: you checked it and found no way to do harm | One draft advisory for all of them, with the severity `low`. Later scans add to it while it is open | One issue in the same way |
-   | A password or key | The steps for [secrets](secrets.md#when-the-scan-finds-something), which ask the person first, and no advisory. Until they answer, keep the file, the line and the commit, but never the value, in `dropped-findings.md` | The same |
+   | A password or key | The steps for [secrets](secrets.md#when-the-scan-finds-something), which ask the person first, and no advisory. Until they answer, keep the file, the line and the commit, but never the value, in `waiting-secrets.md` in the folder of this scan | The same |
    | A vulnerability in a dependency that is already published | An [ordinary update](vulnerability-reports.md#when-we-find-one-ourselves) | The same |
 
 5. **Write down every finding that you dropped,** also one from step 1, with the reason, in `dropped-findings.md` in the folder of this scan.
@@ -112,16 +112,23 @@ The person decides what is fixed and what is closed. A fix is work for [another 
 A workflow on GitHub runs this once a week. An agent adds the workflow only after a yes:
 
 ```bash
+set -eu
 : "${GH_TOKEN:?zizmor needs a token to look up vulnerabilities}"
-mise exec -- zizmor --quiet --strict-collection .
+mise exec -- zizmor --quiet --strict-collection --no-exit-codes --format=json-v1 . > "$RUNNER_TEMP/zizmor.json"
+jq -r '.[] | select(.ident == "known-vulnerable-actions") | .locations[] | [.symbolic.key.Local.verbatim_path, .concrete.location.start_point.row + 1, .symbolic.annotation] | @tsv' "$RUNNER_TEMP/zizmor.json" > "$RUNNER_TEMP/found.txt"
+cat "$RUNNER_TEMP/found.txt"
+test ! -s "$RUNNER_TEMP/found.txt"
 ```
 
-- **Give it a token,** in a workflow `GH_TOKEN: ${{ github.token }}` with the permission `contents: read`. Without one, zizmor looks nothing up and still says that there are no findings. The first line of the command stops that. Leave out `--offline`, which the check of each pull request uses.
+It prints the file, the line and the advisory of each action with a known vulnerability, and then fails.
+
+- **Give it a token,** in a workflow `GH_TOKEN: ${{ github.token }}` with the permission `contents: read`. Without one, zizmor looks nothing up and still says that there are no findings. The second line stops that. Leave out `--offline`, which the check of each pull request uses.
 - **It can miss something:** it finds the version of a commit through its tag, so it says nothing about a commit without one.
-- **Its result may be public,** because it says only what everyone can look up about a public workflow file.
+- **Its result may be public,** because it says only what everyone can look up: that a published advisory names an action in a public file.
+- **Never print the other results of zizmor,** and never upload the JSON file. They can show a weakness in the project's own workflows that nobody has fixed yet. The check of each pull request and the monthly scan look for most of those. Nothing reports what only the [three other checks with a network](../docs/research/security/known-vulnerabilities-in-dependencies.md#what-the-sources-say) find.
 - **When it fails,** GitHub [tells only the person](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs) who made the schedule. They ask an agent to look at it.
 - **If it finds an action with a known vulnerability,** update the action as usual. If there is no fixed version, ask the person.
-- **If it finds something else,** such as a mistake in a workflow, correct that in a pull request. It is public already. If it fails for another reason, such as a missing token, repair that.
+- **If it fails for another reason,** such as a missing token, repair that.
 - GitHub [turns the schedule off](../docs/research/security/scans-of-a-whole-codebase.md#what-the-sources-say) in a public repository after 60 days without activity. Turn it on again when the work goes on.
 
 ## In a private repository on GitHub's Free plan

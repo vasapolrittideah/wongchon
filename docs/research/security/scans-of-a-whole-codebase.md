@@ -34,7 +34,7 @@ Looking for vulnerabilities in all the code of a project, not only in one change
 
 | Study | Sample | Result |
 |---|---|---|
-| Project-scale study, version of September 2026 | 265 known flaws of eight kinds in C, C++ and Java | In Java, Claude Code with Claude Sonnet 4.6 found 81.94%, Codex 63.87%, CodeQL 14.19% and Semgrep 6.67% (section V-A). In C and C++, Claude Code and Codex together found 59.55%, and 32.19% of their reports were right (section V-A) |
+| Project-scale study, version of September 2026 | 265 known flaws of eight kinds in C, C++ and Java | In Java, Claude Code with Claude Sonnet 4.6 found 81.94%, Codex 63.87%, CodeQL 14.19% and Semgrep 6.67% (section V-A). In C and C++, Claude Code and Codex found 59.55% on average, and 32.19% of their reports were right (section V-A) |
 | The same study | 24 active projects or modules without a known answer | False among the sampled reports: in C and C++, Claude Code 74.07% and Codex 9.09%. In Java, Claude Code 81.82%, Codex 31.82%, CodeQL 77.00% and Semgrep 92.71% (section V-B) |
 | 15 vulnerabilities in Python projects, chosen to be hard | The full codebase was present | Semgrep's community rules and Bandit together found 27% (section 5.3) |
 | Hyenas, a tool with several agents | 294 vulnerabilities in 225 files of six projects | A step that checks each finding by reading raised the share of right ones from 14.2% to 22.9%, and lowered the share of vulnerabilities found from 69.6% to 60.7% (Table IV) |
