@@ -66,7 +66,7 @@ How a GitHub release, its tag and its draft belong together, what starts when a 
 **Notes written by release-please**
 
 - By default, it writes `CHANGELOG.md` in a pull request that also raises the number, and makes a release on GitHub after the merge. Both come from the same generated text. The release takes it from the description of the merged pull request. Either one can be turned off.
-- The text holds the subjects of the commits, grouped by type, and not their bodies. By default it shows `feat`, `fix`, `perf` and `revert`, and leaves out the other types. If only such other commits exist, it opens no pull request.
+- The text holds the subjects of the commits, grouped by type. Of a body, it shows only what follows `BREAKING CHANGE:`. By default it shows `feat`, `fix`, `perf` and `revert`, and leaves out the other types. If only such other commits exist, it opens no pull request.
 - A block between `BEGIN_COMMIT_OVERRIDE` and `END_COMMIT_OVERRIDE` in the description of a merged pull request takes the place of its commit message the next time the tool runs. It could say what users have to do. This is our conclusion.
 - If the description of the open release pull request differs from the newly generated text, the tool replaces it. A correction by hand can therefore be lost.
 - The action makes the tag and the release in the first run after the merge. `skip-github-release` turns that off, and the documentation names splitting the two steps as its use. The command-line version has a command for each step.

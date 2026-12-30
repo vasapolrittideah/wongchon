@@ -65,11 +65,34 @@ What release tools do that work out a version, write its notes, or make the tag 
 - A workflow can start when a release is published, and close a milestone with `issues: write`.
 - It does not start for a release that another workflow made with `GITHUB_TOKEN`.
 
+## What we observed
+
+On 2026-12-30, we ran release-please 17.13.1 from the command line on a new private repository on GitHub's Free plan. Commits on `main` had only a subject. The settings were `release-type: simple`, `bump-minor-pre-major`, `initial-version: 0.1.0`, `include-component-in-tag: false`, a title pattern and `.claude-plugin/plugin.json` as an extra file.
+
+| What we tried | What happened |
+|---|---|
+| The first version, and then the numbers below 1.0.0 | `0.1.0` came first. From there, a `feat` led to `0.2.0`, with and without a `feat!`, and a `fix` to `0.1.1` |
+| `--release-as=1.0.0` | It took that number |
+| Notes corrected in `CHANGELOG.md` and in the description, then another run | Both were replaced, and the commit with the correction was gone from the branch |
+| Notes corrected after the last run, then the merge | The release on GitHub had the corrected text. The next version left the older entry in `CHANGELOG.md` as it was |
+| A description with our sections above the notes and our closing line below them | The tool took only the notes, which are between the first and the last line that is just `---` |
+| A tag pushed by hand on the commit of the merge, then `github-release` after other work was merged | It made the release for that tag and did not move it |
+| A block `BEGIN_COMMIT_OVERRIDE` with `BREAKING CHANGE:` in the description of a merged pull request | The text came first in the notes. A run straight after the merge still showed the subject of the commit, and later runs showed the text |
+| `release-pr` after the merge but before the release | It stopped. With `--dry-run` it did not stop, and showed a number that was too high |
+| Only a `chore` since the last version | No pull request, not even with `--release-as`. With every type listed in `changelog-sections`, it proposed the next third number |
+| Only a commit without a type, such as `Merge commit from fork` | No pull request, not even with `--release-as` and every type listed |
+| A fix to an older version, with `--target-branch` | It worked, but GitHub then showed the older version as the latest. `gh release edit --latest=false` on it did not change that, and `--latest` on the newer one did. With `make-latest: false` in the settings on the release branch, the newer one stayed the latest |
+| A release made by hand between two runs | The tool went on from it once `.release-please-manifest.json` had the new number. Before that, it listed older commits again |
+
+- The labels, a comment on the pull request and the branch `release-please--branches--main` came from the tool. It made no tag and no release before `github-release`.
+- The command line has no variable for the token. `--token` also takes the path of a file, which keeps the token out of the list of processes.
+
 ## Limits of the evidence
 
+- We tried release-please on one small repository, once for most rows.
 - We chose the plugin repositories by hand. They show what some projects do, not what works best.
 - We found no study or test of how reliably a language model chooses a version number, or of how its choice compares with that of a tool.
-- What the tools do comes from their documentation and code, except where the text says that we tried it.
+- What the tools do comes from their documentation and code, except where the text says that we tried it. We ran no other tool.
 - A new version of a tool can change any of this. The versions that we read are release-please 17.13.1, semantic-release 26.0.3, changesets 3.2.0, GoReleaser 2.20.7, Release Drafter 8.1.0, git-cliff 2.14.2, Knope 0.24.0 and commit-and-tag-version 13.6.3.
 
 ## Sources
