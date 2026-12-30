@@ -2,6 +2,8 @@
 
 For [issue #192](https://github.com/vasapolrittideah/wongchon/issues/192). The work size is medium and the risk level is High.
 
+This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 2026-12-30.
+
 ## What a person decided
 
 1. **Does an agent run `/code-review`, and when?** Decided by @vasapolrittideah on 2026-12-30.
