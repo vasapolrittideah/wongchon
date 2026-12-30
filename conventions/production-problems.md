@@ -120,7 +120,7 @@ The script recognises a problem by its key: the kind of error, the file and the 
 | Was closed as not planned, or is an advisory that was closed without a fix | Nothing |
 | Was closed as a duplicate | What the row for the other issue says |
 
-**An issue that a person or an agent has opened has no key,** so the script can open a second one for the same problem. If both are open:
+**An issue that a person or an agent has opened has no key,** so the script can open a second one for the same problem. If both are open, one of them is closed. An agent [asks first](../AGENTS.md#when-to-ask), and proposes this:
 
 - **Nobody has started on the other one:** keep the one from the script, because the script follows it. Copy into it what only the other one says, and close the other one as a [duplicate](labels.md#instead-of-githubs-default-labels).
 - **Work on the other one has started:** keep that one, and close the one from the script as its duplicate. The script then follows the other one.
@@ -128,7 +128,7 @@ The script recognises a problem by its key: the kind of error, the file and the 
 ### When a problem is back
 
 - **An error** is back when it happens in a version that has the fix. If the script cannot tell, only a version that was deployed after the record was closed counts.
-- **A check or a job** is back when it [counts again](#the-signals) after the issue was closed, whatever the version is. It can be repaired without a deployment, such as with a new key.
+- **A check or a job** is back when it [counts again](#the-signals) after the issue was closed, whatever the version is. It can be repaired without a deployment, such as with a new key. The one exception is an issue that a merged fix has closed and whose fix is not deployed yet: only failures after that deployment count.
 
 ### No more than five a day
 
