@@ -78,6 +78,9 @@ On 2026-12-30, we ran release-please 17.13.1 from the command line on a new priv
 | A description with our sections above the notes and our closing line below them | The tool took only the notes, which are between the first and the last line that is just `---` |
 | A tag pushed by hand on the commit of the merge, then `github-release` after other work was merged | It made the release for that tag and did not move it |
 | A block `BEGIN_COMMIT_OVERRIDE` with `BREAKING CHANGE:` in the description of a merged pull request | The text came first in the notes. A run straight after the merge still showed the subject of the commit, and later runs showed the text |
+| The same block, added or changed after the merge | It could change the type, such as from `feat` to `chore`, which hid the change and lowered the number. It could also hold two entries |
+| A `chore` with a block that calls it `fix` | It proposed the next third number, with the text of the block |
+| A whole version without a correction by hand | The release on GitHub had the same text as `CHANGELOG.md`. A second run before the merge changed nothing. An entry from a block linked to the commit, and not to the pull request |
 | `release-pr` after the merge but before the release | It stopped. With `--dry-run` it did not stop, and showed a number that was too high |
 | Only a `chore` since the last version | No pull request, not even with `--release-as`. With every type listed in `changelog-sections`, it proposed the next third number |
 | Only a commit without a type, such as `Merge commit from fork` | No pull request, not even with `--release-as` and every type listed |
@@ -85,7 +88,8 @@ On 2026-12-30, we ran release-please 17.13.1 from the command line on a new priv
 | A release made by hand between two runs | The tool went on from it once `.release-please-manifest.json` had the new number. Before that, it listed older commits again |
 
 - The labels, a comment on the pull request and the branch `release-please--branches--main` came from the tool. It made no tag and no release before `github-release`.
-- The command line has no variable for the token. `--token` also takes the path of a file, which keeps the token out of the list of processes.
+- The command line has no variable for the token. `--token` also takes the path of a file, which keeps the token out of the list of processes. It also read the token from `<(gh auth token)` in Bash, which needs no file.
+- mise installed it as `npm:release-please`, with Node.js 24.
 
 ## Limits of the evidence
 

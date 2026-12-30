@@ -211,6 +211,8 @@ No alert does not mean that everything is safe. GitHub creates none for:
 - an action that is pinned to a commit ID, which is how our workflows name them
 - the tools in `mise.toml`
 
+The [weekly check of actions](security-scans.md#the-weekly-check-of-actions) covers the first of these in a project that has set it up. Nothing covers the second.
+
 GitHub also turns the alerts off in most repositories that have had no activity for a year. Any push turns them on again, and so does the command above.
 
 A repository without Renovate still gets the alerts, but someone has to make the updates.

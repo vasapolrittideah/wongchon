@@ -217,10 +217,10 @@ For a feature, every criterion about behaviour has [a test](../../conventions/te
 | Findings become an `intent.md` | Change | They become an issue, and its size decides the documents |
 | Claude opens a pull request with a fix, or starts a runbook that was approved in advance | Later | Phase 8. Until then a person orders a rollback |
 | Every fixed incident adds an eval | Change | Always a test. An eval only if the review should have caught it |
-| Scan for security problems on a schedule | Take | Tool and frequency: Step 4.4 |
+| Scan for security problems on a schedule | Take | The [rules for security scans](../../conventions/security-scans.md) name the tool and the frequency |
 | A security finding that fits one pull request goes straight to review | Change | In a public repository, the [rules for vulnerabilities](../../conventions/vulnerability-reports.md) come first |
 | Write lessons down in version control | Change | In the issue, a test or a rule, without a file of their own |
-| Claude Security | Leave out | Needs an Enterprise plan and is in beta |
+| Claude Security | Change | We use its plugin for Claude Code, which works on every paid plan and is in beta. The hosted product needs an Enterprise plan. See [security/scans-of-a-whole-codebase.md](../research/security/scans-of-a-whole-codebase.md) |
 | Claude Tag | Leave out | Needs a Team or Enterprise plan |
 
 ### Rollout

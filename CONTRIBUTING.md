@@ -37,6 +37,7 @@ Read the file for the work you are about to do.
 | Running a command that affects production, real data or the work of others, as an agent | [conventions/risky-commands.md](conventions/risky-commands.md) |
 | Handling a password or key that a scan found, or a false alarm | [conventions/secrets.md](conventions/secrets.md) |
 | Handling a vulnerability that you found, or that someone reported in private | [conventions/vulnerability-reports.md](conventions/vulnerability-reports.md) |
+| Scanning the whole codebase for vulnerabilities, or handling what a scan found | [conventions/security-scans.md](conventions/security-scans.md) |
 
 ## Text written by an agent
 

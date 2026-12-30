@@ -50,7 +50,7 @@ Tested on 2026-12-26 with arbitre 3.1.0 and zizmor 1.33.1, on one Mac with Apple
 
 - Only arbitre and zizmor were run, on one small workflow.
 - We know only from a quote in an issue that the author of actionlint has no time for it.
-- We did not test the checks that need a network, so we do not know what they would add.
+- We tested only one of the checks that need a network, the one for [known vulnerabilities in actions](../security/known-vulnerabilities-in-dependencies.md#what-we-observed).
 
 ## Sources
 
