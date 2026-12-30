@@ -24,6 +24,8 @@ GitHub enforces only a part of this list, with the [ruleset on `main`](repositor
 - **Then the merge.** With the yes, the person also accepts every `NOT TESTED` line, every criterion that stays open and a `FAILED` line from point 8, as the brief names them.
 - **In a team,** another person [reviews](pull-requests.md#the-humans-review) before that.
 
+**After a [rollback](rollbacks.md#after-a-rollback)** in a project that deploys each merge, merge only the revert or the fix while automatic deployments are on. Other pull requests wait, because their merge would bring the bad change back.
+
 ## Done
 
 The work on an issue is **done** when nothing is left to do for it:

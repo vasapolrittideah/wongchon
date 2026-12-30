@@ -60,7 +60,7 @@ Medium and large work use the same sections:
 | What a prototype showed | If the work had a [prototype](prototypes.md) | The [four points](prototypes.md#what-a-prototype-showed): the question, what was tried and what came out, what the result does not prove, and the small parts that will move into the real build |
 | Requirements | Always | A numbered list of plain sentences. Someone can check each one |
 | Design | Always | How the work will be done, which parts it affects, and which data or interfaces change |
-| Risks | If the [risk level](issues.md#risk-level) is High, or a revert does not put everything back. Otherwise with content | What could break, and how the risk is reduced or the change undone, with the riskiest first |
+| Risks | If the [risk level](issues.md#risk-level) is High, or a revert does not put everything back. Otherwise with content | What could break, and how the risk is reduced or the change undone, with the riskiest first. Some work also needs a [plan for its rollback](rollbacks.md#a-plan-for-a-rollback) here |
 
 - **For the requirements, think through four kinds:** what must always be true, what must not happen, which existing behaviour must not change, and edge cases and errors. If a kind does not apply, one line says so, with the reason. One line can cover several kinds.
 - **The first `spec.md` for code in a project** also proposes the [tech stack and the code structure](tech-stack.md). A later one proposes only the points that its work adds or changes.

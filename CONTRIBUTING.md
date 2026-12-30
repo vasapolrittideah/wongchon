@@ -21,6 +21,7 @@ Read the file for the work you are about to do.
 | Planning a version with a milestone | [conventions/milestones.md](conventions/milestones.md) |
 | Choosing a version number, naming a tag, or finding out whether a change is breaking | [conventions/version-numbers.md](conventions/version-numbers.md) |
 | Releasing a version, or fixing an older one | [conventions/releases.md](conventions/releases.md) |
+| Rolling production back, practising it, or planning it for work that changes data | [conventions/rollbacks.md](conventions/rollbacks.md) |
 | Adding or deleting a label, or closing an issue without doing the work | [conventions/labels.md](conventions/labels.md) |
 | Creating, naming, splitting or updating a branch, or its worktree | [conventions/branches.md](conventions/branches.md) |
 | Writing a commit | [conventions/commits.md](conventions/commits.md) |
