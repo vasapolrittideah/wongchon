@@ -93,7 +93,7 @@ These changes are not failed attempts at a problem, so they do not count towards
 
 **When you ask,** first do the same three steps. Say how far the number has come, and which ideas are left. The person chooses:
 
-- **Accept what was reached.** Change the criterion that is not met in the issue, and open an issue for the rest if it is still wanted.
+- **Accept what was reached.** [Write in the issue](work-documents.md#recording-a-yes) what the person accepted, also if no criterion names it, such as that the other case got worse. Change each criterion that is not met. Open an issue for the rest if it is still wanted.
 - **Go on** with a new limit. The count starts at zero again.
 - **[Cancel](cancelled-work.md) the work.**
 
