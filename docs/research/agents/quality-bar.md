@@ -13,10 +13,10 @@ How the agent-skills plugin writes a project's quality bar in a file called `CON
 
 **Parts of the skill that can be reused**
 
-- **A value that must not get worse:** when there is no number to aim for yet, record today's value and the direction. The check compares with the recorded value.
+- **A value that must not get worse:** when there is no number to aim for yet, record today's value and the direction. The check compares with the recorded value. The skill lets the value get worse by 0.5%, so that a small change caused by an unrelated file passes, and does not say where the number comes from.
 - **A test of each check:** run it on a known violation and on a clean example, and confirm that an error of the tool fails too.
 - **Five signs that an agent weakened the bar:** a threshold moved, a test got easier, a checker was silenced, work was left unfinished, or an exception appeared that nobody discussed.
-- **Exceptions with an end:** each has a reason, an owner and a date on which it expires. The sample check has no test for a date that has passed.
+- **Exceptions with an end:** each has a reason, an owner and a date on which it expires. The sample check has no test for a date that has passed. The default is 90 days, which the skill calls long enough to plan the fix and short enough to remember.
 - **How easily a check can be fooled:** checks from outside, such as a database of vulnerabilities, are harder to satisfy with code that does not work than the project's own tests. The skill wants at least one check from outside.
 
 ## Limits of the evidence
@@ -26,7 +26,7 @@ How the agent-skills plugin writes a project's quality bar in a file called `CON
 
 ## Sources
 
-Read on 2026-12-24 by a research subagent. On 2026-12-28 we read the skill and the sample check again, at commit `702dac3`.
+Read on 2026-12-24 by a research subagent. On 2026-12-28 we read the skill and the sample check again, at commit `702dac3`, and on 2026-12-30 the two default numbers at the same commit.
 
 - [agent-skills: constraint-driven development](https://github.com/addyosmani/agent-skills/blob/main/skills/constraint-driven-development/SKILL.md)
 - [agent-skills: floor guard sample](https://github.com/addyosmani/agent-skills/blob/main/skills/constraint-driven-development/references/floor-guard.md)
