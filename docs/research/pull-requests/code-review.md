@@ -1,6 +1,6 @@
 # Code review
 
-How humans and agents review a pull request: what an agent's review finds, what repeating it or splitting it by role adds and costs, what the human reads, how comments are written, who checks a fix and when the checking ends, what an author agent can find by itself before a review, what `/code-review` in Claude Code does, and which tools read `REVIEW.md`. It also covers how one team matches human approval to risk, who merges, and what new commits do to an approval.
+How humans and agents review a pull request: what an agent's review finds, what repeating it or splitting it by role adds and costs, what the human reads, how comments are written, who checks a fix and when the checking ends, what an author agent can find by itself before a review or when `main` moves, what `/code-review` in Claude Code does, and which tools read `REVIEW.md`. It also covers how one team matches human approval to risk, who merges, and what new commits do to an approval.
 
 ## What the sources say
 
@@ -223,6 +223,20 @@ The counts include the changed lines themselves, but not the results of a search
 
 The author agent of [pull request #213](https://github.com/vasapolrittideah/wongchon/pull/213), which added this check, also used it on that pull request before the first review. Two places in one paragraph of `conventions/pull-requests.md` were unclear. The author agent noticed one of them, but its correction, from "Both checks" to "These two checks", was still unclear. It missed the other, "the search". The first review [found both](https://github.com/vasapolrittideah/wongchon/pull/213#discussion_r5094599452).
 
+*An open issue still says what was true before the change.* On 2026-12-31, we tried the search that `conventions/pull-requests.md` gives for this on the seven open issues other than [#257](https://github.com/vasapolrittideah/wongchon/issues/257), the issue of that work. Their titles and texts had about 35,700 characters. Each of seven searches, such as `used by` and `steps? 5\.3`, printed between 0 and about 410 characters.
+
+- Issue #248 had named "Steps 5.1 to 5.3" for a choice that [pull request #256](https://github.com/vasapolrittideah/wongchon/pull/256#issuecomment-8227981716) moved to Step 5.5. The corrected issue still names that range for something else, and the pattern for ranges found it. A search for Step 5.2 alone does not.
+- In the files at [56f93d1](https://github.com/vasapolrittideah/wongchon/commit/56f93d1), a pattern for ranges of any numbers printed 88 lines with about 25,500 characters, because results of studies have such ranges too. With "step" in front of the numbers, it printed 19 lines with about 3,300 characters.
+
+*New commits on `main` make something wrong in an open pull request.* We have not looked for a real case, only for the cost of the check. Of the 125 pull requests merged into `main` by 2026-12-30, 27 were open while at least one other was merged. For each of the 27, we added up the diffs of those others:
+
+| What the agent reads | Median characters | Fewest | Most |
+|---|---|---|---|
+| The whole diff | About 28,800 | About 700 | About 112,300 |
+| Only the removed words and the names of the files, from `git diff -U0 --word-diff=porcelain` | About 480 | 17 | About 3,800 |
+
+We also ran the commands on three real updates, two in pull request 213 and one in pull request 244. The removed words had 550, 430 and 605 characters. We found nothing wrong in the two pull requests, but searched for only a few words.
+
 ## Limits of the evidence
 
 - Our test is small: three pull requests with almost only documents, and one model. One agent, which knew the purpose of the test, decided which findings were the same and which were real. Every agent read the whole change, so the test does not show what later rounds find.
@@ -235,6 +249,7 @@ The author agent of [pull request #213](https://github.com/vasapolrittideah/wong
 - The study with 265 security flaws did not measure how many findings were false. Anthropic's harness reported 8.4 findings for each change, against 2.5 for the direct review. Their instructions and budgets differed too, so the study does not show that the separate review itself caused the gain.
 - Our counts from 2026-12-28 cover one repository with mostly documents. One agent sorted the comments into rounds by their commit and time, and nobody checked whether each finding was real.
 - In our test of the search for outdated statements, the agent that chose the words already knew the statements. It covers only statements that a review had found, so it does not show how many are never found, or how much a search for an unknown statement costs.
+- Our measurements of the search in open issues and of the check after an update show only what the commands print. They do not show how often either finds something, or what it costs to choose the words. All of them come from one repository with mostly documents. The time when a pull request was opened is later than the start of its branch, so more than 27 may have been behind `main`.
 - Our look at words that seem to mean something else covers five cases, which we knew when we compared the ways to find them. A review comment that uses other phrases than those we searched for can be missing. The comparison shows which text would have held the words, not that an agent would have noticed them. In four of the five, they were in the diff that the author agent was supposed to read.
 - The study of work reports and the tests of terminal agents and file reviews are not about fixes after a review. The test with a separate critic used coding tasks, and its critic was a different model from the ones that did the work.
 - We found no study of new findings in a second round on an almost unchanged pull request. Our rule for late findings is our own design.
@@ -263,4 +278,5 @@ Read on 2026-12-25 by research subagents. The sources on several reviews of the 
 - The row on `/code-review` in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#verify-and-evals)
 - The notes for steps 6.2 and 6.4 in [ROADMAP.md](../../../ROADMAP.md)
 - [Who merges](../../../conventions/merging.md#who-merges) in `conventions/merging.md`
+- [What the new commits made wrong](../../../conventions/branches.md#what-the-new-commits-made-wrong) in `conventions/branches.md`
 - [conventions/vulnerability-reports.md](../../../conventions/vulnerability-reports.md#when-we-find-one-ourselves)
