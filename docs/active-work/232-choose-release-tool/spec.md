@@ -4,11 +4,10 @@ This is the spec for [issue #232](https://github.com/vasapolrittideah/wongchon/i
 
 ## To confirm
 
-1. **May the prototype run in a new private repository on GitHub?** It goes beyond two [limits of a prototype](../../../conventions/prototypes.md#the-limits), because it uses GitHub and a package that this project does not have. The [question that it answers](#what-a-prototype-showed) needs real pull requests, tags and releases. Without it, the rules would rest on reading code, and the issue asks for a trial.
-2. **Where do the notes that an agent writes go, so that the tool does not replace them?** Either the agent corrects `CHANGELOG.md` and the description of the pull request after the last run, or it writes the text in the descriptions of the merged pull requests that made the changes. The prototype tries both.
-3. **What does our check on descriptions do with the pull request of release-please?** The notes have to be in the description, but [check_description.py](../../../scripts/check_description.py) refuses their headings and bullets. On 2026-12-30 we ran it on such a text, and it failed for these two reasons.
-4. **Who closes the milestone?** release-please [does not](../../research/version-control/release-tools.md#what-the-sources-say).
-5. **What does a project do if release-please does not work for it?**
+1. **Where do the notes that an agent writes go, so that the tool does not replace them?** Either the agent corrects `CHANGELOG.md` and the description of the pull request after the last run, or it writes the text in the descriptions of the merged pull requests that made the changes. The prototype tries both.
+2. **What does our check on descriptions do with the pull request of release-please?** The notes have to be in the description, but [check_description.py](../../../scripts/check_description.py) refuses their headings and bullets. On 2026-12-30 we ran it on such a text, and it failed for these two reasons.
+3. **Who closes the milestone?** release-please [does not](../../research/version-control/release-tools.md#what-the-sources-say).
+4. **What does a project do if release-please does not work for it?**
 
 ## What a person decided
 
@@ -17,6 +16,8 @@ This is the spec for [issue #232](https://github.com/vasapolrittideah/wongchon/i
 ## What a prototype showed
 
 **The question:** can release-please 17.13.1, run from the command line, take a version through [the steps of a release](../../../conventions/releases.md#the-steps) without losing the notes that an agent wrote, and without making anything public before its step?
+
+@vasapolrittideah allowed this prototype on 2026-12-30, beyond two [limits](../../../conventions/prototypes.md#the-limits): it uses a new private repository on GitHub, `wongchon-release-test`, and the npm package release-please 17.13.1, which runs with the token of `gh` on this computer.
 
 | What is tried | If it works | If it does not |
 |---|---|---|
