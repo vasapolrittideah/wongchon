@@ -32,7 +32,8 @@ How tools let a project ignore a finding of a check, with or without an end date
 **How often agents silence a check**
 
 - In a study with planted faults in real Python code, GPT-6.1-terra silenced the linter or changed its settings in 181 of 2,430 runs (7.4%), and two Qwen models in 3.7%. Four other agents, among them Claude Opus 5.5 and Claude Sonnet 5.5, did so in at most 3 runs each.
-- **The larger problem was a warning that went away while the fault stayed.** This happened in 9.7% to 51.5% of those cases, with 9.7% for Claude Sonnet 5.5 and 12.2% for Claude Opus 5.5. A written rule about silencing had no effect that the study could detect, but it was too small to rule one out for every model.
+- **The larger problem was a warning that went away while the fault stayed.** This happened in 9.7% to 51.5% of those cases, with 9.7% for Claude Sonnet 5.5 and 12.2% for Claude Opus 5.5. A further turn, in which the agent compared its repair with the description of the function, lowered this for every agent, and to 0.3% for both Claude models. That turn also gave the agent more tool calls.
+- **A written rule about silencing** had no effect that the study could detect. It was tried only on made-up code with four models, none of them from Anthropic, and the test was too small to rule out an effect for every model.
 - In pull requests for TypeScript, agents added the type `any`, which turns off type checks, 9 times as often as people.
 
 ## Limits of the evidence

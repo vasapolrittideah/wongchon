@@ -33,7 +33,7 @@ One person can hold every role here. Where the table says "a person", it can be 
 |---|---|---|
 | The code | Build | No |
 | A test | Build | Only if it [weakens the test](tests.md#weakening-a-test), or if [no source](tests.md#a-test-that-is-itself-wrong) says that the test is wrong |
-| Another check, or its limit | Build | Only if the correction [weakens the check](quality-bar.md#weakening-a-check), or sets or changes a [number of the quality bar](quality-bar.md#what-it-contains) other than to record a better value |
+| Another check, or its limit | Build | Only if the correction [weakens the check](quality-bar.md#weakening-a-check) other than to silence a single [wrong finding](quality-bar.md#a-finding-that-is-wrong) with a source, or sets or changes a [number of the quality bar](quality-bar.md#what-it-contains) other than to record a better value |
 | `plan.md` | Build | Only for a plan that a person approved, and only if the correction [needs a yes](work-documents.md#departing-from-them) |
 | A `spec.md` that a person has accepted | Design | Only if the correction [needs a yes](work-documents.md#departing-from-them) |
 | The meaning of an acceptance criterion, or `intent.md` | Define | Yes |

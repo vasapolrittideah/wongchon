@@ -2,7 +2,7 @@
 
 This file says what a project's quality bar contains, how an exception to it works, and when a check may change. It does not choose the tools. Where a project keeps its bar, its recorded values and its exceptions is still open: Step 4.5 of the [roadmap](../ROADMAP.md) decides it. Until then, propose a place to the person together with the first part or exception.
 
-A **check** here is a command that can stop a change, in a Git hook, in `mise run check` or in CI. The sections on [weakening](#weakening-a-check) and [testing](#testing-a-check) a check cover every check, also in a project that has no quality bar yet. A **finding** is one problem that a check reports. A check that is an automated test follows [tests.md](tests.md) too.
+A **check** here is a command that can stop a change, in a Git hook, in `mise run check` or in CI. The sections on [weakening](#weakening-a-check) and [testing](#testing-a-check) a check cover every check, also in a project that has no quality bar yet. A **finding** is one problem that a check reports. An ordinary test is no check in this sense and follows only [tests.md](tests.md). If the command of a part of the bar is an automated test, both files apply.
 
 ## What it contains
 
@@ -23,7 +23,7 @@ These do not belong in it:
 
 **Wongchon sets no number.** Each number comes from the project, which writes down its source: a `spec.md` that a person accepted, a published standard, or a measurement. If a number has no source, call it a guess.
 
-**Ask a person before you add a part, or set or change a number,** also to a stricter one, because all later work has to meet it. You need not ask if an issue or a `spec.md` that the person accepted already names it, or to record a [better value](#a-value-that-must-not-get-worse). A part or number that you wrote there yourself counts only once you pointed it out and the person said yes to it. Work with the [risk level](issues.md#risk-level) High still needs its yes to the plan.
+**Ask a person before you add a part, or set or change a number,** also to a stricter one, because all later work has to meet it. You need not ask if an issue or a `spec.md` that the person accepted already names it, or to record a [better value](#a-value-that-must-not-get-worse). A part or number that you wrote there yourself counts only once you pointed it out and the person said yes to it. In an accepted `spec.md`, that is what stands under What a person decided or What the agent filled in. In an issue, it is what a [recorded yes](work-documents.md#recording-a-yes) names. Work with the [risk level](issues.md#risk-level) High still needs its yes to the plan.
 
 Where you can choose, prefer a check that your own code cannot easily satisfy, such as one that asks a database of vulnerabilities. This is only advice.
 
@@ -43,7 +43,7 @@ Use this when no limit has a source yet. Record the value that you measure today
 - **After a merge conflict in the record,** measure again on the merged code and record that, without asking. No entry may be worse than on `main`.
 - **When a goal is reached, keep the recorded value.** Without it, the value can get worse again.
 - **Prefer a count to a percentage.** The share of covered lines can fall when code is only removed. The number of lines that are not covered does not.
-- **If the value changes by itself,** such as a score for speed, measure it several times. Record the middle one of these values, and as the allowed difference, how far the farthest of them is from it. The check measures several times too, and passes if its middle value stays within this difference of the recorded one, in either direction. A larger allowed difference needs a yes, a smaller one does not.
+- **If the value changes by itself,** such as a score for speed, measure it several times. Record the middle one of these values, and as the allowed difference, how far the farthest of them is from it. The check measures several times too, and passes if its middle value stays within this difference of the recorded one, in either direction. A new allowed difference needs a yes, also a smaller one.
 
 ## Exceptions
 
@@ -139,7 +139,7 @@ What the reviewing agent compares is in [REVIEW.md](../REVIEW.md#checks).
 
 An exception has a date because silenced findings tend to stay: in one study of people's code, 50.8% of the comments that silence a checker hid no warning any more. A report alone is easy to ignore. The cost is that a date can stop other work, even an urgent fix, until a person answers and a small pull request is merged. One tool turned such dates off by default after the same objection.
 
-An agent decides about a wrong finding by the same rule as about a [wrong test](tests.md#a-test-that-is-itself-wrong), so that there is one rule to remember. In a study with planted faults, Claude Opus 5.5 and Claude Sonnet 5.5 almost never silenced a warning, but for about one of ten of these faults, the warning went away while the fault stayed. A written rule had no effect that this study could detect, so the pull request and the review look for it as well.
+An agent decides about a wrong finding by the same rule as about a [wrong test](tests.md#a-test-that-is-itself-wrong), so that there is one rule to remember. In a study with planted faults, Claude Opus 5.5 and Claude Sonnet 5.5 almost never silenced a warning, but for about one of ten of these faults, the warning went away while the fault stayed. In the same study, a written rule had no effect that could be detected, but it was tried only with four other models. A further turn, in which the agent compared its repair with the description of the function, lowered the share for both Claude models to 0.3%. The agent therefore looks whether the problem is gone, and the pull request and the review look for it as well.
 
 A check is tested when it changes because a silent one looks the same as one that passes. An ignored exit code was 18% of the causes in 92 public issues about CI jobs that wrongly showed success. We do not repeat the test in each run, because every check would need files with violations on purpose. A check that goes silent after an update of its tool therefore stays unnoticed.
 
