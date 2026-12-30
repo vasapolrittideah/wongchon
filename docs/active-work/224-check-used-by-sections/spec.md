@@ -2,6 +2,8 @@
 
 For [issue #224](https://github.com/vasapolrittideah/wongchon/issues/224). The steps and the proof are in [plan.md](plan.md). All counts are from commit e574522.
 
+`spec.md` and `plan.md`: approved by @vasapolrittideah on 2026-12-30.
+
 ## What a person decided
 
 | Question | Chosen | Not chosen | Who and when |
