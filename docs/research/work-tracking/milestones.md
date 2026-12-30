@@ -1,6 +1,6 @@
 # Milestones
 
-What a GitHub milestone holds, what projects use milestones for, and how they handle titles, descriptions, due dates and closing.
+What a GitHub milestone holds, what projects use milestones for, when an issue is added to one, and how they handle titles, descriptions, due dates and closing.
 
 ## What the sources say
 
@@ -30,6 +30,12 @@ What a GitHub milestone holds, what projects use milestones for, and how they ha
 - swift-metrics adds the issue, and a pull request only if it has no issue. It never adds both.
 - CoBlocks and an old version of Contour's rules add both.
 - Recent milestones of datasette, llm and VS Code hold mostly issues. Those of Caddy, Vite and Gitea hold mostly pull requests.
+
+**When it is added**
+
+- swift-metrics adds the issue when its pull request is merged, and checks before a release that nothing which was closed recently is missing.
+- react-admin sets the milestone of every pull request at the merge, so that anyone can see in which version a change was or will be published. It always has two open milestones, for the next version with fixes and the next one with features.
+- Qubes OS adds an issue when it is chosen for a release, before the work.
 
 **Due dates**
 
@@ -66,7 +72,8 @@ What a GitHub milestone holds, what projects use milestones for, and how they ha
 - The figures on late milestones show when each was closed, not when the version was released.
 - We found no direct evidence that due dates, or milestones themselves, help a team.
 - We found no project that lets an AI agent close its milestones. That step is our own.
-- We found no policy for a planned version whose number changes.
+- We found no policy for a planned version whose number changes. swift-metrics only says that the next milestone can be `1.3.0` instead of `1.2.4` if necessary.
+- We found no study that compares adding an issue before the work with adding it at the merge.
 - The missing feature in three release tools comes from searching their code, which can miss files.
 - GitHub's documentation does not say that titles must be unique, or how long one can be.
 - The commands that create, rename and close a milestone come from the documentation. We have not run them.
@@ -74,11 +81,11 @@ What a GitHub milestone holds, what projects use milestones for, and how they ha
 
 ## Sources
 
-Read on 2026-12-25 by a research subagent.
+Read on 2026-12-25 by a research subagent. The pages of swift-metrics and react-admin on when an issue is added were read on 2026-12-30.
 
 - GitHub: [about milestones](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones), [creating and editing them](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/creating-and-editing-milestones-for-issues-and-pull-requests), [REST API](https://docs.github.com/en/rest/issues/milestones), [sub-issues and the parent's milestone](https://github.blog/changelog/2025-09-11-a-rest-api-for-github-projects-sub-issues-improvements-and-more/) and [advice for Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects)
 - `gh`: [request for a milestone command](https://github.com/cli/cli/issues/1200), [closed milestones are not found](https://github.com/cli/cli/issues/5305) and [how titles are matched](https://github.com/cli/cli/blob/trunk/api/queries_repo.go)
-- Release rules: [swift-metrics](https://github.com/apple/swift-metrics/blob/main/RELEASING.md), [CoBlocks](https://github.com/godaddy-wordpress/coblocks/blob/master/.github/RELEASE.md), [Contour](https://projectcontour.io/docs/v1.8.1/github), [Jupyter](https://docs.jupyter.org/en/latest/contributing/dev-contributions/releasing.html), [xmldom](https://github.com/xmldom/xmldom/blob/master/docs/RELEASE.md), [systemd](https://github.com/systemd/systemd/blob/main/docs/RELEASE.md) and [Core Lightning](https://github.com/ElementsProject/lightning/blob/master/doc/contribute-to-core-lightning/release-checklist.md)
+- Release rules: [swift-metrics](https://github.com/apple/swift-metrics/blob/main/RELEASING.md), [CoBlocks](https://github.com/godaddy-wordpress/coblocks/blob/master/.github/RELEASE.md), [Contour](https://projectcontour.io/docs/v1.8.1/github), [Jupyter](https://docs.jupyter.org/en/latest/contributing/dev-contributions/releasing.html), [react-admin](https://marmelab.com/blog/2023/10/26/milestones.html), [xmldom](https://github.com/xmldom/xmldom/blob/master/docs/RELEASE.md), [systemd](https://github.com/systemd/systemd/blob/main/docs/RELEASE.md) and [Core Lightning](https://github.com/ElementsProject/lightning/blob/master/doc/contribute-to-core-lightning/release-checklist.md)
 - Stopped or narrowed: [Eclipse Che](https://www.eclipse.org/lists/che-dev/msg04475.html) and [Qubes OS](https://groups.google.com/g/qubes-devel/c/y_D6AZPbbFI)
 - Milestones we counted: [datasette](https://github.com/simonw/datasette/milestones?state=closed), [llm](https://github.com/simonw/llm/milestones?state=closed), [bat](https://github.com/sharkdp/bat/milestones), [ripgrep](https://github.com/BurntSushi/ripgrep/milestones), [Caddy](https://github.com/caddyserver/caddy/milestones?state=closed), [Vite](https://github.com/vitejs/vite/milestones?state=closed), [Gitea](https://github.com/go-gitea/gitea/milestones?state=closed), [VS Code](https://github.com/microsoft/vscode/milestones?state=closed), [Home Assistant](https://github.com/home-assistant/core/milestones?state=closed), [Rust](https://github.com/rust-lang/rust/milestones?state=closed) and [Kubernetes](https://github.com/kubernetes/kubernetes/milestones)
 - Titles: [Semantic Versioning](https://semver.org/), [PMD](https://github.com/pmd/pmd-github-action/issues/3), and reports that a title must be unique from [github-issues-import](https://github.com/IQAndreas/github-issues-import/pull/40) and [troupe-run](https://github.com/troupe-run/infrastructure/issues/129)

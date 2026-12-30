@@ -15,6 +15,7 @@ There is no plugin code yet, only [scripts](scripts/) that check this repository
 - Before the first work that writes code in a project, or work that adds to or changes its tech stack or main folders: [conventions/tech-stack.md](conventions/tech-stack.md), with [conventions/code-structure.md](conventions/code-structure.md).
 - When a question about the design can only be answered by trying something, before you write any code for it: [conventions/prototypes.md](conventions/prototypes.md).
 - Before creating or changing a milestone, adding an issue to one, or releasing a version: [conventions/milestones.md](conventions/milestones.md).
+- Before choosing a version number or naming a tag, and when a change could stop something from working for the people who use the product: [conventions/version-numbers.md](conventions/version-numbers.md).
 - Before adding or deleting a label, or closing an issue without doing the work: [conventions/labels.md](conventions/labels.md).
 - Before creating a branch, pushing one for the first time, or updating one from `main`: [conventions/branches.md](conventions/branches.md).
 - Before committing, or proposing a commit subject or pull request title: [conventions/commits.md](conventions/commits.md).

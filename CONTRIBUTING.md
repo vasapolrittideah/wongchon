@@ -19,6 +19,7 @@ Read the file for the work you are about to do.
 | Proposing the tech stack of a project, or changing it | [conventions/tech-stack.md](conventions/tech-stack.md) |
 | Proposing the main folders of a project, or changing them | [conventions/code-structure.md](conventions/code-structure.md) |
 | Planning a version with a milestone | [conventions/milestones.md](conventions/milestones.md) |
+| Choosing a version number, naming a tag, or finding out whether a change is breaking | [conventions/version-numbers.md](conventions/version-numbers.md) |
 | Adding or deleting a label, or closing an issue without doing the work | [conventions/labels.md](conventions/labels.md) |
 | Creating, naming, splitting or updating a branch, or its worktree | [conventions/branches.md](conventions/branches.md) |
 | Writing a commit | [conventions/commits.md](conventions/commits.md) |
@@ -53,7 +54,7 @@ Some comments also say [who asked for them](REVIEW.md#closing-lines).
 
 ## Releases and fixes to old versions
 
-- Release by tagging a commit on `main`.
+- Release by tagging a commit on `main`. The number and the name of the tag follow [conventions/version-numbers.md](conventions/version-numbers.md).
 - Before and after a release, follow the [milestone steps](conventions/milestones.md#at-a-release).
 - Create a release branch only when an older version needs a fix, and start it from that version's tag.
 - Fix the problem on `main` first, then cherry-pick the fix to the release branch.
@@ -66,4 +67,4 @@ These rules are still open. Ask before settling one yourself.
 
 | Topic | Roadmap step |
 |---|---|
-| Version numbers and the release process | 4.4 |
+| The release process | 4.4 |

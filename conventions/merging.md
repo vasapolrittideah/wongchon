@@ -145,6 +145,7 @@ For a vulnerability that is fixed in private, the agent [deletes the clone](vuln
    Git refuses to remove a worktree that has changed or new files. Ask then, and never use `--force`. `git branch -d` refuses because Git does not recognise a squashed branch as merged.
 5. Delete the remote branch if it is still there.
 6. Check any acceptance criterion that was [left for after the merge](issues.md#ticking-the-acceptance-criteria). If the check is not possible yet, open an [issue for it](issues.md#an-issue-that-is-only-a-check).
+7. If a next version is planned, [add the issue to its milestone](milestones.md#what-goes-in-it), and rename the milestone if the change [makes the number higher](version-numbers.md#what-is-merged-leads).
 
 Do not update `main` in the main checkout, because a person or another session may be using that folder. Tell the person in chat to run `git pull --ff-only` there when it is on `main`. A new session that starts in that folder reads `AGENTS.md` from it, so it follows the old rules until then.
 
