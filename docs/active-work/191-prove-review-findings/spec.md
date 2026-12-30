@@ -56,19 +56,19 @@ This file and [plan.md](plan.md) were approved together by @vasapolrittideah on 
 2. They cover a finding that says that code does something wrong when it runs. Code includes a script, a test, a setting and a command that a document tells the reader to run.
 3. Before posting such a finding, whatever its label, the reviewer looks once at the callers and the tests that bear on it. It drops the finding only if it sees the line that rules the problem out. A passing test alone does not. When unsure, it asks a `question`.
 4. The reviewer chooses the label from the consequence, as `REVIEW.md` says, and not from whether a run is possible. If the label is `issue (blocking)`, it shows the problem with a run before posting.
-5. No run is needed for a `(non-blocking)` finding, a `question`, something that is missing altogether, a wrong statement, a rule that is broken without harm, or a problem of design.
+5. No run is needed for a `(non-blocking)` finding, a `question`, something that is missing altogether, such as a criterion without a test, a wrong statement, a rule that is broken without harm, or a problem of design.
 
 **What counts as a run**
 
 6. The run uses the code of the reviewed commit, unchanged, and not an imitation. It fails because of the problem that the finding names. The reviewer may add a test or a script beside the code. Only to show that a test misses a fault does it break the behaviour in the copy.
-7. The expected result comes from a source such as an acceptance criterion, `spec.md` or official documentation, and not only from what the reviewer believes.
+7. The expected result comes from a source such as an acceptance criterion, `spec.md` or official documentation, and not only from what the reviewer believes. Without a source, the reviewer asks a `question`.
 8. The comment gives the command, with the test or script if there is one, the result, and the expected result with its source. It holds no secret and no real data.
 
 **Where**
 
 9. The reviewer works in a copy of the reviewed commit, in a new temporary folder outside the repository, and deletes the folder afterwards. It commits and pushes nothing from there. How it makes the copy is up to the agent.
-10. A copy separates only files. The rules on ignored files, on shared services and on risky commands apply as in a worktree.
-11. The reviewer does not run the code of a pull request whose author has no write access to the repository.
+10. A copy separates only files. The rules on ignored files, on shared services and on risky commands apply as in a worktree. Where they ask for the answer of a person, the reviewer does not wait, and treats the finding as one that a run cannot show.
+11. The reviewer does not run the code of a pull request whose author has no write access to the repository. It looks this up on GitHub, and treats an unknown answer as no access.
 
 **When a run cannot show it**
 
