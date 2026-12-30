@@ -91,7 +91,7 @@ Two articles from Anthropic, from October and December 2026, describe how the Cl
 
 **`REVIEW.md`**
 
-- Claude Code Review, `/code-review` from version 2.1.333, and Copilot read `REVIEW.md` at the root. The file cannot include others from subfolders.
+- Claude Code Review, `/code-review` from version 2.1.333, and Copilot read `REVIEW.md` at the root. For Claude Code Review, the file can include others from the root, but the only file that it can include from a subfolder is the `SKILL.md` of a skill in `.claude/skills/`. It includes files only when it reads `REVIEW.md` from a protected branch.
 - Claude reads it from the default or base branch. Copilot reads the pull request's own branch.
 - In a terminal session, `/code-review` does not see the author's conversation.
 
@@ -172,6 +172,8 @@ On 2026-12-29, we looked at two kinds of problem that reviews in this repository
 
 *Tradeoffs leaves out something that was added after a person accepted `spec.md`.* We compared the times of the commits and the findings in pull requests [140](https://github.com/vasapolrittideah/wongchon/pull/140), [147](https://github.com/vasapolrittideah/wongchon/pull/147), [173](https://github.com/vasapolrittideah/wongchon/pull/173) and [185](https://github.com/vasapolrittideah/wongchon/pull/185). In all four, at least one missing addition came from a fix after the first review. In 140 and 173, others were already missing at the first review.
 
+*A new finding contradicts an older statement in a research file.* On 2026-12-30, an agent compared ten of the 84 research files with each other and with the page on best practices for Claude Code, which all ten cite. It used about 174,000 tokens and found one contradiction: this file said that no source sets a number of review rounds, although a source that does had been added on 2026-12-28. The older statement was under "Limits of the evidence". The agent also noticed that a statement about `REVIEW.md` in this file did not match the documentation. We checked both against the sources and corrected them. Neither changed a rule.
+
 ## Limits of the evidence
 
 - Our test is small: three pull requests with almost only documents, and one model. One agent, which knew the purpose of the test, decided which findings were the same and which were real. Every agent read the whole change, so the test does not show what later rounds find.
@@ -187,7 +189,7 @@ On 2026-12-29, we looked at two kinds of problem that reviews in this repository
 - The study of work reports and the tests of terminal agents and file reviews are not about fixes after a review. The test with a separate critic used coding tasks, and its critic was a different model from the ones that did the work.
 - We found no study of new findings in a second round on an almost unchanged pull request. Our rule for late findings is our own design.
 - We read most pages through a tool that summarises them, and some papers only in part.
-- No source sets a number of rounds for code review. Three is our own number.
+- We found no measurement behind the four passes of the `dyl-ready-pr` skill, or behind the [five rounds in superpowers](../agents/when-to-stop-trying.md#what-the-sources-say). Three is our own number.
 - The results of matching approval to risk are Anthropic's own. Many things changed in the same months, so the articles do not show that the risk levels caused the fall in reverts. Fixes made without a revert are not counted. Neither article gives results for the changes that no person approved. Anthropic also sells the review and approval tools that it describes.
 - We found no study of the least a human must read, and none that compares comment labels.
 - Conventional Comments does not say how long the first line may be. Keeping it to one sentence, and the rest short, is our own rule.
@@ -197,7 +199,7 @@ On 2026-12-29, we looked at two kinds of problem that reviews in this repository
 
 ## Sources
 
-Read on 2026-12-25 by research subagents. The sources on several reviews of the same change were read on 2026-12-26, and we compared their numbers with the original pages. The sources on reviewers split by role were read on 2026-12-27 by a research subagent, and we checked every claim from them against the text of the original pages. The two articles on how the Claude Code team reviews were read on the same day, and we checked them in the same way. The sources on fixes and on when to stop were read on 2026-12-28 by a research subagent, and we compared the numbers with the text of the original pages.
+Read on 2026-12-25 by research subagents. The sources on several reviews of the same change were read on 2026-12-26, and we compared their numbers with the original pages. The sources on reviewers split by role were read on 2026-12-27 by a research subagent, and we checked every claim from them against the text of the original pages. The two articles on how the Claude Code team reviews were read on the same day, and we checked them in the same way. The sources on fixes and on when to stop were read on 2026-12-28 by a research subagent, and we compared the numbers with the text of the original pages. What `REVIEW.md` can include was read again on 2026-12-30.
 
 - GitHub: [approving a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews), [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [Copilot's limits](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations), [Copilot code review](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review), [several reviewers in Copilot](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)
 - Anthropic: [best practices for Claude Code](https://code.claude.com/docs/en/best-practices), [local review](https://code.claude.com/docs/en/code-review-local), [customising reviews](https://code.claude.com/docs/en/code-review-customize.md), [reviews of a pull request](https://code.claude.com/docs/en/code-review-pull-requests), [glossary](https://platform.claude.com/docs/en/about-claude/glossary), [securing source code](https://claude.com/resources/articles/using-llms-to-secure-source-code), [the AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook), how the Claude Code team reviews, in [October](https://claude.dev/blog/solving-code-review-at-anthropic/) and [December 2026](https://claude.dev/blog/our-prs-doubled-every-45-days/), [the `code-review` plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/commands/code-review.md), [the `pr-review-toolkit` plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/pr-review-toolkit/commands/review-pr.md)
