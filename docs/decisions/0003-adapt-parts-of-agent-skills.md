@@ -54,7 +54,7 @@ These are the conflicts that we found, with the most harmful first. The order is
 | `doubt-driven-development` asks about a second model in every interactive round | An agent [carries the work through](../../AGENTS.md#when-to-ask) and asks only at the points listed there |
 | `git-workflow-and-versioning` uses other branch names and puts worktrees next to the repository. `code-review-and-quality` allows a branch that starts from another one | [Our names](../../conventions/branches.md#names) and [our place for worktrees](../../conventions/branches.md#starting), and every branch starts from `main` |
 | `git-workflow-and-versioning` allows a release branch to stabilise a release | A release branch is [only for a fix to an older version](../../CONTRIBUTING.md#releases-and-fixes-to-old-versions) |
-| `code-review-and-quality` has labels such as `Nit:`, and lets the reviewer change code for an experiment | [Our labels](../../REVIEW.md#comments), and a reviewer [does not edit files](../../conventions/pull-requests.md#the-agents-review) |
+| `code-review-and-quality` has labels such as `Nit:`, and lets the reviewer change code for an experiment | [Our labels](../../REVIEW.md#comments), and a reviewer changes code only [in a copy outside the repository](../../REVIEW.md#proving-a-finding-about-code) |
 | `using-agent-skills` says that skills are "workflows, not suggestions" | [Free in the way of working](../principles.md#2-strict-about-results-free-in-the-way-of-working) |
 
 `git-workflow-and-versioning` also argues against squashing. That is not a conflict in practice, because clean commits that are [squashed at the merge](../../conventions/merging.md) satisfy both.
@@ -81,6 +81,14 @@ Wongchon does not take this skill, but reuses its ideas. The skill settles where
 | `spec-driven-development` | What must not change | Take | It is one of the four kinds of requirements |
 | `interview-me` | A summary of the intent that the person confirms | Change | `intent.md` is the summary, and the merge confirms it, so there is no further approval |
 | `idea-refine` | A list of what will not be done | Take | It is under Out of scope in the issue or in `intent.md`, with the reason for each item |
+
+### An idea for the review
+
+@vasapolrittideah decided on this on 2026-12-30, in [issue #191](https://github.com/vasapolrittideah/wongchon/issues/191). [REVIEW.md](../../REVIEW.md#proving-a-finding-about-code) holds the rules.
+
+| Skill | Idea | Choice | What Wongchon does, and why |
+|---|---|---|---|
+| `code-review-and-quality` | Check a finding against the callers, guards and tests before reporting it | Change | It applies to findings that say that code does something wrong. A test that passes does not rule a finding out by itself, and a `(blocking)` finding also needs a run |
 
 ### Adopters who also install agent-skills
 

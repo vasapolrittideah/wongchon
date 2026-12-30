@@ -25,7 +25,7 @@ How humans and agents review a pull request: what an agent's review finds, what 
 - GitHub saw smaller gains after the third run of the same model. Mixing two models found 66.2% of critical bugs instead of 61.3% at the same cost.
 - More reviewers can add noise. In one study, going from one to three raised the key bugs found from 8.89% to 13.33%, and the false alarm rate from 86.15% to 96.74%. With a step that checks each finding, the three found 11.11%, with a false alarm rate of 90.11%.
 - GitHub shows with an example that asking for more votes removes false findings, but can drop a real one. In its experiments, an agent that checks each finding gave better results than voting, at a higher cost.
-- pstack's `interrogate` skill keeps every finding that a run proves, whichever reviewer found it, and drops the rest.
+- pstack's `interrogate` skill keeps every finding that a run proves, whichever reviewer found it, and drops the rest. More on checking a finding by a run or by reading is in [pull-requests/checking-findings-before-posting.md](checking-findings-before-posting.md).
 - When Claude Code reviews a pull request again by itself, such as after a push, it focuses on what changed. It counts findings on unchanged code but does not post them. A person can ask for a full review instead.
 - An article about a talk by Lauren Tan, who created pstack, says that the team looks for a check or an API change for each recurring correction, so that reviewers have less to look for.
 
@@ -220,6 +220,6 @@ Read on 2026-12-25 by research subagents. The sources on several reviews of the 
 - The [review rules](../../../conventions/pull-requests.md#review) and [Before asking for review](../../../conventions/pull-requests.md#before-asking-for-review) in `conventions/pull-requests.md`
 - [REVIEW.md](../../../REVIEW.md)
 - The row on `/code-review` in [ADR-0001](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md#verify-and-evals)
-- The notes for steps 4.3 and 6.2 in [ROADMAP.md](../../../ROADMAP.md)
+- The notes for step 6.2 in [ROADMAP.md](../../../ROADMAP.md)
 - [Who merges](../../../conventions/merging.md#who-merges) in `conventions/merging.md`
 - [conventions/vulnerability-reports.md](../../../conventions/vulnerability-reports.md#when-we-find-one-ourselves)
