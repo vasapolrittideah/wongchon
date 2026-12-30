@@ -54,4 +54,4 @@ Found on 2026-12-30 by a research subagent. We compared the pages on Dependabot 
 
 ## Used by
 
-- The note for Step 4.4 on security scans in [ROADMAP.md](../../../ROADMAP.md)
+- [conventions/security-scans.md](../../../conventions/security-scans.md)

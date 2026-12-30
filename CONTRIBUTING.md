@@ -36,6 +36,7 @@ Read the file for the work you are about to do.
 | Running a command that affects production, real data or the work of others, as an agent | [conventions/risky-commands.md](conventions/risky-commands.md) |
 | Handling a password or key that a scan found, or a false alarm | [conventions/secrets.md](conventions/secrets.md) |
 | Handling a vulnerability that you found, or that someone reported in private | [conventions/vulnerability-reports.md](conventions/vulnerability-reports.md) |
+| Scanning the whole codebase for vulnerabilities, or handling what a scan found | [conventions/security-scans.md](conventions/security-scans.md) |
 
 ## Text written by an agent
 
@@ -56,6 +57,7 @@ Some comments also say [who asked for them](REVIEW.md#closing-lines).
 
 - Release by tagging a commit on `main`. The number and the name of the tag follow [conventions/version-numbers.md](conventions/version-numbers.md).
 - Before and after a release, follow the [milestone steps](conventions/milestones.md#at-a-release).
+- Before the first release that people really use, [scan the code](conventions/security-scans.md#the-monthly-scan) for vulnerabilities.
 - Create a release branch only when an older version needs a fix, and start it from that version's tag.
 - Fix the problem on `main` first, then cherry-pick the fix to the release branch.
 

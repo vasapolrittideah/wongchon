@@ -122,4 +122,5 @@ Found on 2026-12-30 by research subagents. We compared the studies, the tests by
 
 ## Used by
 
-- The note for Step 4.4 on security scans in [ROADMAP.md](../../../ROADMAP.md)
+- [conventions/security-scans.md](../../../conventions/security-scans.md)
+- [docs/decisions/0001-adapt-the-two-ai-native-sdlc-articles.md](../../decisions/0001-adapt-the-two-ai-native-sdlc-articles.md)
