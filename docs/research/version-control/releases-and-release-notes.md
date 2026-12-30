@@ -84,7 +84,7 @@ How a GitHub release, its tag and its draft belong together, what starts when a 
 - DORA's survey shows what occurs together, not what causes it. It is about approval from outside a team, not about owners who approve their own release.
 - We found no study on how one person or a small team approves a release, on agents that prepare one, or on how often notes written by a language model say something untrue.
 - GitHub's documentation does not say when the tag of a draft is made, or whether immutable releases depend on the plan.
-- We ran none of these commands ourselves. What release-please does comes from its documentation and its code.
+- We ran none of these commands for this file. What it says about release-please comes from the documentation and the code of the tool. A later trial is in [release-tools.md](release-tools.md#what-we-observed).
 
 ## Sources
 

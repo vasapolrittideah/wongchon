@@ -80,7 +80,7 @@ Without `--dry-run`, it made the tag `demo--v1.2.0` on a commit that already had
 - The first study counts changes that a tool can see in the API. It does not see a change in behaviour.
 - We read only the abstract of the thesis on agents.
 - The policies show what projects promise, not whether they keep it. We chose projects that publish one, and most are larger than the work of one person.
-- We read what the release tools do in their documentation, and did not run them.
+- We read what the release tools do in their documentation. Of them, we have run only release-please, for [release-tools.md](release-tools.md#what-we-observed).
 - Our test of the tags was one run on one plugin.
 
 ## Sources
