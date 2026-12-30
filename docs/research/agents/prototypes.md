@@ -123,3 +123,4 @@ Read on 2026-12-29 by a research subagent. The author agent checked superpowers,
 ## Used by
 
 - The rules in [conventions/prototypes.md](../../../conventions/prototypes.md)
+- The note on prototypes for Step 6.2 in [ROADMAP.md](../../../ROADMAP.md)

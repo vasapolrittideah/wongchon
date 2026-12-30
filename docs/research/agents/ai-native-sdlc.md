@@ -326,4 +326,5 @@ For plans and beta features, read in part on 2026-12-27:
 - The purpose and structure in [README.md](../../../README.md)
 - The rules for large work in [conventions/issues.md](../../../conventions/issues.md)
 - The handoffs between stages in [conventions/handoffs.md](../../../conventions/handoffs.md)
-- Phases 2 to 4 of [ROADMAP.md](../../../ROADMAP.md)
+- The rows for steps 2.1 and 3.1, and the note for Step 5.4 on very old code, in [ROADMAP.md](../../../ROADMAP.md)
+- The definition of the six stages in [GLOSSARY.md](../../../GLOSSARY.md)

@@ -64,3 +64,4 @@ Read on 2026-12-30 by a research subagent. The author agent compared every numbe
 - The rules on [when a pull request is ready to merge and when work is done](../../../conventions/merging.md#ready-to-merge)
 - The rule on [ticking the acceptance criteria](../../../conventions/issues.md#ticking-the-acceptance-criteria)
 - The table on the definition of done in [ADR-0003](../../decisions/0003-adapt-parts-of-agent-skills.md)
+- The note on the two lists for Step 6.2 in [ROADMAP.md](../../../ROADMAP.md)

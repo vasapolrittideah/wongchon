@@ -27,6 +27,8 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 - Before the merge, update the description to match the final code.
 - When an agent writes the description, add the [closing line](../CONTRIBUTING.md#text-written-by-an-agent) at the end.
 
+What others put in a description is in [pull-requests/descriptions.md](../docs/research/pull-requests/descriptions.md).
+
 ### Verification
 
 What counts as evidence, and when you have to use the product or attach a picture, is in [evidence.md](evidence.md). This section says how to write it down.
@@ -95,6 +97,8 @@ Open a pull request when the work is finished, ready for review. [Pushing unfini
 
 - Commit it as [`wip:`](commits.md#unfinished-work), but give the pull request a normal title.
 - A draft counts towards the [two-day and three-branch limits](branches.md).
+
+What others say about the size of a pull request and about drafts is in [pull-requests/size-and-drafts.md](../docs/research/pull-requests/size-and-drafts.md).
 
 ## Before asking for review
 
@@ -275,7 +279,7 @@ A human can tell the agent in chat what to say, and the agent posts it.
 
 Every comment that asks for a change or an answer needs a reply before the merge: fixed, with the commit; not fixed, with the reason; or later, with a link to the new issue. A `(non-blocking)` comment needs a reply too, but not a fix.
 
-Then resolve it. Only a comment on a line or a file can be resolved. On the main page, the reply is enough.
+Then resolve it. Only a comment on a line or a file can be resolved. On the main page, the reply is enough. See [pull-requests/approvals-and-unresolved-comments.md](../docs/research/pull-requests/approvals-and-unresolved-comments.md).
 
 | Whose comment it is | Who may resolve it |
 |---|---|

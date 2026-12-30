@@ -94,7 +94,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 ```
 
 - Do not add a model name, even if a tool suggests one. GitHub can copy the name to `main` as it is written here.
-- Keep it in the last paragraph. GitHub can lose it anywhere else.
+- Keep it in the last paragraph. GitHub can lose it anywhere else. See [pull-requests/merge-methods.md](../docs/research/pull-requests/merge-methods.md).
 - [.claude/settings.json](../.claude/settings.json) makes Claude Code suggest this line. If you change the line, search the repository for the old one and change every copy.
 
 ### Pushed commits
@@ -145,4 +145,4 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 
 Then fix the code in the next commit, without changing the test. If the test itself turns out to be wrong, follow [the rules for that](tests.md#a-test-that-is-itself-wrong). Push the two commits together, because the [check before a push](../COMMANDS.md#git-hooks) fails while the bug is there.
 
-**Why:** checkpoint commits let a human follow what an agent is doing. After the merge, the pull request holds the full explanation, so nobody has to write a summary for `main`. The cost is that `git log` alone does not show the reason for a change. A test that never failed does not show that it catches the bug, so the failing test gets a commit of its own. Backticks show where a command or a name starts and ends. They do not count because GitHub's website hides them, although `git log` still shows them.
+**Why:** checkpoint commits let a human follow what an agent is doing. After the merge, the pull request holds the full explanation, so nobody has to write a summary for `main`. The cost is that `git log` alone does not show the reason for a change. A test that never failed does not show that it catches the bug, so the failing test gets a commit of its own. Backticks show where a command or a name starts and ends. They do not count because GitHub's website hides them, although `git log` still shows them. See [version-control/commit-messages.md](../docs/research/version-control/commit-messages.md), [documents/backticks.md](../docs/research/documents/backticks.md) and [version-control/commit-message-and-title-checkers.md](../docs/research/version-control/commit-message-and-title-checkers.md). What others write in a progress note is in [agents/progress-notes-and-lasting-lessons.md](../docs/research/agents/progress-notes-and-lasting-lessons.md).

@@ -9,7 +9,7 @@ A pull request is **ready to merge** when the agent has done its part and only t
 1. **The change is finished.** Everything under [Before asking for review](pull-requests.md#before-asking-for-review) was checked, and repeated after each fix as that section says. This covers the tests, the evidence and each yes that the work needed.
 2. **The [agent's review](pull-requests.md#the-agents-review) has ended,** with its look at [security](../REVIEW.md#security), unless the change skips that review. [Late fixes](pull-requests.md#late-fixes) were checked where the rules ask for it. If a person asked for a [review command](pull-requests.md#review-commands), its findings are posted.
 3. **Every comment has been [answered and resolved](pull-requests.md#comments),** including the `(non-blocking)` ones. The only ones that may stay open are those that the rules [leave to the person](#what-the-person-decides).
-4. **No reviewer's "Request changes" is open.** That reviewer has approved since, or the review was dismissed because a person with write access decided so. An agent never dismisses one without [asking first](../AGENTS.md#when-to-ask).
+4. **No reviewer's "Request changes" is open.** That reviewer has approved since, or the review was dismissed because a person with write access decided so. An agent never dismisses one without [asking first](../AGENTS.md#when-to-ask). See [pull-requests/approvals-and-unresolved-comments.md](../docs/research/pull-requests/approvals-and-unresolved-comments.md).
 5. **The branch [contains the latest `main`](branches.md#updating-from-main), and the check named `check` passes** on its last commit. For a [vulnerability fixed in private](#a-vulnerability-that-is-fixed-in-private), where it cannot run, that section says what to do instead.
 6. **The title follows the [subject format](commits.md#subject),** and the description matches the final code.
 7. **Every acceptance criterion in the issue is [ticked](issues.md#ticking-the-acceptance-criteria),** or stays open for one of the reasons given there.
@@ -88,7 +88,7 @@ If the check before a push stops the push to the private fork, push the work as 
 
 ## Who merges
 
-A human decides every merge. There are two ways to do it, and both must give the [same commit](#the-commit-on-main). The one exception is the fix for a [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private). The maintainer merges it on the page of the advisory, where GitHub runs no check, and [past the ruleset](vulnerability-reports.md#merging-past-the-ruleset).
+A human decides every merge. There are two ways to do it, and both must give the [same commit](#the-commit-on-main). The one exception is the fix for a [vulnerability that is fixed in private](vulnerability-reports.md#fixing-it-in-private). The maintainer merges it on the page of the advisory, where GitHub runs no check, and [past the ruleset](vulnerability-reports.md#merging-past-the-ruleset). How others match the approval of a person to the risk is in [pull-requests/code-review.md](../docs/research/pull-requests/code-review.md).
 
 ### A human merges on GitHub
 
@@ -134,7 +134,7 @@ For a vulnerability that is fixed in private, the agent [deletes the clone](vuln
    This shows an ignored folder only as one line. List the files in it, unless a command can make the whole folder again, such as `node_modules`.
 
    Git deletes ignored files without a warning, so ask first if there is one that no command can make again, such as `.env`. The exception is a [copy that you made](branches.md#files-that-git-ignores) and that is still the same as the original, which `cmp .env <main-checkout>/.env` shows by printing nothing. Then remove what you [made for this issue outside the worktree](branches.md#files-that-git-ignores), such as a database, while you can still look up its name.
-3. Leave the worktree. In Claude Code, call the `ExitWorktree` tool with `keep`, because it does not remove a worktree that Git created.
+3. Leave the worktree. In Claude Code, call the `ExitWorktree` tool with `keep`, because it does not remove a worktree that Git created. See [agents/claude-code-worktrees.md](../docs/research/agents/claude-code-worktrees.md).
 4. From the main checkout, remove the worktree and then the local branch:
 
    ```bash
@@ -180,6 +180,6 @@ Co-authored-by: Claude <noreply@anthropic.com>
 - GitHub takes the co-author from the [checkpoint commits](commits.md#co-author-line), and writes `Co-authored-by` in its own spelling.
 - Do not use `--subject` or `--body`, and do not edit the message on GitHub. The pull request number or the co-authors can be lost.
 
-Two of the [repository settings](repository-settings.md#general-settings) produce this message. They do not apply to a [vulnerability that is fixed in private](vulnerability-reports.md#one-commit-before-the-merge). Its commit always has the subject `Merge commit from fork`.
+Two of the [repository settings](repository-settings.md#general-settings) produce this message. They do not apply to a [vulnerability that is fixed in private](vulnerability-reports.md#one-commit-before-the-merge). Its commit always has the subject `Merge commit from fork`. See [security/private-vulnerability-reporting.md](../docs/research/security/private-vulnerability-reporting.md).
 
-**Why:** you can commit as often as you like while working, and `main` still shows one commit per reviewed task. Undoing a task, or copying a fix to an older version, takes one commit. The number in the subject leads to the pull request, which explains the change in full.
+**Why:** you can commit as often as you like while working, and `main` still shows one commit per reviewed task. Undoing a task, or copying a fix to an older version, takes one commit. The number in the subject leads to the pull request, which explains the change in full. See [pull-requests/merge-methods.md](../docs/research/pull-requests/merge-methods.md).

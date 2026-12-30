@@ -85,7 +85,7 @@ Wongchon does not take this skill, but reuses its ideas. The skill settles where
 
 ### An idea for the review
 
-@vasapolrittideah decided on this on 2026-12-30, in [issue #191](https://github.com/vasapolrittideah/wongchon/issues/191). [REVIEW.md](../../REVIEW.md#proving-a-finding-about-code) holds the rules.
+@vasapolrittideah decided on this on 2026-12-30, in [issue #191](https://github.com/vasapolrittideah/wongchon/issues/191). [REVIEW.md](../../REVIEW.md#proving-a-finding-about-code) holds the rules. What other tools do is in [pull-requests/checking-findings-before-posting.md](../research/pull-requests/checking-findings-before-posting.md).
 
 | Skill | Idea | Choice | What Wongchon does, and why |
 |---|---|---|---|
@@ -104,7 +104,7 @@ Wongchon does not take this skill, but reuses its ideas. The skill settles where
 
 ### Ideas for when work is done
 
-@vasapolrittideah decided on where the end is, and on one list with conditions, on 2026-12-30, in [issue #194](https://github.com/vasapolrittideah/wongchon/issues/194). The agent chose the rest. [conventions/merging.md](../../conventions/merging.md#ready-to-merge) holds the rules.
+@vasapolrittideah decided on where the end is, and on one list with conditions, on 2026-12-30, in [issue #194](https://github.com/vasapolrittideah/wongchon/issues/194). The agent chose the rest. [conventions/merging.md](../../conventions/merging.md#ready-to-merge) holds the rules. What others call done is in [work-tracking/definitions-of-done.md](../research/work-tracking/definitions-of-done.md).
 
 | File | Idea | Choice | What Wongchon does, and why |
 |---|---|---|---|

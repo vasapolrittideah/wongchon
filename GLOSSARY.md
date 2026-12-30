@@ -2,7 +2,7 @@
 
 These words have one fixed meaning in this project. Use them exactly this way in documents, code and chat.
 
-Add a term when its meaning is agreed and people could misread it. Say what the word means here, not how something is built.
+Add a term when its meaning is agreed and people could misread it. Say what the word means here, not how something is built. See [documents/locations-names-and-agent-reading.md](docs/research/documents/locations-names-and-agent-reading.md).
 
 | Term | Meaning | Watch out for |
 |---|---|---|

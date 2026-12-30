@@ -77,3 +77,4 @@ Read on 2026-12-28 by a research subagent. We then compared the numbers of the s
 - [When a problem does not give way](../../../conventions/agent-workflow.md#when-a-problem-does-not-give-way) in `conventions/agent-workflow.md`, for the full log
 - [Stopping with unfinished work](../../../conventions/agent-workflow.md#stopping-with-unfinished-work), [continuing it](../../../conventions/agent-workflow.md#continuing-unfinished-work) and [lasting lessons](../../../conventions/agent-workflow.md#lasting-lessons) in `conventions/agent-workflow.md`
 - [Unfinished work](../../../conventions/commits.md#unfinished-work) in `conventions/commits.md`
+- The note on unfinished work for Step 6.2 in [ROADMAP.md](../../../ROADMAP.md)
