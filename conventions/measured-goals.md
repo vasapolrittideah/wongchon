@@ -9,7 +9,7 @@ This file is for work that is done when a number has reached a value, such as a 
 | Work | What applies |
 |---|---|
 | A number is the goal, and nobody knows at the start which change will reach it | This whole file |
-| A number is the goal, and the change is already known, such as adding a missing index | Everything except the limit on changes. If the change does not reach the target, the row above applies from then on, and this change does not count towards the limit |
+| A number is the goal, and the change is already known, such as adding a missing index | Everything except the limit on changes. If the work is [not finished](#the-finished-work) with this change, the row above applies from then on, and this change does not count towards the limit |
 | A limit or a value that all later work has to keep | The [quality bar](quality-bar.md). Reaching a goal adds no part to it. If the value should be kept, propose that to the person. If the bar already records this number, [record the better value](quality-bar.md#a-value-that-must-not-get-worse) as usual |
 | A new feature that also has to meet a number | An acceptance criterion with [a test](tests.md#tests-for-the-criteria), as for any feature |
 
@@ -61,7 +61,7 @@ For example, the old version took 2.9, 3.0, 3.1, 3.1 and 3.4 s. The median is 3.
 
 These are never a real gain:
 
-- **A result that came after measuring the same change again,** because the first one did not pass. The number of runs is fixed before the start. Repeat a comparison only if something disturbed it, such as another program that was running, and then repeat all of it.
+- **A result that came after measuring the same change again,** because the first one did not pass. The number of runs is fixed before the start. Repeat a comparison only if something disturbed it, such as another program that was running, and then repeat all of it. Write down what disturbed it and the values that you dropped.
 - **A change that only fits the measured case,** such as a stored answer for exactly the data that the command uses.
 - **A change to the command, the data or what is counted.**
 
@@ -86,23 +86,23 @@ A change counts towards the limit once you have measured it, whether it helped o
 | Situation | What to do |
 |---|---|
 | A comparison shows that the target is reached | Try nothing more, also if you have ideas. Do the three steps for the [finished work](#the-finished-work) |
-| The limit is reached, but the target is not | Stop and ask the person |
+| The limit is reached, but the work is not finished | Stop and ask the person |
 | You have no idea left before the limit | Stop and ask the person. Say what you measured the rest of the number to consist of, such as 1.4 of 2.3 s in one query. That it cannot get better is not enough |
 
 These changes are not failed attempts at a problem, so they do not count towards the [three attempts](agent-workflow.md#when-a-problem-does-not-give-way). A check that does not pass on the way, such as a failing test, is a problem like any other.
 
 **When you ask,** first do the same three steps. Say how far the number has come, and which ideas are left. The person chooses:
 
-- **Accept what was reached.** Change the target in the issue, and open an issue for the rest if it is still wanted.
+- **Accept what was reached.** Change the criterion that is not met in the issue, and open an issue for the rest if it is still wanted.
 - **Go on** with a new limit. The count starts at zero again.
 - **[Cancel](cancelled-work.md) the work.**
 
-Never lower the target yourself. Never open the pull request as finished before the target is reached or the person has accepted a lower one.
+Never lower the target yourself. Never open the pull request as finished before the [work is finished](#the-finished-work) or the person has accepted what was reached.
 
 ## What to write down
 
-- **While the work goes on,** a [progress note](agent-workflow.md#failed-attempts) also says how many changes you have tried. It names each one that you took out in one line, with its values before and after. The count goes on in a new session.
-- **In the pull request,** the lines under [Verification](pull-requests.md#verification) give the last measurement: the command, the number of runs, both medians, the difference that was needed, the result of the other case, and what must not get worse. A change that you took out goes under Tradeoffs only if the rules on [failed attempts](agent-workflow.md#failed-attempts) ask for it.
+- **While the work goes on,** a [progress note](agent-workflow.md#failed-attempts) also says how many changes you have tried. It names each one that you took out in one line, with its values before and after. The count goes on in a new session. A comparison that you repeated because something disturbed it gets a line too.
+- **In the pull request,** the lines under [Verification](pull-requests.md#verification) give the last measurement: the command, the number of runs, both medians, the difference that was needed, the result of the other case, and what must not get worse. If you repeated it, also say what disturbed it, and give the values that you dropped. A change that you took out goes under Tradeoffs only if the rules on [failed attempts](agent-workflow.md#failed-attempts) ask for it.
 
 ```markdown
 - PASSED: `mise run bench:orders`, five runs of each version in turn on the
@@ -113,6 +113,6 @@ Never lower the target yourself. Never open the pull request as finished before 
 
 **Why:** each step that this file fixes meets an exception in [principle 2](../docs/principles.md#2-strict-about-results-free-in-the-way-of-working). A model cannot guess the target, the limit or when a person wants to be asked. The measurements before and after are themselves the evidence. A fixed loop meets none of them as a whole. It did help in the only direct test that we found: Claude Opus 4.7 went from 5 to 11 valid results in 12 runs, but its parts were not tested apart, and another model hardly gained. If the trial project shows that agents need more order, the loop is the next thing to try.
 
-The result needs proof because claims about speed are often not true. In one study, 57.3% of 1,343 pull requests by agents gave only reasoning or nothing for their claim, and of 82 that were measured, 32 were faster and 22 slower. The rule for a real gain uses the same measure of noise as the [quality bar](quality-bar.md#a-value-that-must-not-get-worse), so that there is one to remember. In our own simulation with five runs each, it accepted 4.7% of the comparisons without a difference and found 69.4% of the gains of two standard deviations. Of 20 changes that did nothing, at least one passed in 61% of the cases, which is why the result is measured anew. The other case is there because gains were smaller on hidden cases in one study: 37.8% instead of 58.0%.
+The result needs proof because claims about speed are often not true. In one study, 57.3% of 1,343 pull requests by agents gave only reasoning or nothing for their claim, and of 82 that were measured and analysed, 32 were faster and 22 slower. The rule for a real gain uses the same measure of noise as the [quality bar](quality-bar.md#a-value-that-must-not-get-worse), so that there is one to remember. In our own simulation with five runs each, it accepted 4.7% of the comparisons without a difference and found 69.4% of the gains of two standard deviations. Of 20 changes that did nothing, at least one passed in 61% of the cases, which is why the result is measured anew. The other case is there because gains were smaller on hidden cases in one study: 37.8% instead of 58.0% in one of its two sets of tasks, and 34.3% instead of 38.5% in the other.
 
-There is a limit because agents judge badly by themselves that nothing more can be done. One said so and later improved its own result. The limit counts changes, because an agent can count them more surely than time or tokens. The five runs, the limit of 10, and which four things the issue holds are guesses that the trial project will test. We found no study that compares such limits or places. The cost is one more file to read for such work, with about 12,300 characters, which we guess is 3,100 tokens, and the time for at least 20 runs at the end. The rule also misses gains that are smaller than the noise. See [agents/work-towards-a-measured-number.md](../docs/research/agents/work-towards-a-measured-number.md) and [tooling/comparing-varying-measurements.md](../docs/research/tooling/comparing-varying-measurements.md).
+There is a limit because agents judge badly by themselves that nothing more can be done. One said so and later improved its own result. The limit counts changes, because an agent can count them more surely than time or tokens. The five runs, the limit of 10, and which four things the issue holds are guesses that the trial project will test. We found no study that compares such limits or places. The cost is one more file to read for such work, with about 12,700 characters, which we guess is 3,200 tokens, and the time for at least 20 runs at the end. The rule also misses gains that are smaller than the noise. See [agents/work-towards-a-measured-number.md](../docs/research/agents/work-towards-a-measured-number.md) and [tooling/comparing-varying-measurements.md](../docs/research/tooling/comparing-varying-measurements.md).

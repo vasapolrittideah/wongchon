@@ -75,4 +75,3 @@ Read on 2026-12-30 by a research subagent. The author agent compared each statem
 ## Used by
 
 - The rules for [a real gain](../../../conventions/measured-goals.md#what-counts-as-a-real-gain)
-- A note for step 6.2 in [ROADMAP.md](../../../ROADMAP.md)

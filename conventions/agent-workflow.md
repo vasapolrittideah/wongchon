@@ -41,7 +41,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Build | [Fix `main` first](merging.md#when-mise-run-check-fails-on-main), in an issue of its own, when `mise run check` fails there too | All | Harm |
 | Build | [Scan for secrets](secrets.md) before you push a cherry-pick, a revert, a rebase or a `git am` | All | Harm |
 | Build | Have a new agent [try a changed rule](work-documents.md#planmd) on made-up cases | Medium and large work that changes the meaning of a rule or instruction for agents | Evidence |
-| Build | [Stop at the target or at the limit](measured-goals.md#when-to-stop), and ask if the target is not reached | Work with a number as its goal | Agreement |
+| Build | [Stop at the target or at the limit](measured-goals.md#when-to-stop), and ask if the work is not finished | Work with a number as its goal | Agreement |
 | Build and later | [Stop trying and ask](#when-a-problem-does-not-give-way) when a problem does not give way | All | Agreement |
 | Verify | [Use the product and collect the evidence](evidence.md) that the finished change works | All. The product only for a change to it that is not Low | Evidence |
 | Verify | [Measure the result anew](measured-goals.md#the-finished-work), against the code without the work | Work with a number as its goal | Evidence |

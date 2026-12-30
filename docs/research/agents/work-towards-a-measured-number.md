@@ -13,7 +13,7 @@ These are conventions. We found no test of any of them.
 | pstack, Hillclimb | One metric, its direction, a target together with a minimum number of attempts, and a way of measuring that is then frozen. The first value and a passing run of the tests are recorded | The metric moves past the noise and the tests pass. A simplification that holds the number stays too | One row for each attempt in `decision.tsv`, which Git ignores. It is read before each attempt | The target and the minimum are reached, or the ideas that are left are not worth their cost. "Don't relax the predicate to meet it" |
 | agent-skills, `performance-optimization` | The first value, with the same command, conditions and budget for later measurements | It is past a threshold and the tests pass. "'Neutral' is a revert, not a keep" | Every attempt, in the pull request or in `PERF.md` | We found no condition |
 | Karpathy's autoresearch | An evaluation that the agent may not change, and five minutes for each run | The score is better. An equal score with simpler code is called a win in one place and reset in another | `results.tsv`, which is not committed | Never, until a person interrupts |
-| pi-autoresearch | A limit on the number of experiments is optional | The agent decides. After three runs it sees the best gain divided by the noise, and at least 2.0 is called likely real | `.auto/log.jsonl`, which Git ignores | The limit, if there is one |
+| pi-autoresearch | A limit on the number of experiments is optional | The tool keeps a change if its number is better than the best one so far, and undoes the others. After three runs it also shows the best gain divided by the noise, and calls at least 2.0 likely real, but that is only advice. In one place, the README says that the agent decides | `.auto/log.jsonl`, which Git ignores | The limit, if there is one |
 | OpenAI, "Iterate on difficult problems" | Scores that have to be reached | Do not go back unless the result is clearly worse | Each iteration, with its scores | The scores are reached |
 
 - Hillclimb and agent-skills both ask for one change at a time. Hillclimb gives "at least 50% better than baseline and at least 10 iterations" as an example of a condition for stopping. Its 10 is a minimum, and we found no maximum there.
@@ -41,7 +41,7 @@ These are conventions. We found no test of any of them.
 
 **Whether a history of attempts helps**
 
-- Rehearse, with models that are not from Anthropic, improved a training metric by 10.7% with a store that finds similar earlier outcomes, by 8.4% without it, and by 7.1% with the plain loop (section 5.2). When the agent got the full history instead, the accuracy of its predictions on the ideas that it judged fell from 83.5% to 70.8% (appendix E).
+- Rehearse, with models that are not from Anthropic, improved a training metric by 10.7% with a store that finds similar earlier outcomes, by 8.4% without it, and by 7.1% with the plain loop (section 5.2). In a test of the predictions alone, a judge chose the better of two changes, and only the pairs on which it gave a verdict count. It was right in 82.3% of them with the store, 82.0% with the full history and 77.6% without a history. On the late ones, after three or more successful changes, it was 83.5%, 70.8% and 56.9% (Table 1). So a full history was better than none, and worse than the similar outcomes alone.
 - In a study of forgetting, a single agent that had stopped improving on one task gained 1.6% by going on. It gained 4.5% if it dropped its history and kept only the best result, at about half the cost ("Scaling Discovery Requires Forgetting", Table 3).
 
 **When agents stop**
@@ -56,7 +56,7 @@ These are conventions. We found no test of any of them.
 - We found no study that compares undoing a change with keeping it, one change with several at a time, or a short log with none, each by itself in an ordinary repository.
 - We found no test of Hillclimb, of `performance-optimization`, of a minimum or a maximum number of attempts, or of a rule against changes that help only the measured case.
 - We found no results for Opus 5.6, Sonnet 5.6 or Fable 5.2, and no study with the size of a build or the speed of a page as the goal.
-- The rejected and the merged fixes in "Merged, Not Measured" were measured in different ways, so we give only the merged ones. A model wrote the workloads for "Below", and only 82 of the 1,343 pull requests were measured.
+- The rejected and the merged fixes in "Merged, Not Measured" were measured in different ways, so we give only the merged ones. A model wrote the workloads for "Below", and only 82 of the 1,343 pull requests were analysed in this way.
 - InferenceBench tried the prompt with two agents in 12 runs each, on one kind of task. The study of forgetting used one model, DeepSeek V4.1 Flash.
 - For WorkloadPro, we read the project page and not the paper.
 - The papers are on arXiv, and we did not confirm that any was peer reviewed.
