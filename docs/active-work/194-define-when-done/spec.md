@@ -4,8 +4,8 @@ For [issue #194](https://github.com/vasapolrittideah/wongchon/issues/194). This 
 
 ## To confirm
 
-1. **Where does the definition stand:** in one of the existing files, or in a new short list that links to the rules?
-2. **What happens to an acceptance criterion that nobody can ever check,** and to one that can only be checked after the merge?
+1. **When is work done if a criterion can only be checked after the merge,** and that check may take weeks?
+2. **What happens to an acceptance criterion that nobody can ever check,** and to one that the agent could check, but a person said to go on without what it needs?
 3. **Which points apply only to some kinds of work?**
 
 ## What a person decided
@@ -13,6 +13,7 @@ For [issue #194](https://github.com/vasapolrittideah/wongchon/issues/194). This 
 | Question | Chosen | Not chosen | Who and when |
 |---|---|---|---|
 | What does "done" refer to? | Two points with names of their own. "Ready to merge": the agent's part is complete, and the person decides. "Done": merged, the issue closed, every acceptance criterion settled, and cleaned up | Only the pull request that is ready to merge. Only the merge. The release | @vasapolrittideah, 2026-12-30 |
+| Where does the definition stand? | In `conventions/merging.md`. "Before merging" becomes the definition of "ready to merge", and "done" gets a section of its own there. The other files link to it, and `AGENTS.md` says when to read it | A new file. `conventions/handoffs.md`. `conventions/agent-workflow.md` | @vasapolrittideah, 2026-12-30 |
 
 ## What the comparison showed
 
