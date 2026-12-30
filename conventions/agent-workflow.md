@@ -23,6 +23,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Design | Keep a [prototype](prototypes.md#the-limits) within its limits, and ask first for anything beyond them | Medium and large, only with a prototype | Harm |
 | Build | Write [`plan.md`](work-documents.md#planmd), and check that it is ready | Medium and large | Agreement |
 | Build | [Push the branch](work-documents.md#writing-them) with `plan.md` | Medium and large | Harm |
+| Design, or Build if the work is small | Write the [plan for a rollback](rollbacks.md#a-plan-for-a-rollback) | Work that the rollback command alone cannot put back in full | Harm |
 | Build | Wait for a [yes to the plan](../AGENTS.md#when-to-ask), and [record it](work-documents.md#recording-a-yes) | Risk level High, whatever the size | Harm |
 | Build, or Design if the work is large | [Delete the prototype](prototypes.md#the-steps) | Medium and large, only with a prototype | Agreement |
 | Build | [Test the current behaviour](#behaviour-that-no-test-covers) before you change the code | Behaviour that must stay the same and that no test covers | Evidence |
@@ -62,6 +63,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Deploy | Check that the work is [done](merging.md#done), then ask whether to [archive the sessions](merging.md#archiving-the-sessions) | All | Agreement |
 | Deploy | Fix the problem on `main` first, then make a [release branch](releases.md#a-fix-to-an-older-version) from the last tag of that line. Delete it once the version is published, and add its notes to `main` with the next release | Releases that fix an older version | Agreement |
 | Deploy | [Prepare the release](releases.md#preparing) in a session of its own: compare the milestone, move its open issues, correct the [notes blocks](pull-requests.md#the-notes-block), and let the [release tool](releases.md#the-release-tool) raise the number and write the [notes](releases.md#release-notes) | Releases | Agreement |
+| Deploy | [Practise the rollback](rollbacks.md#practising) if it is due | Releases, and work in a project that deploys each merge | Evidence |
 | Deploy | Show the [release brief](releases.md#the-release-brief), and wait for [one yes](releases.md#what-the-yes-covers) before anything is merged, tagged or published | Releases | Harm |
 | Deploy | Write the yes, and each step that is done, in the [comment with the brief](releases.md#what-the-yes-covers) | Releases | Evidence |
 | Deploy | Check [five conditions](releases.md#setting-the-tag) before you set the tag | Releases | Harm |
@@ -71,6 +73,7 @@ A step is required only if it meets one of the exceptions in [principle 2](../do
 | Deploy | Make the [release on GitHub](releases.md#the-release-on-github) with the same notes, and see whether the right version is the latest | Releases | Agreement |
 | Deploy | [Close the milestone](milestones.md#at-a-release) once the version is published, and clean up | Releases | Agreement |
 | Any | [Ask before a risky command](risky-commands.md), after finding out what it reaches | All | Harm |
+| Any | Wait for a person's order before a [rollback](rollbacks.md), and look for a reason not to roll back at once | Bad changes that reached production | Harm |
 | Any | Wait for a [yes before you cancel work](cancelled-work.md#the-question), and then clear up what is left of it | Work that ends for good before it is finished | Harm |
 | Any | [Write a progress note and push it](#stopping-with-unfinished-work) each time you stop | Unfinished | Harm |
 

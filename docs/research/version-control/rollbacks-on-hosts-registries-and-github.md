@@ -96,4 +96,4 @@ Read on 2026-12-30 by a research subagent.
 
 ## Used by
 
-- The note for Step 4.4 on the template for a rollback plan in [ROADMAP.md](../../../ROADMAP.md)
+- The rules for rollbacks in [conventions/rollbacks.md](../../../conventions/rollbacks.md)

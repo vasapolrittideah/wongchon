@@ -42,7 +42,7 @@ These are the conflicts that we found, with the most harmful first. The order is
 |---|---|
 | `ci-cd-and-automation` advises auto-merge once the checks pass and the change is approved | An agent asks before each merge and [never uses `--auto`](../../conventions/merging.md#an-agent-merges-after-a-clear-yes) |
 | `security-and-hardening` purges the history after a secret was pushed | [Pushed commits are not rewritten](../../conventions/secrets.md#after-a-push) |
-| `shipping-and-launch` rolls back at once, with `git revert` and `git push` | [A person orders a rollback](0001-adapt-the-two-ai-native-sdlc-articles.md#maintain), and every change to `main` [goes through a pull request](../../conventions/branches.md) |
+| `shipping-and-launch` rolls back at once, with `git revert` and `git push` | [A person orders a rollback](../../conventions/rollbacks.md), and every change to `main` [goes through a pull request](../../conventions/branches.md) |
 | `spec-driven-development` keeps the spec as the source of truth, and prefers an outdated one to none | [Tests say what a feature must do](0001-adapt-the-two-ai-native-sdlc-articles.md#where-each-document-lives), and the spec is deleted |
 | `code-review-and-quality` ends with a verdict that can be "Approve" | [An agent's review is never an approval](../../conventions/pull-requests.md#review) |
 | `ci-cd-and-automation` requires at least one approval before a merge | [No approval is required](../../conventions/repository-settings.md#the-ruleset-on-main), because a person who works alone cannot approve their own pull request |

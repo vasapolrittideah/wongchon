@@ -199,7 +199,7 @@ For a feature, every criterion about behaviour has [a test](../../conventions/te
 |---|---|---|
 | A release manager authorises production | Change | The agent prepares the release, and a person allows each one. This stays when low-risk work can merge by itself |
 | An agent deploys freely in development | Take | |
-| Rolling back is one command that is practised often | Change | The command must exist and have worked once before the first release to production. How often to practise: Step 4.4 |
+| Rolling back is one command that is practised often | Change | The command must exist and have worked once before the first release to production. The [rules for rollbacks](../../conventions/rollbacks.md#practising) say when it is practised again |
 | Write each approval that must stay as a hook that says how to get it | Take | Step 5.3 |
 | Hooks that nobody can switch off, in managed settings | Leave out | Needs an organisation |
 | Agent jobs run in a sandbox, with short-lived access and no production credentials | Take | For jobs that run without a person |
@@ -215,7 +215,7 @@ For a feature, every criterion about behaviour has [a test](../../conventions/te
 | A script without a model watches, and starts Claude with read-only access | Take | It costs no tokens while all is well. The agent finds the cause and opens an issue, and a person decides whether to fix it |
 | One, two or three standard deviations decide what happens | Change | Start from real errors. A small project may have too few users for a stable normal value |
 | Findings become an `intent.md` | Change | They become an issue, and its size decides the documents |
-| Claude opens a pull request with a fix, or starts a runbook that was approved in advance | Later | Phase 8. Until then a person orders a rollback |
+| Claude opens a pull request with a fix, or starts a runbook that was approved in advance | Later | Phase 8. Until then a person orders a [rollback](../../conventions/rollbacks.md) |
 | Every fixed incident adds an eval | Change | Always a test. An eval only if the review should have caught it |
 | Scan for security problems on a schedule | Take | The [rules for security scans](../../conventions/security-scans.md) name the tool and the frequency |
 | A security finding that fits one pull request goes straight to review | Change | In a public repository, the [rules for vulnerabilities](../../conventions/vulnerability-reports.md) come first |

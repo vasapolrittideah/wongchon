@@ -79,4 +79,4 @@ Read on 2026-12-30 by a research subagent. The PDFs were read as extracted text,
 
 ## Used by
 
-- The note for Step 4.4 on how often to practise the rollback in [ROADMAP.md](../../../ROADMAP.md)
+- The rules for rollbacks in [conventions/rollbacks.md](../../../conventions/rollbacks.md)

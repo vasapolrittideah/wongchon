@@ -18,7 +18,7 @@ Start from the [template](../.github/pull_request_template.md). Put `Closes #42`
 |---|---|---|
 | Summary | Always | Why the change is needed, then what is different as a result. One to five sentences, with no list of files |
 | Tradeoffs | Only when needed | Options you did not take, a [failed attempt](agent-workflow.md#failed-attempts) that still matters, each choice that you [made by yourself](../AGENTS.md#when-to-ask) and that a person may want to change, each existing test that you [weakened, corrected or changed with the wanted behaviour](tests.md#what-the-pull-request-says), each [weakened check, silenced finding, exception and new number of the quality bar](quality-bar.md#what-the-pull-request-says), or what was added to or changed from the issue or `spec.md` [after a person approved it](handoffs.md#going-back-to-an-earlier-stage), with the reason |
-| Risks | Only when needed | What could go wrong after the merge, and when. Never only a rating such as "Low" |
+| Risks | Only when needed | What could go wrong after the merge, and when, and the [plan for a rollback](rollbacks.md#a-plan-for-a-rollback) if the work has one. Never only a rating such as "Low" |
 | Verification | Always | What you checked that CI cannot show, and what you could not check |
 
 - An effect that is certain, such as everyone having to sign in again, belongs in Summary. Risks is for what might happen.
@@ -254,7 +254,7 @@ A decision brief is a short text that a person can decide from without opening t
 
 1. **What to decide.** Only what a person has to settle, such as a disagreement about a `(blocking)` comment or what is left after the last round. Each item gives the options, the evidence, the risk and, last, the agent's recommendation. If only the merge is left to decide, say so, and never make something up. Below that, write one line for each choice that the agent [made by itself](../AGENTS.md#when-to-ask) and that the person may want to change. Take them from Tradeoffs, and add any other that the diff shows.
 2. **What changes** for the people who use the product, and the [risk level](issues.md#risk-level) with its reason. For High, link to the lines that make it High. If the reason is not in single lines, such as how far a change reaches, say what to look at instead. If the reviewing agent and the issue give different levels, name both.
-3. **Warnings,** only those that apply: data that is moved or deleted, permissions, a new dependency, an API that no longer works with older code, a default value that changes.
+3. **Warnings,** only those that apply: data that is moved or deleted, permissions, a new dependency, an API that no longer works with older code, a default value that changes, a [practice of the rollback](rollbacks.md#a-project-without-releases) that is due in a project that deploys each merge.
 4. **What was not checked,** with every `FAILED` and `NOT TESTED` line, and what the checks could have missed.
 
 - **The reviewing agent writes it,** not the agent that wrote the change. The agent of the first [round](#rounds) reads the whole pull request and writes the brief. The agent of each later round, of a look at new commits and of a check of [late fixes](#late-fixes) updates it. If the agent's review is skipped, the author agent writes it.
