@@ -1,6 +1,6 @@
 # Releases and release notes
 
-How a GitHub release, its tag and its draft belong together, what starts when a tag or a release appears, when a version of a package can be installed and whether it can be taken back, what projects check and show before a release, how they track one, what release notes hold, and what differs for a fix to an older version. How a version is numbered and how its tag is named are in [another file](version-numbers-and-tags.md), and how a Claude Code plugin reaches people is in [a third](../agents/claude-code-plugin-dependencies-and-updates.md).
+How a GitHub release, its tag and its draft belong together, what starts when a tag or a release appears, when a version of a package can be installed and whether it can be taken back, what projects check and show before a release, how they track one, what release notes hold, how release-please writes them, and what differs for a fix to an older version. How a version is numbered and how its tag is named are in [another file](version-numbers-and-tags.md), and how a Claude Code plugin reaches people is in [a third](../agents/claude-code-plugin-dependencies-and-updates.md).
 
 ## What the sources say
 
@@ -63,6 +63,15 @@ How a GitHub release, its tag and its draft belong together, what starts when a 
 - In a test with 17 people, notes written with a language model got 4.00 of 5 points for completeness, and the projects' own notes 3.71. For conciseness, they got 3.35 against 3.68 (SmartNote, Table 2).
 - If a release fixes a vulnerability, GitHub says to publish a security advisory. Node.js starts such notes by saying that this is a security release.
 
+**Notes written by release-please**
+
+- By default, it writes `CHANGELOG.md` in a pull request that also raises the number, and makes a release on GitHub after the merge. Both come from the same generated text. The release takes it from the description of the merged pull request. Either one can be turned off.
+- The text holds the subjects of the commits, grouped by type, and not their bodies. By default it shows `feat`, `fix`, `perf` and `revert`, and leaves out the other types. If only such other commits exist, it opens no pull request.
+- A block between `BEGIN_COMMIT_OVERRIDE` and `END_COMMIT_OVERRIDE` in the description of a merged pull request takes the place of its commit message the next time the tool runs. It could say what users have to do. This is our conclusion.
+- If the description of the open release pull request differs from the newly generated text, the tool replaces it. A correction by hand can therefore be lost.
+- The action makes the tag and the release in the first run after the merge. `skip-github-release` turns that off, and the documentation names splitting the two steps as its use. The command-line version has a command for each step.
+- If something else makes the tag, the merged pull request keeps a label that stops the next run until someone changes it.
+
 **Fixes to older versions**
 
 - Kubernetes fixes `master` first, then cherry-picks to the newest release branch that is supported, and then to older ones, so that nobody loses the fix by updating.
@@ -75,19 +84,20 @@ How a GitHub release, its tag and its draft belong together, what starts when a 
 - DORA's survey shows what occurs together, not what causes it. It is about approval from outside a team, not about owners who approve their own release.
 - We found no study on how one person or a small team approves a release, on agents that prepare one, or on how often notes written by a language model say something untrue.
 - GitHub's documentation does not say when the tag of a draft is made, or whether immutable releases depend on the plan.
-- We ran none of these commands ourselves.
+- We ran none of these commands ourselves. What release-please does comes from its documentation and its code.
 
 ## Sources
 
-Read on 2026-12-30 by a research subagent. We then compared the statements that quote a rule, a limit or a number with the text of their sources.
+Read on 2026-12-30 by two research subagents. We then compared the statements that quote a rule, a limit or a number with the text of their sources.
 
 - GitHub releases: [about releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases), [REST API](https://docs.github.com/en/rest/releases/releases), [immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases), [turning them on](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/prevent-release-changes), [notes made automatically](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes), [plans with rulesets](https://github.com/github/docs/blob/main/data/reusables/gated-features/repo-rules.md), [the code of `gh release create`](https://github.com/cli/cli/blob/trunk/pkg/cmd/release/create/create.go) and [the report on `--latest=false`](https://github.com/cli/cli/issues/10695)
 - GitHub Actions: [events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [`GITHUB_TOKEN`](https://docs.github.com/en/actions/concepts/security/github_token) and [environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
 - npm: [staged publishing](https://docs.npmjs.com/staged-publishing), [its announcement](https://github.blog/changelog/2026-05-29-staged-publishing-and-new-install-time-controls-for-npm/), [unpublishing](https://docs.npmjs.com/policies/unpublish), [trusted publishing](https://docs.npmjs.com/trusted-publishers), [tags](https://github.com/npm/cli/blob/latest/docs/lib/content/commands/npm-dist-tag.md) and [the code of `npm publish`](https://github.com/npm/cli/blob/latest/lib/commands/publish.js)
 - Other registries: [Cargo](https://doc.rust-lang.org/cargo/reference/publishing.html), [`cargo publish`](https://doc.rust-lang.org/cargo/commands/cargo-publish.html) and [PyPI](https://docs.pypi.org/project-management/yanking/)
 - Google: [release engineering](https://sre.google/sre-book/release-engineering/), [canary releases](https://sre.google/workbook/canarying-releases/) and [the workflow of dotprompt](https://github.com/google/dotprompt/blob/main/.github/workflows/publish_python_dotpromptz_package.yml)
-- Release processes: [Homebrew](https://github.com/Homebrew/brew/blob/main/docs/Releases.md), [Node.js](https://github.com/nodejs/node/blob/main/doc/contributing/releases.md), [WooCommerce](https://developer.woocommerce.com/docs/contribution/releases/readiness/), [release-please](https://github.com/googleapis/release-please/blob/main/README.md), [swift-metrics](https://github.com/apple/swift-metrics/blob/main/RELEASING.md), and Kubernetes on [cutting a release](https://github.com/kubernetes/sig-release/blob/master/.github/ISSUE_TEMPLATE/cut-release.md), [cherry-picks](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-release/cherry-picks.md) and [notes](https://github.com/kubernetes/community/blob/master/contributors/guide/release-notes.md)
+- Release processes: [Homebrew](https://github.com/Homebrew/brew/blob/main/docs/Releases.md), [Node.js](https://github.com/nodejs/node/blob/main/doc/contributing/releases.md), [WooCommerce](https://developer.woocommerce.com/docs/contribution/releases/readiness/), [swift-metrics](https://github.com/apple/swift-metrics/blob/main/RELEASING.md), and Kubernetes on [cutting a release](https://github.com/kubernetes/sig-release/blob/master/.github/ISSUE_TEMPLATE/cut-release.md), [cherry-picks](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-release/cherry-picks.md) and [notes](https://github.com/kubernetes/community/blob/master/contributors/guide/release-notes.md)
 - Issues for a release: [Kubernetes](https://github.com/kubernetes/sig-release/issues/3159), [dplyr](https://github.com/tidyverse/dplyr/issues/7826), [the template for it](https://github.com/r-lib/usethis/blob/main/R/release.R) and [diffpy](https://github.com/diffpy/diffpy.utils/issues/394)
+- release-please: [its introduction](https://github.com/googleapis/release-please/blob/main/README.md), [its settings](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md), [its commands](https://github.com/googleapis/release-please/blob/main/docs/cli.md), its code [for the text and the release](https://github.com/googleapis/release-please/blob/709df69c70609f7125b44a868e6a0298f512f054/src/strategies/base.ts) and [for updating a pull request](https://github.com/googleapis/release-please/blob/709df69c70609f7125b44a868e6a0298f512f054/src/manifest.ts), [the types that it shows](https://unpkg.com/conventional-changelog-conventionalcommits@6.0.0/writer-opts.js), and its [action](https://github.com/googleapis/release-please-action/blob/main/README.md)
 - Others: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [Thoughtworks](https://www.thoughtworks.com/en-us/radar/techniques/decoupling-deployment-from-release) and [changesets on older versions](https://github.com/changesets/changesets/blob/main/docs/guide/backporting-changes.md)
 - Research: [DORA 2019](https://dora.dev/publications/pdf/state-of-devops-2019.pdf), [release note issues on GitHub](https://arxiv.org/pdf/2203.15592) (Wu et al.) and [SmartNote](https://arxiv.org/pdf/2505.17977)
 
