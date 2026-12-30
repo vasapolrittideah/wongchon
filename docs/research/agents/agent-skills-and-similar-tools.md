@@ -111,4 +111,4 @@ How agent-skills and BMAD-METHOD handle single topics, such as issues or pull re
 ## Used by
 
 - [ADR-0003](../../decisions/0003-adapt-parts-of-agent-skills.md)
-- The notes for step 4.4 and for Phase 7 in [ROADMAP.md](../../../ROADMAP.md)
+- The note for Phase 7 in [ROADMAP.md](../../../ROADMAP.md)
