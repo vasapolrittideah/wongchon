@@ -70,7 +70,7 @@ Prometheus advises watching the monitoring too, best with one test from outside.
 
 ## Sources
 
-Read on 2026-12-30 by two research subagents, who read the long pages by searching their text. We have not yet compared these statements with their pages ourselves, except the one on the three times faster repairs.
+Read on 2026-12-30 by two research subagents, who read the long pages by searching their text. We then compared these statements with the text of their pages: Google on few requests, on stopping the harm first and on runbooks, Prometheus on scheduled jobs, PagerDuty on failed jobs, the study of guides for incidents, the runbook of agent-skills, how Sentry groups errors, what Sentry, GlitchTip, Rollbar, AWS, GitLab and the GitHub receiver do with a problem that comes back, GitHub on email about a person's own activity and on schedules, and the free plans of Healthchecks.io and UptimeRobot. Only a subagent read the others, among them the two studies on who notices first.
 
 - Google: [introduction](https://sre.google/sre-book/introduction/), [monitoring](https://sre.google/sre-book/monitoring-distributed-systems/), [finding causes](https://sre.google/sre-book/effective-troubleshooting/), [alerts and few requests](https://sre.google/workbook/alerting-on-slos/), [on-call](https://sre.google/workbook/on-call/) and [responding to incidents](https://sre.google/workbook/incident-response/)
 - Prometheus: [alerting](https://prometheus.io/docs/practices/alerting/), [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) and its [GitHub receiver](https://github.com/m-lab/alertmanager-github-receiver)
