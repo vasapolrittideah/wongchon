@@ -61,7 +61,15 @@ These are the conflicts that we found, with the most harmful first. The order is
 
 ### The skill `constraint-driven-development`
 
-Wongchon does not take this skill, but reuses its ideas. The skill settles where the quality bar lives and which numbers it starts with. Steps 4.3 and 4.5 of the [roadmap](../../ROADMAP.md) decide that for Wongchon. The skill does not say whether its numbers were measured or guessed, as [principle 6](../principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess) asks. The parts worth reusing are in [agents/quality-bar.md](../research/agents/quality-bar.md).
+Wongchon does not take this skill, but reuses its ideas. The skill settles where the quality bar lives and which numbers it starts with. For Wongchon, [conventions/quality-bar.md](../../conventions/quality-bar.md) says that each number comes from the project, and Step 4.5 of the [roadmap](../../ROADMAP.md) decides where the bar lives. The skill does not say whether its numbers were measured or guessed, as [principle 6](../principles.md#6-every-rule-earns-its-cost-and-a-guess-is-called-a-guess) asks. The parts worth reusing are in [agents/quality-bar.md](../research/agents/quality-bar.md). @vasapolrittideah decided on them on 2026-12-30, in [issue #190](https://github.com/vasapolrittideah/wongchon/issues/190):
+
+| Part | Choice | What Wongchon does, and why |
+|---|---|---|
+| A value that must not get worse | Change | A better value [has to be recorded](../../conventions/quality-bar.md#a-value-that-must-not-get-worse), or it could be lost. The tolerance of 0.5% is left out, because we found no source for the number. The allowed difference comes from measurements |
+| A test of each check | Take | [Also when its settings or the way CI runs it change](../../conventions/quality-bar.md#testing-a-check), and for the date of an exception |
+| Five signs that an agent weakened the bar | Change | Four are examples of [weakening a check](../../conventions/quality-bar.md#weakening-a-check) or [a test](../../conventions/tests.md#weakening-a-test). Unfinished work is left out, because the acceptance criteria and the review cover it |
+| Exceptions with an end | Change | [Only a person allows one, and a check reads the date](../../conventions/quality-bar.md#exceptions). The default of 90 days is left out, because we found no source for the number |
+| How easily a check can be fooled | Change | Only advice. At least one check from outside is not required, because not every project has a suitable one |
 
 ### Ideas for the intent and the spec
 

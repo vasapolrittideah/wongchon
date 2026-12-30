@@ -110,7 +110,7 @@ The risk level says how much harm a change could do if it is wrong. It decides [
 | **Medium** | Behaviour changes in a contained place, and a revert puts everything back | A new filter on a list, code that is reorganised inside one feature |
 | **High** | At least one is true: a revert does not put everything back, CI cannot show that it is right, such as when that depends on real data, or it reaches beyond the part it was meant for | Moving data, changing what a user is allowed to do, changing a helper that many features share |
 
-- **Always High:** a change to how sign-in or permissions, secrets, money, deleting or moving data, or CI works. A corrected comment in such a file is still Low. CI means the workflows and what the checks demand, not a new test or a small update of a tool.
+- **Always High:** a change to how sign-in or permissions, secrets, money, deleting or moving data, or CI works. A corrected comment in such a file is still Low. CI means the workflows and what the checks demand, not a new test or a small update of a tool. These do not make a change High either: a [better recorded value](quality-bar.md#a-value-that-must-not-get-worse), its entries moved together with a file, a single [wrong finding](quality-bar.md#a-finding-that-is-wrong) that is silenced with a source, and an [exception](quality-bar.md#exceptions) or a silencing comment that is removed because it is no longer needed.
 - **Rules and instructions that agents follow** are High when their meaning changes, because they reach all later work. New wording with the same meaning is Low.
 - **A project can name sensitive areas of its own.** They only raise a level and never lower it.
 - **When in doubt,** choose the higher level.
