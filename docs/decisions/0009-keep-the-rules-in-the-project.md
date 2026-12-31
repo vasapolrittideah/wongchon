@@ -17,6 +17,7 @@ The option in bold was chosen.
 | How much of the reasons under "Why" do projects get? | All of it · None, only a link · **A short reason, with a link to the rest** |
 | Which file holds what every session needs? | **`.claude/rules/wongchon.md`, a file of Wongchon's own** · A block between two markers in the project's `AGENTS.md` or `CLAUDE.md` · A line in `CLAUDE.md` that imports a file of Wongchon |
 | Which folder holds the files that are read when needed? | **`.wongchon/`** · `wongchon/` · `.claude/wongchon/` · `docs/wongchon/` |
+| How are the files in that folder arranged? | **As in this repository: `README.md`, `GLOSSARY.md` and `REVIEW.md`, and the rest in `conventions/`** · All in one folder · Only `README.md` outside `conventions/` · In one folder for each subject |
 | Who owns the documents at the root of a project? | **The project** · Wongchon |
 | Where are the review criteria? | **`.wongchon/REVIEW.md`** · `REVIEW-WONGCHON.md` at the root |
 | Where is the list of what a project gets? | **[docs/project-contents.md](../project-contents.md)** · `README.md` · This record · A data file that a script reads |
@@ -41,6 +42,7 @@ What the options cost in every session:
 - **A short reason,** because it helps an agent in a case that the rule does not name, while results of our own tests cost tokens in every project.
 - **A file in `.claude/rules/`,** because Claude Code loads it beside a project's own files, which then never have to be changed. Tools that write a block into such a file have [lost text of their users](../research/tooling/delivering-rules-to-projects.md#what-the-sources-say).
 - **`.wongchon/` with a dot,** because the name shows that the folder belongs to a tool and not to the work of the project, and does not tie the rules to Claude Code, as `.claude/wongchon/` would. The dot does not hide the rules from an agent: on macOS, [Claude Code's usual search found them](../research/agents/where-claude-code-finds-rules.md#what-we-observed). Only `rg` without options skips them.
+- **The same arrangement as here,** because the links between the rule files then work in both places without a change. Any other one changes at least the 108 links between `conventions/` and the two files beside it.
 - **The project owns its documents,** because an update can then replace Wongchon's files without touching anything that the project wrote.
 - **The review criteria beside the other rules,** because the agent's review opens the file that the rules name. Only [`/code-review` needs a file at the root](../research/agents/where-claude-code-finds-rules.md#what-we-observed), and no step of ours asks for that command.
 - **Later steps change the files,** because Steps 4.6 and 4.8 go through every rule anyway, and issues that are still open decide on many of the parts.
