@@ -62,7 +62,7 @@ Do these in this order:
    - when you asked the question, and what the yes covers: the issues, each branch with the ID of its last commit, everything that is lost, for each merged part whether it stays, and what happens to other work. A new session can then go on from here
    - that no other session works in the worktrees, as the person said
    - the important lines of code that still matter from a branch without a pull request. Do not link to its commits
-2. **Close the open pull requests** of the work without merging them, with a short comment that links to the one from step 1. If Tradeoffs in one of them names an [open issue whose text was corrected](pull-requests.md#outdated-statements-in-an-open-issue), undo that correction only if still nobody works on that issue. The linked section says what to do otherwise. Leave out `--delete-branch`, because the worktree still uses the branch:
+2. **Close the open pull requests** of the work without merging them, with a short comment that links to the one from step 1. Tradeoffs in one of them can name an [open issue whose text was corrected](pull-requests.md#outdated-statements-in-an-open-issue). If it says that the pull request made the statement wrong, undo that correction only if still nobody works on that issue. The linked section says what to do otherwise. If it says that the statement was already wrong before, leave the correction. Leave out `--delete-branch`, because the worktree still uses the branch:
 
    ```bash
    gh pr close 57 --comment "$(cat short-comment.md)"
