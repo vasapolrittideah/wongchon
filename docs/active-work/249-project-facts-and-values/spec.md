@@ -6,51 +6,36 @@ A research subagent opened the pages linked below on 2026-12-31. The agent that 
 
 ## To confirm
 
-### 3. How are sensitive areas written, and which version counts?
+### 4. Which facts are there, where is each one, and what does a missing one mean?
 
-**The question.** A sensitive area raises the risk level of a change to High, so that a person approves the plan. How is a change stopped from removing an area and gaining a lower level by it?
+**The question.** Is this list complete, are the two new places right, and does a missing fact mean what the last column says?
 
-| Option | For | Against |
-|---|---|---|
-| A. Areas from both versions count: those on the branch that the pull request goes into, and those in the change. A change to the list is itself High | Removing an area has no effect on the change that does it. A new area counts at once. A person sees each change to the list | Two versions have to be read. Adding a harmless area also needs a yes to the plan |
-| B. Only the version on the branch that the pull request goes into counts | Simple, and what GitHub and GitLab do | A change that adds an area and touches it is not rated by it. A small change can remove an area for all later ones |
-| C. Only the version in the change counts, and a change to the list is High | One file to read | The protection rests on one rule that an agent has to remember |
-| D. The list is in a place outside the repository | A change cannot reach it | One person has to look after a second place, and a cloud session may not see it |
+| Fact | Place | New place? | If it is missing |
+|---|---|---|---|
+| Limit on open work branches, with the reason | `wongchon.toml` | Decided | The default of 3 |
+| Commit scopes, each with what it is for | `wongchon.toml` | Decided | There are no scopes, so every subject leaves the scope out |
+| Sensitive areas | `wongchon.toml` | Decided | The project has none of its own. What is [always High](../../../conventions/issues.md#risk-level) stays High |
+| Tech stack | `AGENTS.md` | Decided | The stack is what the code shows. Without code, it needs a [proposal](../../../conventions/tech-stack.md) |
+| Language of files, issues and pull requests | `AGENTS.md` | Yes | The language that the files already have. Without files, the agent asks |
+| Whether the project releases versions, deploys each merge or has no users yet | `AGENTS.md` | Yes | The agent asks when a rule depends on it, and writes the answer down |
+| Code structure | `ARCHITECTURE.md` | No | The structure is what the code shows |
+| The project's own terms | `GLOSSARY.md` | No | It has none |
+| Commands, how to start and use the product, how to publish and check a version, `Rolling back production` with the date of the last practice if there are no releases, `The product does not work` | `COMMANDS.md` | No | What the rule for each section says |
+| Kind of project and files with the version number, for the release tool | `release-please-config.json` | No | The project cannot use the release tool yet |
+| Linters and formatters for its languages | Their own settings files and `mise.toml` | No | [Issue #252](https://github.com/vasapolrittideah/wongchon/issues/252) decides which tools a project gets |
+
+The quality bar is not in the list, because [issue #250](https://github.com/vasapolrittideah/wongchon/issues/250) decides its place.
 
 **The evidence.**
 
-- GitHub reads `CODEOWNERS` [from the base branch](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) of a pull request. The same page advises to give that file an owner too, because the base branch alone does not protect it fully.
-- GitLab's tool for risk levels reads its rules from the default branch of another repository, ["never from the merge request being rated"](https://handbook.gitlab.com/handbook/engineering/architecture/non-linear-productivity/mr-risk-labeler/).
-- Claude Approvals [applies none of the rules](https://code.claude.com/docs/en/approvals-policy) that an open pull request changes, and asks for a person when a rule covers a change to its policy file.
-- In a trial outside the repository, a branch removed an area. A script that read both versions still found it.
-- In the same trial, a pattern with a typing mistake matched nothing, without an error.
-- No source was found that combines both versions, as option A does.
+- The list comes from a search of every file in `conventions/`, `REVIEW.md`, `AGENTS.md` and `COMMANDS.md`, and from the column "Decided by another issue" in [docs/project-contents.md](../../project-contents.md).
+- Several rules differ between a project with releases and one that deploys each merge, such as those on [handoffs](../../../conventions/handoffs.md#the-handoffs) and [rollbacks](../../../conventions/rollbacks.md#a-project-without-releases). No file says yet which of the two a project is.
+- `AGENTS.md` says that every file is in English. That is true for this repository, but not for every project.
+- Where a fact goes follows from who needs it: a script reads `wongchon.toml`, every session needs `AGENTS.md`, and the rest is opened when it is needed.
 
-**If the choice is wrong.** A risky change gets a level that is too low, and no person approves its plan.
+**If the choice is wrong.** An agent guesses a fact that nobody filled in, or asks about something that has a safe answer.
 
-**Proposal.** Option A. Each entry holds the paths and the reason, which also tells an agent what the area is about when the code is somewhere else:
-
-```toml
-[[sensitive-areas]]
-paths = ["src/billing/**"]
-reason = "Charges real money"
-```
-
-A corrected comment in such a file stays Low, as the [risk levels](../../../conventions/issues.md#risk-level) already say. The agent that writes a pattern checks that it matches a file.
-
-### 4. Which facts are there, and what does a missing one mean?
-
-**The question.** What is the full list, with the place of each fact? These were found in the rule files so far:
-
-- commit scopes, sensitive areas, the tech stack and the code structure
-- the language of files and issues
-- how to roll production back, when that was last practised, and what to do when the product does not work
-- how to publish a version and check it, and the two values of the release tool that depend on the project
-- whether the project releases versions or deploys each merge
-
-**If the choice is wrong.** An agent guesses a fact that nobody filled in, or a script stops where it should not.
-
-**Proposal.** To be made after the answer to question 3.
+**Proposal.** The list as it is. A missing fact has a fixed meaning where one is safe. Otherwise the agent asks and never guesses. A file that cannot be read is not the same as a missing fact: Step 5.4 of the roadmap decides what a script does then.
 
 ## What a person decided
 
@@ -58,6 +43,7 @@ A corrected comment in such a file stays Low, as the [risk levels](../../../conv
 |---|---|---|---|
 | Which file holds what a script has to read, and in which format? This is the limit on open branches with its reason, the commit scopes and the sensitive areas | One file, `wongchon.toml`, at the root of the project | Tables in the project's `AGENTS.md`. A place for each kind. One file in YAML | [@vasapolrittideah](https://github.com/vasapolrittideah) on 2026-12-31 |
 | Where does a later session find the tech stack that a person chose? | In the project's `AGENTS.md`, one line for each point, so that every session sees it. The reasons are in a decision record | A file of its own, such as `TECH-STACK.md`. A table in `wongchon.toml`. Only the decision record and the code. `ARCHITECTURE.md` | [@vasapolrittideah](https://github.com/vasapolrittideah) on 2026-12-31 |
+| Which version of the sensitive areas counts when a change alters them? | Both: the areas on the branch that the pull request goes into, and those in the change. A change to the list is always High | Only the version on that branch. Only the version in the change. A list outside the repository | [@vasapolrittideah](https://github.com/vasapolrittideah) on 2026-12-31 |
 
 The evidence for `wongchon.toml`:
 
@@ -76,9 +62,21 @@ The evidence for the tech stack in `AGENTS.md`:
 - Kiro loads the stack in every session from a file of its own, [`tech.md`](https://kiro.dev/docs/steering/), so that the agent prefers it to other technologies. BMAD-METHOD [keeps lists of the stack out](../../research/documents/tech-stack-and-structure-proposals.md) of `AGENTS.md`.
 - No study was found that compares these places.
 
+The evidence for the sensitive areas:
+
+- GitHub reads `CODEOWNERS` [from the base branch](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) of a pull request. The same page advises to give that file an owner too, because the base branch alone does not protect it fully.
+- GitLab's tool for risk levels reads its rules from the default branch of another repository, ["never from the merge request being rated"](https://handbook.gitlab.com/handbook/engineering/architecture/non-linear-productivity/mr-risk-labeler/).
+- Claude Approvals [applies none of the rules](https://code.claude.com/docs/en/approvals-policy) that an open pull request changes, and asks for a person when a rule covers a change to its policy file.
+- In a trial outside the repository, a branch removed an area. A script that read both versions still found it.
+- In the same trial, a pattern with a typing mistake matched nothing, without an error.
+- No source was found that combines both versions, as option A does.
+
 ## What the agent filled in
 
 - The lines on the stack cover the first five of the [six points](../../../conventions/tech-stack.md#what-the-proposal-covers). They name what was chosen and has to be kept, and link to the decision record. They have no versions, because the package files hold those.
 - The work that chooses the stack writes the lines, and the work that changes a point corrects them in the same pull request.
 - The sixth point, the code structure, goes in `ARCHITECTURE.md`, where [work-documents.md](../../../conventions/work-documents.md#deleting-them) already puts the structure of the system.
 - That the lines cost about 100 tokens in a session is a guess.
+- An entry for a sensitive area holds `paths` and `reason`. The reason also tells an agent what the area is about when the code is somewhere else.
+- A change to what a sensitive area does is High. A corrected comment in its files stays Low, as the [risk levels](../../../conventions/issues.md#risk-level) already say.
+- The agent that writes a pattern for a sensitive area checks that it matches a file, because a typing mistake gives no error.
