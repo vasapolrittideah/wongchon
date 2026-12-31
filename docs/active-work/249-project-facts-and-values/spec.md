@@ -35,6 +35,8 @@ The quality bar is not in the list, because [issue #250](https://github.com/vasa
 
 **If the choice is wrong.** An agent guesses a fact that nobody filled in, or asks about something that has a safe answer.
 
+**What `AGENTS.md` means here.** The file belongs to the project, and an update of Wongchon never changes it, as [ADR-0009](../../decisions/0009-keep-the-rules-in-the-project.md) says. The agent that works in the project adds the lines in a pull request and keeps the rest of the file. By default, Claude Code reads `AGENTS.md` [only if there is no `CLAUDE.md`](../../research/agents/where-claude-code-finds-rules.md#what-the-sources-say). In a project whose `CLAUDE.md` does not import `AGENTS.md`, the lines therefore go in `CLAUDE.md`. They are never in both.
+
 **Proposal.** The list as it is. A missing fact has a fixed meaning where one is safe. Otherwise the agent asks and never guesses. A file that cannot be read is not the same as a missing fact: Step 5.4 of the roadmap decides what a script does then.
 
 ## What a person decided
